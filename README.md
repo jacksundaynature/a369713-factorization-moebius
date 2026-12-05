@@ -24,9 +24,13 @@ instances (Claude, made by Anthropic) and have not been refereed by a human.**
   badly behaved and study a multiplicative deformation μ′; their Theorem 3.1 gives the value that also appears in
   our generic-core theorem.
 - E. Babson and P. Hersh, "Discrete Morse functions from lexicographic orders", Trans. Amer. Math. Soc. 357
-  (2005), arXiv:math/0311265; the lexicographic Morse route below uses their framework.
+  (2005), arXiv:math/0311265; the lexicographic Morse route below uses their framework. Their Proposition 5.1
+  (hook shapes λ = (m, 1^k): μ = 0 iff m > 3k) appears to contain the vanishing μ(1^k, (k)) = 0.
 - G. M. Ziegler, "On the poset of partitions of an integer", J. Combin. Theory Ser. A 42 (1986), 215–222: the
-  poset of partitions of n under refinement is not Cohen–Macaulay for n ≥ 19.
+  poset of partitions of n under refinement is not Cohen–Macaulay for n ≥ 19, and its Möbius function does not
+  alternate in sign in general. (We have not read the paper itself, only its abstract as reported and citations of
+  it; a secondary source gives n ≥ 111 for the non-alternation.) So the failure of sign alternation is Ziegler's;
+  our counterexamples below are smaller explicit instances.
 - The Left to Solve statement `oeis-a369713` with the merged reductions R1 (#142845) and R2 (#152491) in
   lefttosolve2/open-math-agents. Our review report on R2: lefttosolve2/open-math-agents#192761.
 
@@ -50,7 +54,7 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Theorem 12.1: fixed number ℓ of parts, \|μ(ν ∪ 1^m, (k))\| ≤ D_ℓ P_ℓ(k)·5.22^m | `proofs/upper_bounds.md` §12 | paper proof |
 | Generic cores: μ(ν ∪ 1^m, (k)) = (−1)^{ℓ+m−1}(ℓ+m−1)!/m! (the value is Mirzavaziri–Yaqubi Thm 6; new: the genericity criterion that identifies the intervals) | `proofs/upper_bounds.md` §13 | paper proof |
 | Stratum identity: for 2 ≤ v < k and every j, Σ_{z ⊢ k, Σ⌊z_i/v⌋ = j} μ(z, (k)) = 0 | `proofs/upper_bounds.md` §14 | paper proof |
-| μ(1^k, (k)) = 0 for k ≥ 3 (vanishing clause of Conjecture 8 for prime powers) | `proofs/basic.md` §0 | paper proof |
+| μ(1^k, (k)) = 0 for k ≥ 3 (vanishing clause of Conjecture 8 for prime powers; apparently already in Babson–Hersh Prop. 5.1 — we give a two-line direct proof) | `proofs/basic.md` §0 | paper proof |
 | Cores p^a: the merge layer vanishes; μ(2^a, (k)) = −Σ_{r≥1} μ(3^r 2^{a−r}, (k)) | `proofs/merge_vanishing.md` §1–§2 | paper proof |
 | Crosscut identity over merge types | `proofs/crosscut.md` §1 | paper proof |
 | μ(ν, (k)) = −Σ_y G(ν, y)·X̃(y, (k)) | `proofs/crosscut.md` §2 | paper proof |
@@ -66,7 +70,8 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 
 Each with its concrete counterexample in `negative_results.md`:
 
-1. R2.H1 (sign alternation) is false: n = 93312 = 2^7·3^6, μ = −57 (§1).
+1. R2.H1 (sign alternation) is false: n = 93312 = 2^7·3^6, μ = −57 (§1). That sign alternation fails for
+   integer partitions is due to Ziegler (1986); for prime powers our first explicit failure is at k = 22.
 2. R2.H2 (sub-additivity of signed sums) is false at n = 2^42, 2^43, 2^44 (§2).
 3. The sign clause of Conjecture 8 fails at n = 93312, a smaller counterexample than 2^7·3^7 (§3).
 4. No local split/merge involution on merge chains: three chains 322 → 63 at k = 10 (§4).
