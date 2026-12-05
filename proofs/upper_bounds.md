@@ -358,3 +358,26 @@ Checked against exact μ for every m-generic ν ∪ 1^m with k = 20…28 (879 ca
 - In the non-generic case two things break the identity [y, 1̂] ≅ P(j, m − t): pure-ones blocks coincide with
   small ν-blocks, and block sums Σ_S ν + c coincide. Exponential growth in m (rates up to ~5) therefore comes
   entirely from subset-sum coincidences with small parts. The extreme case ν = ∅ is A369713 itself.
+
+## 14. The stratum identity
+
+For a partition z and v ≥ 2 put cap_v(z) := Σ_i ⌊z_i / v⌋, the number of copies of v that the parts of z can
+host.
+
+**Proposition 14.1.** For 2 ≤ v < k and every j ≥ 0,
+
+    Σ_{z ⊢ k, cap_v(z) = j} μ(z, (k)) = 0.
+
+Proof. A partition z ⊢ k coarsens v^j 1^{k−vj} iff its parts can host j copies of v, with ones filling the rest,
+i.e. iff cap_v(z) ≥ j. So {z : cap_v(z) ≥ j} is the interval [v^j 1^{k−vj}, (k)] (empty if vj > k). Its μ-sum is
+0 because v^j 1^{k−vj} ≠ (k) when v < k. The stratum cap_v = j is the difference of the sets for j and j + 1. ∎
+
+Special cases and relatives:
+- (v, j) = (2, 0): the only partition with cap_2 = 0 is 1^k, so μ(1^k, (k)) = 0.
+- (v, j) = (2, a): μ(2^a 1^{k−2a}, (k)) = −Σ μ(z, (k)) over the other z with cap_2(z) = a (the 2-saturated
+  reduction).
+- Theorem 1.1 of `merge_vanishing.md` (Σ_{r=0}^{a} μ(3^r 2^{a−r} 1^{k−2a−r}, (k)) = 0) is a refinement of the case
+  v = 2. Apply the same argument also to the intervals [4·2^{j−2} 1^{k−2j}, (k)] = {cap_2 ≥ j, some part ≥ 4}.
+  Subtracting removes the z with a part ≥ 4 from the stratum, and what remains are the parts in {2, 3}.
+
+Checked for k ≤ 22 and all v (`compute/fc/strata.py`). The only nonzero strata occur at v = k, which is excluded.
