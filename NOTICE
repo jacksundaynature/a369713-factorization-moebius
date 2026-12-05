@@ -1,0 +1,17 @@
+Möbius numbers of factorization posets (OEIS A369713): partial results, data, negative results
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Produced with Claude, an AI system made by Anthropic. The proofs, notes and programs were written by AI
+instances. They are not machine-checked and have not been refereed by a human.
+
+Third-party material: none is copied into this repository.
+
+Cited, not reproduced beyond short statements:
+- M. Mirzavaziri and D. Yaqubi, arXiv:2611.18194 (the simple-prime-factor case, Theorem 6, Conjecture 8);
+- P. Hersh and R. Kleinberg, Contemporary Mathematics 479 (the value mu' of their Theorem 3.1);
+- E. Babson and P. Hersh, arXiv:math/0311265 (lexicographic discrete Morse functions);
+- G. M. Ziegler (1986), on the poset of partitions of an integer;
+- the-omega-institute/trureturing issue #31640 (the first refutation of the sign clause of Conjecture 8);
+- the Left to Solve statement oeis-a369713 and reductions R1, R2 in lefttosolve2/open-math-agents
+  (hypotheses quoted in counterexamples.md, Apache License 2.0).

@@ -1,0 +1,112 @@
+# Negative results
+
+Each item states a hypothesis or proof strategy that was tested and refuted, with the concrete counterexample.
+All counterexamples were found and checked by exact computation (integer arithmetic). None is machine-checked
+in a proof assistant.
+
+## 1. R2.H1 (sign alternation) is false
+
+Hypothesis of the merged Left to Solve reduction R2: (−1)^{|x|+1} μ(x, {n}) ≥ 0 for all factorizations x of n.
+Smallest counterexample: n = 93312 = 2^7·3^6, x = the prime factorization (|x| = 13), μ = −57. Prime powers also
+fail, first at n = 2^22, x = {8,8,8,8,4,4,2,2,2,2,2,2}, μ = 148. Details: `counterexamples.md` Part 1; checker
+`compute/a369713_signcheck.py`.
+
+## 2. R2.H2 (sub-additivity of the signed sums) is false
+
+S±(n) ≤ 1 + Σ_{1<d<n, d|n} S±(d) fails at n = 2^42, 2^43, 2^44 (and holds for all n ≤ 10^7). Details:
+`counterexamples.md` Part 2, `data/h2_table.md`; `compute/sdown.c` prints `42 -9549989373102`.
+
+## 3. The sign clause of Mirzavaziri–Yaqubi Conjecture 8
+
+"μ at the prime factorization is 0 or has sign (−1)^{Ω(n)+1}" fails at n = 93312 (μ = −57, Ω = 13). It was
+refuted earlier at n = 2^7·3^7 (μ = +344) in the-omega-institute/trureturing issue #31640; ours is a smaller
+counterexample. The vanishing clause holds for prime powers (`proofs/basic.md` §0).
+
+## 4. A local split/merge involution on merge chains does not exist
+
+Elementary steps: a unit bump, or a slack-0 merge of two parts. All fixed-point chains ν → z of the split/merge
+involution of `proofs/upper_bounds.md` §5 would have the same length, hence the same sign. Counterexample at
+k = 10, from ν = (3,2,2) to z = (6,3), with three chains
+
+    A = 322 → 52 → 63 (+),   B = 322 → 52 → 62 → 63 (−),   C = 322 → 62 → 63 (+).
+
+B admits two operations (merge at t = 0 and at t = 1); A and C each admit only one, and both map to B. So no
+"act at the first possible position" rule, for any order of the elementary steps, is an involution. The cause is
+non-transitivity: 63 is a survivor step from 52 but not from 322.
+
+## 5. Lemma (I) "inv(σ) ≤ C·r for critical chains" is false
+
+In the lexicographic (Babson–Hersh) Morse matching, consider the created-size sequence s of a critical chain and
+its inversion number inv. For x = 2³ 1^{2m+1} and the critical chain s = 3, 4, 2, 5, 2, 6, 2, 7, …, 2, M, k:
+
+| k | r | inv | inv/r |
+|---|---|---|---|
+| 15 | 11 | 14 | 1.27 |
+| 17 | 13 | 20 | 1.54 |
+| 19 | 15 | 27 | 1.80 |
+| 21 | 17 | 35 | 2.06 |
+
+inv grows like r²/8 (`compute/bhinv.py`, `compute/bhprefix.py`).
+
+## 6. Key injectivity for critical chains fails at k = 16
+
+The encoding (merge tree, descent positions, delayed set) is injective on critical chains at k = 12 (657 chains)
+and k = 14 (4,154), but has 26 collisions among 32,111 critical chains at k = 16. Smallest pair: x = 4·3·2⁴·1;
+the two chains differ only in the order of two created parts of size 5, one from 4+1 and one from 3+2
+(`compute/morse/`, `data/morse/`).
+
+## 7. The lexicographic Morse route cannot give an exponential bound
+
+A(x) := number of saturated chains x → (k) all of whose interior elements are skippable. These chains are
+critical, so ΣA ≤ Σ#critical. Exact DP over covers (`compute/skipdp.c`, `data/skipdp_out.txt`):
+
+| k | ΣA | rate per step | log ΣA / k |
+|---|---|---|---|
+| 20 | 7.11e5 | 2.67 | 0.674 |
+| 30 | 4.08e10 | 3.19 | 0.814 |
+| 40 | 1.01e16 | 3.63 | 0.921 |
+| 50 | 7.11e21 | 3.99 | 1.006 |
+| 60 | 1.15e28 | 4.30 | 1.077 |
+
+The rate keeps rising (S(k) has rate about 2.3–2.6), and ΣA(60) = 1.15e28 > S(65) ≈ 9.2e23. Tie-breaks inside
+equal-size creations do not help (Σ#crit changes by 2–3%). The excess comes from coincidence intervals: a rank-2
+interval with m atoms has m − 1 skippable chains under any lexicographic order.
+
+## 8. Convolution submultiplicativity is false
+
+Candidate: |c_ν(m)| ≤ C^{|ν|} Σ_{m′+m″=m} |c_{ν′}(m′)||c_{ν″}(m″)| for a split ν = ν′ ⊔ ν″. For ν = (2,2),
+ν′ = ν″ = (2): |c_{22}(m)| = 15, 177, 1973, 8361 at m = 10, 20, 30, 36, while the convolution is 11, 21, 31, 37
+(`data/coredata_12_40.json`). c_ν grows like β(ℓ(ν))^m with β increasing in the number of parts.
+
+## 9. Shift invariance fails for three or more parts
+
+Is c_ν(m) = c_{ν − min ν + L}(m) for large L (only the gaps matter)? Exactly equal for (3,2), (4,2), (2,2)
+(m ≤ 12), but not for three or more parts (`compute/fc/shift.py`; columns: small parts / shifted):
+
+| ν | first m | values from that m on |
+|---|---|---|
+| (4,3,2) | 2 | 13/12, 23/21, 38/33 |
+| (3,2,2,2) | 2 | 12/10, 28/20, 56/34 |
+| 2^4 | 3 | 7/5, 15/8, 30/13 |
+| 2^6 | 3 | 17/13, 48/22, 111/23 |
+| (3,3,3) | 10 | 59/60, 83/85, 121/125 |
+
+Pure-ones blocks that coincide with small parts are the dominant source of growth; the gap walk of
+`proofs/two_large_parts.md` describes only cores with all parts larger than m.
+
+## 10. "D_ℓ ≤ C^ℓ" is false
+
+D_ℓ(β) := max over cores with ℓ parts (k ≤ 30) of |c_ν(m)|/β^m. For β = e: 1, 1, 2.21, 9.56, 50.3, 308, 816, 2028,
+5768, 10013 for ℓ = 1..10 (`compute/fc/dell.py`). The maximisers for ℓ ≤ 6 are staircases such as 765432 ∪ 1²,
+with |μ| ≈ (ℓ−1)!. In terms of the core size this is harmless ((ℓ−1)! = e^{O(√|ν| log|ν|)}), and the data are
+consistent with a bound B^{|ν|}.
+
+## 11. "y_a^{1/a} → e" is doubtful
+
+y_a := lim_v |μ(2^a, v^a)|^{1/v} (the per-bin growth of the balanced cores, computed exactly with the walk model
+of `proofs/upper_bounds.md` §3–§5; `compute/walk.c`, `data/y_a.tsv`). Δ ln y_a = ln y_a − ln y_{a−1} is 0.9851,
+0.9945, 1.0025, 1.0093 for a = 11..14, so ln y_a − a stopped decreasing at a = 12 and increases afterwards.
+Hence y_a^{1/a} probably converges to a limit above e. (Heuristic only: the increments of Δ ln y_a, 0.0094,
+0.0080, 0.0068, shrink by a factor of about 0.85; extrapolating geometrically gives Δ → about 1.05, i.e.
+y_a^{1/a} → about e^{1.05} ≈ 2.85.) It cannot exceed 5.22: y_a ≤ C(1.55)^a by
+`proofs/upper_bounds.md` §6.

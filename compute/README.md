@@ -1,0 +1,62 @@
+# Programs
+
+C programs: `clang -O2 -o NAME NAME.c` (C99; some use `__int128` and pthreads, add `-lpthread` where needed).
+Python 3; some scripts need `sympy`. Run from this directory unless noted.
+
+## Exact Möbius values and S(k)
+
+- `mu_ind.py e1 e2 …`: μ(x, top) for every factorization of n = ∏ p_i^{e_i} (exact, Python); e.g. `python3 mu_ind.py 4` for n = 16.
+- `muf128x.c`: the same in C with 128-bit integers; argument: the exponent shape, e.g. `./muf128x 42`. Produced
+  `data/S_table.tsv` source A (k ≤ 46).
+- `sdown.c`: the signed sum S±(2^k) by Möbius inversion over down-sets, without computing μ; `./sdown 42` prints
+  `42 -9549989373102`.
+- `muext.c`: S(k), S±(k), max|μ| for n = 2^k with external memory: `./muext k threads 3 budgetMB dir` (writes the
+  full μ dump `dir/mu_k.txt`). Source D of `data/S_table.tsv` (k ≥ 56).
+- `fam.py`, `sweep_ind.py`: Python cross-checks (signed and absolute sums for shapes; sweep over all n ≤ LIMIT).
+
+## Counterexamples to R2
+
+- `a369713_signcheck.py LIMIT` (needs sympy): sign test of R2.H1 for all exponent shapes with n ≤ LIMIT; prints
+  the failures, the first one n = 93312.
+- `a369713_h2check.py MAXOMEGA`: R2.H2 for all shapes with Ω ≤ MAXOMEGA. Run from the repository root, since it
+  reads `compute/a369713_signcheck.py`.
+
+## Rows, cores and the chain formula
+
+- `muN.py "nu" "w"`: μ_𝒩(ν, w) by brute force, e.g. `python3 muN.py "(3,2)" "(9,)"`; imported by several scripts.
+- `nrowt.c`, `nrowg2.c`: exact rows μ_𝒩(ν, w) on the support given by the support lemma; `./nrowg2 3,2,2 40` prints
+  c_ν(m) for |ν| + m ≤ 40.
+- `coredata.py N K`: c_ν(m) for all cores |ν| ≤ N, |ν| + m ≤ K via `nrowg2` (→ `data/coredata_12_40.json`).
+- `stressM.sh nu K`: the (M) ratio for one core against its 2-core (→ `data/cM_*.txt`).
+- `chain.py a`, `chain2.py`: the equal-length chain formula against `nrowt` (`proofs/chain_formula.md`).
+- `peakrule.py FILE`: checks the peak rule against `data/rows_all.txt` (needs sympy).
+- `walk.c`: the walk model W_a(n) = μ(2^a, (n+2)^a); `./walk a N` prints a, n, W_a(n) (doubles) (→ `data/y_a.tsv`).
+
+## Merge layer
+
+- `nomerge.py k`: the single-merge-free test of `proofs/merge_vanishing.md` §3.
+- `crosscut.py k`: the crosscut recursion against the direct sum (`proofs/crosscut.md` §1).
+- `unroll.py k`: μ = −Σ G·X̃ for all ν at size k (`proofs/crosscut.md` §2).
+- `xgrowth.py k …`: max |X| over cores; `xt.c`: X̃ from a full μ dump.
+
+## Lexicographic Morse matching (closed route)
+
+- `bhmorse.py k`: Babson–Hersh lexicographic matching on [x, (k)], critical chains (Python).
+- `bhinv.py k1 k2`, `bhprefix.py x prefix`, `bhpattern.py x s`: the Lemma (I) counterexample family.
+- `skipdp.c`, `skipdp_pm.c`: `./skipdp k` counts chains skippable at every rank (→ `data/skipdp_out.txt`;
+  `_pm` uses the opposite label).
+- `morse/`: independent C enumerators of critical chains (`bhc*.c`: `./bhc4 k [workers offset maxparts dumpfile]`),
+  `bh.py` (Python reference), `keys.py FILE [maxparts]` (key collisions), `sweep.py k`, `classes.py`,
+  `breakdown.py`, `runcols.sh` (→ `data/morse/`).
+
+## fc/
+
+Small Python experiments behind individual claims (run from `fc/`; they import `../mu_ind.py` and `ivmu.py`; `ivmu.py` needs numpy):
+- `shift.py M`: shift-invariance test (`negative_results.md` §9), e.g. `python3 shift.py 6`.
+- `frec.py`: the two-large-parts recursion against exact values (`proofs/two_large_parts.md`).
+- `dell.py`, `dsize.py`: D_ℓ and per-size maxima (`negative_results.md` §10).
+- `wsum.py`, `wsum2.py`, `wmax.py`: the W sums of conjecture (W) (`conjectures.md` §4).
+- `gen.py`, `chk.py`: the generic-core formula (`proofs/upper_bounds.md` §13).
+- `assembly.py`, `binrec.py`, `six.py`, `catrec.py`, `iv.py`, `invol.py`: checks of the assembly lemma, the
+  bins-of-v recursion, the balanced-6 theorem and the involution.
+- the remaining files are earlier experiments, kept as they were used.
