@@ -36,9 +36,11 @@ A mass bound C_2^{|x|} for every no-ones partition with at most two distinct siz
 (U2) with A=C_2⁴ and B=C_2², by μ(2^a,1^m)=μ(4^a,2^m).
 A further fixed-length bound is |c_{2^a}(m)| ≤ D*_a(5.22)^m for a ≥ 1, with explicit D*_a;
 the asymptotic rate in m is at most C*=inf_{x>1}(1+1/(x−1)+x²), independently of fixed a.
-This still does not give constants uniform in a.
-See `proofs/results_2026-12-06b.md` §§4, 6, 18–19 and `proofs/results_2026-12-06c.md` §4;
-the new fixed-length result was separately refereed by Codex.
+ANS-098 now improves the fixed-a repeated-minimum rate to at most 3 (indeed Γ_a≤3^{1−1/a})
+and proves rationality of this series, but still does not control amplitudes exponentially in a.
+The relevant core is 2^a over repeated ones. See `proofs/results_2026-12-06e.md` §§1–3;
+ANS-101 separately refereed these claims. Earlier bounds remain in
+`proofs/results_2026-12-06b.md` §§4, 6, 18–19 and `proofs/results_2026-12-06c.md` §4.
 
 (M) with A_ν ≤ e^{c|ν|} together with (U2) (with A, B ≥ 1) implies S(k) ≤ (2e^c max(√A, B))^k (proved:
 `reviews/ANS-073-codex-walk-bound.md` §5, refereed in `reviews/ANS-074-claude-referee.md`).
@@ -90,7 +92,7 @@ Its implication |μ(z)| ≤ 5^{|z|−1}, and hence D=5, has been separately refe
 the proposed chain matching that would prove the bound has not been constructed.
 See `proofs/results_2026-12-06b.md` §§5, 22 and `proofs/results_2026-12-06c.md` §§13, 18.
 
-## 7. Two repeated sizes — fixed strips settled, unrestricted case open
+## 7. Two repeated sizes — all fixed rows rational, regional bounds proved, balanced case open
 
 For positive r ≠ s and a,b ≥ 1, with h=min(a,b), the paper proof gives
 |μ(r^a,s^b)| ≤ [h(h+1)]^{a+b−1}.
@@ -104,13 +106,20 @@ P_3(x)/Q_3(x) of reduced denominator degree 15. Its limsup rate is ρ^{−1/3}=1
 where ρ is the smallest positive root of 1−3z−z²+z³, and |m(a,3)|≤(4480/311)2^a<15·2^a.
 The three-exception gap formulas share a common denominator before reduction.
 Status: paper proof (Codex; refereed by Codex, separate run (ANS-097)).
-ANS-081 did not prove rationality for every fixed row; it proved growth bounds and explicitly
-withheld that conclusion. Fixed-row rationality beyond the solved rows and special subclasses remains open.
-A uniform lower bound on pole radii also needs amplitude control: b!x^b/(1−x) is a counterexample.
-A sufficient open replacement is a common circle |x|=r with sup|F_b(x)|≤AB^b for fixed r>0,A,B≥1.
-For four odd exceptions, proper merges leave mixed three-core terms not covered by the solved all-odd family.
-See `proofs/results_2026-12-06d.md` §§1–4, 9 and “What remains”; referee
-`reviews/ANS-097-codex-referee-of-ANS-093.md`.
+ANS-081 did not prove rationality for every fixed row; ANS-098 now does, using a finite size-coordinate
+transfer and polyhedral decomposition. For every r<s and fixed b≥1 the forward series is rational,
+with coefficient bound D_b(R)R^a for every R>3 and limiting rate at most 3. Its mixed three-core formula
+resolves the four-core obstruction described in the earlier inventory. These claims were refereed in ANS-101.
+The exact fourth-row degrees 103/108, rate 1.631004417671781..., and eventual sign theorem retain a separate
+qualification: ANS-101 did not independently reproduce the degree-108 certificate establishing the identity.
+The fifth row has an explicit transfer expression and nonminimal scalar recurrence; its reduced denominator
+and exact rate remain uncomputed (the proved rate upper bound is 1.75328751).
+ANS-102, refereed in ANS-105, gives a reverse transfer for r<s with r∤s and the regional estimate
+|μ(r^a,s^b)|≤40^{a+b} when min(a,b)²≤max(a,b). For divisible sizes only b²≤a is covered here.
+The balanced region a≈b remains open. General transposition symmetry is false, despite m(a,3)=m(3,a).
+A common analytic disk now exists, but exponential amplitude control is still missing: equivalently,
+Σ_a|m(a,b)|R^(−a)≤A^b for some fixed R>3,A≥1 and all b≥1. Pole radii alone do not suffice,
+as shown by b!x^b/(1−x). See `proofs/results_2026-12-06e.md` §§1–9 and the linked referee reports.
 
 The exact identity Σ_{t=0}^{min(a,b)} μ(r^{a−t},s^{b−t},(r+s)^t)=0 holds, but introduces a third size.
 The separately refereed residue normalization for coprime p,q ≥ 2 gives
@@ -121,6 +130,11 @@ and the known at-most-two-exception and pointed residue subclasses, while changi
 μ(2^a,3^b), a,b ≥ 3, independently. Status: paper proof (Codex; refereed by Codex, separate run (ANS-095)).
 Thus those identities alone cannot establish an absolute C with |μ(2^a,3^b)| ≤ C^{a+b}.
 The perturbed arrays need not satisfy the full Möbius recurrence; the growth conjecture remains open.
+ANS-106 extends the obstruction to its partition-indexed rescaling identities through each target mass,
+even fixing all smaller-mass values: every target (2^a,3^b) with a,b≥3 remains mutable.
+Status: paper proof (Codex; not refereed). Its positive-degree terms preserve mass; mixed cores create
+strict-merge and upper-set intersection corrections. The sufficient mixed-core norm estimate
+B_b^(2,3)(4)≤3^b remains conjectural. See `proofs/results_2026-12-06e.md` §§11–13.
 Joint floor statistics recover partitions, but the separate identities do not determine their joint
 signed sums. The multi-generator extension covers the stated coprime-complement semigroups only;
 these additional results from ANS-091 are also refereed by Codex, separate run (ANS-095).
@@ -135,7 +149,12 @@ Author-reported ranks using 955 coefficients now exclude rational numerator and 
 bidegree at most (10,10), and the bounded algebraic and differential classes listed in
 `proofs/results_2026-12-06d.md` §8. These rank computations were not independently reproduced
 by the referee. Rows b=4,5,6 exclude numerator and denominator degrees both at most 59,24,17,
-respectively, on their computed ranges. Larger-degree relations and unrestricted rationality remain open.
+respectively, on their computed ranges. These finite low-degree exclusions coexist with the now proved
+fixed-row rationality; they do not exclude higher-degree row formulas. Unrestricted bivariate rationality,
+algebraicity, and D-finiteness remain open. New exact CSVs extend row four through a=270, row five through
+a=110, and the diagonal through 20; independent ANS-101 value checks reach only a=24, a=22, and k=12,
+respectively. The finite value m(20,20)=302011977998222 is not an asymptotic estimate.
+See `data/README.md` and `proofs/results_2026-12-06e.md` §14.
 See `proofs/results_2026-12-06b.md` §§3–4, 15–20, 23.
 
 ## 8. General integers — bounded exponents settled, unbounded exponents open
@@ -144,6 +163,10 @@ For n > 1 and K=Ω(n), a(n) ≤ K!(K−1)!.
 If every prime exponent is at most a fixed E ≥ 1, an elementary consequence is
 a(n) ≤ C_E n²/K, with an explicit effective C_E; for E=2 one may take C_2=1.
 This does not provide a bound uniform as E tends to infinity.
+The elementary factorial bound and the restricted official theorem a(n)≤n² for positive n with every
+prime exponent ≤2 are now machine-checked in `lean/A369713.lean`. The latter is
+`main_exponents_le_two`, with c=2, including n=1. The stronger paper bound n²/Ω(n) is not asserted
+as that Lean theorem's statement. See `lean/README.md` for the exact declarations and verification provenance.
 
 The proposed scale is a(n) ≤ C^K H(n), with an absolute C and H the ordered-factorization count.
 It is equivalent, after changing the constant, to a(n) ≤ D^K K!/Π_i e_i!.
@@ -187,4 +210,9 @@ and refereed by separate Codex runs, with reading-independence qualifications re
 All results from ANS-091 are paper proofs by Codex, refereed by Codex, separate run (ANS-095), including its
 conditional improvements. ANS-093 was written by Codex and refereed by Codex, separate run (ANS-097).
 The reports and their review limitations are `reviews/ANS-095-codex-referee-of-ANS-091.md` and
-`reviews/ANS-097-codex-referee-of-ANS-093.md`. None is machine-checked, and no human has checked them.
+`reviews/ANS-097-codex-referee-of-ANS-093.md`. ANS-098 was refereed in ANS-101, with the degree-108
+certificate qualification; ANS-102 was refereed in ANS-105, excluding independent certification of the
+finite-data-dependent norm enclosure. ANS-106 is a paper proof by Codex, not refereed.
+These paper results are not machine-checked. Only the declarations listed in `lean/README.md` have
+the reported Lean verification; the file was written by OpenAI Codex and recompiled by Claude.
+No human has checked the proofs or read the Lean file.
