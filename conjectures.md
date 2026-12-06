@@ -1,4 +1,4 @@
-# Data-supported conjectures (not proved)
+# Conjectures and their current status
 
 Notation: c_ν(m) := μ(ν ∪ 1^m, (|ν| + m)) for a core ν (all parts ≥ 2); 2^ℓ is the core of ℓ twos.
 
@@ -28,6 +28,14 @@ log A_ν / |ν| ≤ 0.136; and the larger cores 5³3², 4⁴, 65432, 3⁶, 3²2�
 
 Holds on all exact data with 2a + m ≤ 54 (`data/f_2a1b.tsv`) for (A, B) = (4, 1.961) and (2, 3.268). With A = 1 no B ≤ 27 works.
 
+**Still open uniformly in a.** The fixed-exception theorem gives
+|c_{2^a}(m)| ≤ [a(a+1)]^{a+m−1} for each a ≥ 1, and a bound A_a(c)c^m for
+every c > 1/(2^{1/a}−1), but these constants are not uniform in a.
+The case a = 2 is explicit and satisfies |c_{2²}(m)| ≤ 5φ^{m/2}, φ = (1+√5)/2.
+A mass bound C_2^{|x|} for every no-ones partition with at most two distinct sizes would imply
+(U2) with A=C_2⁴ and B=C_2², by μ(2^a,1^m)=μ(4^a,2^m).
+See `proofs/results_2026-12-06b.md` §§4, 6, 18–19.
+
 (M) with A_ν ≤ e^{c|ν|} together with (U2) (with A, B ≥ 1) implies S(k) ≤ (2e^c max(√A, B))^k (proved:
 `reviews/ANS-073-codex-walk-bound.md` §5, refereed in `reviews/ANS-074-claude-referee.md`).
 
@@ -43,10 +51,82 @@ h = |y| − |ν| and d(ν) the number of distinct part sizes of ν:
   1.24 for ν = 2^ℓ and 3^ℓ (ℓ ≤ 8) and about 1.238^ℓ for staircases; at k ≤ 36 the largest sum at C = 2.5 is
   24.4 (ν = (7,6,5,4,3,2)).
 
-(W2) alone does not imply S(k) ≤ C^k: by `proofs/walk_bound.md` §4, S(k) ≤ C^k is now equivalent to a uniform
-exponential bound on the merge corrections and the terminal values, and the merged endpoints still compound
-superexponentially over ℓ levels if they are bounded one level at a time, so cancellation among them is needed.
+(W2) alone does not prove S(k) ≤ C^k. The reduction is now sharper: a uniform exponential bound on
+terminal values alone, even only those without ones, is necessary and sufficient. If T_0(n) is their
+maximum absolute top value, then B_k ≤ S(k) ≤ p(k)T_0(2k) for k ≥ 3; T_0(n) ≤ D^n implies
+S(k) ≤ (2D²)^k. This dilation argument does not need (W2).
+The merge-correction system is exact, but its equal-mass part is the strict coarsening zeta matrix;
+any mass/slack-only absolute row norm is at least p(a)−1 on the core 2^a. Thus that strict-contraction
+strategy fails. See `proofs/results_2026-12-06b.md` §§6–7.
 
-## 5. Dominant-part formula
+## 5. Dominant-part formula — settled by a paper proof
 
-See `proofs/basic.md` §0 (verified exactly at k = 12, 16, 20; not proved in general).
+If x=(v,u_1,…,u_r), all parts positive, and v > Σ_i u_i, then
+μ(x,(|x|)) = (−1)^r r!/Π_s m_s!, where m_s counts occurrences among the u_i.
+This is a special case of the separating-part formula in `reviews/ANS-073-codex-walk-bound.md` §4.1,
+refereed in `reviews/ANS-074-claude-referee.md` §3. It is not merely a numerical conjecture.
+
+## 6. Terminal ordering bound — refuted; exponential-loss replacement open
+
+Write ord(x)=ℓ(x)!/Π_v m_v(x)!. The candidate
+|μ(x)| ≤ ord(x)/(m_1(x)+1), for m_1(x) ≤ 1, is false:
+|μ(3²,2^{22})|=287>276=ord(3²,2^{22}).
+Also μ(1,3,2^{17})=176>171=ord(1,3,2^{17})/2, and
+|μ(1,3,2^{22})|=608>552=ord(1,3,2^{22}).
+The family (r²,s^m), for fixed distinct r,s ≥ 2, has exponential Möbius growth but a quadratic
+ordering count, so no fixed multiplicative constant repairs this candidate.
+
+**Open sufficient replacement:** there is an absolute L ≥ 1 such that
+|μ(z)| ≤ L^{ℓ(z)}ord(z) for every nonempty partition z without ones.
+This would imply T_0(n) ≤ (φ√L)^n, where T_0 is the maximum on no-ones partitions.
+See `proofs/results_2026-12-06b.md` §§5, 22; proofs and separate Codex referee references are given there.
+
+## 7. Two repeated sizes — fixed strips settled, unrestricted case open
+
+For positive r ≠ s and a,b ≥ 1, with h=min(a,b), the paper proof gives
+|μ(r^a,s^b)| ≤ [h(h+1)]^{a+b−1}.
+More generally, at most J exceptional parts plus one repeated size gives
+|μ(z)| ≤ [J(J+1)]^{ℓ(z)−1}, uniformly in the numerical sizes.
+With j normalized exceptions, every c > 1/(2^{1/j}−1) gives an effective
+size-independent bound A_j(c)c^m in the repeated multiplicity m.
+For two exceptions the stronger bound is 5φ^{m/2}, with explicit rational and Fibonacci formulas.
+
+The exact identity Σ_{t=0}^{min(a,b)} μ(r^{a−t},s^{b−t},(r+s)^t)=0 holds, but introduces a third size.
+It does not establish an absolute C with |μ(2^a,3^b)| ≤ C^{a+b} for both multiplicities unbounded.
+The pointed residue subclasses have rational series proportional to (1+x+y)^{−j}, under the precise
+nondivisibility and nonoverlap hypotheses in `proofs/results_2026-12-06b.md` §20.
+Rationality, algebraicity, and D-finiteness of the unrestricted (2^a,3^b) series remain open.
+Exact computations through total mass 37 exclude only normalized rational expressions whose numerator
+and denominator both have bidegree at most (6,6); bidegree (7,7) is inconclusive.
+See `proofs/results_2026-12-06b.md` §§3–4, 15–20, 23.
+
+## 8. General integers — bounded exponents settled, unbounded exponents open
+
+For n > 1 and K=Ω(n), a(n) ≤ K!(K−1)!.
+If every prime exponent is at most a fixed E ≥ 1, an elementary consequence is
+a(n) ≤ C_E n²/K, with an explicit effective C_E; for E=2 one may take C_2=1.
+This does not provide a bound uniform as E tends to infinity.
+
+The proposed scale is a(n) ≤ C^K H(n), with an absolute C and H the ordered-factorization count.
+It is equivalent, after changing the constant, to a(n) ≤ D^K K!/Π_i e_i!.
+The directional assembly and walk theorem retain the weight-six constant 14 without a dimension factor.
+For ω(n) ≥ 2, the remaining polynomial problem is equivalent to a uniform bound
+min_i B_{e,i} ≤ n^b, where B_{e,i} is the maximum over the union of directional correction
+and terminal-value sets. An empty correction set contributes no element to this maximum.
+
+The color-transfer bound a(n) ≤ (K!/Π_i e_i!)S(K) remains conjectural.
+The product version a(n) ≤ D^K(K!/Π_i e_i!)Π_iS(e_i) also remains conjectural;
+D=1 is false for five distinct primes, where 150 > 120.
+See `proofs/results_2026-12-06b.md` §§1, 9–14.
+
+## 9. Distinct-size constants and the remaining mass bound
+
+A per-part bound A C_d^{ℓ(z)} for all no-ones partitions with d distinct sizes requires C_d ≥ d−1,
+even if A depends on the fixed size set. A bound with C_d bounded independently of d is refuted.
+The family (3,2^m,4^m,…,(2d−2)^m) proves this and forces D ≥ 4^{1/5} in any bound T_0(n) ≤ D^n.
+The latter bound remains open; by dilation it is equivalent to the prime-power target S(k) ≤ C^k.
+See `proofs/results_2026-12-06b.md` §§6, 21 and “What remains”.
+
+All new proofs above were found by OpenAI Codex and refereed by separate Codex runs, with the
+reading-independence qualifications retained in the reports. They are paper proofs, not
+machine-checked, and no human has checked them.
