@@ -34,7 +34,11 @@ every c > 1/(2^{1/a}−1), but these constants are not uniform in a.
 The case a = 2 is explicit and satisfies |c_{2²}(m)| ≤ 5φ^{m/2}, φ = (1+√5)/2.
 A mass bound C_2^{|x|} for every no-ones partition with at most two distinct sizes would imply
 (U2) with A=C_2⁴ and B=C_2², by μ(2^a,1^m)=μ(4^a,2^m).
-See `proofs/results_2026-12-06b.md` §§4, 6, 18–19.
+A further fixed-length bound is |c_{2^a}(m)| ≤ D*_a(5.22)^m for a ≥ 1, with explicit D*_a;
+the asymptotic rate in m is at most C*=inf_{x>1}(1+1/(x−1)+x²), independently of fixed a.
+This still does not give constants uniform in a.
+See `proofs/results_2026-12-06b.md` §§4, 6, 18–19 and `proofs/results_2026-12-06c.md` §4;
+the new fixed-length result was separately refereed by Codex.
 
 (M) with A_ν ≤ e^{c|ν|} together with (U2) (with A, B ≥ 1) implies S(k) ≤ (2e^c max(√A, B))^k (proved:
 `reviews/ANS-073-codex-walk-bound.md` §5, refereed in `reviews/ANS-074-claude-referee.md`).
@@ -78,8 +82,13 @@ ordering count, so no fixed multiplicative constant repairs this candidate.
 
 **Open sufficient replacement:** there is an absolute L ≥ 1 such that
 |μ(z)| ≤ L^{ℓ(z)}ord(z) for every nonempty partition z without ones.
-This would imply T_0(n) ≤ (φ√L)^n, where T_0 is the maximum on no-ones partitions.
-See `proofs/results_2026-12-06b.md` §§5, 22; proofs and separate Codex referee references are given there.
+The refereed implication is T_0(n) ≤ (φ√L)^n. ANS-091 gives the sharper conditional
+majorant T_0(n) ≤ R^n and S(k) ≤ (2R²)^k, R=(1+√(1+4L))/2, by weighted compositions;
+this refinement is a paper proof (Codex; not refereed). The ordering premise remains open.
+A second open sufficient bound is |μ(z)| ≤ Catalan_{ℓ(z)−1}ord(z) for every nonempty partition.
+Its implication |μ(z)| ≤ 5^{|z|−1}, and hence D=5, has been separately refereed by Codex;
+the proposed chain matching that would prove the bound has not been constructed.
+See `proofs/results_2026-12-06b.md` §§5, 22 and `proofs/results_2026-12-06c.md` §§13, 18.
 
 ## 7. Two repeated sizes — fixed strips settled, unrestricted case open
 
@@ -92,7 +101,18 @@ size-independent bound A_j(c)c^m in the repeated multiplicity m.
 For two exceptions the stronger bound is 5φ^{m/2}, with explicit rational and Fibonacci formulas.
 
 The exact identity Σ_{t=0}^{min(a,b)} μ(r^{a−t},s^{b−t},(r+s)^t)=0 holds, but introduces a third size.
-It does not establish an absolute C with |μ(2^a,3^b)| ≤ C^{a+b} for both multiplicities unbounded.
+The separately refereed residue normalization for coprime p,q ≥ 2 gives
+Σ_λ μ(λ)x^{R(λ)}y^{S(λ)}w^{T(λ)}=x+y+w−x^q−y^p over positive semigroup-part partitions.
+These are signed fiber sums, not individual values. ANS-091 gives an explicit infinite kernel
+preserving every such two-generator identity, every base-b identity, every two-size cancellation,
+and the known at-most-two-exception and pointed residue subclasses, while changing each
+μ(2^a,3^b), a,b ≥ 3, independently. Status: paper proof (Codex; not refereed).
+Thus those identities alone cannot establish an absolute C with |μ(2^a,3^b)| ≤ C^{a+b}.
+The perturbed arrays need not satisfy the full Möbius recurrence; the growth conjecture remains open.
+Joint floor statistics recover partitions, but the separate identities do not determine their joint
+signed sums. The multi-generator extension covers the stated coprime-complement semigroups only;
+these additional results from ANS-091 are also not refereed.
+See `proofs/results_2026-12-06c.md` §§10–11, 14–16.
 The pointed residue subclasses have rational series proportional to (1+x+y)^{−j}, under the precise
 nondivisibility and nonoverlap hypotheses in `proofs/results_2026-12-06b.md` §20.
 Rationality, algebraicity, and D-finiteness of the unrestricted (2^a,3^b) series remain open.
@@ -117,16 +137,34 @@ and terminal-value sets. An empty correction set contributes no element to this 
 The color-transfer bound a(n) ≤ (K!/Π_i e_i!)S(K) remains conjectural.
 The product version a(n) ≤ D^K(K!/Π_i e_i!)Π_iS(e_i) also remains conjectural;
 D=1 is false for five distinct primes, where 150 > 120.
-See `proofs/results_2026-12-06b.md` §§1, 9–14.
+For p ∤ m, fixed m>1 with a simple prime factor has a rational whole-column series a(p^a m)
+and rate exactly 2. For arbitrary fixed m, only the bottom and bounded core-length sectors are
+unconditionally controlled by the new theorem. The whole-column exponential question is equivalent
+to T_β(a) ≤ L_β D_β^a for the maximum over factorizations without singleton p; no separate merge
+estimate is needed. The p^a q² case remains open for arbitrary pure-part partitions (assertion T2).
+The scalar hypothesis S(k) ≤ C^k would imply a(p^a m) ≤ (p^a m)^{τ(m)log₂ C} by mixed radix.
+For both prime exponents unbounded, the scalar hypothesis still needs an additional transfer such
+as CT2. Globally, (CT) plus the scalar bound implies a(n) ≤ n^{2+log₂ C}; the conjectural weighted
+terminal bound (WVT) separately implies a(n) ≤ n^{2+2log₂ D}. These conditional implications,
+the fixed-core theorem, and the fixed-column equivalence were separately refereed by Codex.
+An unweighted dimension-independent terminal bound is false by the factorial family {2u_1,…,2u_r}.
+See `proofs/results_2026-12-06b.md` §§1, 9–14 and `proofs/results_2026-12-06c.md` §§2–9.
 
 ## 9. Distinct-size constants and the remaining mass bound
 
 A per-part bound A C_d^{ℓ(z)} for all no-ones partitions with d distinct sizes requires C_d ≥ d−1,
 even if A depends on the fixed size set. A bound with C_d bounded independently of d is refuted.
 The family (3,2^m,4^m,…,(2d−2)^m) proves this and forces D ≥ 4^{1/5} in any bound T_0(n) ≤ D^n.
-The latter bound remains open; by dilation it is equivalent to the prime-power target S(k) ≤ C^k.
-See `proofs/results_2026-12-06b.md` §§6, 21 and “What remains”.
+ANS-091 strengthens the necessary base to D ≥ √2: the pointed family (3,2λ), λ ⊢ m, gives
+T_0(2m+3) ≥ 2^{m−1}/p(m) and limsup T_0(n)^{1/n} ≥ √2.
+Status of this strengthening: paper proof (Codex; not refereed).
+The exponential upper bound remains open; by dilation it is equivalent to S(k) ≤ C^k.
+Bounded part multiplicities are separately settled by a refereed elementary subexponential bound:
+m_j ≤ M implies log max(1,|μ(z)|)=O(√(Mn)log(Mn+2)), which is o(n) for fixed M.
+This does not cover unbounded multiplicities.
+See `proofs/results_2026-12-06b.md` §§6, 21 and `proofs/results_2026-12-06c.md` §§12, 17 and “What remains”.
 
-All new proofs above were found by OpenAI Codex and refereed by separate Codex runs, with the
-reading-independence qualifications retained in the reports. They are paper proofs, not
-machine-checked, and no human has checked them.
+The results from ANS-075, ANS-077, ANS-081, ANS-085, and ANS-086 were written by OpenAI Codex
+and refereed by separate Codex runs, with reading-independence qualifications retained in the reports.
+All results from ANS-091 are paper proofs by Codex that have not been refereed, including its
+conditional improvements. None is machine-checked, and no human has checked them.
