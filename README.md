@@ -31,6 +31,20 @@ The three official definitions are unchanged. The reported axiom lists use only 
 `Classical.choice`, and `Quot.sound`; the declarations independently rechecked by Claude are named in
 `lean/README.md`. That file gives every listed declaration verbatim, its meaning, and compilation instructions
 for Lean v4.33.1 and Mathlib v4.33.1. See also `reviews/ANS-103-codex-lean-report.md`.
+Added in the second version of the file (2,289 lines; its first 1,325 lines are the first version unchanged;
+written by OpenAI Codex, recompiled by Claude with exit code 0 and the same three axioms):
+
+- `main_simple_prime_factor`: the official statement `main` for every n > 0 having a prime q with q ∣ n and
+  q² ∤ n, with c = 2 (the mathematics is the simple-prime case of Mirzavaziri–Yaqubi).
+- `main_bounded_exponents_explicit`, `main_bounded_exponents`: `main` for every n > 0 whose prime exponents are
+  all ≤ E, with c = 2(E + 1), for each fixed E.
+- `a_simple_prime_column`: a(q·p^k) = 2^k for distinct primes p, q.
+- `partition_two_size_cancellation_one_one`: the two-size cancellation identity in the case a = b = 1 only.
+
+So what `main` still needs is exactly the n in which every prime has exponent ≥ 2 and the exponents are
+unbounded (this contains the prime powers). `lean/README.md` describes the first version; the declarations
+above are in the same file after line 1,325.
+
 The unrestricted `main`, fixed-row results, regional estimates, and rescaling identities are not proved by this Lean file.
 
 ## Prior work

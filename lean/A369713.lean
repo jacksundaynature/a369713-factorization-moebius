@@ -1323,3 +1323,967 @@ theorem integerPartition_le_iff {k : ℕ} (s t : IntegerPartitions k) : s ≤ t 
 #print axioms follows_repeated_factor
 #print axioms partition_mu_repeated
 end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+noncomputable def words : ℕ → Finset (List ℕ)
+  | 0 => {[]}
+  | k + 1 => {[]} ∪ (Finset.range (k + 1)).biUnion fun j => (words (k - j)).image (List.cons (j + 1))
+termination_by k => k
+decreasing_by omega
+
+theorem mem_words {k : ℕ} {w : List ℕ} : w ∈ words k ↔ w.sum ≤ k ∧ ∀ t ∈ w, 0 < t := by
+  induction k using Nat.strong_induction_on generalizing w with
+  | h k ih =>
+    cases k with
+    | zero =>
+      simp only [words, Finset.mem_singleton]
+      constructor
+      · rintro rfl; simp
+      · rintro ⟨hs, hp⟩
+        cases w with
+        | nil => rfl
+        | cons t w => have ht := hp t (by simp); simp only [List.sum_cons] at hs; omega
+    | succ k =>
+     rw [words]
+     cases w with
+     | nil => simp
+     | cons t w =>
+      simp only [Finset.mem_union, Finset.mem_singleton, List.cons_ne_nil, false_or,
+        Finset.mem_biUnion, Finset.mem_range, Finset.mem_image, List.cons.injEq]
+      constructor
+      · rintro ⟨j, hj, v, hv, ht, rfl⟩
+        subst t
+        obtain ⟨hv, hp⟩ := (ih (k - j) (by omega)).mp hv
+        simp only [List.sum_cons, List.mem_cons, forall_eq_or_imp]
+        exact ⟨by omega, by omega, hp⟩
+      · rintro ⟨hs, hp⟩
+        have ht := hp t (by simp)
+        have hw : w.sum ≤ k + 1 - t := by simp only [List.sum_cons] at hs; omega
+        refine ⟨t - 1, ?_, w, ?_, by omega, rfl⟩
+        · simp only [List.sum_cons] at hs; omega
+        · apply (ih (k - (t - 1)) (by omega)).mpr
+          exact ⟨by omega, fun a ha => hp a (by simp [ha])⟩
+
+theorem card_words (k : ℕ) : (words k).card = 2 ^ k := by
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    cases k with
+    | zero => simp [words]
+    | succ k =>
+      rw [words, Finset.card_union_of_disjoint]
+      · rw [Finset.card_singleton, Finset.card_biUnion]
+        · simp_rw [Finset.card_image_of_injective _ List.cons_injective]
+          have hi : (∑ j ∈ Finset.range (k + 1), (words (k - j)).card) =
+              ∑ j ∈ Finset.range (k + 1), 2 ^ (k - j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact ih _ (by omega)
+          rw [hi]
+          have hr := Finset.sum_range_reflect (fun j => 2 ^ j) (k + 1)
+          simp only [Nat.add_sub_cancel] at hr
+          rw [hr]
+          have hg := geom_sum_mul_add (1 : ℕ) (k + 1)
+          simpa [Nat.add_comm] using hg
+        · intro i hi j hj hij
+          apply Finset.disjoint_left.mpr
+          intro w hw hw'
+          obtain ⟨v, hv, hvw⟩ := Finset.mem_image.mp hw
+          obtain ⟨v', hv', hvw'⟩ := Finset.mem_image.mp hw'
+          have hh := List.cons.inj (hvw.trans hvw'.symm)
+          exact hij (by omega)
+      · apply Finset.disjoint_left.mpr
+        intro w hw hw'
+        have hw0 : w = [] := Finset.mem_singleton.mp hw
+        subst w
+        simp at hw'
+
+def wordToggle (B : ℕ) (w : List ℕ) : List ℕ :=
+  if w.sum < B then (B - w.sum) :: w else w.tail
+
+theorem wordToggle_properties {B : ℕ} (hB : 0 < B) {w : List ℕ}
+    (hw : w ∈ words B) :
+    wordToggle B w ∈ words B ∧ wordToggle B (wordToggle B w) = w ∧
+    (-1 : ℤ) ^ w.length + (-1 : ℤ) ^ (wordToggle B w).length = 0 ∧ wordToggle B w ≠ w := by
+  obtain ⟨hs, hp⟩ := mem_words.mp hw
+  by_cases hlt : w.sum < B
+  · have he : (B - w.sum) + w.sum = B := by omega
+    have ht : wordToggle B w = (B - w.sum) :: w := by simp [wordToggle, hlt]
+    rw [ht]
+    refine ⟨mem_words.mpr ?_, ?_, ?_, ?_⟩
+    · simp only [List.sum_cons, List.mem_cons, forall_eq_or_imp]
+      exact ⟨by omega, by omega, hp⟩
+    · simp [wordToggle, he]
+    · simp [pow_succ]
+    · intro heq
+      have := congrArg List.length heq
+      simp at this
+  · have he : w.sum = B := by omega
+    cases w with
+    | nil => simp at he; omega
+    | cons t w =>
+      have ht : 0 < t := hp t (by simp)
+      have hs' : w.sum < B := by simp only [List.sum_cons] at he; omega
+      have hb : B - w.sum = t := by simp only [List.sum_cons] at he; omega
+      have heq : wordToggle B (t :: w) = w := by simp only [wordToggle, if_neg hlt, List.tail_cons]
+      rw [heq]
+      refine ⟨mem_words.mpr ⟨by omega, fun a ha => hp a (by simp [ha])⟩, ?_, ?_, ?_⟩
+      · simp [wordToggle, hs', hb]
+      · simp [pow_succ]
+      · intro heq
+        have := congrArg List.length heq
+        simp at this
+
+def wordFactor (p q k : ℕ) (w : List ℕ) : Multiset ℕ :=
+  (q * p ^ (k - w.sum)) ::ₘ (w : Multiset ℕ).map (fun b => p ^ b)
+
+theorem wordFactor_mem {p q k : ℕ} (hp : p.Prime) (hq : q.Prime)
+    {w : List ℕ} (hw : w ∈ words k) : wordFactor p q k w ∈ factorizations (q * p ^ k) := by
+  obtain ⟨hs, hpos⟩ := mem_words.mp hw
+  apply mem_factorizations_iff.mpr
+  constructor
+  · simp only [wordFactor, Multiset.prod_cons, power_product, Multiset.sum_coe]
+    rw [mul_assoc, ← pow_add, Nat.sub_add_cancel hs]
+  · intro t ht
+    rcases Multiset.mem_cons.mp ht with rfl | ht
+    · have hpow : 0 < p ^ (k - w.sum) := pow_pos hp.pos _
+      nlinarith [hq.two_le]
+    · obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.mp ht
+      have hbpos := hpos b (by simpa using hb)
+      exact (hp.two_le).trans (Nat.le_pow hbpos)
+
+private theorem pure_word_not_dvd {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (w : List ℕ) :
+    ∀ t ∈ (w : Multiset ℕ).map (fun b => p ^ b), ¬ q ∣ t := by
+  intro t ht
+  obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.mp ht
+  intro hd
+  have hqp := hq.dvd_of_dvd_pow hd
+  exact hpq ((hp.eq_one_or_self_of_dvd q hqp).resolve_left hq.ne_one).symm
+
+private theorem refines_cons (r : ℕ) {s t : Multiset ℕ} (h : Refines s t) :
+    Refines (r ::ₘ s) (r ::ₘ t) := by
+  obtain ⟨b, hb, he⟩ := h
+  exact ⟨{r} ::ₘ b, by simp [hb], by simp [he]⟩
+
+private theorem refines_absorb (r t : ℕ) (s : Multiset ℕ) :
+    Refines (r ::ₘ t ::ₘ s) ((r * t) ::ₘ s) := by
+  exact ⟨({r, t} : Multiset ℕ) ::ₘ s.map (fun a => ({a} : Multiset ℕ)), by simp, by simp⟩
+
+private theorem word_upper_sum_le {p q k u : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (hu : u ≤ k) {s : Multiset ℕ} {w : List ℕ}
+    (hw : w ∈ words k) (hr : Refines ((q * p ^ u) ::ₘ s) (wordFactor p q k w)) :
+    w.sum ≤ k - u := by
+  have hd := refines_marker_dvd (dvd_mul_right q (p ^ u)) (pure_word_not_dvd hp hq hpq w) hr
+  have hle := Nat.le_of_dvd (Nat.mul_pos hq.pos (pow_pos hp.pos _)) hd
+  have hpows : p ^ u ≤ p ^ (k - w.sum) := by nlinarith [hq.pos]
+  have hexp := (Nat.pow_le_pow_iff_right hp.one_lt).mp hpows
+  have hs := (mem_words.mp hw).1
+  omega
+
+private theorem word_toggle_refines {p q k u : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (hu : u < k) {s : Multiset ℕ} {w : List ℕ}
+    (hw : w ∈ words k) (hr : Refines ((q * p ^ u) ::ₘ s) (wordFactor p q k w)) :
+    Refines ((q * p ^ u) ::ₘ s) (wordFactor p q k (wordToggle (k - u) w)) := by
+  have hs := word_upper_sum_le hp hq hpq (by omega) hw hr
+  by_cases hlt : w.sum < k - u
+  · have hexp : u + (k - u - w.sum) = k - w.sum := by omega
+    have hsum : (k - u - w.sum) + w.sum = k - u := by omega
+    have he : q * p ^ (k - w.sum) = q * p ^ u * p ^ (k - u - w.sum) := by
+      rw [← hexp, pow_add, mul_assoc]
+    change Refines ((q * p ^ u) ::ₘ s) ((q * p ^ (k - w.sum)) ::ₘ _) at hr
+    rw [he] at hr
+    have hsmall := (refines_marked_iff (Nat.mul_pos hq.pos (pow_pos hp.pos _))
+      (dvd_mul_right q (p ^ u)) (pure_word_not_dvd hp hq hpq w)).mp hr
+    have hh := refines_cons (q * p ^ u) hsmall
+    simpa [wordToggle, hlt, wordFactor, hsum, Nat.sub_sub_self (show u ≤ k by omega)] using hh
+  · have hsum : w.sum = k - u := by omega
+    cases w with
+    | nil => simp at hsum; omega
+    | cons t w =>
+      have hexp : k - w.sum = u + t := by
+        have hpw := (mem_words.mp hw).1
+        simp only [List.sum_cons] at hpw hsum
+        omega
+      have hmark : k - (t + w.sum) = u := by simp only [List.sum_cons] at hsum; omega
+      have hr' : Refines ((q * p ^ u) ::ₘ s)
+          ((q * p ^ u) ::ₘ (p ^ t) ::ₘ (w : Multiset ℕ).map (fun b => p ^ b)) := by
+        simpa [wordFactor, hmark] using hr
+      have hh := refines_trans hr' (refines_absorb (q * p ^ u) (p ^ t) _)
+      simp only [wordToggle, if_neg hlt, List.tail_cons]
+      simpa [wordFactor, hexp, pow_add, mul_assoc] using hh
+
+
+noncomputable def wordMu (p q k : ℕ) (x : Multiset ℕ) : ℤ :=
+  ∑ w ∈ (words k).filter (fun w => wordFactor p q k w = x), (-1 : ℤ) ^ w.length
+
+private theorem wordFactor_nil {p q k : ℕ} (hq : q.Prime) :
+    wordFactor p q k [] = top (q * p ^ k) := by
+  simp [wordFactor, top, hq.ne_one]
+
+private theorem wordMu_top {p q k : ℕ} (hq : q.Prime) :
+    wordMu p q k (top (q * p ^ k)) = 1 := by
+  have hfilter : (words k).filter (fun w => wordFactor p q k w = top (q * p ^ k)) = {[]} := by
+    ext w
+    simp only [Finset.mem_filter, Finset.mem_singleton]
+    constructor
+    · rintro ⟨hw, he⟩
+      have hc := congrArg Multiset.card he
+      simp [wordFactor, top, hq.ne_one] at hc
+      exact hc
+    · rintro rfl
+      exact ⟨mem_words.mpr (by simp), wordFactor_nil hq⟩
+  simp [wordMu, hfilter]
+
+private theorem wordMu_upper_zero {p q k u : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (hu : u < k) (s : Multiset ℕ) :
+    (∑ y ∈ upper (q * p ^ k) ((q * p ^ u) ::ₘ s), wordMu p q k y) = 0 := by
+  simp only [wordMu]
+  rw [Finset.sum_fiberwise_eq_sum_filter]
+  have hfilter : (words k).filter (fun w => wordFactor p q k w ∈ upper (q * p ^ k) ((q * p ^ u) ::ₘ s)) =
+      (words k).filter (fun w => Refines ((q * p ^ u) ::ₘ s) (wordFactor p q k w)) := by
+    apply Finset.filter_congr
+    intro w hw
+    simp [upper, wordFactor_mem hp hq hw]
+  rw [hfilter]
+  let S := (words k).filter (fun w => Refines ((q * p ^ u) ::ₘ s) (wordFactor p q k w))
+  have hdata (w : List ℕ) (hw : w ∈ S) :=
+    wordToggle_properties (show 0 < k - u by omega)
+      (mem_words.mpr ⟨word_upper_sum_le hp hq hpq (by omega)
+        (Finset.mem_filter.mp hw).1 (Finset.mem_filter.mp hw).2,
+        (mem_words.mp (Finset.mem_filter.mp hw).1).2⟩)
+  apply Finset.sum_involution (fun w _ => wordToggle (k - u) w)
+  · intro w hw; exact (hdata w hw).2.2.1
+  · intro w hw _; exact (hdata w hw).2.2.2
+  · intro w hw
+    have ht := mem_words.mp (hdata w hw).1
+    exact Finset.mem_filter.mpr ⟨mem_words.mpr ⟨by omega, ht.2⟩,
+      word_toggle_refines hp hq hpq hu (Finset.mem_filter.mp hw).1 (Finset.mem_filter.mp hw).2⟩
+  · intro w hw; exact (hdata w hw).2.1
+
+private theorem follows_of_upper_zero {n : ℕ} {mu : Multiset ℕ → ℤ}
+    (ht : mu (top n) = 1)
+    (hz : ∀ x ∈ factorizations n, x ≠ top n → (∑ y ∈ upper n x, mu y) = 0) :
+    FollowsMoebius n mu := by
+  refine ⟨ht, ?_⟩
+  intro x hx hne
+  have he : upper n x = insert x ((factorizations n).filter (fun y => x ≠ y ∧ Refines x y)) := by
+    ext y
+    simp only [upper, Finset.mem_filter, Finset.mem_insert]
+    constructor
+    · rintro ⟨hy, hxy⟩
+      by_cases heq : x = y
+      · exact Or.inl heq.symm
+      · exact Or.inr ⟨hy, heq, hxy⟩
+    · rintro (rfl | ⟨hy, hne, hxy⟩)
+      · exact ⟨hx, refines_refl _⟩
+      · exact ⟨hy, hxy⟩
+  have hh := hz x hx hne
+  rw [he, Finset.sum_insert (by simp)] at hh
+  omega
+
+theorem wordMu_follows {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (k : ℕ) :
+    FollowsMoebius (q * p ^ k) (wordMu p q k) := by
+  apply follows_of_upper_zero (wordMu_top hq)
+  intro x hx hne
+  obtain ⟨u, l, he, hsum, hpos⟩ := simple_prime_power_normal_form hp hq hpq (by simpa [mul_comm] using hx)
+  have hu : u < k := by
+    have hle : u ≤ k := by omega
+    by_contra h
+    have hue : u = k := by omega
+    have hl : l.sum = 0 := by omega
+    have hl0 : l = 0 := by
+      apply Multiset.eq_zero_of_forall_notMem
+      intro t ht
+      have ht0 := (Multiset.sum_eq_zero_iff.mp hl) t ht
+      have := hpos t ht
+      omega
+    apply hne
+    simp [he, hue, hl0, top, hq.ne_one, mul_comm]
+  rw [he]
+  simpa only [mul_comm (p ^ u) q] using wordMu_upper_zero hp hq hpq hu (l.map (fun b => p ^ b))
+
+theorem wordMu_eq_signed_card (p q k : ℕ) (x : Multiset ℕ) :
+    wordMu p q k x = (-1 : ℤ) ^ (x.card - 1) *
+      (((words k).filter (fun w => wordFactor p q k w = x)).card : ℤ) := by
+  unfold wordMu
+  calc
+    _ = ∑ _w ∈ (words k).filter (fun w => wordFactor p q k w = x), (-1 : ℤ) ^ (x.card - 1) := by
+      apply Finset.sum_congr rfl
+      intro w hw
+      have he := (Finset.mem_filter.mp hw).2
+      have hc := congrArg Multiset.card he
+      simp only [wordFactor, Multiset.card_cons, Multiset.card_map, Multiset.coe_card] at hc
+      have he' : w.length = x.card - 1 := by omega
+      rw [he']
+    _ = _ := by simp [mul_comm]
+
+theorem follows_simple_prime_power_factorization {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (k : ℕ) {mu : Multiset ℕ → ℤ} (hm : FollowsMoebius (q * p ^ k) mu) {x : Multiset ℕ} (hx : x ∈ factorizations (q * p ^ k)) : mu x = (-1 : ℤ) ^ (x.card - 1) * (((words k).filter (fun w => wordFactor p q k w = x)).card : ℤ) := by
+  rw [moebius_unique hm (wordMu_follows hp hq hpq k) x hx]
+  exact wordMu_eq_signed_card p q k x
+
+theorem a_simple_prime_column {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (k : ℕ) : a (q * p ^ k) = 2 ^ k := by
+  have habs (x : Multiset ℕ) : (wordMu p q k x).natAbs =
+      ((words k).filter (fun w => wordFactor p q k w = x)).card := by
+    rw [wordMu_eq_signed_card]
+    simp [Int.natAbs_mul, Int.natAbs_pow]
+  rw [← a_well_defined (wordMu_follows hp hq hpq k)]
+  simp_rw [habs]
+  rw [Finset.sum_card_fiberwise_eq_card_filter]
+  have hf : (words k).filter (fun w => wordFactor p q k w ∈ factorizations (q * p ^ k)) = words k := by
+    apply Finset.filter_eq_self.mpr
+    intro w hw
+    exact wordFactor_mem hp hq hw
+  rw [hf, card_words]
+
+end OMA.S_oeis_a369713
+#print axioms OMA.S_oeis_a369713.follows_simple_prime_power_factorization
+#print axioms OMA.S_oeis_a369713.a_simple_prime_column
+
+namespace OMA.S_oeis_a369713
+open Classical
+noncomputable def boundedWords : ℕ → Finset (List ℕ)
+  | 0 => ∅
+  | n + 1 => {[]} ∪ (Finset.range n).biUnion fun j =>
+      (boundedWords ((n + 1) / (j + 2))).image (List.cons (j + 2))
+termination_by n => n
+decreasing_by exact Nat.div_lt_self (by omega) (by omega)
+
+theorem mem_boundedWords {n : ℕ} {w : List ℕ} :
+    w ∈ boundedWords n ↔ w.prod ≤ n ∧ ∀ t ∈ w, 2 ≤ t := by
+  induction n using Nat.strong_induction_on generalizing w with
+  | h n ih =>
+    have hprod (w : List ℕ) (h : ∀ t ∈ w, 2 ≤ t) : 0 < w.prod :=
+      List.prod_pos (fun t ht => by have := h t ht; omega)
+    cases n with
+    | zero =>
+      simp only [boundedWords, Finset.notMem_empty, false_iff, not_and]
+      intro hs hp
+      have := hprod w hp
+      omega
+    | succ n =>
+      rw [boundedWords]
+      cases w with
+      | nil => simp
+      | cons t w =>
+        simp only [Finset.mem_union, Finset.mem_singleton, List.cons_ne_nil, false_or,
+          Finset.mem_biUnion, Finset.mem_range, Finset.mem_image, List.cons.injEq]
+        constructor
+        · rintro ⟨j, hj, v, hv, ht, rfl⟩
+          subst t
+          obtain ⟨hs, hp⟩ := (ih _ (Nat.div_lt_self (by omega) (by omega))).mp hv
+          simp only [List.prod_cons, List.mem_cons, forall_eq_or_imp]
+          exact ⟨by simpa [Nat.mul_comm] using (Nat.le_div_iff_mul_le (show 0 < j + 2 by omega)).mp hs, by omega, hp⟩
+        · rintro ⟨hs, hp⟩
+          have ht := hp t (by simp)
+          have hpw : ∀ a ∈ w, 2 ≤ a := fun a ha => hp a (by simp [ha])
+          have hwpos := hprod w hpw
+          have htbound : t ≤ n + 1 := by simp only [List.prod_cons] at hs; nlinarith
+          refine ⟨t - 2, by omega, w, ?_, by omega, rfl⟩
+          apply (ih _ (Nat.div_lt_self (by omega) (by omega))).mpr
+          refine ⟨?_, hpw⟩
+          apply (Nat.le_div_iff_mul_le (by omega)).mpr
+          have he : t - 2 + 2 = t := by omega
+          simpa [he, Nat.mul_comm] using hs
+
+private theorem floor_square_sum_bound (n : ℕ) :
+    (1 : ℝ) + ∑ j ∈ Finset.range n, (((n + 1) / (j + 2) : ℕ) : ℝ) ^ 2 ≤ (n + 1 : ℝ) ^ 2 := by
+  have hterm (j : ℕ) : (((n + 1) / (j + 2) : ℕ) : ℝ) ^ 2 ≤
+      (n + 1 : ℝ) ^ 2 * ((1 : ℝ) / (j + 1) - 1 / (j + 2)) := by
+    have hj1 : (0 : ℝ) < j + 1 := by positivity
+    have hj2 : (0 : ℝ) < j + 2 := by positivity
+    have hd : (((n + 1) / (j + 2) : ℕ) : ℝ) ≤ (n + 1 : ℝ) / (j + 2) := by
+      have hh := Nat.div_mul_le_self (n + 1) (j + 2)
+      have hh' : (((n + 1) / (j + 2) : ℕ) : ℝ) * (j + 2) ≤ n + 1 := by exact_mod_cast hh
+      exact (le_div_iff₀ hj2).mpr hh'
+    calc
+      _ ≤ ((n + 1 : ℝ) / (j + 2)) ^ 2 := by
+        apply pow_le_pow_left₀ (by positivity) hd
+      _ ≤ _ := by
+        field_simp
+        nlinarith [sq_nonneg (n + 1 : ℝ)]
+  have hs := Finset.sum_le_sum (fun j (_ : j ∈ Finset.range n) => hterm j)
+  rw [← Finset.mul_sum] at hs
+  have ht : (∑ j ∈ Finset.range n, ((1 : ℝ) / (j + 1) - 1 / (j + 2))) = 1 - 1 / (n + 1) := by
+    have hh := Finset.sum_range_sub' (fun j : ℕ => (1 : ℝ) / (j + 1)) n
+    simpa [Nat.cast_add, Nat.cast_one, add_assoc, show (1 : ℝ) + 1 = 2 by norm_num] using hh
+  rw [ht] at hs
+  have hn : (0 : ℝ) < n + 1 := by positivity
+  have he : (n + 1 : ℝ) ^ 2 * (1 - 1 / (n + 1)) = (n + 1 : ℝ) ^ 2 - (n + 1) := by
+    field_simp
+  rw [he] at hs
+  nlinarith [show (0 : ℝ) ≤ n by positivity]
+
+theorem card_boundedWords_le_square (n : ℕ) : (boundedWords n).card ≤ n ^ 2 := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    cases n with
+    | zero => simp [boundedWords]
+    | succ n =>
+      have hc : (boundedWords (n + 1)).card ≤ 1 +
+          ∑ j ∈ Finset.range n, (boundedWords ((n + 1) / (j + 2))).card := by
+        rw [boundedWords]
+        calc
+          _ ≤ ({[]} : Finset (List ℕ)).card +
+              ((Finset.range n).biUnion fun j => (boundedWords ((n + 1) / (j + 2))).image (List.cons (j + 2))).card :=
+            Finset.card_union_le _ _
+          _ ≤ _ := by
+            simp only [Finset.card_singleton]
+            apply Nat.add_le_add_left
+            exact Finset.card_biUnion_le.trans (Finset.sum_le_sum (fun j _ => Finset.card_image_le))
+      have hi : (boundedWords (n + 1)).card ≤ 1 + ∑ j ∈ Finset.range n, ((n + 1) / (j + 2)) ^ 2 :=
+        hc.trans (Nat.add_le_add_left (Finset.sum_le_sum (fun j _ => ih _ (Nat.div_lt_self (by omega) (by omega)))) 1)
+      have hb : 1 + ∑ j ∈ Finset.range n, ((n + 1) / (j + 2)) ^ 2 ≤ (n + 1) ^ 2 := by
+        exact_mod_cast floor_square_sum_bound n
+      exact hi.trans hb
+
+noncomputable def divisorWords (n : ℕ) : Finset (List ℕ) :=
+  (boundedWords n).filter (fun w => w.prod ∣ n)
+
+private theorem positive_word_prod {w : List ℕ} (hp : ∀ t ∈ w, 2 ≤ t) : 0 < w.prod :=
+  List.prod_pos (fun t ht => by have := hp t ht; omega)
+
+theorem mem_divisorWords {n : ℕ} (hn : 0 < n) {w : List ℕ} :
+    w ∈ divisorWords n ↔ w.prod ∣ n ∧ ∀ t ∈ w, 2 ≤ t := by
+  simp only [divisorWords, Finset.mem_filter, mem_boundedWords]
+  exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨Nat.le_of_dvd hn h.1, h.2⟩, h.1⟩⟩
+
+def mulToggle (M : ℕ) (w : List ℕ) : List ℕ :=
+  if w.prod < M then (M / w.prod) :: w else w.tail
+
+theorem mulToggle_properties {M : ℕ} (hM : 1 < M) {w : List ℕ}
+    (hw : w ∈ divisorWords M) :
+    mulToggle M w ∈ divisorWords M ∧ mulToggle M (mulToggle M w) = w ∧
+    (-1 : ℤ) ^ w.length + (-1 : ℤ) ^ (mulToggle M w).length = 0 ∧ mulToggle M w ≠ w := by
+  obtain ⟨hd, hp⟩ := (mem_divisorWords (by omega)).mp hw
+  have hwpos := positive_word_prod hp
+  have hle := Nat.le_of_dvd (by omega : 0 < M) hd
+  by_cases hlt : w.prod < M
+  · have he : M / w.prod * w.prod = M := Nat.div_mul_cancel hd
+    have hquot : 2 ≤ M / w.prod := by nlinarith
+    have ht : mulToggle M w = (M / w.prod) :: w := by simp [mulToggle, hlt]
+    rw [ht]
+    refine ⟨(mem_divisorWords (by omega)).mpr ?_, ?_, ?_, ?_⟩
+    · simp only [List.prod_cons, List.mem_cons, forall_eq_or_imp]
+      exact ⟨by rw [he], hquot, hp⟩
+    · simp [mulToggle, he]
+    · simp [pow_succ]
+    · intro heq; have := congrArg List.length heq; simp at this
+  · have he : w.prod = M := by omega
+    cases w with
+    | nil => simp at he; omega
+    | cons t w =>
+      have ht : 2 ≤ t := hp t (by simp)
+      have hpw : ∀ a ∈ w, 2 ≤ a := fun a ha => hp a (by simp [ha])
+      have hwpos := positive_word_prod hpw
+      have he' : t * w.prod = M := he
+      have hsmall : w.prod < M := by nlinarith
+      have hquot : M / w.prod = t := by rw [← he']; exact Nat.mul_div_cancel t hwpos
+      have heq : mulToggle M (t :: w) = w := by simp only [mulToggle, if_neg hlt, List.tail_cons]
+      rw [heq]
+      refine ⟨(mem_divisorWords (by omega)).mpr ⟨?_, hpw⟩, ?_, ?_, ?_⟩
+      · rw [← he']; exact dvd_mul_left _ _
+      · simp [mulToggle, hsmall, hquot]
+      · simp [pow_succ]
+      · intro heq; have := congrArg List.length heq; simp at this
+
+def multiplicativeFactor (q N : ℕ) (w : List ℕ) : Multiset ℕ :=
+  (q * (N / w.prod)) ::ₘ (w : Multiset ℕ)
+
+private theorem multiplicativeFactor_mem {q N : ℕ} (hq : q.Prime) (hN : 0 < N)
+    {w : List ℕ} (hw : w ∈ divisorWords N) :
+    multiplicativeFactor q N w ∈ factorizations (q * N) := by
+  obtain ⟨hd, hp⟩ := (mem_divisorWords hN).mp hw
+  have he := Nat.div_mul_cancel hd
+  have hquot : 0 < Nat.div N w.prod := Nat.div_pos (Nat.le_of_dvd hN hd) (positive_word_prod hp)
+  apply mem_factorizations_iff.mpr
+  constructor
+  · simpa [multiplicativeFactor, mul_assoc] using congrArg (q * ·) he
+  · intro t ht
+    rcases Multiset.mem_cons.mp ht with rfl | ht
+    · change Nat.le 2 (q * Nat.div N w.prod)
+      exact Nat.le_trans hq.two_le (by simpa using Nat.mul_le_mul_left q (Nat.succ_le_of_lt hquot))
+    · exact hp t (by simpa using ht)
+
+private theorem divisor_word_not_dvd {q N : ℕ} (hN : 0 < N) (hqn : ¬ q ∣ N)
+    {w : List ℕ} (hw : w ∈ divisorWords N) : ∀ t ∈ (w : Multiset ℕ), ¬ q ∣ t := by
+  intro t ht hqt
+  exact hqn (hqt.trans ((Multiset.dvd_prod ht).trans ((mem_divisorWords hN).mp hw).1))
+
+private theorem mul_word_upper_dvd {q N d : ℕ} (hq : q.Prime) (hN : 0 < N)
+    (hqn : ¬ q ∣ N) (hd : 0 < d) {s : Multiset ℕ} {w : List ℕ}
+    (hw : w ∈ divisorWords N)
+    (hr : Refines ((q * d) ::ₘ s) (multiplicativeFactor q N w)) : w.prod ∣ N / d := by
+  have hmark := refines_marker_dvd (dvd_mul_right q d) (divisor_word_not_dvd hN hqn hw) hr
+  obtain ⟨c, hc⟩ := hmark
+  have hc' : N / w.prod = d * c := Nat.eq_of_mul_eq_mul_left hq.pos (by simpa [mul_assoc] using hc)
+  have hn := Nat.div_mul_cancel ((mem_divisorWords hN).mp hw).1
+  have hNe : N = d * (c * w.prod) := by rw [hc'] at hn; nlinarith [hn]
+  rw [hNe, Nat.mul_div_cancel_left _ hd]
+  exact dvd_mul_left _ _
+
+private theorem mul_word_toggle_refines {q N d : ℕ} (hq : q.Prime) (hN : 0 < N)
+    (hqn : ¬ q ∣ N) (hd : 0 < d) (hdN : d ∣ N) (hM : 1 < N / d)
+    {s : Multiset ℕ} {w : List ℕ} (hw : w ∈ divisorWords N)
+    (hr : Refines ((q * d) ::ₘ s) (multiplicativeFactor q N w)) :
+    Refines ((q * d) ::ₘ s) (multiplicativeFactor q N (mulToggle (N / d) w)) := by
+  have hwp := positive_word_prod ((mem_divisorWords hN).mp hw).2
+  have hdiv := mul_word_upper_dvd hq hN hqn hd hw hr
+  have heN : d * (N / d) = N := Nat.mul_div_cancel' hdN
+  by_cases hlt : w.prod < N / d
+  · have he : (N / d / w.prod) * w.prod = N / d := Nat.div_mul_cancel hdiv
+    have hmark : N / w.prod = d * (N / d / w.prod) := by
+      apply Nat.eq_of_mul_eq_mul_right hwp
+      rw [Nat.div_mul_cancel ((mem_divisorWords hN).mp hw).1, mul_assoc, he, heN]
+    have hr' : Refines ((q * d) ::ₘ s) ((q * d * (N / d / w.prod)) ::ₘ (w : Multiset ℕ)) := by
+      simpa [multiplicativeFactor, hmark, mul_assoc] using hr
+    have hsmall := (refines_marked_iff (Nat.mul_pos hq.pos hd)
+      (dvd_mul_right q d) (divisor_word_not_dvd hN hqn hw)).mp hr'
+    have hh := refines_cons (q * d) hsmall
+    have hquot : N / (N / d) = d := by
+      calc
+        _ = (d * (N / d)) / (N / d) := congrArg (fun z => z / (N / d)) heN.symm
+        _ = d := Nat.mul_div_cancel d (by omega)
+    simpa [mulToggle, hlt, multiplicativeFactor, he, hquot] using hh
+  · have he : w.prod = N / d := by have := Nat.le_of_dvd (by omega : 0 < N / d) hdiv; omega
+    cases w with
+    | nil => simp at he; omega
+    | cons t w =>
+      have hquot : N / (t * w.prod) = d := by
+        rw [show t * w.prod = N / d from he]
+        calc
+          _ = (d * (N / d)) / (N / d) := congrArg (fun z => z / (N / d)) heN.symm
+          _ = d := Nat.mul_div_cancel d (by omega)
+      have hpw : 0 < w.prod := positive_word_prod (fun a ha => ((mem_divisorWords hN).mp hw).2 a (by simp [ha]))
+      have hnew : N / w.prod = d * t := by
+        have he' : N = (d * t) * w.prod := by rw [← heN, ← he]; simp [mul_assoc]
+        rw [he']; exact Nat.mul_div_cancel _ hpw
+      have hr' : Refines ((q * d) ::ₘ s) ((q * d) ::ₘ t ::ₘ (w : Multiset ℕ)) := by
+        simpa [multiplicativeFactor, hquot] using hr
+      have hh := refines_trans hr' (refines_absorb (q * d) t _)
+      simp only [mulToggle, if_neg hlt, List.tail_cons]
+      simpa [multiplicativeFactor, hnew, mul_assoc] using hh
+
+end OMA.S_oeis_a369713
+#print axioms OMA.S_oeis_a369713.card_boundedWords_le_square
+
+namespace OMA.S_oeis_a369713
+open Classical
+noncomputable def multiplicativeMu (q N : ℕ) (x : Multiset ℕ) : ℤ :=
+  ∑ w ∈ (divisorWords N).filter (fun w => multiplicativeFactor q N w = x), (-1 : ℤ) ^ w.length
+
+private theorem multiplicativeMu_top {q N : ℕ} (hq : q.Prime) (hN : 0 < N) :
+    multiplicativeMu q N (top (q * N)) = 1 := by
+  have hfilter : (divisorWords N).filter (fun w => multiplicativeFactor q N w = top (q * N)) = {[]} := by
+    ext w
+    simp only [Finset.mem_filter, Finset.mem_singleton]
+    constructor
+    · rintro ⟨hw, he⟩
+      have hc := congrArg Multiset.card he
+      simpa [multiplicativeFactor, top, hq.ne_one] using hc
+    · rintro rfl
+      refine ⟨(mem_divisorWords hN).mpr (by simp), ?_⟩
+      simp [multiplicativeFactor, top, hq.ne_one]
+  simp [multiplicativeMu, hfilter]
+
+private theorem multiplicativeMu_upper_zero {q N d : ℕ} (hq : q.Prime) (hN : 0 < N)
+    (hqn : ¬ q ∣ N) (hd : 0 < d) (hdN : d ∣ N) (hM : 1 < N / d) (s : Multiset ℕ) :
+    (∑ y ∈ upper (q * N) ((q * d) ::ₘ s), multiplicativeMu q N y) = 0 := by
+  simp only [multiplicativeMu]
+  rw [Finset.sum_fiberwise_eq_sum_filter]
+  have hfilter : (divisorWords N).filter (fun w => multiplicativeFactor q N w ∈ upper (q * N) ((q * d) ::ₘ s)) =
+      (divisorWords N).filter (fun w => Refines ((q * d) ::ₘ s) (multiplicativeFactor q N w)) := by
+    apply Finset.filter_congr
+    intro w hw
+    simp [upper, multiplicativeFactor_mem hq hN hw]
+  rw [hfilter]
+  let S := (divisorWords N).filter (fun w => Refines ((q * d) ::ₘ s) (multiplicativeFactor q N w))
+  have hdata (w : List ℕ) (hw : w ∈ S) :=
+    mulToggle_properties hM ((mem_divisorWords (by omega : 0 < N / d)).mpr
+      ⟨mul_word_upper_dvd hq hN hqn hd (Finset.mem_filter.mp hw).1 (Finset.mem_filter.mp hw).2,
+        ((mem_divisorWords hN).mp (Finset.mem_filter.mp hw).1).2⟩)
+  apply Finset.sum_involution (fun w _ => mulToggle (N / d) w)
+  · intro w hw; exact (hdata w hw).2.2.1
+  · intro w hw _; exact (hdata w hw).2.2.2
+  · intro w hw
+    have ht := (mem_divisorWords (by omega : 0 < N / d)).mp (hdata w hw).1
+    exact Finset.mem_filter.mpr ⟨(mem_divisorWords hN).mpr
+      ⟨ht.1.trans (Nat.div_dvd_of_dvd hdN), ht.2⟩,
+      mul_word_toggle_refines hq hN hqn hd hdN hM (Finset.mem_filter.mp hw).1 (Finset.mem_filter.mp hw).2⟩
+  · intro w hw; exact (hdata w hw).2.1
+
+theorem multiplicativeMu_follows {q N : ℕ} (hq : q.Prime) (hN : 0 < N) (hqn : ¬ q ∣ N) :
+    FollowsMoebius (q * N) (multiplicativeMu q N) := by
+  apply follows_of_upper_zero (multiplicativeMu_top hq hN)
+  intro x hx hne
+  obtain ⟨d, s, he, hm, hs⟩ := simple_prime_split hq hqn hx
+  have hd : 0 < d := by nlinarith [Nat.zero_le s.prod]
+  have hdN : d ∣ N := ⟨s.prod, hm.symm⟩
+  have hquot : N / d = s.prod := by rw [← hm]; exact Nat.mul_div_cancel_left _ hd
+  have hsp : 0 < s.prod := by nlinarith
+  have hM : 1 < N / d := by
+    rw [hquot]
+    by_contra h
+    have hs1 : s.prod = 1 := by omega
+    have hs0 : s = 0 := by
+      apply Multiset.eq_zero_of_forall_notMem
+      intro t ht
+      have ht2 : 2 ≤ t := factorization_factors hx t (by rw [he]; simp [ht])
+      have htd := Nat.le_of_dvd hsp (Multiset.dvd_prod ht)
+      omega
+    have hd' : d = N := by simpa [hs0] using hm
+    apply hne
+    simp [he, hs0, hd', top, hq.ne_one]
+  rw [he]
+  exact multiplicativeMu_upper_zero hq hN hqn hd hdN hM s
+
+theorem multiplicativeMu_eq_signed_card (q N : ℕ) (x : Multiset ℕ) :
+    multiplicativeMu q N x = (-1 : ℤ) ^ (x.card - 1) *
+      (((divisorWords N).filter (fun w => multiplicativeFactor q N w = x)).card : ℤ) := by
+  unfold multiplicativeMu
+  calc
+    _ = ∑ _w ∈ (divisorWords N).filter (fun w => multiplicativeFactor q N w = x), (-1 : ℤ) ^ (x.card - 1) := by
+      apply Finset.sum_congr rfl
+      intro w hw
+      have he := (Finset.mem_filter.mp hw).2
+      have hc := congrArg Multiset.card he
+      simp only [multiplicativeFactor, Multiset.card_cons, Multiset.coe_card] at hc
+      have he' : w.length = x.card - 1 := by omega
+      rw [he']
+    _ = _ := by simp [mul_comm]
+
+theorem a_simple_prime_eq_card {q N : ℕ} (hq : q.Prime) (hN : 0 < N) (hqn : ¬ q ∣ N) :
+    a (q * N) = (divisorWords N).card := by
+  have habs (x : Multiset ℕ) : (multiplicativeMu q N x).natAbs =
+      ((divisorWords N).filter (fun w => multiplicativeFactor q N w = x)).card := by
+    rw [multiplicativeMu_eq_signed_card]
+    simp [Int.natAbs_mul, Int.natAbs_pow]
+  rw [← a_well_defined (multiplicativeMu_follows hq hN hqn)]
+  simp_rw [habs]
+  rw [Finset.sum_card_fiberwise_eq_card_filter]
+  congr 1
+  apply Finset.filter_eq_self.mpr
+  intro w hw
+  exact multiplicativeFactor_mem hq hN hw
+
+theorem a_simple_prime_le_square {q N : ℕ} (hq : q.Prime) (hN : 0 < N) (hqn : ¬ q ∣ N) : a (q * N) ≤ N ^ 2 := by
+  rw [a_simple_prime_eq_card hq hN hqn]
+  exact (Finset.card_filter_le _ _).trans (card_boundedWords_le_square N)
+
+theorem main_simple_prime_factor (n : ℕ) (hn : 0 < n) {q : ℕ} (hq : q.Prime) (hqd : q ∣ n) (hq2 : ¬ q ^ 2 ∣ n) : ∃ mu : Multiset ℕ → ℤ, FollowsMoebius n mu ∧ (∑ x ∈ factorizations n, ((mu x).natAbs : ℝ)) ≤ Real.rpow (n : ℝ) 2 := by
+  obtain ⟨N, rfl⟩ := hqd
+  have hN : 0 < N := by nlinarith
+  have hqn : ¬ q ∣ N := by
+    rintro ⟨t, rfl⟩
+    apply hq2
+    exact ⟨t, by ring⟩
+  refine ⟨moebius (q * N), moebius_follows _, ?_⟩
+  have ha := a_simple_prime_le_square hq hN hqn
+  have hle : N ≤ q * N := by nlinarith [hq.two_le]
+  have hbound : a (q * N) ≤ (q * N) ^ 2 := ha.trans (Nat.pow_le_pow_left hle 2)
+  have hr : (a (q * N) : ℝ) ≤ (q * N : ℕ) ^ 2 := by exact_mod_cast hbound
+  change (∑ x ∈ factorizations (q * N), ((moebius (q * N) x).natAbs : ℝ)) ≤ (↑(q * N) : ℝ) ^ (2 : ℝ)
+  rw [Real.rpow_two]
+  simpa only [a, Nat.cast_sum, Nat.cast_mul] using hr
+
+end OMA.S_oeis_a369713
+#print axioms OMA.S_oeis_a369713.a_simple_prime_le_square
+#print axioms OMA.S_oeis_a369713.main_simple_prime_factor
+
+namespace OMA.S_oeis_a369713
+open Classical
+private theorem card_le_multiplicity_times_max (E m : ℕ) (x : Multiset ℕ)
+    (hp : ∀ t ∈ x, 0 < t) (hc : ∀ t, x.count t ≤ E) (hm : ∀ t ∈ x, t ≤ m) :
+    x.card ≤ E * m := by
+  have hsub : x.toFinset ⊆ Finset.Icc 1 m := by
+    intro t ht
+    have htx := Multiset.mem_toFinset.mp ht
+    exact Finset.mem_Icc.mpr ⟨hp t htx, hm t htx⟩
+  calc
+    x.card = ∑ t ∈ x.toFinset, x.count t := (Multiset.toFinset_sum_count_eq x).symm
+    _ ≤ ∑ t ∈ x.toFinset, E := Finset.sum_le_sum (fun t _ => hc t)
+    _ = E * x.toFinset.card := by simp [Nat.mul_comm]
+    _ ≤ E * (Finset.Icc 1 m).card := Nat.mul_le_mul_left E (Finset.card_le_card hsub)
+    _ = E * m := by simp
+
+private theorem self_le_two_pow (E : ℕ) : E ≤ 2 ^ E := by
+  induction E with
+  | zero => simp
+  | succ E ih =>
+    rw [pow_succ]
+    have hpos : 0 < 2 ^ E := pow_pos (by omega) E
+    omega
+
+theorem factorial_le_prod_pow_of_multiplicity (E : ℕ) (x : Multiset ℕ)
+    (hp : ∀ t ∈ x, 2 ≤ t) (hc : ∀ t, x.count t ≤ E) :
+    x.card.factorial ≤ x.prod ^ (E + 1) := by
+  induction hk : x.card using Nat.strong_induction_on generalizing x with
+  | h k ih =>
+    by_cases hx : x = 0
+    · subst x; simp at hk; subst k; simp
+    have hne : x.toFinset.Nonempty := by
+      obtain ⟨t, ht⟩ := Multiset.exists_mem_of_ne_zero hx
+      exact ⟨t, Multiset.mem_toFinset.mpr ht⟩
+    let m := x.toFinset.max' hne
+    have hmx : m ∈ x := Multiset.mem_toFinset.mp (Finset.max'_mem _ hne)
+    have hm : ∀ t ∈ x, t ≤ m := fun t ht => Finset.le_max' _ _ (Multiset.mem_toFinset.mpr ht)
+    have hm2 : 2 ≤ m := hp m hmx
+    have hcard : x.card ≤ m ^ (E + 1) := by
+      calc
+        _ ≤ E * m := card_le_multiplicity_times_max E m x (fun t ht => by have := hp t ht; omega) hc hm
+        _ ≤ 2 ^ E * m := Nat.mul_le_mul_right m (self_le_two_pow E)
+        _ ≤ m ^ E * m := Nat.mul_le_mul_right m (Nat.pow_le_pow_left hm2 E)
+        _ = _ := (pow_succ m E).symm
+    obtain ⟨s, hs⟩ := Multiset.exists_cons_of_mem hmx
+    have hle : s ≤ x := by rw [hs]; exact Multiset.le_cons_self _ _
+    have hsp : ∀ t ∈ s, 2 ≤ t := fun t ht => hp t (Multiset.mem_of_le hle ht)
+    have hsc : ∀ t, s.count t ≤ E := fun t => (Multiset.count_le_of_le t hle).trans (hc t)
+    have hsize : s.card + 1 = k := by rw [← hk, hs]; simp
+    have hi := ih s.card (by omega) s hsp hsc rfl
+    have hk' : k = s.card + 1 := hsize.symm
+    rw [hk', Nat.factorial_succ, hs, Multiset.prod_cons, mul_pow]
+    exact Nat.mul_le_mul (by omega) hi
+
+theorem omega_factorial_le_of_bounded_exponents {n E : ℕ} (hn : 0 < n)
+    (he : ∀ p, n.factorization p ≤ E) : n.primeFactorsList.length.factorial ≤ n ^ (E + 1) := by
+  have hh := factorial_le_prod_pow_of_multiplicity E (primeBottom n)
+    (fun p hp => (Nat.prime_of_mem_primeFactorsList (by simpa [primeBottom] using hp)).two_le)
+    (fun p => by simpa [primeBottom] using he p)
+  simpa [primeBottom, Nat.prod_primeFactorsList (ne_of_gt hn)] using hh
+
+theorem a_le_of_bounded_exponents {n E : ℕ} (hn : 0 < n)
+    (he : ∀ p, n.factorization p ≤ E) : a n ≤ n ^ (2 * (E + 1)) := by
+  by_cases h1 : n = 1
+  · simp [h1, a_one]
+  have hf := omega_factorial_le_of_bounded_exponents hn he
+  have hf' : (n.primeFactorsList.length - 1).factorial ≤ n ^ (E + 1) :=
+    (Nat.factorial_le (Nat.sub_le _ _)).trans hf
+  calc
+    _ ≤ n.primeFactorsList.length.factorial * (n.primeFactorsList.length - 1).factorial :=
+      a_factorial_bound (by omega)
+    _ ≤ n ^ (E + 1) * n ^ (E + 1) := Nat.mul_le_mul hf hf'
+    _ = _ := by rw [← pow_add]; congr 1; omega
+
+theorem main_bounded_exponents_explicit (E n : ℕ) (hn : 0 < n) (he : ∀ p, n.factorization p ≤ E) : ∃ mu : Multiset ℕ → ℤ, FollowsMoebius n mu ∧ (∑ x ∈ factorizations n, ((mu x).natAbs : ℝ)) ≤ Real.rpow (n : ℝ) (2 * (E + 1) : ℕ) := by
+  refine ⟨moebius n, moebius_follows n, ?_⟩
+  have hr : (a n : ℝ) ≤ (n : ℝ) ^ (2 * (E + 1)) := by exact_mod_cast a_le_of_bounded_exponents hn he
+  change (∑ x ∈ factorizations n, ((moebius n x).natAbs : ℝ)) ≤ (n : ℝ) ^ ((2 * (E + 1) : ℕ) : ℝ)
+  rw [Real.rpow_natCast]
+  simpa only [a, Nat.cast_sum] using hr
+
+theorem main_bounded_exponents (E : ℕ) : ∃ c : ℝ, ∀ n : ℕ, 0 < n → (∀ p, n.factorization p ≤ E) → ∃ mu : Multiset ℕ → ℤ, FollowsMoebius n mu ∧ (∑ x ∈ factorizations n, ((mu x).natAbs : ℝ)) ≤ Real.rpow (n : ℝ) c := by
+  exact ⟨(2 * (E + 1) : ℕ), fun n hn he => main_bounded_exponents_explicit E n hn he⟩
+
+end OMA.S_oeis_a369713
+#print axioms OMA.S_oeis_a369713.main_bounded_exponents_explicit
+#print axioms OMA.S_oeis_a369713.main_bounded_exponents
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+theorem two_size_representation_rigid {ι : Type*} [Fintype ι] {r s : ℕ}
+    (hr : 0 < r) (hrs : r < s) (u v u' v' : ι → ℕ)
+    (hu : ∀ i, u i ≤ 1) (htotal : ∑ i, u i = ∑ i, u' i)
+    (hbin : ∀ i, r * u i + s * v i = r * u' i + s * v' i) : u = u' ∧ v = v' := by
+  classical
+  have hle (i : ι) : u i ≤ u' i := by
+    by_contra h
+    have hi := hu i
+    have h1 : u i = 1 := by omega
+    have h0 : u' i = 0 := by omega
+    have hb := hbin i
+    rw [h1, h0] at hb
+    simp only [mul_one, mul_zero, zero_add] at hb
+    have hv : v i < v' i := by nlinarith
+    have hv' : v i + 1 ≤ v' i := by omega
+    nlinarith
+  have he (i : ι) : u i = u' i := by
+    by_contra h
+    have hlt : ∑ j, u j < ∑ j, u' j :=
+      Finset.sum_lt_sum (fun j _ => hle j) ⟨i, Finset.mem_univ i, by have := hle i; omega⟩
+    omega
+  constructor
+  · exact funext he
+  · funext i
+    have hb := hbin i
+    rw [he i] at hb
+    have hs : 0 < s := by omega
+    nlinarith
+
+
+private theorem two_size_first_le {r s u v u' v' : ℕ}
+    (hr : 0 < r) (hrs : r < s) (hu : u ≤ 1)
+    (hb : r * u + s * v = r * u' + s * v') : u ≤ u' := by
+  by_contra h
+  have h1 : u = 1 := by omega
+  have h0 : u' = 0 := by omega
+  rw [h1, h0] at hb
+  simp only [mul_one, mul_zero, zero_add] at hb
+  have hv : v < v' := by nlinarith
+  have hv' : v + 1 ≤ v' := by omega
+  nlinarith
+
+private theorem two_size_first_sum_le {r s : ℕ} (hr : 0 < r) (hrs : r < s)
+    (c d : Multiset (ℕ × ℕ)) (hc : ∀ z ∈ c, z.1 ≤ 1)
+    (hm : c.map (fun z => r * z.1 + s * z.2) = d.map (fun z => r * z.1 + s * z.2)) :
+    (c.map Prod.fst).sum ≤ (d.map Prod.fst).sum := by
+  induction c using Multiset.induction_on generalizing d with
+  | empty => simp
+  | cons z c ih =>
+    have hz : r * z.1 + s * z.2 ∈ d.map (fun z => r * z.1 + s * z.2) := by rw [← hm]; simp
+    obtain ⟨z', hz', he⟩ := Multiset.mem_map.mp hz
+    obtain ⟨d, rfl⟩ := Multiset.exists_cons_of_mem hz'
+    have hm' : c.map (fun z => r * z.1 + s * z.2) = d.map (fun z => r * z.1 + s * z.2) := by
+      simpa [he] using hm
+    have hi := ih d (fun a ha => hc a (by simp [ha])) hm'
+    have hle := two_size_first_le hr hrs (hc z (by simp)) he.symm
+    simpa only [Multiset.map_cons, Multiset.sum_cons] using Nat.add_le_add hle hi
+
+theorem two_size_multiset_representation_rigid {r s : ℕ} (hr : 0 < r) (hrs : r < s) (c d : Multiset (ℕ × ℕ)) (hc : ∀ z ∈ c, z.1 ≤ 1) (hm : c.map (fun z => r * z.1 + s * z.2) = d.map (fun z => r * z.1 + s * z.2)) (ht : (c.map Prod.fst).sum = (d.map Prod.fst).sum) : c = d := by
+  induction c using Multiset.induction_on generalizing d with
+  | empty =>
+    have hd : d = 0 := by simpa using hm
+    exact hd.symm
+  | cons z c ih =>
+    have hz : r * z.1 + s * z.2 ∈ d.map (fun z => r * z.1 + s * z.2) := by rw [← hm]; simp
+    obtain ⟨z', hz', he⟩ := Multiset.mem_map.mp hz
+    obtain ⟨d, rfl⟩ := Multiset.exists_cons_of_mem hz'
+    have hm' : c.map (fun z => r * z.1 + s * z.2) = d.map (fun z => r * z.1 + s * z.2) := by
+      simpa [he] using hm
+    have hle := two_size_first_le hr hrs (hc z (by simp)) he.symm
+    have hc' : ∀ a ∈ c, a.1 ≤ 1 := fun a ha => hc a (by simp [ha])
+    have hsumle := two_size_first_sum_le hr hrs c d hc' hm'
+    simp only [Multiset.map_cons, Multiset.sum_cons] at ht
+    have hfst : z.1 = z'.1 := by omega
+    have hsnd : z.2 = z'.2 := by rw [← hfst] at he; nlinarith
+    have heq : z = z' := Prod.ext hfst hsnd
+    subst z'
+    have htail : (c.map Prod.fst).sum = (d.map Prod.fst).sum := by omega
+    rw [ih d hc' hm' htail]
+
+
+
+def twoSize (r s a b : ℕ) : Multiset ℕ := Multiset.replicate a r + Multiset.replicate b s
+
+def BiRepresentation (r s a b : ℕ) (y : Multiset ℕ) : Prop :=
+  ∃ c : Multiset (ℕ × ℕ), (c.map Prod.fst).sum = a ∧ (c.map Prod.snd).sum = b ∧
+    c.map (fun z => r * z.1 + s * z.2) = y
+
+private theorem two_size_block_sum {r s : ℕ} (hrs : r ≠ s) (c : Multiset ℕ)
+    (hc : ∀ t ∈ c, t = r ∨ t = s) : c.sum = r * c.count r + s * c.count s := by
+  classical
+  induction c using Multiset.induction_on with
+  | empty => simp
+  | cons t c ih =>
+    have ht := hc t (by simp)
+    have hh := ih (fun v hv => hc v (by simp [hv]))
+    rcases ht with rfl | rfl
+    · simp [hh, hrs, hrs.symm]; ring
+    · simp [hh, hrs, hrs.symm]; ring
+
+private theorem two_size_blocks_sum (r s : ℕ) (c : Multiset (ℕ × ℕ)) :
+    (c.map (fun z => twoSize r s z.1 z.2)).sum =
+      twoSize r s (c.map Prod.fst).sum (c.map Prod.snd).sum := by
+  induction c using Multiset.induction_on with
+  | empty => simp [twoSize]
+  | cons z c ih =>
+    simp only [Multiset.map_cons, Multiset.sum_cons]
+    rw [ih]
+    simp only [twoSize, Multiset.replicate_add]
+    ac_rfl
+
+theorem merges_two_size_iff {r s a b : ℕ} (hrs : r ≠ s) (y : Multiset ℕ) : Merges (twoSize r s a b) y ↔ BiRepresentation r s a b y := by
+  classical
+  constructor
+  · rintro ⟨blocks, hb, hy⟩
+    have hgood (c : Multiset ℕ) (hc : c ∈ blocks) : ∀ t ∈ c, t = r ∨ t = s := by
+      intro t ht
+      have hm : t ∈ blocks.sum := by
+        change t ∈ blocks.join
+        exact Multiset.mem_join.mpr ⟨c, hc, ht⟩
+      rw [hb] at hm
+      rcases Multiset.mem_add.mp hm with hm | hm
+      · exact Or.inl (Multiset.eq_of_mem_replicate hm)
+      · exact Or.inr (Multiset.eq_of_mem_replicate hm)
+    refine ⟨blocks.map (fun c => (c.count r, c.count s)), ?_, ?_, ?_⟩
+    · have hh := congrArg (Multiset.count r) hb
+      have hc : blocks.sum.count r = (blocks.map (fun c => c.count r)).sum := by
+        simpa using (Multiset.count_sum (m := blocks) (f := id) (a := r))
+      simpa [hc, twoSize, Multiset.count_replicate, hrs, hrs.symm, Multiset.map_map, Function.comp_def] using hh
+    · have hh := congrArg (Multiset.count s) hb
+      have hc : blocks.sum.count s = (blocks.map (fun c => c.count s)).sum := by
+        simpa using (Multiset.count_sum (m := blocks) (f := id) (a := s))
+      simpa [hc, twoSize, Multiset.count_replicate, hrs, hrs.symm, Multiset.map_map, Function.comp_def] using hh
+    · rw [Multiset.map_map, ← hy]
+      apply Multiset.map_congr rfl
+      intro c hc
+      exact (two_size_block_sum hrs c (hgood c hc)).symm
+  · rintro ⟨c, ha, hb, hy⟩
+    refine ⟨c.map (fun z => twoSize r s z.1 z.2), ?_, ?_⟩
+    · rw [two_size_blocks_sum, ha, hb]
+    · simpa [Multiset.map_map, Function.comp_def, twoSize, mul_comm] using hy
+
+
+theorem merges_pair_iff (r : ℕ) (v y : Multiset ℕ) : Merges ((r + r) ::ₘ v) y ↔ ∃ blocks : Multiset (Multiset ℕ), blocks.sum = r ::ₘ r ::ₘ v ∧ blocks.map Multiset.sum = y ∧ ∃ c ∈ blocks, 2 ≤ c.count r := by
+  classical
+  constructor
+  · rintro ⟨blocks, hb, hy⟩
+    have hr : r + r ∈ blocks.join := by change r + r ∈ blocks.sum; rw [hb]; simp
+    obtain ⟨c, hc, hrc⟩ := Multiset.mem_join.mp hr
+    obtain ⟨rest, rfl⟩ := Multiset.exists_cons_of_mem hc
+    obtain ⟨w, rfl⟩ := Multiset.exists_cons_of_mem hrc
+    have hsum : w + rest.sum = v := by simpa using hb
+    refine ⟨(r ::ₘ r ::ₘ w) ::ₘ rest, ?_, ?_, r ::ₘ r ::ₘ w, by simp, ?_⟩
+    · simpa [hsum] using congrArg (fun z => r ::ₘ r ::ₘ z) hsum
+    · simpa [add_assoc] using hy
+    · simp
+  · rintro ⟨blocks, hb, hy, c, hc, hcount⟩
+    obtain ⟨rest, rfl⟩ := Multiset.exists_cons_of_mem hc
+    have hr : r ∈ c := Multiset.count_pos.mp (by omega)
+    obtain ⟨w, rfl⟩ := Multiset.exists_cons_of_mem hr
+    have hr : r ∈ w := Multiset.count_pos.mp (by simp only [Multiset.count_cons_self] at hcount; omega)
+    obtain ⟨z, rfl⟩ := Multiset.exists_cons_of_mem hr
+    have hsum : z + rest.sum = v := by simpa using hb
+    refine ⟨((r + r) ::ₘ z) ::ₘ rest, ?_, ?_⟩
+    · simpa [hsum] using congrArg (fun z => (r + r) ::ₘ z) hsum
+    · simpa [add_assoc] using hy
+
+def twoSizePartition (r s a b : ℕ) (hr : 0 < r) (hs : 0 < s)
+    (t : Fin (min a b + 1)) : IntegerPartitions (a * r + b * s) := by
+  refine ⟨Multiset.replicate (a - t.val) r + Multiset.replicate (b - t.val) s +
+    Multiset.replicate t.val (r + s), ?_, ?_⟩
+  · have ha : t.val ≤ a := (Nat.le_of_lt_succ t.isLt).trans (min_le_left a b)
+    have hb : t.val ≤ b := (Nat.le_of_lt_succ t.isLt).trans (min_le_right a b)
+    simp only [Multiset.sum_add, Multiset.sum_replicate, nsmul_eq_mul]
+    nlinarith [Nat.sub_add_cancel ha, Nat.sub_add_cancel hb]
+  · intro v hv
+    rcases Multiset.mem_add.mp hv with hv | hv
+    · rcases Multiset.mem_add.mp hv with hv | hv
+      · exact Multiset.eq_of_mem_replicate hv ▸ hr
+      · exact Multiset.eq_of_mem_replicate hv ▸ hs
+    · have he := Multiset.eq_of_mem_replicate hv
+      omega
+
+theorem partition_two_size_cancellation_one_one (r s : ℕ) (hr : 0 < r) (hs : 0 < s) : (∑ t : Fin 2, partitionMu (1 * r + 1 * s) (twoSizePartition r s 1 1 hr hs t)) = 0 := by
+  have h0 : partitionMu (1 * r + 1 * s) (twoSizePartition r s 1 1 hr hs 0) = -1 := by
+    apply follows_card_two (moebius_follows _)
+      (partition_power_mem Nat.prime_two (twoSizePartition r s 1 1 hr hs 0))
+    simp [twoSizePartition]
+  have hn : 2 ^ (1 * r + 1 * s) ≠ 1 := by
+    have hk : 0 < 1 * r + 1 * s := by omega
+    have hh : 2 ≤ 2 ^ (1 * r + 1 * s) := Nat.le_pow hk
+    omega
+  have h1 : partitionMu (1 * r + 1 * s) (twoSizePartition r s 1 1 hr hs 1) = 1 := by
+    have hh := (moebius_follows (2 ^ (1 * r + 1 * s))).1
+    change moebius (2 ^ (1 * r + 1 * s)) ((twoSizePartition r s 1 1 hr hs 1).val.map (fun b => 2 ^ b)) = 1
+    change moebius (2 ^ (1 * r + 1 * s)) (top (2 ^ (1 * r + 1 * s))) = 1 at hh
+    rw [top, if_neg hn] at hh
+    simpa [twoSizePartition] using hh
+  rw [Fin.sum_univ_two, h0, h1]
+  norm_num
+
+end OMA.S_oeis_a369713
+#print axioms OMA.S_oeis_a369713.two_size_multiset_representation_rigid
+#print axioms OMA.S_oeis_a369713.merges_two_size_iff
+#print axioms OMA.S_oeis_a369713.merges_pair_iff
+#print axioms OMA.S_oeis_a369713.partition_two_size_cancellation_one_one

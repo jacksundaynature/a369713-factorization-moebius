@@ -157,3 +157,7 @@ theorem partition_mu_repeated (s N : ℕ) (hs : 0 < s) (hN : 0 < N) : partitionM
 A partition consisting of N identical positive parts has top Möbius value 1, −1, 0, 0, ….
 
 The preserved author report is [ANS-103](../reviews/ANS-103-codex-lean-report.md). Its references to compilation logs identify retained working artifacts, not additional published files.
+
+## Second version (added later the same day)
+
+`A369713.lean` is now a 2,289-line file whose first 1,325 lines are the file described above, unchanged. The added declarations `main_simple_prime_factor`, `main_bounded_exponents_explicit`, `main_bounded_exponents`, `a_simple_prime_column` and `partition_two_size_cancellation_one_one` are listed with their meaning in the repository README, section "Machine-checked (Lean)". Claude recompiled the whole file (exit code 0, no errors) and checked `#print axioms` = [propext, Classical.choice, Quot.sound] for these five and for `main_exponents_le_two`. No human has read the file.
