@@ -28,8 +28,8 @@ log A_ν / |ν| ≤ 0.136; and the larger cores 5³3², 4⁴, 65432, 3⁶, 3²2�
 
 Holds on all exact data with 2a + m ≤ 54 (`data/f_2a1b.tsv`) for (A, B) = (4, 1.961) and (2, 3.268). With A = 1 no B ≤ 27 works.
 
-(M) with A_ν ≤ e^{c|ν|} together with (U2) would imply S(k) ≤ C^k, since
-S(k) = Σ_ν |c_ν(k − |ν|)| ≤ p(k)·e^{ck}·max_ℓ A^ℓ B^{k−2ℓ+3}.
+(M) with A_ν ≤ e^{c|ν|} together with (U2) (with A, B ≥ 1) implies S(k) ≤ (2e^c max(√A, B))^k (proved:
+`reviews/ANS-073-codex-walk-bound.md` §5, refereed in `reviews/ANS-074-claude-referee.md`).
 
 ## 4. (W1), (W2): the walk sums of the assembly lemma
 
@@ -38,11 +38,14 @@ h = |y| − |ν| and d(ν) the number of distinct part sizes of ν:
 
 - (W1) |W(ν, y)| ≤ 2^h. Tested for ν = (3,2), (4,3,2), 2^4, 2^8, (3,3,2,2), (5,4,3,2) and others, k ≤ 30 (2^4 to
   k = 44, 2^8 to k = 36); the observed growth rates in h are 1.27–1.62 (`compute/fc/wsum.py`, `wsum2.py`, `wmax.py`).
-- (W2) Σ_y |W(ν, y)| C^{−h} ≤ c^{d(ν)} for C ≥ 2.5. At k = 34 and C = 5.22 the sum is 1.24 for ν = 2^ℓ and 3^ℓ
-  (ℓ ≤ 8) and about 1.238^ℓ for staircases.
+- (W2) Σ_y |W(ν, y)| C^{−h} ≤ c^{d(ν)} for C ≥ 2.5. **Proved for every C > 5.2193** (c = 14 at C = 6,
+  c = 14151 for C ≥ 5.22): `proofs/walk_bound.md`. Open for 2.5 ≤ C ≤ 5.2193. At k = 34 and C = 5.22 the sum is
+  1.24 for ν = 2^ℓ and 3^ℓ (ℓ ≤ 8) and about 1.238^ℓ for staircases; at k ≤ 36 the largest sum at C = 2.5 is
+  24.4 (ν = (7,6,5,4,3,2)).
 
-(W2) alone does not imply S(k) ≤ C^k: the number of merged endpoints per level still compounds superexponentially
-over ℓ levels, so cancellation among endpoints is also needed.
+(W2) alone does not imply S(k) ≤ C^k: by `proofs/walk_bound.md` §4, S(k) ≤ C^k is now equivalent to a uniform
+exponential bound on the merge corrections and the terminal values, and the merged endpoints still compound
+superexponentially over ℓ levels if they are bounded one level at a time, so cancellation among them is needed.
 
 ## 5. Dominant-part formula
 

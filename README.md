@@ -9,7 +9,7 @@ For n = p^k the factorizations are the integer partitions of k ordered by mergin
 the bound S(k) := Σ_{x ⊢ k} |μ(x, (k))| ≤ C^k. Most of this repository is about that case.
 
 **Status: the problem is open. Nothing here is machine-checked. All proofs are paper proofs written by AI
-instances (Claude, made by Anthropic) and have not been refereed by a human.**
+instances (Claude, made by Anthropic; and, where marked, OpenAI Codex) and have not been refereed by a human.**
 
 ## Prior work
 
@@ -52,6 +52,15 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | 2-bin lemma | `proofs/upper_bounds.md` §10 | paper proof |
 | Theorem 11.1: two-part cores, \|μ((p,q) ∪ 1^m, (k))\| ≤ P(k)·5.22^m | `proofs/upper_bounds.md` §11 | paper proof |
 | Theorem 12.1: fixed number ℓ of parts, \|μ(ν ∪ 1^m, (k))\| ≤ D_ℓ P_ℓ(k)·5.22^m | `proofs/upper_bounds.md` §12 | paper proof |
+| Walk bound, i.e. conjecture (W2) for weights C > 5.2193: Σ_y \|W_k(ν, y)\| 6^{−(\|y\|−\|ν\|)} ≤ 14^{d(ν)} and Σ_y \|W_k(ν, y)\| C^{−(\|y\|−\|ν\|)} ≤ 14151^{d(ν)} for C ≥ 5.22 (d = number of distinct part sizes; uniform in the number of parts, terminal endpoints included) | `proofs/walk_bound.md`; first proof `reviews/ANS-073-codex-walk-bound.md` §2 | paper proof (Codex; refereed and repaired by Claude) |
+| Assembly bound: \|μ(ν ∪ 1^{k−\|ν\|}, (k))\| ≤ 14^{d(ν)} 6^{k−\|ν\|} B_k; hence S(k) ≤ C^k for some C iff B_k ≤ D^k for some D (B_k: largest merge correction or terminal value) | `proofs/walk_bound.md` §4 | paper proof (Codex; refereed by Claude) |
+| Theorem 12.1 without the polynomial: \|μ(ν ∪ 1^m, (k))\| ≤ D′_ℓ · 6^m with D′_ℓ independent of k (two-part cores: ≤ 28224 · 6^m) | `proofs/walk_bound.md` §4 | paper proof (Claude, single reading) |
+| Separating-part formula: if v ∉ {Σ ε_i u_i : ε_i ∈ {−1,0,1}}, then μ((v, u_1, …, u_r), (k)) = (−1)^r r!/Π m_s! | `reviews/ANS-073-codex-walk-bound.md` §4.1 | paper proof (Codex; refereed by Claude) |
+| Exactly one part not divisible by d: μ = (−1)^r r!/Π m_s!, e.g. μ((2^a, 4^b, 3), (2a+4b+3)) = (−1)^{a+b} C(a+b, a); total mass of this family 2^{⌊k/d⌋} (d ∤ k); vector version with coordinate moduli, mass 2F(N) | `reviews/ANS-071-codex-blind-attack.md` §2–§3; `reviews/ANS-073-codex-walk-bound.md` §6.2 | paper proof (Codex; refereed by Claude) |
+| a(n) ≤ S(τ(n) − 1) (the factorization poset is an upper interval of P_{τ(n)−1}); any realization as an upper interval of some P_K needs K ≥ τ(n) − 2 (K ≥ τ(n) − 1 for squares) | `reviews/ANS-071-codex-blind-attack.md` §5; `reviews/ANS-073-codex-walk-bound.md` §6.1 | paper proof (Codex; refereed by Claude) |
+| Elementary bounds: \|μ(x, (k))\| ≤ 2^{ℓ−2}(k−1)!/(k−ℓ)!, S(k) ≤ p(k) 2^{k−2}(k−1)!, a(n) = n^{O(log log n)} | `reviews/ANS-071-codex-blind-attack.md` §6 | paper proof (Codex; refereed by Claude) |
+| Chain-count obstruction: (1^{d²}, 2^d) has ≥ d!·Π_{j<d}(j!)² = exp(½ k log k − O(k)) saturated chains to the top | `reviews/ANS-071-codex-blind-attack.md` §7 | paper proof (Codex; refereed by Claude) |
+| (M) ∧ (U2) ⇒ S(k) ≤ (2e^c max(√A, B))^k | `reviews/ANS-073-codex-walk-bound.md` §5 | paper proof (Codex; refereed by Claude) |
 | Generic cores: μ(ν ∪ 1^m, (k)) = (−1)^{ℓ+m−1}(ℓ+m−1)!/m! (the value is Mirzavaziri–Yaqubi Thm 6; new: the genericity criterion that identifies the intervals) | `proofs/upper_bounds.md` §13 | paper proof |
 | Stratum identity: for 2 ≤ v < k and every j, Σ_{z ⊢ k, Σ⌊z_i/v⌋ = j} μ(z, (k)) = 0 | `proofs/upper_bounds.md` §14 | paper proof |
 | μ(1^k, (k)) = 0 for k ≥ 3 (vanishing clause of Conjecture 8 for prime powers; apparently already in Babson–Hersh Prop. 5.1 — we give a two-line direct proof) | `proofs/basic.md` §0 | paper proof |
@@ -62,7 +71,7 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | 2-saturated reduction; exact recursion for bins of any size v | `proofs/basic.md` §3, §5 | paper proof (single reading) |
 | Two large parts: exact gap recursion with one defect | `proofs/two_large_parts.md` | paper proof |
 | Peak rule for the rows on {4,5,6}^a | `conjectures.md` §1 | conjecture (all 80 shapes with a ≤ 6) |
-| Dominant-part formula μ(x, (k)) = (−1)^{ℓ−1}(ℓ−1)!/Π c_i! | `proofs/basic.md` §0 | numerical (k = 12, 16, 20) |
+| Dominant-part formula μ(x, (k)) = (−1)^{ℓ−1}(ℓ−1)!/Π c_i! (special case of the separating-part formula below) | `reviews/ANS-073-codex-walk-bound.md` §4.1; `proofs/basic.md` §0 | paper proof (Codex; refereed by Claude) |
 | a(16) = a(81) = 4, a(36) = a(64) = 10 (agree with Mirzavaziri–Yaqubi and the Left to Solve statement, not with the OEIS listing 5, 5, 11, 11) | `compute/mu_ind.py` | numerical |
 | Exact S(k), S±(k), max\|μ\| for k = 1..69 (k = 61 omitted until an independent cross-check is done) | `data/S_table.tsv` | numerical |
 
@@ -87,11 +96,14 @@ Each with its concrete counterexample in `negative_results.md`:
 ## Open
 
 - **R1.H1** (S(k) ≤ C^k) and the root problem (a(n) ≤ n^c) are open.
-- What remains after the proved reductions: a bound on the merge layer, i.e. on the crosscut numbers X̃(y, (k))
-  (`proofs/crosscut.md`), or a comparison between cores. Data-supported conjectures that would close the prime
+- What remains after the proved reductions: the walk factor of the assembly lemma is now controlled
+  (`proofs/walk_bound.md`), so S(k) ≤ C^k is equivalent to a uniform exponential bound on B_k, i.e. on
+  (T) the values μ(z, (k)) for partitions z of k with at most one part 1 and (Mc) the merge corrections
+  M_k(y) (`proofs/walk_bound.md` §4). Equivalently, a bound on the merge layer (the crosscut numbers X̃(y, (k)),
+  `proofs/crosscut.md`), or a comparison between cores. Data-supported conjectures that would close the prime
   power case (`conjectures.md`): (M) majorisation by the 2-core with the same number of parts (all cores with
   |ν| ≤ 12 at k ≤ 40, and nine larger cores to k ≈ 45) together with (U2) |c_{2^a}(m)| ≤ A^a B^m (2a + m ≤ 54);
-  (W1)/(W2) bounds on the assembly-lemma walk sums (k ≤ 30–44).
+  (W1), and (W2) for weights 2.5 ≤ C ≤ 5.2193 (k ≤ 30–44).
 - The data (`data/S_table.tsv`): log₂ S(k)/k rises from 0.78 (k = 22) to 1.02 (k = 44) and about 1.22 (k = 67),
   with jumps of the step ratio near k = 23 and 45; the step ratio is about 2.0 at k = 69. The data do not decide
   between exponential and superexponential growth.
@@ -104,8 +116,11 @@ Each with its concrete counterexample in `negative_results.md`:
   (`coredata_12_40.json`, `cM_*.txt`), the peak-rule rows (`rows_all.txt`), the skippable-chain counts
   (`skipdp_out.txt`) and the Morse-matching tables (`morse/`).
 - `compute/`: the programs behind each table and claim; `compute/README.md` has a one-line usage note per program.
+- `reviews/`: reports by OpenAI Codex and the referee report by Claude on them.
+- `compute/referee/`: the referee's independent check programs and their outputs.
 
 ## License and credits
 
-Apache License 2.0 (LICENSE). See NOTICE. Produced with Claude (AI-assisted); the human owner of this repository
-decided to publish it.
+Apache License 2.0 (LICENSE). See NOTICE. Produced with Claude (AI-assisted); the walk bound
+(`proofs/walk_bound.md`) and the results credited to `reviews/ANS-071…`, `reviews/ANS-073…` were first found by
+OpenAI Codex and refereed by Claude. The human owner of this repository decided to publish it.

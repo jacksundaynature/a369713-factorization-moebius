@@ -1,0 +1,11 @@
+== assembly identity (Lemma 9.1) and survivor rule ==
+== (W2) ==
+pairs (nu,k) tested: 99096
+R=6.0: worst sum/c^d = 8.621e-02 at nu=(2, 2, 2, 2, 2, 2, 2, 2), k=36, sum=1.2069
+R=6.0: max sum^(1/d) = 1.2079 at nu=(4, 4, 4, 3, 3, 3, 2, 2, 2), k=36, sum=1.7626
+R=5.22: worst sum/c^d = 8.821e-05 at nu=(2, 2, 2, 2, 2, 2, 2, 2), k=36, sum=1.2483
+R=5.22: max sum^(1/d) = 1.2503 at nu=(4, 4, 4, 3, 3, 3, 2, 2, 2), k=36, sum=1.9546
+R=2.5: worst sum/c^d = 2.439e+01 at nu=(7, 6, 5, 4, 3, 2), k=36, sum=24.3932
+R=2.5: max sum^(1/d) = 2.0820 at nu=(3, 3, 3, 3, 2, 2, 2, 2), k=36, sum=4.3346
+(2.2) worst A_h/(x^d C_x^h) = 0.6667 at nu=(2,), k=2, h=0, A_h=1
+allowed-rule checks: 731154 mismatches (packing vs consecutive): 0
