@@ -84,7 +84,7 @@ ordering count, so no fixed multiplicative constant repairs this candidate.
 |μ(z)| ≤ L^{ℓ(z)}ord(z) for every nonempty partition z without ones.
 The refereed implication is T_0(n) ≤ (φ√L)^n. ANS-091 gives the sharper conditional
 majorant T_0(n) ≤ R^n and S(k) ≤ (2R²)^k, R=(1+√(1+4L))/2, by weighted compositions;
-this refinement is a paper proof (Codex; not refereed). The ordering premise remains open.
+this refinement is a paper proof (Codex; refereed by Codex, separate run (ANS-095)). The ordering premise remains open.
 A second open sufficient bound is |μ(z)| ≤ Catalan_{ℓ(z)−1}ord(z) for every nonempty partition.
 Its implication |μ(z)| ≤ 5^{|z|−1}, and hence D=5, has been separately refereed by Codex;
 the proposed chain matching that would prove the bound has not been constructed.
@@ -99,6 +99,18 @@ More generally, at most J exceptional parts plus one repeated size gives
 With j normalized exceptions, every c > 1/(2^{1/j}−1) gives an effective
 size-independent bound A_j(c)c^m in the repeated multiplicity m.
 For two exceptions the stronger bound is 5φ^{m/2}, with explicit rational and Fibonacci formulas.
+For m(a,b)=μ(2^a,3^b), ANS-093 now proves m(a,3)=m(3,a) and the explicit rational formula
+P_3(x)/Q_3(x) of reduced denominator degree 15. Its limsup rate is ρ^{−1/3}=1.4758074282...,
+where ρ is the smallest positive root of 1−3z−z²+z³, and |m(a,3)|≤(4480/311)2^a<15·2^a.
+The three-exception gap formulas share a common denominator before reduction.
+Status: paper proof (Codex; refereed by Codex, separate run (ANS-097)).
+ANS-081 did not prove rationality for every fixed row; it proved growth bounds and explicitly
+withheld that conclusion. Fixed-row rationality beyond the solved rows and special subclasses remains open.
+A uniform lower bound on pole radii also needs amplitude control: b!x^b/(1−x) is a counterexample.
+A sufficient open replacement is a common circle |x|=r with sup|F_b(x)|≤AB^b for fixed r>0,A,B≥1.
+For four odd exceptions, proper merges leave mixed three-core terms not covered by the solved all-odd family.
+See `proofs/results_2026-12-06d.md` §§1–4, 9 and “What remains”; referee
+`reviews/ANS-097-codex-referee-of-ANS-093.md`.
 
 The exact identity Σ_{t=0}^{min(a,b)} μ(r^{a−t},s^{b−t},(r+s)^t)=0 holds, but introduces a third size.
 The separately refereed residue normalization for coprime p,q ≥ 2 gives
@@ -106,18 +118,24 @@ The separately refereed residue normalization for coprime p,q ≥ 2 gives
 These are signed fiber sums, not individual values. ANS-091 gives an explicit infinite kernel
 preserving every such two-generator identity, every base-b identity, every two-size cancellation,
 and the known at-most-two-exception and pointed residue subclasses, while changing each
-μ(2^a,3^b), a,b ≥ 3, independently. Status: paper proof (Codex; not refereed).
+μ(2^a,3^b), a,b ≥ 3, independently. Status: paper proof (Codex; refereed by Codex, separate run (ANS-095)).
 Thus those identities alone cannot establish an absolute C with |μ(2^a,3^b)| ≤ C^{a+b}.
 The perturbed arrays need not satisfy the full Möbius recurrence; the growth conjecture remains open.
 Joint floor statistics recover partitions, but the separate identities do not determine their joint
 signed sums. The multi-generator extension covers the stated coprime-complement semigroups only;
-these additional results from ANS-091 are also not refereed.
+these additional results from ANS-091 are also refereed by Codex, separate run (ANS-095).
 See `proofs/results_2026-12-06c.md` §§10–11, 14–16.
 The pointed residue subclasses have rational series proportional to (1+x+y)^{−j}, under the precise
 nondivisibility and nonoverlap hypotheses in `proofs/results_2026-12-06b.md` §20.
 Rationality, algebraicity, and D-finiteness of the unrestricted (2^a,3^b) series remain open.
-Exact computations through total mass 37 exclude only normalized rational expressions whose numerator
-and denominator both have bidegree at most (6,6); bidegree (7,7) is inconclusive.
+The new exact table `data/m23_table.tsv` contains all 384 nonempty pairs of mass at most 65;
+ANS-097 independently recomputed only the subrange through mass 50. The table is not symmetric:
+m(5,8)=50≠47=m(8,5); the expected rank sign fails at m(6,7)=−57. Both witnesses were reproduced.
+Author-reported ranks using 955 coefficients now exclude rational numerator and denominator of
+bidegree at most (10,10), and the bounded algebraic and differential classes listed in
+`proofs/results_2026-12-06d.md` §8. These rank computations were not independently reproduced
+by the referee. Rows b=4,5,6 exclude numerator and denominator degrees both at most 59,24,17,
+respectively, on their computed ranges. Larger-degree relations and unrestricted rationality remain open.
 See `proofs/results_2026-12-06b.md` §§3–4, 15–20, 23.
 
 ## 8. General integers — bounded exponents settled, unbounded exponents open
@@ -157,7 +175,7 @@ even if A depends on the fixed size set. A bound with C_d bounded independently 
 The family (3,2^m,4^m,…,(2d−2)^m) proves this and forces D ≥ 4^{1/5} in any bound T_0(n) ≤ D^n.
 ANS-091 strengthens the necessary base to D ≥ √2: the pointed family (3,2λ), λ ⊢ m, gives
 T_0(2m+3) ≥ 2^{m−1}/p(m) and limsup T_0(n)^{1/n} ≥ √2.
-Status of this strengthening: paper proof (Codex; not refereed).
+Status of this strengthening: paper proof (Codex; refereed by Codex, separate run (ANS-095)).
 The exponential upper bound remains open; by dilation it is equivalent to S(k) ≤ C^k.
 Bounded part multiplicities are separately settled by a refereed elementary subexponential bound:
 m_j ≤ M implies log max(1,|μ(z)|)=O(√(Mn)log(Mn+2)), which is o(n) for fixed M.
@@ -166,5 +184,7 @@ See `proofs/results_2026-12-06b.md` §§6, 21 and `proofs/results_2026-12-06c.md
 
 The results from ANS-075, ANS-077, ANS-081, ANS-085, and ANS-086 were written by OpenAI Codex
 and refereed by separate Codex runs, with reading-independence qualifications retained in the reports.
-All results from ANS-091 are paper proofs by Codex that have not been refereed, including its
-conditional improvements. None is machine-checked, and no human has checked them.
+All results from ANS-091 are paper proofs by Codex, refereed by Codex, separate run (ANS-095), including its
+conditional improvements. ANS-093 was written by Codex and refereed by Codex, separate run (ANS-097).
+The reports and their review limitations are `reviews/ANS-095-codex-referee-of-ANS-091.md` and
+`reviews/ANS-097-codex-referee-of-ANS-093.md`. None is machine-checked, and no human has checked them.

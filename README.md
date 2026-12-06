@@ -38,7 +38,7 @@ instances (Claude, made by Anthropic; and, where marked, OpenAI Codex) and have 
 
 Status: **paper proof** = written proof by an AI instance, read line by line by a second AI instance, not
 machine-checked, not refereed by a human; **paper proof (single reading)** = written by one AI instance and not
-independently re-read; **paper proof (Codex; not refereed)** = a written Codex argument with no referee report;
+independently re-read; **paper proof (Codex; refereed by Codex, separate run)** = a written Codex argument with a separate Codex referee report;
 **numerical** = exact computation only; **conjecture** = supported by
 exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is fixed in `proofs/upper_bounds.md` §0–§1.
 
@@ -125,18 +125,37 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Arithmetic identifications persist with distinct sizes; blockwise multiplicativity fails already on [(1,1,1,1),(2,2)], with value 0 instead of 1 | `proofs/results_2026-12-06c.md` §13; `reviews/ANS-086-codex-residue-transform.md` §§6.1, 6.3; referee `reviews/ANS-090-codex-referee-of-ANS-086.md` | paper proof (Codex; refereed by Codex, separate run) |
 | A polynomial residue image alone cannot bound original coefficients: X_4−X_2² is invisible to the (2,3) transform | `proofs/results_2026-12-06c.md` §11; `reviews/ANS-086-codex-residue-transform.md` §8.1; referee `reviews/ANS-090-codex-referee-of-ANS-086.md` | paper proof (Codex; refereed by Codex, separate run) |
 | Conditional tree theorem: \|μ(z)\| ≤ Catalan_{ℓ−1}ord(z), or the stated sign-reversing matching, would imply \|μ(z)\| ≤ 5^{\|z\|−1}; the premise is open | `proofs/results_2026-12-06c.md` §13; `reviews/ANS-086-codex-residue-transform.md` §8.2; referee `reviews/ANS-090-codex-referee-of-ANS-086.md` | paper proof (Codex; refereed by Codex, separate run) |
-| Explicit closed homogeneous kernel of the two-generator residue specialization; the polynomial identity determines only a coset, not the original series | `proofs/results_2026-12-06c.md` §14; `reviews/ANS-091-codex-kernel.md` §2, (2.1)–(2.4) | paper proof (Codex; not refereed) |
-| Eight-term mass-15 perturbation preserves all two-size cancellation, coprime two-generator and base-b identities, plus at-most-two-exception values and pointed residue formulas | `proofs/results_2026-12-06c.md` §14; `reviews/ANS-091-codex-kernel.md` §3.1 | paper proof (Codex; not refereed) |
-| Infinite kernel: shifted perturbations allow independent arbitrary changes to μ(2^a,3^b) for all a,b ≥ 3 while retaining those identities; they need not satisfy the full Möbius recurrence | `proofs/results_2026-12-06c.md` §14; `reviews/ANS-091-codex-kernel.md` §3.2, (3.3)–(3.5) | paper proof (Codex; not refereed) |
-| Minimal losses for the (2,3) transform: mass 4 without length, mass 7 with length; first mutable two-size target after retaining two-exception values is (2³,3³), mass 15 | `proofs/results_2026-12-06c.md` §14; `reviews/ANS-091-codex-kernel.md` §3.3 | paper proof (Codex; not refereed) |
-| Joint floor statistics recover partitions by divisibility inversion; separate base identities give only marginal sums, and length marking changes the polynomial identity | `proofs/results_2026-12-06c.md` §15; `reviews/ANS-091-codex-kernel.md` §4, (4.1)–(4.2) | paper proof (Codex; not refereed) |
-| Pairwise coprime d_i ≥ 2, h ≥ 2: generators g_i=(Πd_j)/d_i admit residue representations, descending closure, and exact coordinatewise packing inequalities | `proofs/results_2026-12-06c.md` §16; `reviews/ANS-091-codex-kernel.md` §5, (5.1), (5.3)–(5.4) | paper proof (Codex; not refereed) |
-| Multi-generator transform for that class: Σ_λ μ(λ)Πx_i^{R_i}w^T=Σx_i+w−Σx_i^{d_i}; generator-only normalization fails for ⟨3,4,5⟩ at mass 8 | `proofs/results_2026-12-06c.md` §16; `reviews/ANS-091-codex-kernel.md` §5, (5.2), (5.5) and final obstruction | paper proof (Codex; not refereed) |
-| Stronger necessary mass base: T_0(2m+3) ≥ 2^{m−1}/p(m), hence limsup T_0(n)^{1/n} ≥ √2 and any bound T_0(n) ≤ D^n requires D ≥ √2 | `proofs/results_2026-12-06c.md` §17; `reviews/ANS-091-codex-kernel.md` §6, (6.1)–(6.3) | paper proof (Codex; not refereed) |
-| Conditional sharp composition majorant: \|μ(λ)\| ≤ A^{ℓ(λ)}ord(λ) on no-ones partitions implies T_0(n) ≤ R^n and S(k) ≤ (2R²)^k, R=(1+√(1+4A))/2 | `proofs/results_2026-12-06c.md` §18; `reviews/ANS-091-codex-kernel.md` §7, (7.2)–(7.4) | paper proof (Codex; not refereed) |
-| Two-size missing signed-sum estimate is equivalent to the desired coefficient bound by cancellation; the residue identities alone do not establish it | `proofs/results_2026-12-06c.md` §18; `reviews/ANS-091-codex-kernel.md` §7, (7.1) | paper proof (Codex; not refereed) |
+| Explicit closed homogeneous kernel of the two-generator residue specialization; the polynomial identity determines only a coset, not the original series | `proofs/results_2026-12-06c.md` §14; `reviews/ANS-091-codex-kernel.md` §2, (2.1)–(2.4); referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Eight-term mass-15 perturbation preserves all two-size cancellation, coprime two-generator and base-b identities, plus at-most-two-exception values and pointed residue formulas | `proofs/results_2026-12-06c.md` §14; `reviews/ANS-091-codex-kernel.md` §3.1; referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Infinite kernel: shifted perturbations allow independent arbitrary changes to μ(2^a,3^b) for all a,b ≥ 3 while retaining those identities; they need not satisfy the full Möbius recurrence | `proofs/results_2026-12-06c.md` §14; `reviews/ANS-091-codex-kernel.md` §3.2, (3.3)–(3.5); referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Minimal losses for the (2,3) transform: mass 4 without length, mass 7 with length; first mutable two-size target after retaining two-exception values is (2³,3³), mass 15 | `proofs/results_2026-12-06c.md` §14; `reviews/ANS-091-codex-kernel.md` §3.3; referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Joint floor statistics recover partitions by divisibility inversion; separate base identities give only marginal sums, and length marking changes the polynomial identity | `proofs/results_2026-12-06c.md` §15; `reviews/ANS-091-codex-kernel.md` §4, (4.1)–(4.2); referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Pairwise coprime d_i ≥ 2, h ≥ 2: generators g_i=(Πd_j)/d_i admit residue representations, descending closure, and exact coordinatewise packing inequalities | `proofs/results_2026-12-06c.md` §16; `reviews/ANS-091-codex-kernel.md` §5, (5.1), (5.3)–(5.4); referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Multi-generator transform for that class: Σ_λ μ(λ)Πx_i^{R_i}w^T=Σx_i+w−Σx_i^{d_i}; generator-only normalization fails for ⟨3,4,5⟩ at mass 8 | `proofs/results_2026-12-06c.md` §16; `reviews/ANS-091-codex-kernel.md` §5, (5.2), (5.5) and final obstruction; referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Stronger necessary mass base: T_0(2m+3) ≥ 2^{m−1}/p(m), hence limsup T_0(n)^{1/n} ≥ √2 and any bound T_0(n) ≤ D^n requires D ≥ √2 | `proofs/results_2026-12-06c.md` §17; `reviews/ANS-091-codex-kernel.md` §6, (6.1)–(6.3); referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Conditional sharp composition majorant: \|μ(λ)\| ≤ A^{ℓ(λ)}ord(λ) on no-ones partitions implies T_0(n) ≤ R^n and S(k) ≤ (2R²)^k, R=(1+√(1+4A))/2 | `proofs/results_2026-12-06c.md` §18; `reviews/ANS-091-codex-kernel.md` §7, (7.2)–(7.4); referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
+| Two-size missing signed-sum estimate is equivalent to the desired coefficient bound by cancellation; the residue identities alone do not establish it | `proofs/results_2026-12-06c.md` §18; `reviews/ANS-091-codex-kernel.md` §7, (7.1); referee `reviews/ANS-095-codex-referee-of-ANS-091.md` | paper proof (Codex; refereed by Codex, separate run (ANS-095)) |
 | Exact sign failure in the p^a q² strip: first at a=14, μ({q,q} ⊔ p^{[8]} ⊔ (p²)^{[3]})=−208; none for 0 ≤ a ≤ 13 | `proofs/results_2026-12-06c.md` §13; `reviews/ANS-085-codex-columns.md` §11; referee `reviews/ANS-089-codex-referee-of-ANS-085.md` | numerical (Codex; independently reproduced by Codex) |
 | Exact shortcut counterexamples: μ(1,2,3,4,5)=26 versus labeled value 24; μ(3^5,4²)=4 versus fixed-poset average 3; μ(1^6,2²,3^4)=148 violates rank sign | `proofs/results_2026-12-06c.md` §13; `reviews/ANS-086-codex-residue-transform.md` §6; referee `reviews/ANS-090-codex-referee-of-ANS-086.md` | numerical (Codex; independently reproduced by Codex) |
+| Third row: Σ_{a≥0}m(a,3)x^a=P_3(x)/Q_3(x), with explicit coprime polynomials and denominator degree 15 | `proofs/results_2026-12-06d.md` §1; `reviews/ANS-093-codex-two-three-table.md` §1, Theorem 1; §3; referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Third-row/column symmetry: m(a,3)=m(3,a) for every a≥0 | `proofs/results_2026-12-06d.md` §1; `reviews/ANS-093-codex-two-three-table.md` §§2–3; referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Capacity-boundary lemma: a nonnegative reassignment with slack at least two exists iff two consecutive bump sites are occupied | `proofs/results_2026-12-06d.md` §2; `reviews/ANS-093-codex-two-three-table.md` §2.1, (2.3); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Three-exception merged sector: two-core values (−1)^{r+1}(r+1), endpoint counts k,u,i, and cancellation of one-core terms | `proofs/results_2026-12-06d.md` §2; `reviews/ANS-093-codex-two-three-table.md` §2.2, (2.4)–(2.6); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Exact three-exception gap recurrence and initial conditions, independent of common offset and of (s,p_0)=(2,3) or (3,2) | `proofs/results_2026-12-06d.md` §2; `reviews/ANS-093-codex-two-three-table.md` §2.3, (2.7)–(2.9); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Infinite gap-series system has a unique formal-power-series solution because every recursive term has positive degree | `proofs/results_2026-12-06d.md` §3; `reviews/ANS-093-codex-two-three-table.md` §3, (3.1); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| All three-exception gap series have explicit rational formulas with common denominator Q before reduction; includes every odd three-core over twos | `proofs/results_2026-12-06d.md` §3; `reviews/ANS-093-codex-two-three-table.md` §3, Theorem 2, (3.2)–(3.8); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Exact third-row limsup rate ρ^{−1/3}, where ρ is the smallest positive root of 1−3z−z²+z³ | `proofs/results_2026-12-06d.md` §4; `reviews/ANS-093-codex-two-three-table.md` §3.1, (3.9); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Uniform third-row bound: \|m(a,3)\|=\|m(3,a)\|≤(4480/311)2^a<15·2^a for every a≥0 | `proofs/results_2026-12-06d.md` §4; `reviews/ANS-093-codex-two-three-table.md` §3.1, (3.10); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Exact two-size packing: for no-ones λ of mass 2a+3b, (2^a,3^b)≤λ iff Σ(2λ_i mod 3)≤a and Σ(λ_i mod 2)≤b | `proofs/results_2026-12-06d.md` §5; `reviews/ANS-093-codex-two-three-table.md` §4.1, (4.1)–(4.3); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Exact Möbius evaluation by unions of binary-merge descendant sets, with every distinct endpoint counted once | `proofs/results_2026-12-06d.md` §5; `reviews/ANS-093-codex-two-three-table.md` §4.2; referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Nonempty core over repeated twos: deduplicated survivor recurrence, with alternative packing detected by even residuals and one residual at least four | `proofs/results_2026-12-06d.md` §5; `reviews/ANS-093-codex-two-three-table.md` §4.3, (4.5); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Pointed three-size slice (prior mechanism): μ(2^a,3,4^c)=(−1)^{a+c}binom(a+c,a), generating function 1/(1+x+z) | `proofs/results_2026-12-06d.md` §6; `reviews/ANS-093-codex-two-three-table.md` §7, (7.1); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Attribution correction: ANS-081 gives fixed-exception growth bounds, not general fixed-row rationality | `proofs/results_2026-12-06d.md` §9; `reviews/ANS-093-codex-two-three-table.md` §8.1; referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Uniform pole radii alone do not control two-parameter growth: b!x^b/(1−x); a common circle with sup\|F_b\|≤AB^b is sufficient | `proofs/results_2026-12-06d.md` §9; `reviews/ANS-093-codex-two-three-table.md` §8.2, (8.1); referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Four-core extension obstruction: a proper merge leaves mixed cores (3+2u,3+2v,6+2w), outside the solved all-odd family | `proofs/results_2026-12-06d.md` “What remains”; `reviews/ANS-093-codex-two-three-table.md` §8.3; referee `reviews/ANS-097-codex-referee-of-ANS-093.md` | paper proof (Codex; refereed by Codex, separate run) |
+| Two-size data: all 384 nonempty pairs with 2a+3b≤65; independent referee recomputation only through mass 50 | `data/m23_table.tsv`; `proofs/results_2026-12-06d.md` §7 | numerical (Codex; referee coverage limited to the stated subrange) |
+| Exact finite witnesses: m(5,8)=50≠47=m(8,5); m(6,7)=−57 violates rank sign; μ(2³,3⁶,4³)=141 also violates rank sign | `proofs/results_2026-12-06d.md` §7; `reviews/ANS-097-codex-referee-of-ANS-093.md`, numerical checks | numerical (Codex; independently reproduced by Codex) |
+| Bounded rational, algebraic and differential ansatz exclusions for rows and bivariate/trivariate series; unrestricted classes remain open | `proofs/results_2026-12-06d.md` §8; `reviews/ANS-093-codex-two-three-table.md` §§6–7 | numerical (Codex; rank computations not independently reproduced by referee) |
 | Separating-part formula: if v ∉ {Σ ε_i u_i : ε_i ∈ {−1,0,1}}, then μ((v, u_1, …, u_r), (k)) = (−1)^r r!/Π m_s! | `reviews/ANS-073-codex-walk-bound.md` §4.1 | paper proof (Codex; refereed by Claude) |
 | Exactly one part not divisible by d: μ = (−1)^r r!/Π m_s!, e.g. μ((2^a, 4^b, 3), (2a+4b+3)) = (−1)^{a+b} C(a+b, a); total mass of this family 2^{⌊k/d⌋} (d ∤ k); vector version with coordinate moduli, mass 2F(N) | `reviews/ANS-071-codex-blind-attack.md` §2–§3; `reviews/ANS-073-codex-walk-bound.md` §6.2 | paper proof (Codex; refereed by Claude) |
 | a(n) ≤ S(τ(n) − 1) (the factorization poset is an upper interval of P_{τ(n)−1}); any realization as an upper interval of some P_K needs K ≥ τ(n) − 2 (K ≥ τ(n) − 1 for squares) | `reviews/ANS-071-codex-blind-attack.md` §5; `reviews/ANS-073-codex-walk-bound.md` §6.1 | paper proof (Codex; refereed by Claude) |
@@ -181,18 +200,22 @@ Each with its concrete counterexample in `negative_results.md`:
 - What remains after the proved reductions: prove T_0(n) ≤ D^n for all n ≥ 2, where T_0(n) is the
   maximum absolute top Möbius value on partitions without ones. This is equivalent to the scalar
   exponential problem; T_0(n) ≤ D^n implies S(k) ≤ (2D²)^k. Fixed strips are bounded, but
-  (2^a,3^b) with both multiplicities unbounded remains open. The closure and residue identities are
-  proved and separately refereed; ANS-091's unrefereed kernel theorem shows that their combination
+  (2^a,3^b) with both multiplicities unbounded remains open. The row b=3 and column a=3 now
+  have an explicit rational formula and exact limsup rate 1.4758074282..., with a bound <15·2^a
+  in the free multiplicity. General fixed-row rationality and uniform amplitude control remain open.
+  The closure and residue identities are
+  proved and separately refereed; ANS-091's kernel theorem (refereed by Codex, separate run (ANS-095)) shows that their combination
   with two-size cancellation and the stated explicit subclasses leaves every coefficient with
   a,b ≥ 3 undetermined. This is an obstruction to those identities alone, not to the full Möbius
-  recurrence or the exponential conjecture. ANS-091 also gives the unrefereed necessary base D ≥ √2.
+  recurrence or the exponential conjecture. ANS-091 also gives the necessary base D ≥ √2 (refereed by Codex, separate run (ANS-095)).
   For p ∤ m, fixed directional core length has a uniform bound D_L(5.22)^a, and bottom values have
   rate at most inf_{x>1}(1+1/(x−1)+x²). Whole columns with a simple prime in fixed m are rational
   with rate two. The entire p^a q² column and arbitrary fixed powerful m remain open; their
   exponential growth is equivalent to that of the no-singleton-p terminal maximum.
   For general integers, bounded prime exponents satisfy the elementary bound a(n) ≤ C_E n²/Ω(n),
   with C_2=1; unbounded exponents and the scale a(n) ≤ C^{Ω(n)}H(n) remain open.
-  See `proofs/results_2026-12-06c.md` and its “What remains”, together with the earlier
+  See `proofs/results_2026-12-06d.md` for the third-row formula, data coverage, corrections to
+  premises attributed to ANS-081, and “What remains”; see also `proofs/results_2026-12-06c.md` and the earlier
   `proofs/results_2026-12-06b.md` and its corrections to ANS-077. The terminal ordering majorant
   remains false (287 > 276); exponential-loss ordering and Catalan-tree bounds are unproved
   sufficient replacements. (M), (U2), (W1), and the unresolved range of (W2) retain their status
@@ -207,12 +230,15 @@ Each with its concrete counterexample in `negative_results.md`:
 - `negative_results.md`, `counterexamples.md` (the R2 counterexamples in detail), `conjectures.md`.
 - `data/`: `S_table.tsv` (exact S(k)), `y_a.tsv` (balanced-core growth), `h2_table.md`, per-core columns
   (`coredata_12_40.json`, `cM_*.txt`), the peak-rule rows (`rows_all.txt`), the skippable-chain counts
-  (`skipdp_out.txt`) and the Morse-matching tables (`morse/`).
+  (`skipdp_out.txt`) and the Morse-matching tables (`morse/`). The new `m23_table.tsv` contains
+  all 384 nonempty pairs (a,b) with 2a+3b ≤ 65, with columns a, b, value; ANS-097 independently
+  recomputed values only through mass 50. See `proofs/results_2026-12-06d.md` §7 for provenance.
 - `compute/`: the programs behind each table and claim; `compute/README.md` has a one-line usage note per program.
 - `reviews/`: reports by OpenAI Codex, the earlier referee report by Claude, and separate Codex
-  referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is not refereed.
+  referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is refereed by Codex, separate run (ANS-095); ANS-093 is refereed by Codex, separate run (ANS-097).
   The published copies preserve original line numbers. Statement inventories and review qualifications
-  are in `proofs/results_2026-12-06b.md` and `proofs/results_2026-12-06c.md`;
+  are in `proofs/results_2026-12-06b.md`, `proofs/results_2026-12-06c.md`, and
+  `proofs/results_2026-12-06d.md`; the new reports are ANS-093, ANS-095, and ANS-097;
   the earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
@@ -223,6 +249,6 @@ Apache License 2.0 (LICENSE). See NOTICE. Produced with Claude (AI-assisted); th
 OpenAI Codex and refereed by Claude. Reports ANS-075, ANS-077, and ANS-081 were found by OpenAI Codex
 and refereed by separate Codex runs (ANS-082, ANS-084, and ANS-087). Reports ANS-085 and ANS-086 were
 likewise written by Codex and refereed in separate Codex runs ANS-089 and ANS-090. ANS-091 is a Codex
-paper proof that has not been refereed. The summaries and patches were edited by Codex, with publication
+paper proof refereed by Codex, separate run (ANS-095). ANS-093 was written by Codex and refereed by Codex, separate run (ANS-097). The summaries and patches were edited by Codex, with publication
 check by Claude; the reports retain their reading-independence qualifications. No proof is machine-checked,
 and no human has checked them. The human owner of this repository decided to publish it.
