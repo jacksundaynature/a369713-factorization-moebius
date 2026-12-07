@@ -2287,3 +2287,2781 @@ end OMA.S_oeis_a369713
 #print axioms OMA.S_oeis_a369713.merges_two_size_iff
 #print axioms OMA.S_oeis_a369713.merges_pair_iff
 #print axioms OMA.S_oeis_a369713.partition_two_size_cancellation_one_one
+
+namespace OMA.S_oeis_a369713
+
+/-- A linear encoding with radices supplied by the bounding vector. -/
+def radixCode (α β : ℕ → ℕ) : List ℕ → ℕ
+  | [] => 0
+  | p :: ps => β p + (α p + 1) * radixCode α β ps
+
+lemma radixCode_add (α β γ : ℕ → ℕ) (ps : List ℕ) :
+    radixCode α (fun p => β p + γ p) ps = radixCode α β ps + radixCode α γ ps := by
+  induction ps with
+  | nil => simp [radixCode]
+  | cons p ps ih => simp only [radixCode, ih]; ring
+
+lemma radixCode_zero (α : ℕ → ℕ) (ps : List ℕ) : radixCode α (fun _ => 0) ps = 0 := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih => simp [radixCode, ih]
+
+lemma radixCode_self (α : ℕ → ℕ) (ps : List ℕ) :
+    radixCode α α ps + 1 = (ps.map (fun p => α p + 1)).prod := by
+  induction ps with
+  | nil => simp [radixCode]
+  | cons p ps ih => simp only [radixCode, List.map_cons, List.prod_cons]; nlinarith
+
+lemma radixCode_injective (α β γ : ℕ → ℕ) (ps : List ℕ)
+    (hβ : ∀ p ∈ ps, β p ≤ α p) (hγ : ∀ p ∈ ps, γ p ≤ α p)
+    (he : radixCode α β ps = radixCode α γ ps) : ∀ p ∈ ps, β p = γ p := by
+  induction ps with
+  | nil => simp
+  | cons q ps ih =>
+    have hb := hβ q (by simp)
+    have hg := hγ q (by simp)
+    have hh : β q = γ q := by
+      have hm := congrArg (fun t => t % (α q + 1)) he
+      simpa [radixCode, Nat.mod_eq_of_lt (Nat.lt_succ_of_le hb),
+        Nat.mod_eq_of_lt (Nat.lt_succ_of_le hg)] using hm
+    have ht : radixCode α β ps = radixCode α γ ps := by
+      simp only [radixCode, hh, Nat.add_left_cancel_iff] at he
+      exact Nat.eq_of_mul_eq_mul_left (Nat.succ_pos _) he
+    intro p hp
+    rcases List.mem_cons.mp hp with rfl | hp
+    · exact hh
+    · exact ih (fun p hp => hβ p (by simp [hp])) (fun p hp => hγ p (by simp [hp])) ht p hp
+
+noncomputable def divisorCode (n d : ℕ) : ℕ :=
+  radixCode n.factorization d.factorization n.primeFactors.toList
+
+lemma divisorCode_one (n : ℕ) : divisorCode n 1 = 0 := by
+  have h : (fun p => (1 : ℕ).factorization p) = (fun _ => 0) := by funext p; simp
+  change radixCode n.factorization (fun p => (1 : ℕ).factorization p) n.primeFactors.toList = 0
+  rw [h]
+  exact radixCode_zero _ _
+
+lemma divisorCode_mul (n : ℕ) {u v : ℕ} (hu : u ≠ 0) (hv : v ≠ 0) :
+    divisorCode n (u * v) = divisorCode n u + divisorCode n v := by
+  simp only [divisorCode, Nat.factorization_mul hu hv]
+  exact radixCode_add _ _ _ _
+
+lemma divisorCode_self {n : ℕ} (hn : n ≠ 0) :
+    divisorCode n n = n.divisors.card - 1 := by
+  have h := radixCode_self n.factorization n.primeFactors.toList
+  have hp : (n.primeFactors.toList.map (fun p => n.factorization p + 1)).prod =
+      n.primeFactors.prod (fun p => n.factorization p + 1) := by simp
+  rw [hp, ← Nat.card_divisors hn] at h
+  unfold divisorCode
+  omega
+
+lemma divisorCode_injOn {n : ℕ} (hn : n ≠ 0) :
+    Set.InjOn (divisorCode n) {d | d ∣ n} := by
+  intro u hu v hv he
+  have hu0 : u ≠ 0 := ne_zero_of_dvd_ne_zero hn hu
+  have hv0 : v ≠ 0 := ne_zero_of_dvd_ne_zero hn hv
+  have hub := (Nat.factorization_le_iff_dvd hu0 hn).mpr hu
+  have hvb := (Nat.factorization_le_iff_dvd hv0 hn).mpr hv
+  apply Nat.factorization_inj hu0 hv0
+  ext p
+  by_cases hp : p ∈ n.primeFactors
+  · exact radixCode_injective n.factorization u.factorization v.factorization
+      n.primeFactors.toList (fun p _ => hub p) (fun p _ => hvb p) he p
+        (Finset.mem_toList.mpr hp)
+  · have hz : n.factorization p = 0 := by
+      apply Finsupp.notMem_support_iff.mp
+      simpa only [Nat.support_factorization] using hp
+    have hb := hub p
+    have hc := hvb p
+    omega
+
+#print axioms divisorCode_injOn
+#print axioms divisorCode_self
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+/-- A multiplicative map which separates all divisors of the source. -/
+structure DivisorEmbedding (n m : ℕ) where
+  toFun : ℕ → ℕ
+  map_one : toFun 1 = 1
+  map_mul : ∀ u v, u ≠ 0 → v ≠ 0 → toFun (u * v) = toFun u * toFun v
+  pos : ∀ u, u ≠ 0 → 0 < toFun u
+  inj : Set.InjOn toFun {d | d ∣ n}
+  map_total : toFun n = m
+
+private lemma map_eq_of_injOn {f : ℕ → ℕ} {n : ℕ}
+    (hf : Set.InjOn f {d | d ∣ n}) {x y : Multiset ℕ}
+    (hx : ∀ d ∈ x, d ∣ n) (hy : ∀ d ∈ y, d ∣ n)
+    (he : x.map f = y.map f) : x = y := by
+  induction x using Multiset.induction_on generalizing y with
+  | empty =>
+    have hy0 : y = 0 := by simpa using he
+    exact hy0.symm
+  | cons a x ih =>
+    have ha : f a ∈ y.map f := by rw [← he]; simp
+    obtain ⟨b, hb, hab⟩ := Multiset.mem_map.mp ha
+    have hba : b = a := hf (hy b hb) (hx a (by simp)) hab
+    subst b
+    obtain ⟨z, rfl⟩ := Multiset.exists_cons_of_mem hb
+    have hrest : x.map f = z.map f := by simpa using he
+    rw [ih (fun d hd => hx d (by simp [hd])) (fun d hd => hy d (by simp [hd])) hrest]
+
+private lemma factor_dvd {n : ℕ} {x : Multiset ℕ} (hx : x ∈ factorizations n)
+    {d : ℕ} (hd : d ∈ x) : d ∣ n := by
+  simpa [factorization_prod hx] using Multiset.dvd_prod hd
+
+lemma DivisorEmbedding.map_prod {n m : ℕ} (e : DivisorEmbedding n m)
+    (x : Multiset ℕ) (hx : ∀ d ∈ x, d ≠ 0) :
+    e.toFun x.prod = (x.map e.toFun).prod := by
+  induction x using Multiset.induction_on with
+  | empty => simpa using e.map_one
+  | cons d x ih =>
+    have hd := hx d (by simp)
+    have hxs : ∀ t ∈ x, t ≠ 0 := fun t ht => hx t (by simp [ht])
+    have hp : x.prod ≠ 0 := (Multiset.prod_pos (fun t ht => Nat.pos_of_ne_zero (hxs t ht))).ne'
+    simpa only [Multiset.prod_cons, Multiset.map_cons, e.map_mul d x.prod hd hp, ih hxs]
+
+lemma DivisorEmbedding.map_mem {n m : ℕ} (e : DivisorEmbedding n m)
+    {x : Multiset ℕ} (hx : x ∈ factorizations n) : x.map e.toFun ∈ factorizations m := by
+  apply mem_factorizations_iff.mpr
+  constructor
+  · rw [← e.map_prod x (fun d hd => by have := factorization_factors hx d hd; omega),
+      factorization_prod hx, e.map_total]
+  · intro t ht
+    obtain ⟨d, hd, rfl⟩ := Multiset.mem_map.mp ht
+    have hd2 := factorization_factors hx d hd
+    have hp := e.pos d (by omega)
+    have hne : e.toFun d ≠ 1 := by
+      intro he
+      have heq := e.inj (factor_dvd hx hd) (one_dvd n) (he.trans e.map_one.symm)
+      omega
+    omega
+
+lemma DivisorEmbedding.map_inj {n m : ℕ} (e : DivisorEmbedding n m)
+    {x y : Multiset ℕ} (hx : x ∈ factorizations n) (hy : y ∈ factorizations n)
+    (he : x.map e.toFun = y.map e.toFun) : x = y :=
+  map_eq_of_injOn e.inj (fun _ hd => factor_dvd hx hd) (fun _ hd => factor_dvd hy hd) he
+
+lemma DivisorEmbedding.map_refines {n m : ℕ} (e : DivisorEmbedding n m)
+    {x y : Multiset ℕ} (hx : x ∈ factorizations n) (hxy : Refines x y) :
+    Refines (x.map e.toFun) (y.map e.toFun) := by
+  obtain ⟨b, hb, rfl⟩ := hxy
+  refine ⟨b.map (Multiset.map e.toFun), ?_, ?_⟩
+  · rw [← hb]
+    exact (Multiset.map_join e.toFun b).symm
+  · simp only [Multiset.map_map]
+    apply Multiset.map_congr rfl
+    intro c hc
+    exact (e.map_prod c (fun d hd => by
+      have hm : d ∈ x := by rw [← hb]; exact Multiset.mem_join.mpr ⟨c, hc, hd⟩
+      have := factorization_factors hx d hm
+      omega)).symm
+
+/-- All coarsenings of an image factorization are again in the image. -/
+lemma DivisorEmbedding.upper_lift {n m : ℕ} (e : DivisorEmbedding n m)
+    {x y : Multiset ℕ} (hx : x ∈ factorizations n) (hy : y ∈ factorizations m)
+    (hxy : Refines (x.map e.toFun) y) :
+    ∃ z ∈ factorizations n, Refines x z ∧ z.map e.toFun = y := by
+  obtain ⟨b, hb, he⟩ := hxy
+  obtain ⟨c, hc, hm⟩ := grouping_lift e.toFun b x hb.symm
+  have hcgood : ∀ v ∈ c, ∀ d ∈ v, 2 ≤ d := by
+    intro v hv d hd
+    apply factorization_factors hx d
+    rw [← hc]
+    exact Multiset.mem_join.mpr ⟨v, hv, hd⟩
+  have hmap : (c.map Multiset.prod).map e.toFun = y := by
+    rw [← he, ← hm]
+    simp only [Multiset.map_map]
+    apply Multiset.map_congr rfl
+    intro v hv
+    exact e.map_prod v (fun d hd => by have := hcgood v hv d hd; omega)
+  have hz : c.map Multiset.prod ∈ factorizations n := by
+    apply mem_factorizations_iff.mpr
+    constructor
+    · rw [← prod_sum, hc, factorization_prod hx]
+    · intro t ht
+      obtain ⟨v, hv, rfl⟩ := Multiset.mem_map.mp ht
+      have hp := good_prod_pos (hcgood v hv)
+      have hne : v.prod ≠ 1 := by
+        intro hh
+        have hf : e.toFun v.prod ∈ y := by rw [← hmap]; exact Multiset.mem_map_of_mem _ (Multiset.mem_map_of_mem _ hv)
+        have := factorization_factors hy _ hf
+        rw [hh, e.map_one] at this
+        omega
+      omega
+  exact ⟨c.map Multiset.prod, hz, ⟨c, hc, rfl⟩, hmap⟩
+
+lemma DivisorEmbedding.refines_iff {n m : ℕ} (e : DivisorEmbedding n m)
+    {x y : Multiset ℕ} (hx : x ∈ factorizations n) (hy : y ∈ factorizations n) :
+    Refines (x.map e.toFun) (y.map e.toFun) ↔ Refines x y := by
+  constructor
+  · intro h
+    obtain ⟨z, hz, hxz, he⟩ := e.upper_lift hx (e.map_mem hy) h
+    exact e.map_inj hz hy he ▸ hxz
+  · exact e.map_refines hx
+
+lemma DivisorEmbedding.map_top {n m : ℕ} (e : DivisorEmbedding n m) :
+    (top n).map e.toFun = top m := by
+  by_cases hn : n = 1
+  · have hm : m = 1 := e.map_total.symm.trans ((congrArg e.toFun hn).trans e.map_one)
+    simp [top, hn, hm]
+  · have hm : m ≠ 1 := by
+      intro hm
+      exact hn (e.inj (dvd_refl n) (one_dvd n) (e.map_total.trans (hm.trans e.map_one.symm)))
+    simp [top, hn, hm, e.map_total]
+
+lemma DivisorEmbedding.strict_upper_image {n m : ℕ} (e : DivisorEmbedding n m)
+    {x : Multiset ℕ} (hx : x ∈ factorizations n) :
+    (factorizations m).filter (fun y => x.map e.toFun ≠ y ∧ Refines (x.map e.toFun) y) =
+      ((factorizations n).filter (fun y => x ≠ y ∧ Refines x y)).image (Multiset.map e.toFun) := by
+  ext y
+  constructor
+  · intro hy
+    obtain ⟨hy, hne, hxy⟩ := Finset.mem_filter.mp hy
+    obtain ⟨z, hz, hxz, hzy⟩ := e.upper_lift hx hy hxy
+    apply Finset.mem_image.mpr
+    exact ⟨z, Finset.mem_filter.mpr ⟨hz, (fun he => hne (he ▸ hzy)), hxz⟩, hzy⟩
+  · intro hy
+    obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hy
+    obtain ⟨hz, hne, hxz⟩ := Finset.mem_filter.mp hz
+    exact Finset.mem_filter.mpr ⟨e.map_mem hz, (fun he => hne (e.map_inj hx hz he)), e.map_refines hx hxz⟩
+
+lemma DivisorEmbedding.moebius_follows {n m : ℕ} (e : DivisorEmbedding n m) (hn : 0 < n) :
+    FollowsMoebius n (fun x => moebius m (x.map e.toFun)) := by
+  constructor
+  · change moebius m ((top n).map e.toFun) = 1
+    rw [e.map_top]
+    exact (OMA.S_oeis_a369713.moebius_follows m).1
+  · intro x hx hne
+    change x ≠ top n at hne
+    have hnet : x.map e.toFun ≠ top m := by
+      intro he
+      exact hne (e.map_inj hx (top_mem hn) (he.trans e.map_top.symm))
+    dsimp only
+    rw [(OMA.S_oeis_a369713.moebius_follows m).2 _ (e.map_mem hx) hnet, e.strict_upper_image hx]
+    congr 1
+    apply Finset.sum_image
+    intro u hu v hv he
+    exact e.map_inj (Finset.mem_filter.mp hu).1 (Finset.mem_filter.mp hv).1 he
+
+lemma DivisorEmbedding.moebius_eq {n m : ℕ} (e : DivisorEmbedding n m) (hn : 0 < n)
+    {x : Multiset ℕ} (hx : x ∈ factorizations n) :
+    moebius n x = moebius m (x.map e.toFun) :=
+  moebius_unique (OMA.S_oeis_a369713.moebius_follows n) (e.moebius_follows hn) x hx
+
+theorem DivisorEmbedding.mass_le {n m : ℕ} (e : DivisorEmbedding n m) (hn : 0 < n) : a n ≤ a m := by
+  unfold a
+  calc
+    _ = ∑ x ∈ factorizations n, (moebius m (x.map e.toFun)).natAbs := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      rw [e.moebius_eq hn hx]
+    _ = ∑ y ∈ (factorizations n).image (Multiset.map e.toFun), (moebius m y).natAbs := by
+      symm
+      apply Finset.sum_image
+      intro u hu v hv he
+      exact e.map_inj hu hv he
+    _ ≤ _ := Finset.sum_le_sum_of_subset (by
+      intro y hy
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
+      exact e.map_mem hx)
+
+noncomputable def binaryDivisorEmbedding {n : ℕ} (hn : 0 < n) :
+    DivisorEmbedding n (2 ^ (n.divisors.card - 1)) where
+  toFun d := 2 ^ divisorCode n d
+  map_one := by rw [divisorCode_one, pow_zero]
+  map_mul u v hu hv := by rw [divisorCode_mul n hu hv, pow_add]
+  pos d _ := pow_pos (by omega) _
+  inj := by
+    intro u hu v hv he
+    exact divisorCode_injOn hn.ne' hu hv ((Nat.pow_right_injective (by omega : 2 ≤ 2)) he)
+  map_total := by rw [divisorCode_self hn.ne']
+
+noncomputable instance factorizationsFintype (n : ℕ) : Fintype (Factorization n) := by
+  classical
+  unfold Factorization
+  infer_instance
+
+noncomputable instance integerPartitionsFintype (k : ℕ) : Fintype (IntegerPartitions k) :=
+  Fintype.ofEquiv (Factorization (2 ^ k)) (primePowerOrderIso Nat.prime_two k).symm.toEquiv
+
+noncomputable def partitionMass (k : ℕ) : ℕ := ∑ s : IntegerPartitions k, (partitionMu k s).natAbs
+
+lemma partitionMass_eq (k : ℕ) : partitionMass k = a (2 ^ k) := by
+  unfold partitionMass a partitionMu
+  calc
+    _ = ∑ x : Factorization (2 ^ k), (moebius (2 ^ k) x.val).natAbs :=
+      Fintype.sum_equiv (primePowerOrderIso Nat.prime_two k).toEquiv _ _ (fun _ => rfl)
+    _ = _ := by
+      exact Finset.sum_coe_sort (factorizations (2 ^ k)) (fun x => (moebius (2 ^ k) x).natAbs)
+
+/-- The unconditional reduction to scalar integer partitions. -/
+theorem a_le_partitionMass (n : ℕ) (hn : 0 < n) : a n ≤ partitionMass (n.divisors.card - 1) := by
+  rw [partitionMass_eq]
+  exact (binaryDivisorEmbedding hn).mass_le hn
+
+#print axioms DivisorEmbedding.mass_le
+#print axioms partitionMass_eq
+#print axioms a_le_partitionMass
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+lemma merges_refl (x : Multiset ℕ) : Merges x x := by
+  refine ⟨x.map (fun a => ({a} : Multiset ℕ)), ?_, ?_⟩ <;> simp [Multiset.map_map]
+
+lemma merges_trans {x y z : Multiset ℕ} (hxy : Merges x y) (hyz : Merges y z) :
+    Merges x z := by
+  exact (power_refines_iff Nat.prime_two x z).mp
+    (refines_trans ((power_refines_iff Nat.prime_two x y).mpr hxy)
+      ((power_refines_iff Nat.prime_two y z).mpr hyz))
+
+lemma merges_pair_step (r : ℕ) (v : Multiset ℕ) :
+    Merges (r ::ₘ r ::ₘ v) ((r + r) ::ₘ v) := by
+  refine ⟨({r, r} : Multiset ℕ) ::ₘ v.map (fun a => ({a} : Multiset ℕ)), ?_, ?_⟩ <;>
+    simp [Multiset.map_map]
+
+/-- In a two-size grouping, absence of a pair of the smaller size makes the representation unique. -/
+theorem two_size_blocks_rigid {r s : ℕ} (hr : 0 < r) (hrs : r < s)
+    {x y : Multiset (Multiset ℕ)}
+    (hx : ∀ c ∈ x, ∀ t ∈ c, t = r ∨ t = s)
+    (hy : ∀ c ∈ y, ∀ t ∈ c, t = r ∨ t = s)
+    (hc : ∀ c ∈ x, c.count r ≤ 1)
+    (hsum : x.sum = y.sum) (hmap : x.map Multiset.sum = y.map Multiset.sum) :
+    x.map (fun c => (c.count r, c.count s)) =
+      y.map (fun c => (c.count r, c.count s)) := by
+  apply two_size_multiset_representation_rigid hr hrs
+  · intro z hz
+    obtain ⟨c, hc', rfl⟩ := Multiset.mem_map.mp hz
+    exact hc c hc'
+  · simp only [Multiset.map_map, Function.comp_def]
+    calc
+      _ = x.map Multiset.sum := Multiset.map_congr rfl (fun c h =>
+        (two_size_block_sum (Nat.ne_of_lt hrs) c (hx c h)).symm)
+      _ = y.map Multiset.sum := hmap
+      _ = _ := Multiset.map_congr rfl (fun c h =>
+        two_size_block_sum (Nat.ne_of_lt hrs) c (hy c h))
+  · have h := congrArg (Multiset.count r) hsum
+    have hxcount : x.sum.count r = (x.map (fun c => c.count r)).sum := by
+      simpa using (Multiset.count_sum (m := x) (f := id) (a := r))
+    have hycount : y.sum.count r = (y.map (fun c => c.count r)).sum := by
+      simpa using (Multiset.count_sum (m := y) (f := id) (a := r))
+    simpa only [hxcount, hycount, Multiset.map_map, Function.comp_def] using h
+
+private lemma block_two_size_members {r s a b : ℕ} {blocks : Multiset (Multiset ℕ)}
+    (h : blocks.sum = twoSize r s a b) : ∀ c ∈ blocks, ∀ t ∈ c, t = r ∨ t = s := by
+  intro c hc t ht
+  have hmem : t ∈ blocks.sum := Multiset.mem_join.mpr ⟨c, hc, ht⟩
+  rw [h, twoSize] at hmem
+  rcases Multiset.mem_add.mp hmem with hmem | hmem
+  · exact Or.inl (Multiset.eq_of_mem_replicate hmem)
+  · exact Or.inr (Multiset.eq_of_mem_replicate hmem)
+
+/-- A pair of the smaller size, once possible, occurs in every representation. -/
+theorem two_size_pair_unavoidable {r s a b : ℕ} (hr : 0 < r) (hrs : r < s)
+    {x y : Multiset (Multiset ℕ)} (hx : x.sum = twoSize r s a b)
+    (hy : y.sum = twoSize r s a b)
+    (hmap : x.map Multiset.sum = y.map Multiset.sum)
+    (hpair : ∃ c ∈ y, 2 ≤ c.count r) : ∃ c ∈ x, 2 ≤ c.count r := by
+  by_contra h
+  have hc : ∀ c ∈ x, c.count r ≤ 1 := by
+    intro c hc
+    by_contra hh
+    exact h ⟨c, hc, by omega⟩
+  have he := two_size_blocks_rigid hr hrs (block_two_size_members hx)
+    (block_two_size_members hy) hc (hx.trans hy.symm) hmap
+  obtain ⟨c, hc', hcr⟩ := hpair
+  have hz : (c.count r, c.count s) ∈ x.map (fun c => (c.count r, c.count s)) := by
+    rw [he]
+    exact Multiset.mem_map_of_mem _ hc'
+  obtain ⟨d, hd, heq⟩ := Multiset.mem_map.mp hz
+  have hh := congrArg Prod.fst heq
+  have := hc d hd
+  omega
+
+private lemma collapse_large_pair {r s : ℕ} (hrs : r < s) {v y : Multiset ℕ}
+    {blocks : Multiset (Multiset ℕ)} (hb : blocks.sum = s ::ₘ s ::ₘ v)
+    (hy : blocks.map Multiset.sum = y)
+    (hsmall : ∃ c ∈ blocks, 2 ≤ c.count r)
+    (hlarge : ∃ c ∈ blocks, 2 ≤ c.count s) :
+    ∃ blocks' : Multiset (Multiset ℕ), blocks'.sum = (s + s) ::ₘ v ∧
+      blocks'.map Multiset.sum = y ∧ ∃ c ∈ blocks', 2 ≤ c.count r := by
+  obtain ⟨c, hc, hcs⟩ := hlarge
+  obtain ⟨rest, rfl⟩ := Multiset.exists_cons_of_mem hc
+  have hs : s ∈ c := Multiset.count_pos.mp (by omega)
+  obtain ⟨w, rfl⟩ := Multiset.exists_cons_of_mem hs
+  have hs : s ∈ w := Multiset.count_pos.mp (by
+    simp only [Multiset.count_cons_self] at hcs
+    omega)
+  obtain ⟨z, rfl⟩ := Multiset.exists_cons_of_mem hs
+  have hv : z + rest.sum = v := by simpa using hb
+  refine ⟨((s + s) ::ₘ z) ::ₘ rest, ?_, ?_, ?_⟩
+  · simpa [hv] using congrArg (fun z => (s + s) ::ₘ z) hv
+  · simpa [add_assoc] using hy
+  · obtain ⟨d, hd, hdr⟩ := hsmall
+    rcases Multiset.mem_cons.mp hd with rfl | hd
+    · refine ⟨(s + s) ::ₘ z, by simp, ?_⟩
+      have hsr : s ≠ r := by omega
+      have hssr : s + s ≠ r := by omega
+      simpa [Multiset.count_cons, hsr, hssr, hsr.symm, hssr.symm] using hdr
+    · exact ⟨d, by simp [hd], hdr⟩
+
+/-- The simultaneous monochromatic-merge intersection, with multiplicities at least two. -/
+theorem merges_two_size_pair_intersection (r s a b : ℕ) (hr : 0 < r) (hrs : r < s)
+    (y : Multiset ℕ) :
+    (Merges ((r + r) ::ₘ twoSize r s a (b + 2)) y ∧
+      Merges ((s + s) ::ₘ twoSize r s (a + 2) b) y) ↔
+    Merges ((r + r) ::ₘ (s + s) ::ₘ twoSize r s a b) y := by
+  have hA : r ::ₘ r ::ₘ twoSize r s a (b + 2) = twoSize r s (a + 2) (b + 2) := by
+    simp [twoSize, Multiset.replicate_add, Multiset.cons_add, add_assoc, Multiset.cons_swap]
+  have hB : s ::ₘ s ::ₘ twoSize r s (a + 2) b = twoSize r s (a + 2) (b + 2) := by
+    simp [twoSize, Multiset.replicate_add, Multiset.add_cons, add_assoc, Multiset.cons_swap]
+  have hV : twoSize r s (a + 2) b = r ::ₘ r ::ₘ twoSize r s a b := by
+    simp [twoSize, Multiset.replicate_add, Multiset.cons_add, add_assoc, Multiset.cons_swap]
+  constructor
+  · rintro ⟨hAy, hBy⟩
+    obtain ⟨A, hAs, hAm, hAr⟩ := (merges_pair_iff r _ y).mp hAy
+    obtain ⟨B, hBs, hBm, hBsPair⟩ := (merges_pair_iff s _ y).mp hBy
+    have hBr := two_size_pair_unavoidable hr hrs (hBs.trans hB) (hAs.trans hA)
+      (hBm.trans hAm.symm) hAr
+    obtain ⟨C, hCs, hCm, hCr⟩ := collapse_large_pair hrs hBs hBm hBr hBsPair
+    apply (merges_pair_iff r ((s + s) ::ₘ twoSize r s a b) y).mpr
+    refine ⟨C, ?_, hCm, hCr⟩
+    rw [hCs, hV]
+    simp [Multiset.cons_swap]
+  · intro h
+    constructor
+    · apply merges_trans ?_ h
+      have hv : (r + r) ::ₘ twoSize r s a (b + 2) =
+          s ::ₘ s ::ₘ ((r + r) ::ₘ twoSize r s a b) := by
+        simp [twoSize, Multiset.replicate_add, Multiset.add_cons, Multiset.cons_add, Multiset.cons_swap]
+      rw [hv]
+      convert merges_pair_step s ((r + r) ::ₘ twoSize r s a b) using 1 <;> simp [Multiset.cons_swap]
+    · apply merges_trans ?_ h
+      rw [hV]
+      have he : (s + s) ::ₘ r ::ₘ r ::ₘ twoSize r s a b =
+          r ::ₘ r ::ₘ ((s + s) ::ₘ twoSize r s a b) := by simp [Multiset.cons_swap]
+      rw [he]
+      exact merges_pair_step r ((s + s) ::ₘ twoSize r s a b)
+
+#print axioms two_size_pair_unavoidable
+#print axioms merges_two_size_pair_intersection
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+private lemma unit_pairs_decompose (c : Multiset (ℕ × ℕ))
+    (hc : ∀ z ∈ c, z = (1, 0) ∨ z = (0, 1) ∨ z = (1, 1)) :
+    c = Multiset.replicate (c.count (1, 0)) (1, 0) +
+      Multiset.replicate (c.count (0, 1)) (0, 1) +
+      Multiset.replicate (c.count (1, 1)) (1, 1) := by
+  induction c using Multiset.induction_on with
+  | empty => simp
+  | cons z c ih =>
+    have hi := ih (fun z hz => hc z (by simp [hz]))
+    rcases hc z (by simp) with rfl | rfl | rfl
+    · simpa [Multiset.count_cons, Multiset.replicate_succ, Multiset.cons_add,
+        Multiset.add_cons, Multiset.cons_swap] using congrArg (Multiset.cons (1, 0)) hi
+    · simpa [Multiset.count_cons, Multiset.replicate_succ, Multiset.cons_add,
+        Multiset.add_cons, Multiset.cons_swap] using congrArg (Multiset.cons (0, 1)) hi
+    · simpa [Multiset.count_cons, Multiset.replicate_succ, Multiset.cons_add,
+        Multiset.add_cons, Multiset.cons_swap] using congrArg (Multiset.cons (1, 1)) hi
+
+/-- Groupings with no repeated color have exactly the claimed survivor shapes. -/
+theorem unit_birepresentation_classify {r s a b : ℕ} {c : Multiset (ℕ × ℕ)}
+    (ha : (c.map Prod.fst).sum = a) (hb : (c.map Prod.snd).sum = b)
+    (hc : ∀ z ∈ c, z.1 ≤ 1 ∧ z.2 ≤ 1 ∧ 0 < r * z.1 + s * z.2) :
+    ∃ t : ℕ, t ≤ min a b ∧
+      c.map (fun z => r * z.1 + s * z.2) =
+        Multiset.replicate (a - t) r + Multiset.replicate (b - t) s +
+          Multiset.replicate t (r + s) := by
+  have hs : ∀ z ∈ c, z = (1, 0) ∨ z = (0, 1) ∨ z = (1, 1) := by
+    intro z hz
+    have h := hc z hz
+    rcases z with ⟨u, v⟩
+    dsimp at h
+    have hu : u = 0 ∨ u = 1 := by omega
+    have hv : v = 0 ∨ v = 1 := by omega
+    rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;> simp_all
+  have he := unit_pairs_decompose c hs
+  have ha' : c.count (1, 0) + c.count (1, 1) = a := by
+    conv at ha => lhs; rw [he]
+    simpa using ha
+  have hb' : c.count (0, 1) + c.count (1, 1) = b := by
+    conv at hb => lhs; rw [he]
+    simpa using hb
+  refine ⟨c.count (1, 1), by omega, ?_⟩
+  have h1 : a - c.count (1, 1) = c.count (1, 0) := by omega
+  have h2 : b - c.count (1, 1) = c.count (0, 1) := by omega
+  rw [h1, h2]
+  conv => lhs; rw [he]
+  simp
+
+#print axioms unit_birepresentation_classify
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+noncomputable def partitionUpper (k : ℕ) (x : Multiset ℕ) : Finset (IntegerPartitions k) :=
+  Finset.univ.filter (fun y => Merges x y.val)
+
+lemma partitionUpper_sum_eq (k : ℕ) (x : Multiset ℕ) :
+    (∑ y ∈ partitionUpper k x, partitionMu k y) =
+      ∑ y ∈ upper (2 ^ k) (x.map (fun b => 2 ^ b)), moebius (2 ^ k) y := by
+  apply Finset.sum_bij (fun y _ => (primePowerOrderIso Nat.prime_two k y).val)
+  · intro y hy
+    apply Finset.mem_filter.mpr
+    refine ⟨(primePowerOrderIso Nat.prime_two k y).property, ?_⟩
+    exact (power_refines_iff Nat.prime_two x y.val).mpr (Finset.mem_filter.mp hy).2
+  · intro y hy z hz he
+    apply (primePowerOrderIso Nat.prime_two k).injective
+    exact Subtype.ext he
+  · intro y hy
+    let z := (primePowerOrderIso Nat.prime_two k).symm ⟨y, (Finset.mem_filter.mp hy).1⟩
+    refine ⟨z, ?_, ?_⟩
+    · apply Finset.mem_filter.mpr
+      refine ⟨Finset.mem_univ _, ?_⟩
+      apply (power_refines_iff Nat.prime_two x z.val).mp
+      have he : (primePowerOrderIso Nat.prime_two k z).val = y := by
+        exact congrArg Subtype.val ((primePowerOrderIso Nat.prime_two k).apply_symm_apply _)
+      change Refines (x.map (fun b => 2 ^ b)) (primePowerOrderIso Nat.prime_two k z).val
+      rw [he]
+      exact (Finset.mem_filter.mp hy).2
+    · exact congrArg Subtype.val ((primePowerOrderIso Nat.prime_two k).apply_symm_apply _)
+  · intro y hy
+    rfl
+
+theorem partitionUpper_sum_zero {k : ℕ} (x : IntegerPartitions k) (hx : 2 ≤ x.val.card) :
+    (∑ y ∈ partitionUpper k x.val, partitionMu k y) = 0 := by
+  rw [partitionUpper_sum_eq]
+  apply upper_sum_zero (moebius_follows _)
+    (partition_power_mem Nat.prime_two x)
+  intro he
+  have hcard := congrArg Multiset.card he
+  have htop : (top (2 ^ k)).card ≤ 1 := by
+    unfold top
+    split_ifs <;> simp
+  rw [← hcard, Multiset.card_map] at htop
+  omega
+
+lemma partitionUpper_subset {k : ℕ} {x z : Multiset ℕ} (hxz : Merges x z) :
+    partitionUpper k z ⊆ partitionUpper k x := by
+  intro y hy
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, merges_trans hxz (Finset.mem_filter.mp hy).2⟩
+
+lemma partitionUpper_inclusion_exclusion {k : ℕ} {x A B C : Multiset ℕ}
+    (hxA : Merges x A) (hxB : Merges x B)
+    (hinter : ∀ y : IntegerPartitions k, (Merges A y.val ∧ Merges B y.val) ↔ Merges C y.val)
+    (hx : (∑ y ∈ partitionUpper k x, partitionMu k y) = 0)
+    (hA : (∑ y ∈ partitionUpper k A, partitionMu k y) = 0)
+    (hB : (∑ y ∈ partitionUpper k B, partitionMu k y) = 0)
+    (hC : (∑ y ∈ partitionUpper k C, partitionMu k y) = 0) :
+    (∑ y ∈ partitionUpper k x \ (partitionUpper k A ∪ partitionUpper k B),
+      partitionMu k y) = 0 := by
+  have he : partitionUpper k A ∩ partitionUpper k B = partitionUpper k C := by
+    ext y
+    simp only [partitionUpper, Finset.mem_inter, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact hinter y
+  have hu := Finset.sum_union_inter (s₁ := partitionUpper k A) (s₂ := partitionUpper k B) (f := partitionMu k)
+  rw [he, hA, hB, hC] at hu
+  have hsub : partitionUpper k A ∪ partitionUpper k B ⊆ partitionUpper k x :=
+    Finset.union_subset (partitionUpper_subset hxA) (partitionUpper_subset hxB)
+  have hd := Finset.sum_sdiff hsub (f := partitionMu k)
+  rw [hx] at hd
+  omega
+
+#print axioms partitionUpper_sum_zero
+#print axioms partitionUpper_inclusion_exclusion
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+def HasMonoPair (r : ℕ) (x y : Multiset ℕ) : Prop :=
+  ∃ blocks : Multiset (Multiset ℕ), blocks.sum = x ∧ blocks.map Multiset.sum = y ∧
+    ∃ c ∈ blocks, 2 ≤ c.count r
+
+lemma hasMonoPair_iff (r : ℕ) (v y : Multiset ℕ) :
+    HasMonoPair r (r ::ₘ r ::ₘ v) y ↔ Merges ((r + r) ::ₘ v) y :=
+  (merges_pair_iff r v y).symm
+
+lemma hasMonoPair_count {r : ℕ} {x y : Multiset ℕ} (h : HasMonoPair r x y) : 2 ≤ x.count r := by
+  obtain ⟨blocks, hb, hy, c, hc, hcr⟩ := h
+  have hle : c ≤ blocks.sum := Multiset.le_sum_of_mem hc
+  rw [hb] at hle
+  exact hcr.trans (Multiset.count_le_of_le _ hle)
+
+lemma twoSize_count_left {r s : ℕ} (hrs : r ≠ s) (a b : ℕ) :
+    (twoSize r s a b).count r = a := by simp [twoSize, Multiset.count_replicate, hrs, hrs.symm]
+
+lemma twoSize_count_right {r s : ℕ} (hrs : r ≠ s) (a b : ℕ) :
+    (twoSize r s a b).count s = b := by simp [twoSize, Multiset.count_replicate, hrs, hrs.symm]
+
+/-- Exact classification with all alternative representations excluded. -/
+theorem two_size_survivor_iff (r s a b : ℕ) (hr : 0 < r) (hrs : r < s)
+    (y : Multiset ℕ) (hy : ∀ z ∈ y, 0 < z) :
+    (Merges (twoSize r s a b) y ∧ ¬ HasMonoPair r (twoSize r s a b) y ∧
+      ¬ HasMonoPair s (twoSize r s a b) y) ↔
+    ∃ t : Fin (min a b + 1), (twoSizePartition r s a b hr (by omega) t).val = y := by
+  have hne : r ≠ s := Nat.ne_of_lt hrs
+  constructor
+  · rintro ⟨⟨blocks, hb, hm⟩, hnr, hns⟩
+    have hc : ∀ c ∈ blocks, c.count r ≤ 1 ∧ c.count s ≤ 1 := by
+      intro c hc
+      constructor
+      · by_contra h
+        exact hnr ⟨blocks, hb, hm, c, hc, by omega⟩
+      · by_contra h
+        exact hns ⟨blocks, hb, hm, c, hc, by omega⟩
+    let pairs := blocks.map (fun c => (c.count r, c.count s))
+    have hfst : (pairs.map Prod.fst).sum = a := by
+      have he : blocks.sum.count r = (blocks.map (fun c => c.count r)).sum := by
+        simpa using (Multiset.count_sum (m := blocks) (f := id) (a := r))
+      rw [hb, twoSize_count_left hne] at he
+      simpa [pairs, Multiset.map_map, Function.comp_def] using he.symm
+    have hsnd : (pairs.map Prod.snd).sum = b := by
+      have he : blocks.sum.count s = (blocks.map (fun c => c.count s)).sum := by
+        simpa using (Multiset.count_sum (m := blocks) (f := id) (a := s))
+      rw [hb, twoSize_count_right hne] at he
+      simpa [pairs, Multiset.map_map, Function.comp_def] using he.symm
+    have hlinear : pairs.map (fun z => r * z.1 + s * z.2) = y := by
+      rw [← hm]
+      simp only [pairs, Multiset.map_map, Function.comp_def]
+      exact Multiset.map_congr rfl (fun c hc =>
+        (two_size_block_sum hne c (block_two_size_members hb c hc)).symm)
+    have hp : ∀ z ∈ pairs, z.1 ≤ 1 ∧ z.2 ≤ 1 ∧ 0 < r * z.1 + s * z.2 := by
+      intro z hz
+      have hzy : r * z.1 + s * z.2 ∈ y := by
+        rw [← hlinear]
+        exact Multiset.mem_map_of_mem _ hz
+      obtain ⟨c, hc', rfl⟩ := Multiset.mem_map.mp hz
+      exact ⟨(hc c hc').1, (hc c hc').2, hy _ hzy⟩
+    obtain ⟨t, ht, he⟩ := unit_birepresentation_classify hfst hsnd hp
+    exact ⟨⟨t, by omega⟩, he.symm.trans hlinear⟩
+  · rintro ⟨t, rfl⟩
+    let blocks : Multiset (Multiset ℕ) :=
+      Multiset.replicate (a - t.val) {r} + Multiset.replicate (b - t.val) {s} +
+        Multiset.replicate t.val {r, s}
+    have ha : t.val ≤ a := (Nat.le_of_lt_succ t.isLt).trans (min_le_left a b)
+    have hb : t.val ≤ b := (Nat.le_of_lt_succ t.isLt).trans (min_le_right a b)
+    have hsum : blocks.sum = twoSize r s a b := by
+      simp only [blocks, Multiset.sum_add, Multiset.sum_replicate]
+      change (a - t.val) • ({r} : Multiset ℕ) + (b - t.val) • ({s} : Multiset ℕ) +
+        t.val • ({r} + {s} : Multiset ℕ) = _
+      rw [nsmul_add]
+      have he : (a - t.val) • ({r} : Multiset ℕ) + (b - t.val) • ({s} : Multiset ℕ) +
+          (t.val • ({r} : Multiset ℕ) + t.val • ({s} : Multiset ℕ)) =
+          ((a - t.val) • ({r} : Multiset ℕ) + t.val • ({r} : Multiset ℕ)) +
+          ((b - t.val) • ({s} : Multiset ℕ) + t.val • ({s} : Multiset ℕ)) := by ac_rfl
+      rw [he, ← add_nsmul, ← add_nsmul, Nat.sub_add_cancel ha, Nat.sub_add_cancel hb]
+      simp [twoSize, Multiset.nsmul_singleton]
+    have hmap : blocks.map Multiset.sum = (twoSizePartition r s a b hr (by omega) t).val := by
+      simp [blocks, twoSizePartition]
+    have hcounts : ∀ c ∈ blocks, c.count r ≤ 1 ∧ c.count s ≤ 1 := by
+      intro c hc
+      simp only [blocks, Multiset.mem_add, Multiset.mem_replicate] at hc
+      rcases hc with (⟨_, rfl⟩ | ⟨_, rfl⟩) | ⟨_, rfl⟩ <;> simp [hne, hne.symm]
+    have hno (q : ℕ) (hq : q = r ∨ q = s) :
+        ¬ HasMonoPair q (twoSize r s a b) (twoSizePartition r s a b hr (by omega) t).val := by
+      rintro ⟨other, ho, hm, c, hc, hcr⟩
+      have he := two_size_blocks_rigid hr hrs (block_two_size_members hsum)
+        (block_two_size_members ho) (fun c hc => (hcounts c hc).1)
+        (hsum.trans ho.symm) (hmap.trans hm.symm)
+      have hmem : (c.count r, c.count s) ∈ blocks.map (fun c => (c.count r, c.count s)) := by
+        rw [he]
+        exact Multiset.mem_map_of_mem _ hc
+      obtain ⟨d, hd, heq⟩ := Multiset.mem_map.mp hmem
+      have hf := congrArg Prod.fst heq
+      have hs := congrArg Prod.snd heq
+      have hh := hcounts d hd
+      rcases hq with rfl | rfl <;> dsimp at hf hs <;> omega
+    exact ⟨⟨blocks, hsum, hmap⟩, hno r (Or.inl rfl), hno s (Or.inr rfl)⟩
+
+#print axioms two_size_survivor_iff
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+noncomputable def monoUpper (k r : ℕ) (x : Multiset ℕ) : Finset (IntegerPartitions k) :=
+  Finset.univ.filter (fun y => HasMonoPair r x y.val)
+
+lemma monoUpper_pair (k r : ℕ) (v : Multiset ℕ) :
+    monoUpper k r (r ::ₘ r ::ₘ v) = partitionUpper k ((r + r) ::ₘ v) := by
+  ext y
+  simp [monoUpper, partitionUpper, hasMonoPair_iff]
+
+lemma monoUpper_empty {k r : ℕ} {x : Multiset ℕ} (hx : x.count r < 2) :
+    monoUpper k r x = ∅ := by
+  apply Finset.eq_empty_iff_forall_notMem.mpr
+  intro y hy
+  have := hasMonoPair_count (Finset.mem_filter.mp hy).2
+  omega
+
+lemma monoUpper_subset (k r : ℕ) (x : Multiset ℕ) :
+    monoUpper k r x ⊆ partitionUpper k x := by
+  intro y hy
+  obtain ⟨blocks, hb, hm, _⟩ := (Finset.mem_filter.mp hy).2
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, blocks, hb, hm⟩
+
+/-- A prohibited monochromatic pair has zero total mass if another size is present. -/
+theorem monoUpper_sum_zero {k r : ℕ} (x : IntegerPartitions k)
+    (hother : ∃ s ∈ x.val, s ≠ r) :
+    (∑ y ∈ monoUpper k r x.val, partitionMu k y) = 0 := by
+  by_cases hc : x.val.count r < 2
+  · rw [monoUpper_empty hc]
+    simp
+  have hrmem : r ∈ x.val := Multiset.count_pos.mp (by omega)
+  have hr := x.property.2 r hrmem
+  obtain ⟨v, hv⟩ := Multiset.exists_cons_of_mem hrmem
+  have hrmem' : r ∈ v := Multiset.count_pos.mp (by rw [hv, Multiset.count_cons_self] at hc; omega)
+  obtain ⟨w, hw⟩ := Multiset.exists_cons_of_mem hrmem'
+  have hx : x.val = r ::ₘ r ::ₘ w := by rw [hv, hw]
+  have hwpos : ∀ s ∈ w, 0 < s := by
+    intro s hs
+    exact x.property.2 s (by rw [hx]; simp [hs])
+  have hwcard : 1 ≤ w.card := by
+    obtain ⟨s, hs, hsr⟩ := hother
+    rw [hx] at hs
+    have hs' : s ∈ w := by simpa [hsr] using hs
+    apply Multiset.card_pos.mpr
+    intro hw0
+    simpa [hw0] using hs'
+  let z : IntegerPartitions k := ⟨(r + r) ::ₘ w, by
+    have h := x.property.1
+    rw [hx] at h
+    simpa [add_assoc] using h, by
+    intro s hs
+    rcases Multiset.mem_cons.mp hs with rfl | hs
+    · omega
+    · exact hwpos s hs⟩
+  rw [hx, monoUpper_pair]
+  exact partitionUpper_sum_zero z (by simpa [z] using Nat.add_le_add_right hwcard 1)
+
+private def basicTwoSizePartition (r s a b : ℕ) (hr : 0 < r) (hs : 0 < s) :
+    IntegerPartitions (a * r + b * s) :=
+  ⟨twoSize r s a b, by simp [twoSize], by
+    intro t ht
+    rcases Multiset.mem_add.mp ht with ht | ht
+    · exact Multiset.eq_of_mem_replicate ht ▸ hr
+    · exact Multiset.eq_of_mem_replicate ht ▸ hs⟩
+
+lemma monoUpper_two_size_inter_eq (r s a b : ℕ) (hr : 0 < r) (hrs : r < s) (k : ℕ) :
+    monoUpper k r (twoSize r s (a + 2) (b + 2)) ∩
+      monoUpper k s (twoSize r s (a + 2) (b + 2)) =
+    partitionUpper k ((r + r) ::ₘ (s + s) ::ₘ twoSize r s a b) := by
+  have he1 : twoSize r s (a + 2) (b + 2) = r ::ₘ r ::ₘ twoSize r s a (b + 2) := by
+    simp [twoSize, Multiset.cons_add, Multiset.add_cons, Multiset.cons_swap]
+  have he2 : twoSize r s (a + 2) (b + 2) = s ::ₘ s ::ₘ twoSize r s (a + 2) b := by
+    simp [twoSize, Multiset.cons_add, Multiset.add_cons, Multiset.cons_swap]
+  ext y
+  simp only [Finset.mem_inter, monoUpper, partitionUpper, Finset.mem_filter,
+    Finset.mem_univ, true_and]
+  rw [he1, hasMonoPair_iff]
+  rw [← he1, he2, hasMonoPair_iff]
+  exact merges_two_size_pair_intersection r s a b hr hrs y.val
+
+lemma monoUpper_two_size_inter_sum_zero (r s a b : ℕ) (hr : 0 < r) (hrs : r < s) :
+    (∑ y ∈ monoUpper (a * r + b * s) r (twoSize r s a b) ∩
+      monoUpper (a * r + b * s) s (twoSize r s a b), partitionMu (a * r + b * s) y) = 0 := by
+  by_cases ha : a < 2
+  · rw [monoUpper_empty (by simpa [twoSize_count_left (Nat.ne_of_lt hrs)] using ha)]
+    simp
+  by_cases hb : b < 2
+  · rw [monoUpper_empty (r := s) (by simpa [twoSize_count_right (Nat.ne_of_lt hrs)] using hb)]
+    simp
+  obtain ⟨a, rfl⟩ : ∃ c, a = c + 2 := ⟨a - 2, by omega⟩
+  obtain ⟨b, rfl⟩ : ∃ c, b = c + 2 := ⟨b - 2, by omega⟩
+  rw [monoUpper_two_size_inter_eq r s a b hr hrs]
+  let z : IntegerPartitions ((a + 2) * r + (b + 2) * s) :=
+    ⟨(r + r) ::ₘ (s + s) ::ₘ twoSize r s a b, by simp [twoSize]; ring, by
+      intro t ht
+      rcases Multiset.mem_cons.mp ht with rfl | ht
+      · omega
+      rcases Multiset.mem_cons.mp ht with rfl | ht
+      · omega
+      exact (basicTwoSizePartition r s a b hr (by omega)).property.2 t ht⟩
+  exact partitionUpper_sum_zero z (by simp [z])
+
+lemma two_size_survivor_sum_zero (r s a b : ℕ) (hr : 0 < r) (hrs : r < s)
+    (ha : 0 < a) (hb : 0 < b) :
+    (∑ y ∈ partitionUpper (a * r + b * s) (twoSize r s a b) \
+      (monoUpper (a * r + b * s) r (twoSize r s a b) ∪
+        monoUpper (a * r + b * s) s (twoSize r s a b)),
+      partitionMu (a * r + b * s) y) = 0 := by
+  let k := a * r + b * s
+  let x := basicTwoSizePartition r s a b hr (by omega)
+  have hzero := partitionUpper_sum_zero x (by simp [x, basicTwoSizePartition, twoSize]; omega)
+  have hR := monoUpper_sum_zero (r := r) x ⟨s, by
+    simp [x, basicTwoSizePartition, twoSize, Multiset.mem_replicate, hb.ne'], by omega⟩
+  have hS := monoUpper_sum_zero (r := s) x ⟨r, by
+    simp [x, basicTwoSizePartition, twoSize, Multiset.mem_replicate, ha.ne'], by omega⟩
+  have hi := monoUpper_two_size_inter_sum_zero r s a b hr hrs
+  have hu := Finset.sum_union_inter
+    (s₁ := monoUpper k r x.val) (s₂ := monoUpper k s x.val) (f := partitionMu k)
+  have hd := Finset.sum_sdiff
+    (Finset.union_subset (monoUpper_subset k r x.val) (monoUpper_subset k s x.val))
+    (f := partitionMu k)
+  change (∑ y ∈ monoUpper k r x.val ∩ monoUpper k s x.val, partitionMu k y) = 0 at hi
+  rw [hR, hS, hi] at hu
+  rw [hzero] at hd
+  change (∑ y ∈ partitionUpper k x.val \ (monoUpper k r x.val ∪ monoUpper k s x.val),
+    partitionMu k y) = 0
+  omega
+
+#print axioms monoUpper_sum_zero
+#print axioms two_size_survivor_sum_zero
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+lemma twoSizePartition_injective (r s a b : ℕ) (hr : 0 < r) (hs : 0 < s) :
+    Function.Injective (twoSizePartition r s a b hr hs) := by
+  intro t u he
+  have hc := congrArg (fun z : IntegerPartitions (a * r + b * s) => z.val.count (r + s)) he
+  have h1 : r + s ≠ r := by omega
+  have h2 : r + s ≠ s := by omega
+  simp only [twoSizePartition, Multiset.count_add, Multiset.count_replicate,
+    if_neg h1.symm, if_neg h2.symm, if_pos rfl, zero_add] at hc
+  exact Fin.ext hc
+
+lemma partition_two_size_cancellation_lt (r s a b : ℕ) (hr : 0 < r) (hrs : r < s)
+    (ha : 0 < a) (hb : 0 < b) :
+    (∑ t : Fin (min a b + 1), partitionMu (a * r + b * s)
+      (twoSizePartition r s a b hr (by omega) t)) = 0 := by
+  have he : (∑ t : Fin (min a b + 1), partitionMu (a * r + b * s)
+      (twoSizePartition r s a b hr (by omega) t)) =
+      ∑ y ∈ partitionUpper (a * r + b * s) (twoSize r s a b) \
+        (monoUpper (a * r + b * s) r (twoSize r s a b) ∪
+          monoUpper (a * r + b * s) s (twoSize r s a b)),
+        partitionMu (a * r + b * s) y := by
+    apply Finset.sum_bij (fun t _ => twoSizePartition r s a b hr (by omega) t)
+    · intro t ht
+      have h := (two_size_survivor_iff r s a b hr hrs
+        (twoSizePartition r s a b hr (by omega) t).val
+        (twoSizePartition r s a b hr (by omega) t).property.2).mpr ⟨t, rfl⟩
+      simpa only [Finset.mem_sdiff, Finset.mem_union, partitionUpper, monoUpper,
+        Finset.mem_filter, Finset.mem_univ, true_and, not_or] using h
+    · intro t ht u hu he
+      exact twoSizePartition_injective r s a b hr (by omega) he
+    · intro y hy
+      have h : Merges (twoSize r s a b) y.val ∧
+          ¬ HasMonoPair r (twoSize r s a b) y.val ∧
+          ¬ HasMonoPair s (twoSize r s a b) y.val := by
+        simpa only [Finset.mem_sdiff, Finset.mem_union, partitionUpper, monoUpper,
+          Finset.mem_filter, Finset.mem_univ, true_and, not_or] using hy
+      obtain ⟨t, ht⟩ := (two_size_survivor_iff r s a b hr hrs y.val y.property.2).mp h
+      exact ⟨t, Finset.mem_univ _, Subtype.ext ht⟩
+    · intro t ht
+      rfl
+  rw [he]
+  exact two_size_survivor_sum_zero r s a b hr hrs ha hb
+
+lemma partitionMu_transport {k l : ℕ} (x : IntegerPartitions k) (y : IntegerPartitions l)
+    (hkl : k = l) (hxy : x.val = y.val) : partitionMu k x = partitionMu l y := by
+  subst l
+  have h : x = y := Subtype.ext hxy
+  rw [h]
+
+theorem partition_two_size_cancellation (r s a b : ℕ) (hr : 0 < r) (hs : 0 < s)
+    (hrs : r ≠ s) (ha : 0 < a) (hb : 0 < b) :
+    (∑ t : Fin (min a b + 1), partitionMu (a * r + b * s)
+      (twoSizePartition r s a b hr hs t)) = 0 := by
+  rcases lt_or_gt_of_ne hrs with hlt | hgt
+  · exact partition_two_size_cancellation_lt r s a b hr hlt ha hb
+  · have he : (∑ t : Fin (min a b + 1), partitionMu (a * r + b * s)
+        (twoSizePartition r s a b hr hs t)) =
+        ∑ t : Fin (min b a + 1), partitionMu (b * s + a * r)
+          (twoSizePartition s r b a hs hr t) := by
+      apply Finset.sum_bij (fun t _ => (⟨t.val, by simpa [min_comm] using t.isLt⟩ : Fin (min b a + 1)))
+      · intro t ht
+        exact Finset.mem_univ _
+      · intro t ht u hu he
+        exact Fin.ext (congrArg (fun z : Fin (min b a + 1) => z.val) he)
+      · intro t ht
+        exact ⟨⟨t.val, by simpa [min_comm] using t.isLt⟩, Finset.mem_univ _, by apply Fin.ext; rfl⟩
+      · intro t ht
+        apply partitionMu_transport _ _ (by omega)
+        simp only [twoSizePartition]
+        rw [Nat.add_comm s r]
+        ac_rfl
+    rw [he]
+    exact partition_two_size_cancellation_lt s r b a hs hgt hb ha
+
+end OMA.S_oeis_a369713
+#print axioms OMA.S_oeis_a369713.partition_two_size_cancellation
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+/-- The same top-column value, with the total supplied by the multiset itself. -/
+noncomputable def multisetMu (x : Multiset ℕ) : ℤ :=
+  moebius (2 ^ x.sum) (x.map (fun b => 2 ^ b))
+
+lemma partitionMu_eq_multisetMu {k : ℕ} (x : IntegerPartitions k) :
+    partitionMu k x = multisetMu x.val := by
+  unfold multisetMu partitionMu
+  rw [x.property.1]
+  rfl
+
+lemma multisetMu_singleton (r : ℕ) (hr : 0 < r) : multisetMu {r} = 1 := by
+  have h := (moebius_follows (2 ^ r)).1
+  change moebius (2 ^ r) (top (2 ^ r)) = 1 at h
+  have hne : 2 ^ r ≠ 1 := by have := Nat.le_pow (a := 2) hr; omega
+  simpa [multisetMu, top, hne, hr.ne'] using h
+
+lemma multisetMu_pair (p q : ℕ) (hp : 0 < p) (hq : 0 < q) : multisetMu {p, q} = -1 := by
+  unfold multisetMu
+  apply follows_card_two (moebius_follows _)
+  · exact partition_power_mem Nat.prime_two ⟨{p, q}, rfl, by
+      intro t ht
+      change t ∈ ({p, q} : Multiset ℕ) at ht
+      simp at ht
+      rcases ht with rfl | rfl
+      · exact hp
+      · exact hq⟩
+  · simp
+
+lemma multisetMu_one_exception_step (r s n : ℕ) (hr : 0 < r) (hs : 0 < s) (hrs : r ≠ s) :
+    multisetMu (r ::ₘ Multiset.replicate (n + 1) s) =
+      -multisetMu ((r + s) ::ₘ Multiset.replicate n s) := by
+  have h := partition_two_size_cancellation r s 1 (n + 1) hr hs hrs (by omega) (by omega)
+  have hm : min 1 (n + 1) = 1 := by omega
+  simp_rw [partitionMu_eq_multisetMu] at h
+  simp only [twoSizePartition] at h
+  rw [Fin.sum_univ_eq_sum_range (fun t => multisetMu (Multiset.replicate (1 - t) r +
+    Multiset.replicate (n + 1 - t) s + Multiset.replicate t (r + s))) (min 1 (n + 1) + 1), hm] at h
+  norm_num [Finset.sum_range_succ] at h
+  have hadd : Multiset.replicate n s + {r + s} = (r + s) ::ₘ Multiset.replicate n s := by
+    rw [add_comm, Multiset.singleton_add]
+  rw [hadd] at h
+  simp only [Multiset.replicate_succ, Multiset.cons_swap] at h ⊢
+  omega
+
+theorem multisetMu_one_exception (r s n : ℕ) (hr : 0 < r) (hs : 0 < s) (hrs : r ≠ s) :
+    multisetMu (r ::ₘ Multiset.replicate n s) = (-1 : ℤ) ^ n := by
+  induction n generalizing r with
+  | zero => simpa using multisetMu_singleton r hr
+  | succ n ih =>
+    rw [multisetMu_one_exception_step r s n hr hs hrs, ih (r + s) (by omega) (by omega)]
+    ring
+
+/-- The equal-pair recurrence supplied directly by the general cancellation identity. -/
+theorem multisetMu_two_equal_step (r s n : ℕ) (hr : 0 < r) (hs : 0 < s) (hrs : r ≠ s) :
+    multisetMu (r ::ₘ r ::ₘ Multiset.replicate (n + 2) s) =
+      -multisetMu (r ::ₘ (r + s) ::ₘ Multiset.replicate (n + 1) s) -
+        multisetMu ((r + s) ::ₘ (r + s) ::ₘ Multiset.replicate n s) := by
+  have h := partition_two_size_cancellation r s 2 (n + 2) hr hs hrs (by omega) (by omega)
+  have hm : min 2 (n + 2) = 2 := by omega
+  simp_rw [partitionMu_eq_multisetMu] at h
+  simp only [twoSizePartition] at h
+  rw [Fin.sum_univ_eq_sum_range (fun t => multisetMu (Multiset.replicate (2 - t) r +
+    Multiset.replicate (n + 2 - t) s + Multiset.replicate t (r + s))) (min 2 (n + 2) + 1), hm] at h
+  norm_num [Finset.sum_range_succ, Multiset.cons_swap] at h
+  have hadd : Multiset.replicate n s + {r + s} = (r + s) ::ₘ Multiset.replicate n s := by
+    rw [add_comm, Multiset.singleton_add]
+  rw [hadd] at h
+  simp only [Multiset.replicate_succ, Multiset.cons_swap] at h ⊢
+  omega
+
+#print axioms multisetMu_one_exception
+#print axioms multisetMu_two_equal_step
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+private lemma split_grouped_cons (p : ℕ) {v : Multiset ℕ} {blocks : Multiset (Multiset ℕ)}
+    (hb : blocks.sum = p ::ₘ v) :
+    ∃ w rest, blocks = (p ::ₘ w) ::ₘ rest ∧ w + rest.sum = v := by
+  have hp : p ∈ blocks.sum := by rw [hb]; simp
+  obtain ⟨c, hc, hpc⟩ := Multiset.mem_join.mp hp
+  obtain ⟨rest, rfl⟩ := Multiset.exists_cons_of_mem hc
+  obtain ⟨w, rfl⟩ := Multiset.exists_cons_of_mem hpc
+  exact ⟨w, rest, rfl, by simpa using hb⟩
+
+lemma grouping_two_marked_cases (p q : ℕ) (v : Multiset ℕ) (blocks : Multiset (Multiset ℕ))
+    (hb : blocks.sum = p ::ₘ q ::ₘ v) :
+    (∃ w rest, blocks = (p ::ₘ q ::ₘ w) ::ₘ rest ∧ w + rest.sum = v) ∨
+    (∃ u w rest, blocks = (p ::ₘ u) ::ₘ (q ::ₘ w) ::ₘ rest ∧ u + w + rest.sum = v) := by
+  obtain ⟨u, rest, rfl, hu⟩ := split_grouped_cons p hb
+  have hq : q ∈ u + rest.sum := by rw [hu]; simp
+  rcases Multiset.mem_add.mp hq with hq | hq
+  · obtain ⟨w, rfl⟩ := Multiset.exists_cons_of_mem hq
+    exact Or.inl ⟨w, rest, rfl, by simpa using hu⟩
+  · obtain ⟨c, hc, hqc⟩ := Multiset.mem_join.mp hq
+    obtain ⟨rest, rfl⟩ := Multiset.exists_cons_of_mem hc
+    obtain ⟨w, rfl⟩ := Multiset.exists_cons_of_mem hqc
+    exact Or.inr ⟨u, w, rest, rfl, by simpa [add_assoc] using hu⟩
+
+private lemma pure_submultiset {s m : ℕ} {u v : Multiset ℕ}
+    (h : u + v = Multiset.replicate m s) : u = Multiset.replicate u.card s := by
+  apply Multiset.eq_replicate_of_mem
+  intro t ht
+  apply Multiset.eq_of_mem_replicate
+  rw [← h]
+  exact Multiset.mem_add.mpr (Or.inl ht)
+
+private lemma pure_singleton_blocks {s : ℕ} {rest : Multiset (Multiset ℕ)}
+    (hpure : ∀ c ∈ rest, ∀ t ∈ c, t = s)
+    (hcount : ∀ c ∈ rest, c.count s ≤ 1)
+    (hpos : ∀ c ∈ rest, 0 < c.sum) : rest = Multiset.replicate rest.card {s} := by
+  apply Multiset.eq_replicate_of_mem
+  intro c hc
+  have he : c = Multiset.replicate c.card s := Multiset.eq_replicate_of_mem (hpure c hc)
+  have hn := hcount c hc
+  have hz := hpos c hc
+  rw [he] at hn hz
+  simp only [Multiset.count_replicate_self] at hn
+  have hcard : c.card = 1 := by
+    by_contra h
+    have hzero : c.card = 0 := by omega
+    simp [hzero] at hz
+  simpa [hcard] using he
+
+/-- Every surviving two-exception grouping is one of the six elementary shapes.
+This is the forward classification only; alternative groupings can exclude candidates. -/
+theorem two_exception_survivor_candidates (p q s m : ℕ) (y : Multiset ℕ)
+    (hpos : ∀ t ∈ y, 0 < t)
+    (hmerge : Merges (p ::ₘ q ::ₘ Multiset.replicate (m + 2) s) y)
+    (hno : ¬ HasMonoPair s (p ::ₘ q ::ₘ Multiset.replicate (m + 2) s) y) :
+    y = p ::ₘ q ::ₘ Multiset.replicate (m + 2) s ∨
+    y = (p + s) ::ₘ q ::ₘ Multiset.replicate (m + 1) s ∨
+    y = p ::ₘ (q + s) ::ₘ Multiset.replicate (m + 1) s ∨
+    y = (p + s) ::ₘ (q + s) ::ₘ Multiset.replicate m s ∨
+    y = (p + q) ::ₘ Multiset.replicate (m + 2) s ∨
+    y = (p + q + s) ::ₘ Multiset.replicate (m + 1) s := by
+  obtain ⟨blocks, hb, hm⟩ := hmerge
+  have hc : ∀ c ∈ blocks, c.count s ≤ 1 := by
+    intro c hc
+    by_contra hn
+    exact hno ⟨blocks, hb, hm, c, hc, by omega⟩
+  have hp : ∀ c ∈ blocks, 0 < c.sum := fun c hc => hpos c.sum (by rw [← hm]; exact Multiset.mem_map_of_mem _ hc)
+  rcases grouping_two_marked_cases p q (Multiset.replicate (m + 2) s) blocks hb with h | h
+  · obtain ⟨w, rest, rfl, hw⟩ := h
+    have hwrep := pure_submultiset hw
+    have hrest : rest = Multiset.replicate rest.card {s} := by
+      apply pure_singleton_blocks
+      · intro c hc t ht
+        apply Multiset.eq_of_mem_replicate
+        rw [← hw]
+        exact Multiset.mem_add.mpr (Or.inr (Multiset.mem_join.mpr ⟨c, hc, ht⟩))
+      · intro c hcr
+        exact hc c (by simp [hcr])
+      · intro c hcr
+        exact hp c (by simp [hcr])
+    have hn : w.card ≤ 1 := by
+      have h := hc (p ::ₘ q ::ₘ w) (by simp)
+      rw [hwrep] at h
+      simp only [Multiset.count_cons, Multiset.count_replicate_self] at h
+      omega
+    have htotal : w.card + rest.card = m + 2 := by
+      have h := congrArg Multiset.card hw
+      conv at h => lhs; rw [hwrep, hrest]
+      simpa [Multiset.nsmul_singleton] using h
+    have he : y = (p + q + w.card * s) ::ₘ Multiset.replicate rest.card s := by
+      rw [← hm]
+      conv => lhs; rw [hwrep, hrest]
+      simp [add_assoc]
+    have hcases : w.card = 0 ∨ w.card = 1 := by omega
+    rcases hcases with hz | ho
+    · have hn : rest.card = m + 2 := by omega
+      simp only [hz, zero_mul, add_zero, hn] at he
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl he))))
+    · have hn : rest.card = m + 1 := by omega
+      simp only [ho, one_mul, hn] at he
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr he))))
+  · obtain ⟨u, w, rest, rfl, hw⟩ := h
+    have hurep : u = Multiset.replicate u.card s := pure_submultiset (s := s) (m := m + 2) (v := w + rest.sum) (by simpa only [add_assoc] using hw)
+    have hwrep : w = Multiset.replicate w.card s := pure_submultiset (s := s) (m := m + 2) (v := u + rest.sum) (by
+      simpa only [add_assoc, add_comm, add_left_comm] using hw)
+    have hrest : rest = Multiset.replicate rest.card {s} := by
+      apply pure_singleton_blocks
+      · intro c hc t ht
+        apply Multiset.eq_of_mem_replicate
+        rw [← hw]
+        exact Multiset.mem_add.mpr (Or.inr (Multiset.mem_join.mpr ⟨c, hc, ht⟩))
+      · intro c hcr
+        exact hc c (by simp [hcr])
+      · intro c hcr
+        exact hp c (by simp [hcr])
+    have hu : u.card ≤ 1 := by
+      have h := hc (p ::ₘ u) (by simp)
+      rw [hurep] at h
+      simp only [Multiset.count_cons, Multiset.count_replicate_self] at h
+      omega
+    have hwc : w.card ≤ 1 := by
+      have h := hc (q ::ₘ w) (by simp)
+      rw [hwrep] at h
+      simp only [Multiset.count_cons, Multiset.count_replicate_self] at h
+      omega
+    have htotal : u.card + w.card + rest.card = m + 2 := by
+      have h := congrArg Multiset.card hw
+      conv at h => lhs; rw [hurep, hwrep, hrest]
+      simpa [Multiset.nsmul_singleton] using h
+    have he : y = (p + u.card * s) ::ₘ (q + w.card * s) ::ₘ Multiset.replicate rest.card s := by
+      rw [← hm]
+      conv => lhs; rw [hurep, hwrep, hrest]
+      simp
+    have hu' : u.card = 0 ∨ u.card = 1 := by omega
+    have hw' : w.card = 0 ∨ w.card = 1 := by omega
+    rcases hu' with hu' | hu' <;> rcases hw' with hw' | hw'
+    · have hn : rest.card = m + 2 := by omega
+      simp only [hu', hw', zero_mul, add_zero, hn] at he
+      exact Or.inl he
+    · have hn : rest.card = m + 1 := by omega
+      simp only [hu', hw', zero_mul, one_mul, add_zero, hn] at he
+      exact Or.inr (Or.inr (Or.inl he))
+    · have hn : rest.card = m + 1 := by omega
+      simp only [hu', hw', zero_mul, one_mul, add_zero, hn] at he
+      exact Or.inr (Or.inl he)
+    · have hn : rest.card = m := by omega
+      simp only [hu', hw', one_mul, hn] at he
+      exact Or.inr (Or.inr (Or.inr (Or.inl he)))
+
+#print axioms two_exception_survivor_candidates
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+lemma marked_bump_ne_base {p s i : ℕ} (hp : 0 < p) (hs : 0 < s) (hps : p ≠ s) :
+    p + i * s ≠ s := by
+  by_cases hi : i = 0
+  · simpa [hi] using hps
+  · have : 1 ≤ i := by omega
+    nlinarith
+
+private lemma two_nonbase_match {s x y X Y m : ℕ} {z : Multiset ℕ}
+    (hx : x ≠ s) (hy : y ≠ s)
+    (he : x ::ₘ y ::ₘ z = X ::ₘ Y ::ₘ Multiset.replicate m s) :
+    ((x = X ∧ y = Y) ∨ (x = Y ∧ y = X)) ∧ z = Multiset.replicate m s := by
+  have hm : x = X ∨ x = Y := by
+    have hh : x ∈ X ::ₘ Y ::ₘ Multiset.replicate m s := by rw [← he]; simp
+    simpa [Multiset.mem_replicate, hx] using hh
+  rcases hm with rfl | rfl
+  · have he' : y ::ₘ z = Y ::ₘ Multiset.replicate m s := by simpa using he
+    have hyY : y = Y := by
+      have hh : y ∈ Y ::ₘ Multiset.replicate m s := by rw [← he']; simp
+      simpa [Multiset.mem_replicate, hy] using hh
+    subst Y
+    exact ⟨Or.inl ⟨rfl, rfl⟩, by simpa using he'⟩
+  · have he' : y ::ₘ z = X ::ₘ Multiset.replicate m s := by
+      rw [Multiset.cons_swap X x] at he
+      simpa using he
+    have hyX : y = X := by
+      have hh : y ∈ X ::ₘ Multiset.replicate m s := by rw [← he']; simp
+      simpa [Multiset.mem_replicate, hy] using hh
+    subst X
+    exact ⟨Or.inr ⟨rfl, rfl⟩, by simpa using he'⟩
+
+private lemma pure_rest_dvd {s N : ℕ} {w : Multiset ℕ} {rest : Multiset (Multiset ℕ)}
+    (hw : w + rest.sum = Multiset.replicate N s) : ∀ z ∈ rest.map Multiset.sum, s ∣ z := by
+  intro z hz
+  obtain ⟨c, hc, rfl⟩ := Multiset.mem_map.mp hz
+  have he : c = Multiset.replicate c.card s := by
+    apply Multiset.eq_replicate_of_mem
+    intro t ht
+    apply Multiset.eq_of_mem_replicate
+    rw [← hw]
+    exact Multiset.mem_add.mpr (Or.inr (Multiset.mem_join.mpr ⟨c, hc, ht⟩))
+  rw [he, Multiset.sum_replicate, nsmul_eq_mul]
+  exact dvd_mul_left s _
+
+lemma no_merged_marked_bumps (p q s b c m N : ℕ)
+    (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hps : p ≠ s) (hqs : q ≠ s)
+    (hb : b ≤ 1) (hc : c ≤ 1) (w : Multiset ℕ) (rest : Multiset (Multiset ℕ))
+    (hw : w + rest.sum = Multiset.replicate N s) :
+    ((p ::ₘ q ::ₘ w) ::ₘ rest).map Multiset.sum ≠
+      (p + b * s) ::ₘ (q + c * s) ::ₘ Multiset.replicate m s := by
+  intro he
+  have hwr := pure_submultiset hw
+  have hdvd := pure_rest_dvd hw
+  have hpne := marked_bump_ne_base (i := b) hp hs hps
+  have hqne := marked_bump_ne_base (i := c) hq hs hqs
+  have he' : (p + q + w.card * s) ::ₘ rest.map Multiset.sum =
+      (p + b * s) ::ₘ (q + c * s) ::ₘ Multiset.replicate m s := by
+    have hwSum : w.sum = w.card * s := by
+      conv => lhs; rw [hwr]
+      simp
+    simpa only [Multiset.map_cons, Multiset.sum_cons, hwSum, add_assoc] using he
+  have hmem : p + q + w.card * s = p + b * s ∨
+      p + q + w.card * s = q + c * s ∨ p + q + w.card * s = s := by
+    have hh : p + q + w.card * s ∈
+        (p + b * s) ::ₘ (q + c * s) ::ₘ Multiset.replicate m s := by rw [← he']; simp
+    simp only [Multiset.mem_cons, Multiset.mem_replicate] at hh
+    tauto
+  rcases hmem with heq | heq | heq
+  · have hrest : rest.map Multiset.sum = (q + c * s) ::ₘ Multiset.replicate m s := by
+      simpa only [heq, Multiset.cons_inj_right] using he'
+    have hqdiv : s ∣ q + c * s := hdvd _ (by rw [hrest]; simp)
+    have hqdiv' : s ∣ q := (Nat.dvd_add_iff_left (dvd_mul_left s c)).mpr hqdiv
+    have hsq := Nat.le_of_dvd hq hqdiv'
+    have hbs : b * s ≤ s := by nlinarith
+    have hqs_le : q ≤ s := by omega
+    exact hqs (Nat.le_antisymm hqs_le hsq)
+  · have hrest : rest.map Multiset.sum = (p + b * s) ::ₘ Multiset.replicate m s := by
+      rw [heq, Multiset.cons_swap (p + b * s) (q + c * s)] at he'
+      simpa only [Multiset.cons_inj_right] using he'
+    have hpdiv : s ∣ p + b * s := hdvd _ (by rw [hrest]; simp)
+    have hpdiv' : s ∣ p := (Nat.dvd_add_iff_left (dvd_mul_left s b)).mpr hpdiv
+    have hsp := Nat.le_of_dvd hp hpdiv'
+    have hcs : c * s ≤ s := by nlinarith
+    have hps_le : p ≤ s := by omega
+    exact hps (Nat.le_antisymm hps_le hsp)
+  · have hp_mem : p + b * s ∈ rest.map Multiset.sum := by
+      have hh : p + b * s ∈ (p + q + w.card * s) ::ₘ rest.map Multiset.sum := by
+        rw [he']; simp
+      simpa [heq, hpne] using hh
+    have hpdiv : s ∣ p := (Nat.dvd_add_iff_left (dvd_mul_left s b)).mpr (hdvd _ hp_mem)
+    have hsp := Nat.le_of_dvd hp hpdiv
+    nlinarith
+
+#print axioms no_merged_marked_bumps
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+lemma two_marked_bump_assignments (p q s b c m N : ℕ)
+    (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hps : p ≠ s) (hqs : q ≠ s)
+    (hb : b ≤ 1) (hc : c ≤ 1) (blocks : Multiset (Multiset ℕ))
+    (hbs : blocks.sum = p ::ₘ q ::ₘ Multiset.replicate N s)
+    (hbm : blocks.map Multiset.sum =
+      (p + b * s) ::ₘ (q + c * s) ::ₘ Multiset.replicate m s) :
+    ∃ i j : ℕ, blocks = (p ::ₘ Multiset.replicate i s) ::ₘ
+      (q ::ₘ Multiset.replicate j s) ::ₘ Multiset.replicate m {s} ∧
+      ((p + i * s = p + b * s ∧ q + j * s = q + c * s) ∨
+        (p + i * s = q + c * s ∧ q + j * s = p + b * s)) := by
+  rcases grouping_two_marked_cases p q (Multiset.replicate N s) blocks hbs with h | h
+  · obtain ⟨w, rest, he, hw⟩ := h
+    rw [he] at hbm
+    exact False.elim (no_merged_marked_bumps p q s b c m N hp hq hs hps hqs hb hc w rest hw hbm)
+  · obtain ⟨u, w, rest, rfl, hw⟩ := h
+    have hurep : u = Multiset.replicate u.card s := pure_submultiset
+      (s := s) (m := N) (v := w + rest.sum) (by simpa only [add_assoc] using hw)
+    have hwrep : w = Multiset.replicate w.card s := pure_submultiset
+      (s := s) (m := N) (v := u + rest.sum) (by simpa only [add_assoc, add_comm, add_left_comm] using hw)
+    have he : (p + u.card * s) ::ₘ (q + w.card * s) ::ₘ rest.map Multiset.sum =
+        (p + b * s) ::ₘ (q + c * s) ::ₘ Multiset.replicate m s := by
+      have huSum : u.sum = u.card * s := by
+        conv => lhs; rw [hurep]
+        simp
+      have hwSum : w.sum = w.card * s := by
+        conv => lhs; rw [hwrep]
+        simp
+      simpa only [Multiset.map_cons, Multiset.sum_cons, huSum, hwSum] using hbm
+    obtain ⟨hmatch, hrest⟩ := two_nonbase_match
+      (marked_bump_ne_base hp hs hps) (marked_bump_ne_base hq hs hqs) he
+    have hcard : rest.card = m := by
+      have h := congrArg Multiset.card hrest
+      simpa using h
+    have hr : rest = Multiset.replicate m {s} := by
+      rw [← hcard]
+      apply Multiset.eq_replicate_of_mem
+      intro z hz
+      have hzpure : z = Multiset.replicate z.card s := by
+        apply Multiset.eq_replicate_of_mem
+        intro t ht
+        apply Multiset.eq_of_mem_replicate
+        rw [← hw]
+        exact Multiset.mem_add.mpr (Or.inr (Multiset.mem_join.mpr ⟨z, hz, ht⟩))
+      have hzsum : z.sum = s := by
+        apply Multiset.eq_of_mem_replicate
+        rw [← hrest]
+        exact Multiset.mem_map_of_mem _ hz
+      have hzcard : z.card = 1 := by
+        rw [hzpure] at hzsum
+        simp only [Multiset.sum_replicate, nsmul_eq_mul] at hzsum
+        nlinarith
+      simpa [hzcard] using hzpure
+    exact ⟨u.card, w.card, by conv => lhs; rw [hurep, hwrep, hr], hmatch⟩
+
+/-- The arithmetic collision test for single and double unit bumps. -/
+theorem hasMonoPair_unit_bumps_iff (p q s b c m : ℕ)
+    (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hps : p ≠ s) (hqs : q ≠ s)
+    (hb : b ≤ 1) (hc : c ≤ 1) :
+    HasMonoPair s (p ::ₘ q ::ₘ Multiset.replicate (m + b + c) s)
+      ((p + b * s) ::ₘ (q + c * s) ::ₘ Multiset.replicate m s) ↔
+      b = 1 ∧ c = 1 ∧ (p = q + s ∨ q = p + s) := by
+  constructor
+  · rintro ⟨blocks, hbs, hbm, z, hz, hzc⟩
+    obtain ⟨i, j, he, hmatch⟩ := two_marked_bump_assignments p q s b c m (m + b + c)
+      hp hq hs hps hqs hb hc blocks hbs hbm
+    rw [he] at hz
+    have hij : 2 ≤ i ∨ 2 ≤ j := by
+      simp only [Multiset.mem_cons, Multiset.mem_replicate] at hz
+      rcases hz with rfl | rfl | ⟨_, rfl⟩
+      · left
+        simpa [Multiset.count_cons, hps.symm] using hzc
+      · right
+        simpa [Multiset.count_cons, hqs.symm] using hzc
+      · simp at hzc
+    rcases hmatch with ⟨hi, hj⟩ | ⟨hi, hj⟩
+    · have hib : i = b := by nlinarith
+      have hjc : j = c := by nlinarith
+      omega
+    · have htotal : i + j = b + c := by nlinarith
+      have hb1 : b = 1 := by omega
+      have hc1 : c = 1 := by omega
+      refine ⟨hb1, hc1, ?_⟩
+      rcases hij with hi2 | hj2
+      · have hi' : i = 2 := by omega
+        have hj' : j = 0 := by omega
+        right
+        simp only [hj', hc1, hb1, zero_mul, add_zero, one_mul] at hj
+        exact hj
+      · have hi' : i = 0 := by omega
+        have hj' : j = 2 := by omega
+        left
+        simpa [hi', hc1] using hi
+  · rintro ⟨rfl, rfl, hgap⟩
+    rcases hgap with hgap | hgap
+    · let blocks : Multiset (Multiset ℕ) :=
+        ({p} : Multiset ℕ) ::ₘ ({q, s, s} : Multiset ℕ) ::ₘ Multiset.replicate m {s}
+      refine ⟨blocks, ?_, ?_, {q, s, s}, by simp [blocks], ?_⟩
+      · simp [blocks, Multiset.nsmul_singleton, Multiset.cons_swap]
+      · simp [blocks, hgap, add_assoc, Multiset.cons_swap]
+      · simp [Multiset.count_cons]
+    · let blocks : Multiset (Multiset ℕ) :=
+        ({p, s, s} : Multiset ℕ) ::ₘ ({q} : Multiset ℕ) ::ₘ Multiset.replicate m {s}
+      refine ⟨blocks, ?_, ?_, {p, s, s}, by simp [blocks], ?_⟩
+      · simp [blocks, Multiset.nsmul_singleton, Multiset.cons_swap]
+      · simp [blocks, hgap, add_assoc, Multiset.cons_swap]
+      · simp [Multiset.count_cons]
+
+#print axioms hasMonoPair_unit_bumps_iff
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+lemma unit_bump_merges (p q s b c m : ℕ) :
+    Merges (p ::ₘ q ::ₘ Multiset.replicate (m + b + c) s)
+      ((p + b * s) ::ₘ (q + c * s) ::ₘ Multiset.replicate m s) := by
+  refine ⟨(p ::ₘ Multiset.replicate b s) ::ₘ (q ::ₘ Multiset.replicate c s) ::ₘ
+    Multiset.replicate m {s}, ?_, ?_⟩
+  · simp only [Multiset.sum_cons, Multiset.sum_replicate, Multiset.nsmul_singleton,
+      Multiset.cons_add, Multiset.add_cons, ← Multiset.replicate_add]
+    simp [add_assoc, add_comm, add_left_comm, Multiset.cons_swap]
+  · simp
+
+lemma merged_bump_merges (p q s b m : ℕ) :
+    Merges (p ::ₘ q ::ₘ Multiset.replicate (m + b) s)
+      ((p + q + b * s) ::ₘ Multiset.replicate m s) := by
+  refine ⟨(p ::ₘ q ::ₘ Multiset.replicate b s) ::ₘ Multiset.replicate m {s}, ?_, ?_⟩
+  · simp only [Multiset.sum_cons, Multiset.sum_replicate, Multiset.nsmul_singleton,
+      Multiset.cons_add, ← Multiset.replicate_add]
+    rw [Nat.add_comm b m]
+  · simp [add_assoc]
+
+lemma no_mono_merged_bump (p q s b m : ℕ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s)
+    (hps : p ≠ s) (hqs : q ≠ s) (hpqs : p + q ≠ s) (hb : b ≤ 1) :
+    ¬ HasMonoPair s (p ::ₘ q ::ₘ Multiset.replicate (m + b) s)
+      ((p + q + b * s) ::ₘ Multiset.replicate m s) := by
+  rintro ⟨blocks, hbs, hbm, z, hz, hzc⟩
+  rcases grouping_two_marked_cases p q (Multiset.replicate (m + b) s) blocks hbs with h | h
+  · obtain ⟨w, rest, rfl, hw⟩ := h
+    have hwr := pure_submultiset hw
+    have hwSum : w.sum = w.card * s := by
+      conv => lhs; rw [hwr]
+      simp
+    have he : (p + q + w.card * s) ::ₘ rest.map Multiset.sum =
+        (p + q + b * s) ::ₘ Multiset.replicate m s := by
+      simpa only [Multiset.map_cons, Multiset.sum_cons, hwSum, add_assoc] using hbm
+    have hne := marked_bump_ne_base (i := w.card) (by omega : 0 < p + q) hs hpqs
+    have hval : p + q + w.card * s = p + q + b * s := by
+      have hh : p + q + w.card * s ∈ (p + q + b * s) ::ₘ Multiset.replicate m s := by rw [← he]; simp
+      simpa [Multiset.mem_replicate, hne] using hh
+    have hwcard : w.card = b := by nlinarith
+    have hrest : rest.map Multiset.sum = Multiset.replicate m s := by
+      rw [hval] at he
+      simpa using he
+    rcases Multiset.mem_cons.mp hz with rfl | hz
+    · rw [hwr] at hzc
+      simp [Multiset.count_cons, hps.symm, hqs.symm, hwcard] at hzc
+      omega
+    · have hzp : z = Multiset.replicate z.card s := by
+        apply Multiset.eq_replicate_of_mem
+        intro t ht
+        apply Multiset.eq_of_mem_replicate
+        rw [← hw]
+        exact Multiset.mem_add.mpr (Or.inr (Multiset.mem_join.mpr ⟨z, hz, ht⟩))
+      have hzsum : z.sum = s := by
+        apply Multiset.eq_of_mem_replicate
+        rw [← hrest]
+        exact Multiset.mem_map_of_mem _ hz
+      rw [hzp] at hzc hzsum
+      simp only [Multiset.count_replicate_self, Multiset.sum_replicate, nsmul_eq_mul] at hzc hzsum
+      nlinarith
+  · obtain ⟨u, w, rest, rfl, hw⟩ := h
+    have hur := pure_submultiset (s := s) (m := m + b) (v := w + rest.sum) (by simpa only [add_assoc] using hw)
+    have hwr := pure_submultiset (s := s) (m := m + b) (u := w) (v := u + rest.sum)
+      (by simpa only [add_assoc, add_comm, add_left_comm] using hw)
+    have huSum : u.sum = u.card * s := by conv => lhs; rw [hur]; simp
+    have hwSum : w.sum = w.card * s := by conv => lhs; rw [hwr]; simp
+    have he : (p + u.card * s) ::ₘ (q + w.card * s) ::ₘ rest.map Multiset.sum =
+        (p + q + b * s) ::ₘ Multiset.replicate m s := by
+      simpa only [Multiset.map_cons, Multiset.sum_cons, huSum, hwSum] using hbm
+    have hpne := marked_bump_ne_base (i := u.card) hp hs hps
+    have hqne := marked_bump_ne_base (i := w.card) hq hs hqs
+    have hval : p + u.card * s = p + q + b * s := by
+      have hh : p + u.card * s ∈ (p + q + b * s) ::ₘ Multiset.replicate m s := by rw [← he]; simp
+      simpa [Multiset.mem_replicate, hpne] using hh
+    rw [hval] at he
+    have he' : (q + w.card * s) ::ₘ rest.map Multiset.sum = Multiset.replicate m s := by simpa using he
+    have hqmem : q + w.card * s ∈ Multiset.replicate m s := by rw [← he']; simp
+    exact hqne (Multiset.eq_of_mem_replicate hqmem)
+
+lemma mono_merged_bump_collision (p q s m : ℕ) (hpqs : p + q = s) :
+    HasMonoPair s (p ::ₘ q ::ₘ Multiset.replicate (m + 2) s)
+      ((p + q + s) ::ₘ Multiset.replicate (m + 1) s) := by
+  refine ⟨({p, q} : Multiset ℕ) ::ₘ ({s, s} : Multiset ℕ) ::ₘ Multiset.replicate m {s},
+    ?_, ?_, {s, s}, by simp, by simp⟩
+  · simp [Multiset.nsmul_singleton, Multiset.cons_swap]
+  · simp [hpqs, Multiset.cons_swap]
+
+lemma multisetMu_repeated_zero (s n : ℕ) (hs : 0 < s) (hn : 3 ≤ n) :
+    multisetMu (Multiset.replicate n s) = 0 := by
+  have h := partition_mu_repeated s n hs (by omega)
+  rw [partitionMu_eq_multisetMu] at h
+  simpa [repeatedPartition, show n ≠ 1 by omega, show n ≠ 2 by omega] using h
+
+#print axioms no_mono_merged_bump
+#print axioms mono_merged_bump_collision
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+noncomputable def partitionSurvivors (k s : ℕ) (x : Multiset ℕ) : Finset (Multiset ℕ) :=
+  (partitionUpper k x \ monoUpper k s x).image (fun y : IntegerPartitions k => y.val)
+
+lemma mem_partitionSurvivors {k s : ℕ} {x y : Multiset ℕ} :
+    y ∈ partitionSurvivors k s x ↔ y.sum = k ∧ (∀ t ∈ y, 0 < t) ∧
+      Merges x y ∧ ¬ HasMonoPair s x y := by
+  constructor
+  · intro hy
+    obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hy
+    obtain ⟨hz1, hz2⟩ := Finset.mem_sdiff.mp hz
+    exact ⟨z.property.1, z.property.2, (Finset.mem_filter.mp hz1).2,
+      fun h => hz2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)⟩
+  · rintro ⟨hsum, hpos, hmerge, hno⟩
+    apply Finset.mem_image.mpr
+    refine ⟨⟨y, hsum, hpos⟩, ?_, rfl⟩
+    exact Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hmerge⟩,
+      fun h => hno (Finset.mem_filter.mp h).2⟩
+
+theorem partitionSurvivors_sum_zero {k s : ℕ} (x : IntegerPartitions k)
+    (hcard : 2 ≤ x.val.card) (hother : ∃ r ∈ x.val, r ≠ s) :
+    (∑ y ∈ partitionSurvivors k s x.val, multisetMu y) = 0 := by
+  have he : (∑ y ∈ partitionSurvivors k s x.val, multisetMu y) =
+      ∑ y ∈ partitionUpper k x.val \ monoUpper k s x.val, multisetMu y.val := by
+    exact Finset.sum_image (fun y _ z _ h => Subtype.ext h)
+  rw [he]
+  have h := Finset.sum_sdiff (monoUpper_subset k s x.val) (f := partitionMu k)
+  rw [partitionUpper_sum_zero x hcard, monoUpper_sum_zero x hother] at h
+  simp_rw [partitionMu_eq_multisetMu] at h
+  simpa using h
+
+def twoExceptionCandidates (p q s m : ℕ) : Finset (Multiset ℕ) :=
+  {p ::ₘ q ::ₘ Multiset.replicate (m + 2) s,
+   (p + s) ::ₘ q ::ₘ Multiset.replicate (m + 1) s,
+   p ::ₘ (q + s) ::ₘ Multiset.replicate (m + 1) s,
+   (p + s) ::ₘ (q + s) ::ₘ Multiset.replicate m s,
+   (p + q) ::ₘ Multiset.replicate (m + 2) s,
+   (p + q + s) ::ₘ Multiset.replicate (m + 1) s}
+
+lemma twoExceptionCandidates_sum {p q s m : ℕ} {y : Multiset ℕ}
+    (hy : y ∈ twoExceptionCandidates p q s m) : y.sum = p + q + (m + 2) * s := by
+  simp only [twoExceptionCandidates, Finset.mem_insert, Finset.mem_singleton] at hy
+  rcases hy with rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals simp; ring
+
+lemma twoExceptionCandidates_pos {p q s m : ℕ} (hp : 0 < p) (hq : 0 < q) (hs : 0 < s)
+    {y : Multiset ℕ} (hy : y ∈ twoExceptionCandidates p q s m) : ∀ t ∈ y, 0 < t := by
+  simp only [twoExceptionCandidates, Finset.mem_insert, Finset.mem_singleton] at hy
+  rcases hy with rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals intro t ht; simp only [Multiset.mem_cons, Multiset.mem_replicate] at ht
+  all_goals rcases ht with rfl | ht
+  all_goals try omega
+  all_goals first | (rcases ht with rfl | ⟨_, rfl⟩ <;> omega) | (obtain ⟨_, rfl⟩ := ht; omega)
+
+lemma twoExceptionCandidates_merges {p q s m : ℕ} {y : Multiset ℕ}
+    (hy : y ∈ twoExceptionCandidates p q s m) :
+    Merges (p ::ₘ q ::ₘ Multiset.replicate (m + 2) s) y := by
+  simp only [twoExceptionCandidates, Finset.mem_insert, Finset.mem_singleton] at hy
+  rcases hy with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact merges_refl _
+  · simpa [add_assoc] using unit_bump_merges p q s 1 0 (m + 1)
+  · simpa [add_assoc] using unit_bump_merges p q s 0 1 (m + 1)
+  · simpa [add_assoc] using unit_bump_merges p q s 1 1 m
+  · simpa using merged_bump_merges p q s 0 (m + 2)
+  · simpa [add_assoc] using merged_bump_merges p q s 1 (m + 1)
+
+theorem two_exception_finite_cancellation (p q s m : ℕ)
+    (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hps : p ≠ s) :
+    (∑ y ∈ (twoExceptionCandidates p q s m).filter
+      (fun y => ¬ HasMonoPair s (p ::ₘ q ::ₘ Multiset.replicate (m + 2) s) y), multisetMu y) = 0 := by
+  let x : IntegerPartitions (p + q + (m + 2) * s) :=
+    ⟨p ::ₘ q ::ₘ Multiset.replicate (m + 2) s, by simp [add_assoc]; ring, by
+      intro t ht
+      simp only [Multiset.mem_cons, Multiset.mem_replicate] at ht
+      rcases ht with rfl | rfl | ⟨_, rfl⟩ <;> assumption⟩
+  have he : (twoExceptionCandidates p q s m).filter
+      (fun y => ¬ HasMonoPair s x.val y) = partitionSurvivors (p + q + (m + 2) * s) s x.val := by
+    ext y
+    rw [Finset.mem_filter, mem_partitionSurvivors]
+    constructor
+    · rintro ⟨hy, hno⟩
+      exact ⟨twoExceptionCandidates_sum hy, twoExceptionCandidates_pos hp hq hs hy,
+        twoExceptionCandidates_merges hy, hno⟩
+    · rintro ⟨_, hpos, hmerge, hno⟩
+      refine ⟨?_, hno⟩
+      exact (show y ∈ twoExceptionCandidates p q s m from by
+        simpa only [twoExceptionCandidates, Finset.mem_insert, Finset.mem_singleton] using
+          two_exception_survivor_candidates p q s m y hpos hmerge hno)
+  change (∑ y ∈ (twoExceptionCandidates p q s m).filter (fun y => ¬ HasMonoPair s x.val y), multisetMu y) = 0
+  rw [he]
+  exact partitionSurvivors_sum_zero x (by simp [x]) ⟨p, by simp [x], hps⟩
+
+#print axioms two_exception_finite_cancellation
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+theorem two_exception_recurrence (p q s m : ℕ)
+    (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hps : p ≠ s) (hqs : q ≠ s) :
+    multisetMu (p ::ₘ q ::ₘ Multiset.replicate (m + 2) s) =
+      -multisetMu ((p + s) ::ₘ q ::ₘ Multiset.replicate (m + 1) s) -
+      (if p = q then 0 else multisetMu (p ::ₘ (q + s) ::ₘ Multiset.replicate (m + 1) s)) -
+      (if p = q + s ∨ q = p + s then 0 else
+        multisetMu ((p + s) ::ₘ (q + s) ::ₘ Multiset.replicate m s)) := by
+  let x0 := p ::ₘ q ::ₘ Multiset.replicate (m + 2) s
+  let x1 := (p + s) ::ₘ q ::ₘ Multiset.replicate (m + 1) s
+  let x2 := p ::ₘ (q + s) ::ₘ Multiset.replicate (m + 1) s
+  let x3 := (p + s) ::ₘ (q + s) ::ₘ Multiset.replicate m s
+  let x4 := (p + q) ::ₘ Multiset.replicate (m + 2) s
+  let x5 := (p + q + s) ::ₘ Multiset.replicate (m + 1) s
+  let f := fun y => if ¬ HasMonoPair s x0 y then multisetMu y else 0
+  have hpSne : p + s ≠ s := by omega
+  have hqSne : q + s ≠ s := by omega
+  have hf0 : f x0 = multisetMu x0 := by
+    have hn : ¬ HasMonoPair s x0 x0 := by
+      simpa [x0] using hasMonoPair_unit_bumps_iff p q s 0 0 (m + 2) hp hq hs hps hqs (by omega) (by omega)
+    exact if_pos hn
+  have hf1 : f x1 = multisetMu x1 := by
+    have hn : ¬ HasMonoPair s x0 x1 := by
+      simpa [x0, x1, add_assoc] using hasMonoPair_unit_bumps_iff p q s 1 0 (m + 1) hp hq hs hps hqs (by omega) (by omega)
+    exact if_pos hn
+  have hf2 : f x2 = multisetMu x2 := by
+    have hn : ¬ HasMonoPair s x0 x2 := by
+      simpa [x0, x2, add_assoc] using hasMonoPair_unit_bumps_iff p q s 0 1 (m + 1) hp hq hs hps hqs (by omega) (by omega)
+    exact if_pos hn
+  have hf3 : f x3 = if p = q + s ∨ q = p + s then 0 else multisetMu x3 := by
+    have ht : HasMonoPair s x0 x3 ↔ p = q + s ∨ q = p + s := by
+      simpa [x0, x3, add_assoc] using hasMonoPair_unit_bumps_iff p q s 1 1 m hp hq hs hps hqs (by omega) (by omega)
+    dsimp [f]
+    rw [ht]
+    split_ifs <;> simp_all
+  have hmerged : f x4 + f x5 = 0 := by
+    by_cases hsum : p + q = s
+    · have hz : multisetMu x4 = 0 := by
+        simpa [x4, hsum, Multiset.replicate_succ] using multisetMu_repeated_zero s (m + 3) hs (by omega)
+      have hn : HasMonoPair s x0 x5 := mono_merged_bump_collision p q s m hsum
+      simp [f, hn, hz]
+    · have hn4 : ¬ HasMonoPair s x0 x4 := by
+        simpa [x0, x4] using no_mono_merged_bump p q s 0 (m + 2) hp hq hs hps hqs hsum (by omega)
+      have hn5 : ¬ HasMonoPair s x0 x5 := by
+        simpa [x0, x5, add_assoc] using no_mono_merged_bump p q s 1 (m + 1) hp hq hs hps hqs hsum (by omega)
+      have hv4 : multisetMu x4 = (-1 : ℤ) ^ (m + 2) :=
+        multisetMu_one_exception (p + q) s (m + 2) (by omega) hs hsum
+      have hv5 : multisetMu x5 = (-1 : ℤ) ^ (m + 1) :=
+        multisetMu_one_exception (p + q + s) s (m + 1) (by omega) hs (by omega)
+      simp only [f, if_pos hn4, if_pos hn5, hv4, hv5]
+      ring
+  have h12 : x1 = x2 ↔ p = q := by
+    constructor
+    · intro he
+      have hh : p + s ∈ x2 := by rw [← he]; simp [x1]
+      simp only [x2, Multiset.mem_cons, Multiset.mem_replicate] at hh
+      omega
+    · intro he
+      simp [x1, x2, he, Multiset.cons_swap]
+  have h01 : x0 ≠ x1 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h02 : x0 ≠ x2 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h03 : x0 ≠ x3 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h04 : x0 ≠ x4 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h05 : x0 ≠ x5 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h13 : x1 ≠ x3 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h14 : x1 ≠ x4 := by
+    intro he
+    have hl : x1.count s = m + 1 := by
+      simp only [x1, Multiset.count_cons, Multiset.count_replicate_self,
+        if_neg hps.symm, if_neg hqs.symm, if_neg hpSne.symm, if_neg hqSne.symm, Nat.add_zero]
+    have hr : m + 1 + 1 ≤ x4.count s := by
+      simp only [x4, Multiset.count_cons, Multiset.count_replicate_self]
+      omega
+    have hh := congrArg (fun z : Multiset ℕ => z.count s) he
+    rw [hl] at hh
+    omega
+  have h15 : x1 ≠ x5 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h23 : x2 ≠ x3 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h24 : x2 ≠ x4 := by
+    intro he
+    have hl : x2.count s = m + 1 := by
+      simp only [x2, Multiset.count_cons, Multiset.count_replicate_self,
+        if_neg hps.symm, if_neg hqs.symm, if_neg hpSne.symm, if_neg hqSne.symm, Nat.add_zero]
+    have hr : m + 1 + 1 ≤ x4.count s := by
+      simp only [x4, Multiset.count_cons, Multiset.count_replicate_self]
+      omega
+    have hh := congrArg (fun z : Multiset ℕ => z.count s) he
+    rw [hl] at hh
+    omega
+  have h25 : x2 ≠ x5 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h34 : x3 ≠ x4 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have h35 : x3 ≠ x5 := by
+    intro he
+    have hl : x3.count s = m := by
+      simp only [x3, Multiset.count_cons, Multiset.count_replicate_self,
+        if_neg hps.symm, if_neg hqs.symm, if_neg hpSne.symm, if_neg hqSne.symm, Nat.add_zero]
+    have hr : m + 1 ≤ x5.count s := by
+      simp only [x5, Multiset.count_cons, Multiset.count_replicate_self]
+      omega
+    have hh := congrArg (fun z : Multiset ℕ => z.count s) he
+    rw [hl] at hh
+    omega
+  have h45 : x4 ≠ x5 := by
+    intro he
+    have hC := congrArg Multiset.card he
+    have hS := congrArg (fun z : Multiset ℕ => z.count s) he
+    simp [x0, x1, x2, x3, x4, x5, Multiset.count_cons, hps.symm, hqs.symm,
+      hpSne.symm, hqSne.symm] at hC hS <;> omega
+  have he : (∑ y ∈ twoExceptionCandidates p q s m, f y) =
+      f x0 + f x1 + (if p = q then 0 else f x2) + f x3 + f x4 + f x5 := by
+    change (∑ y ∈ {x0, x1, x2, x3, x4, x5}, f y) = _
+    by_cases hpq : p = q
+    · have he12 := h12.mpr hpq
+      simp [he12, hpq, h01, h02, h03, h04, h05, h13, h14, h15, h23, h24, h25, h34, h35, h45]
+      ring
+    · have he12 : x1 ≠ x2 := fun h => hpq (h12.mp h)
+      simp [Finset.sum_insert, he12, hpq, h01, h02, h03, h04, h05, h13, h14, h15, h23, h24, h25, h34, h35, h45]
+      ring
+  have h := two_exception_finite_cancellation p q s m hp hq hs hps
+  rw [Finset.sum_filter] at h
+  change (∑ y ∈ twoExceptionCandidates p q s m, f y) = 0 at h
+  rw [he, hf0, hf1, hf2, hf3] at h
+  change multisetMu x0 = -multisetMu x1 - (if p = q then 0 else multisetMu x2) -
+    (if p = q + s ∨ q = p + s then 0 else multisetMu x3)
+  linear_combination h - hmerged
+
+#print axioms two_exception_recurrence
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+/-- Every surviving two-exception grouping is one of the six elementary shapes.
+This is the forward classification only; alternative groupings can exclude candidates. -/
+theorem three_part_candidates (p q s : ℕ) (y : Multiset ℕ)
+    (hpos : ∀ t ∈ y, 0 < t)
+    (hmerge : Merges (p ::ₘ q ::ₘ Multiset.replicate 1 s) y)
+    (hno : ¬ HasMonoPair s (p ::ₘ q ::ₘ Multiset.replicate 1 s) y) :
+    y = p ::ₘ q ::ₘ Multiset.replicate 1 s ∨
+    y = (p + s) ::ₘ q ::ₘ Multiset.replicate 0 s ∨
+    y = p ::ₘ (q + s) ::ₘ Multiset.replicate 0 s ∨
+    y = (p + q) ::ₘ Multiset.replicate 1 s ∨
+    y = (p + q + s) ::ₘ Multiset.replicate 0 s := by
+  obtain ⟨blocks, hb, hm⟩ := hmerge
+  have hc : ∀ c ∈ blocks, c.count s ≤ 1 := by
+    intro c hc
+    by_contra hn
+    exact hno ⟨blocks, hb, hm, c, hc, by omega⟩
+  have hp : ∀ c ∈ blocks, 0 < c.sum := fun c hc => hpos c.sum (by rw [← hm]; exact Multiset.mem_map_of_mem _ hc)
+  rcases grouping_two_marked_cases p q (Multiset.replicate 1 s) blocks hb with h | h
+  · obtain ⟨w, rest, rfl, hw⟩ := h
+    have hwrep := pure_submultiset hw
+    have hrest : rest = Multiset.replicate rest.card {s} := by
+      apply pure_singleton_blocks
+      · intro c hc t ht
+        apply Multiset.eq_of_mem_replicate
+        rw [← hw]
+        exact Multiset.mem_add.mpr (Or.inr (Multiset.mem_join.mpr ⟨c, hc, ht⟩))
+      · intro c hcr
+        exact hc c (by simp [hcr])
+      · intro c hcr
+        exact hp c (by simp [hcr])
+    have hn : w.card ≤ 1 := by
+      have h := hc (p ::ₘ q ::ₘ w) (by simp)
+      rw [hwrep] at h
+      simp only [Multiset.count_cons, Multiset.count_replicate_self] at h
+      omega
+    have htotal : w.card + rest.card = 1 := by
+      have h := congrArg Multiset.card hw
+      conv at h => lhs; rw [hwrep, hrest]
+      simpa [Multiset.nsmul_singleton] using h
+    have he : y = (p + q + w.card * s) ::ₘ Multiset.replicate rest.card s := by
+      rw [← hm]
+      conv => lhs; rw [hwrep, hrest]
+      simp [add_assoc]
+    have hcases : w.card = 0 ∨ w.card = 1 := by omega
+    rcases hcases with hz | ho
+    · have hn : rest.card = 1 := by omega
+      simp only [hz, zero_mul, add_zero, hn] at he
+      exact Or.inr (Or.inr (Or.inr (Or.inl he)))
+    · have hn : rest.card = 0 := by omega
+      simp only [ho, one_mul, hn] at he
+      exact Or.inr (Or.inr (Or.inr (Or.inr he)))
+  · obtain ⟨u, w, rest, rfl, hw⟩ := h
+    have hurep : u = Multiset.replicate u.card s := pure_submultiset (s := s) (m := 1) (v := w + rest.sum) (by simpa only [add_assoc] using hw)
+    have hwrep : w = Multiset.replicate w.card s := pure_submultiset (s := s) (m := 1) (v := u + rest.sum) (by
+      simpa only [add_assoc, add_comm, add_left_comm] using hw)
+    have hrest : rest = Multiset.replicate rest.card {s} := by
+      apply pure_singleton_blocks
+      · intro c hc t ht
+        apply Multiset.eq_of_mem_replicate
+        rw [← hw]
+        exact Multiset.mem_add.mpr (Or.inr (Multiset.mem_join.mpr ⟨c, hc, ht⟩))
+      · intro c hcr
+        exact hc c (by simp [hcr])
+      · intro c hcr
+        exact hp c (by simp [hcr])
+    have hu : u.card ≤ 1 := by
+      have h := hc (p ::ₘ u) (by simp)
+      rw [hurep] at h
+      simp only [Multiset.count_cons, Multiset.count_replicate_self] at h
+      omega
+    have hwc : w.card ≤ 1 := by
+      have h := hc (q ::ₘ w) (by simp)
+      rw [hwrep] at h
+      simp only [Multiset.count_cons, Multiset.count_replicate_self] at h
+      omega
+    have htotal : u.card + w.card + rest.card = 1 := by
+      have h := congrArg Multiset.card hw
+      conv at h => lhs; rw [hurep, hwrep, hrest]
+      simpa [Multiset.nsmul_singleton] using h
+    have he : y = (p + u.card * s) ::ₘ (q + w.card * s) ::ₘ Multiset.replicate rest.card s := by
+      rw [← hm]
+      conv => lhs; rw [hurep, hwrep, hrest]
+      simp
+    have hu' : u.card = 0 ∨ u.card = 1 := by omega
+    have hw' : w.card = 0 ∨ w.card = 1 := by omega
+    rcases hu' with hu' | hu' <;> rcases hw' with hw' | hw'
+    · have hn : rest.card = 1 := by omega
+      simp only [hu', hw', zero_mul, add_zero, hn] at he
+      exact Or.inl he
+    · have hn : rest.card = 0 := by omega
+      simp only [hu', hw', zero_mul, one_mul, add_zero, hn] at he
+      exact Or.inr (Or.inr (Or.inl he))
+    · have hn : rest.card = 0 := by omega
+      simp only [hu', hw', zero_mul, one_mul, add_zero, hn] at he
+      exact Or.inr (Or.inl he)
+    · omega
+
+
+def threePartCandidates (p q s : ℕ) : Finset (Multiset ℕ) :=
+  {{p, q, s}, {p + s, q}, {p, q + s}, {p + q, s}, {p + q + s}}
+
+lemma threePartCandidates_sum {p q s : ℕ} {y : Multiset ℕ}
+    (hy : y ∈ threePartCandidates p q s) : y.sum = p + q + s := by
+  simp only [threePartCandidates, Finset.mem_insert, Finset.mem_singleton] at hy
+  rcases hy with rfl | rfl | rfl | rfl | rfl <;> simp <;> omega
+
+lemma threePartCandidates_pos {p q s : ℕ} (hp : 0 < p) (hq : 0 < q) (hs : 0 < s)
+    {y : Multiset ℕ} (hy : y ∈ threePartCandidates p q s) : ∀ t ∈ y, 0 < t := by
+  simp only [threePartCandidates, Finset.mem_insert, Finset.mem_singleton] at hy
+  rcases hy with rfl | rfl | rfl | rfl | rfl
+  all_goals intro t ht; simp at ht; omega
+
+lemma threePartCandidates_merges {p q s : ℕ} {y : Multiset ℕ}
+    (hy : y ∈ threePartCandidates p q s) : Merges {p, q, s} y := by
+  simp only [threePartCandidates, Finset.mem_insert, Finset.mem_singleton] at hy
+  rcases hy with rfl | rfl | rfl | rfl | rfl
+  · exact merges_refl _
+  · simpa using unit_bump_merges p q s 1 0 0
+  · simpa using unit_bump_merges p q s 0 1 0
+  · simpa using merged_bump_merges p q s 0 1
+  · simpa using merged_bump_merges p q s 1 0
+
+lemma threePartCandidates_sum_zero (p q s : ℕ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s)
+    (hps : p ≠ s) (hqs : q ≠ s) :
+    (∑ y ∈ threePartCandidates p q s, multisetMu y) = 0 := by
+  let x : IntegerPartitions (p + q + s) := ⟨{p, q, s}, by simp; omega, by
+    intro t ht
+    simp at ht
+    omega⟩
+  have hno (y : Multiset ℕ) : ¬ HasMonoPair s x.val y := by
+    intro h
+    have hh := hasMonoPair_count h
+    simp [x, Multiset.count_cons, hps.symm, hqs.symm] at hh
+  have he : threePartCandidates p q s = partitionSurvivors (p + q + s) s x.val := by
+    ext y
+    rw [mem_partitionSurvivors]
+    constructor
+    · intro hy
+      exact ⟨threePartCandidates_sum hy, threePartCandidates_pos hp hq hs hy,
+        threePartCandidates_merges hy, hno y⟩
+    · rintro ⟨_, hpos, hmerge, hn⟩
+      have hh := three_part_candidates p q s y hpos hmerge hn
+      simpa [threePartCandidates] using hh
+  rw [he]
+  exact partitionSurvivors_sum_zero x (by simp [x]) ⟨p, by simp [x], hps⟩
+
+theorem multisetMu_three (p q s : ℕ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s)
+    (hps : p ≠ s) (hqs : q ≠ s) : multisetMu {p, q, s} = if p = q then 1 else 2 := by
+  by_cases hpq : p = q
+  · subst q
+    rw [if_pos rfl]
+    have h := multisetMu_one_exception s p 2 hs hp hps.symm
+    simpa only [Multiset.replicate_succ, Multiset.replicate_zero, Multiset.insert_eq_cons, ← Multiset.cons_zero, Multiset.cons_swap, pow_two, neg_mul_neg, one_mul, if_pos rfl] using h
+  · have h := threePartCandidates_sum_zero p q s hp hq hs hps hqs
+    have hxA : ({p, q, s} : Multiset ℕ) ≠ {p + s, q} := by intro he; have := congrArg Multiset.card he; simp at this
+    have hxB : ({p, q, s} : Multiset ℕ) ≠ {p, q + s} := by intro he; have := congrArg Multiset.card he; simp at this
+    have hxC : ({p, q, s} : Multiset ℕ) ≠ {p + q, s} := by intro he; have := congrArg Multiset.card he; simp at this
+    have hxT : ({p, q, s} : Multiset ℕ) ≠ {p + q + s} := by intro he; have := congrArg Multiset.card he; simp at this
+    have hAT : ({p + s, q} : Multiset ℕ) ≠ {p + q + s} := by intro he; have := congrArg Multiset.card he; simp at this
+    have hBT : ({p, q + s} : Multiset ℕ) ≠ {p + q + s} := by intro he; have := congrArg Multiset.card he; simp at this
+    have hCT : ({p + q, s} : Multiset ℕ) ≠ {p + q + s} := by intro he; have := congrArg Multiset.card he; simp at this
+    have hAB : ({p + s, q} : Multiset ℕ) ≠ {p, q + s} := by
+      intro he
+      have hh : p + s ∈ ({p, q + s} : Multiset ℕ) := by rw [← he]; simp
+      simp at hh
+      omega
+    have hAC : ({p + s, q} : Multiset ℕ) ≠ {p + q, s} := by
+      intro he
+      have hh : s ∈ ({p + s, q} : Multiset ℕ) := by rw [he]; simp
+      simp at hh
+      omega
+    have hBC : ({p, q + s} : Multiset ℕ) ≠ {p + q, s} := by
+      intro he
+      have hh : s ∈ ({p, q + s} : Multiset ℕ) := by rw [he]; simp
+      simp at hh
+      omega
+    simp only [threePartCandidates, Finset.sum_insert, Finset.mem_insert,
+      Finset.mem_singleton, hxA, hxB, hxC, hxT, hAT, hBT, hCT, hAB, hAC, hBC,
+      or_self, not_false_eq_true, Finset.sum_singleton] at h
+    rw [multisetMu_pair (p + s) q (by omega) hq,
+      multisetMu_pair p (q + s) hp (by omega),
+      multisetMu_pair (p + q) s (by omega) hs,
+      multisetMu_singleton (p + q + s) (by omega)] at h
+    simp only [if_neg hpq]
+    omega
+
+#print axioms multisetMu_three
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+
+/-- Sign-normalized gap recurrence, indexed first by repeated multiplicity. -/
+def gapValue : ℕ → ℕ → ℤ
+  | 0, _ => 1
+  | 1, d => if d = 0 then 1 else 2
+  | m + 2, d => gapValue (m + 1) (d + 1) +
+      (if d = 0 then 0 else gapValue (m + 1) (d - 1)) -
+      (if d = 1 then 0 else gapValue m d)
+termination_by m d => m
+
+lemma gapValue_step (m d : ℕ) : gapValue (m + 2) d = gapValue (m + 1) (d + 1) +
+    (if d = 0 then 0 else gapValue (m + 1) (d - 1)) -
+    (if d = 1 then 0 else gapValue m d) := by rw [gapValue]
+
+lemma gapValue_shift (m d : ℕ) : gapValue (m + 1) (d + 2) = gapValue m (d + 1) + 1 := by
+  induction m generalizing d with
+  | zero => simp [gapValue]
+  | succ m ih =>
+    change gapValue (m + 2) (d + 2) = gapValue (m + 1) (d + 1) + 1
+    rw [gapValue_step]
+    simp only [show d + 2 ≠ 0 by omega, show d + 2 ≠ 1 by omega, if_false,
+      show d + 2 - 1 = d + 1 by omega, show d + 2 + 1 = (d + 1) + 2 by omega]
+    rw [ih (d + 1)]
+    ring
+
+theorem gapValue_zero_step_four (m : ℕ) :
+    gapValue (m + 4) 0 = gapValue (m + 2) 0 + gapValue m 0 + 1 := by
+  have h0 : gapValue (m + 4) 0 = gapValue (m + 3) 1 - gapValue (m + 2) 0 := by
+    simpa [add_assoc] using gapValue_step (m + 2) 0
+  have h1 : gapValue (m + 3) 1 = gapValue (m + 2) 2 + gapValue (m + 2) 0 := by
+    simpa [add_assoc] using gapValue_step (m + 1) 1
+  have h2 : gapValue (m + 2) 0 = gapValue (m + 1) 1 - gapValue m 0 := by
+    simpa using gapValue_step m 0
+  have h3 : gapValue (m + 2) 2 = gapValue (m + 1) 1 + 1 := by
+    simpa [add_assoc] using gapValue_shift (m + 1) 0
+  omega
+
+theorem gapValue_zero_even (j : ℕ) : gapValue (2 * j) 0 = 2 * (Nat.fib (j + 1) : ℤ) - 1 := by
+  induction j using Nat.twoStepInduction with
+  | zero => norm_num [gapValue]
+  | one => norm_num [gapValue]
+  | more j h0 h1 =>
+    rw [show 2 * (j + 2) = 2 * j + 4 by omega, gapValue_zero_step_four]
+    rw [show 2 * j + 2 = 2 * (j + 1) by omega, h0, h1]
+    rw [show j + 2 + 1 = (j + 1) + 2 by omega, Nat.fib_add_two (n := j + 1)]
+    push_cast
+    ring
+
+theorem gapValue_zero_odd (j : ℕ) : gapValue (2 * j + 1) 0 = (Nat.fib (j + 3) : ℤ) - 1 := by
+  induction j using Nat.twoStepInduction with
+  | zero => norm_num [gapValue]
+  | one => norm_num [gapValue]
+  | more j h0 h1 =>
+    rw [show 2 * (j + 2) + 1 = (2 * j + 1) + 4 by omega, gapValue_zero_step_four]
+    rw [show 2 * j + 1 + 2 = 2 * (j + 1) + 1 by omega, h0, h1]
+    rw [show j + 2 + 3 = (j + 3) + 2 by omega, Nat.fib_add_two (n := j + 3)]
+    push_cast
+    ring
+
+#print axioms gapValue_zero_even
+#print axioms gapValue_zero_odd
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+open Classical
+
+theorem multisetMu_gap (r s d m : ℕ) (hr : 0 < r) (hs : 0 < s) (hrs : r ≠ s) :
+    multisetMu ((r + d * s) ::ₘ r ::ₘ Multiset.replicate m s) =
+      (-1 : ℤ) ^ (m + 1) * gapValue m d := by
+  induction m using Nat.strong_induction_on generalizing r d with
+  | h m ih =>
+    have hp : 0 < r + d * s := by omega
+    have hps : r + d * s ≠ s := marked_bump_ne_base hr hs hrs
+    have heq : r + d * s = r ↔ d = 0 := by
+      constructor
+      · intro h
+        nlinarith
+      · rintro rfl
+        simp
+    cases m with
+    | zero =>
+      simpa [gapValue] using multisetMu_pair (r + d * s) r hp hr
+    | succ n =>
+      cases n with
+      | zero =>
+        simpa [gapValue, heq, hs.ne'] using multisetMu_three (r + d * s) r s hp hr hs hps hrs
+      | succ m =>
+        change multisetMu ((r + d * s) ::ₘ r ::ₘ Multiset.replicate (m + 2) s) =
+          (-1 : ℤ) ^ (m + 2 + 1) * gapValue (m + 2) d
+        have hgap : (r + d * s = r + s ∨ r = r + d * s + s) ↔ d = 1 := by
+          constructor
+          · rintro (h | h) <;> nlinarith
+          · rintro rfl
+            simp
+        have hfirst : multisetMu ((r + d * s + s) ::ₘ r ::ₘ Multiset.replicate (m + 1) s) =
+            (-1 : ℤ) ^ (m + 2) * gapValue (m + 1) (d + 1) := by
+          rw [show r + d * s + s = r + (d + 1) * s by ring]
+          exact ih (m + 1) (by omega) r (d + 1) hr hrs
+        have hthird : multisetMu ((r + d * s + s) ::ₘ (r + s) ::ₘ Multiset.replicate m s) =
+            (-1 : ℤ) ^ (m + 1) * gapValue m d := by
+          rw [show r + d * s + s = (r + s) + d * s by ring]
+          exact ih m (by omega) (r + s) d (by omega) (by omega)
+        have hsecond : (if r + d * s = r then 0 else
+            multisetMu ((r + d * s) ::ₘ (r + s) ::ₘ Multiset.replicate (m + 1) s)) =
+            (if d = 0 then 0 else (-1 : ℤ) ^ (m + 2) * gapValue (m + 1) (d - 1)) := by
+          simp only [heq]
+          split_ifs with hd
+          · rfl
+          · have hd' : d - 1 + 1 = d := by omega
+            have he : r + d * s = (r + s) + (d - 1) * s := by
+              nlinarith
+            rw [he]
+            exact ih (m + 1) (by omega) (r + s) (d - 1) (by omega) (by omega)
+        have hrec := two_exception_recurrence (r + d * s) r s m hp hr hs hps hrs
+        rw [hfirst, hsecond, hthird] at hrec
+        simp only [hgap] at hrec
+        rw [hrec, gapValue_step]
+        by_cases h0 : d = 0 <;> by_cases h1 : d = 1
+        all_goals simp [h0, h1] <;> ring
+
+def twoEqualPartition (r s m : ℕ) (hr : 0 < r) (hs : 0 < s) :
+    IntegerPartitions (2 * r + m * s) :=
+  ⟨r ::ₘ r ::ₘ Multiset.replicate m s, by simp; ring, by
+    intro t ht
+    simp only [Multiset.mem_cons, Multiset.mem_replicate] at ht
+    rcases ht with rfl | rfl | ⟨_, rfl⟩ <;> assumption⟩
+
+theorem partition_mu_two_equal_even (r s j : ℕ) (hr : 0 < r) (hs : 0 < s) (hrs : r ≠ s) :
+    partitionMu (2 * r + (2 * j) * s) (twoEqualPartition r s (2 * j) hr hs) =
+      1 - 2 * (Nat.fib (j + 1) : ℤ) := by
+  rw [partitionMu_eq_multisetMu]
+  change multisetMu (r ::ₘ r ::ₘ Multiset.replicate (2 * j) s) = _
+  have h := multisetMu_gap r s 0 (2 * j) hr hs hrs
+  simp only [zero_mul, add_zero, gapValue_zero_even] at h
+  rw [h]
+  simp [pow_add, pow_mul] <;> ring
+
+theorem partition_mu_two_equal_odd (r s j : ℕ) (hr : 0 < r) (hs : 0 < s) (hrs : r ≠ s) :
+    partitionMu (2 * r + (2 * j + 1) * s) (twoEqualPartition r s (2 * j + 1) hr hs) =
+      (Nat.fib (j + 3) : ℤ) - 1 := by
+  rw [partitionMu_eq_multisetMu]
+  change multisetMu (r ::ₘ r ::ₘ Multiset.replicate (2 * j + 1) s) = _
+  have h := multisetMu_gap r s 0 (2 * j + 1) hr hs hrs
+  simp only [zero_mul, add_zero, gapValue_zero_odd] at h
+  rw [h]
+  simp [pow_add, pow_mul]
+
+end OMA.S_oeis_a369713
+#print axioms OMA.S_oeis_a369713.partition_mu_two_equal_even
+#print axioms OMA.S_oeis_a369713.partition_mu_two_equal_odd
+
+namespace OMA.S_oeis_a369713.Walk
+open Classical
+
+/-- A step lists the selected part values in decreasing order, retaining multiplicities. -/
+def Allowed (e : List ℕ) : Prop := ∀ a ∈ e, ∀ b ∈ e, a + 1 ≠ b
+
+def GoodStep (e : List ℕ) : Prop := e ≠ [] ∧ e.Pairwise (fun a b => b ≤ a) ∧ Allowed e
+
+def Good (w : List (List ℕ)) : Prop := ∀ e ∈ w, GoodStep e
+
+def CanMerge (a : ℕ) (e : List ℕ) : Prop := (∀ b ∈ e, b ≤ a) ∧ Allowed (a :: e)
+
+noncomputable def toggle : List (List ℕ) → List (List ℕ)
+  | [] => []
+  | [] :: w => [] :: toggle w
+  | (a :: b :: e) :: w => [a] :: (b :: e) :: w
+  | [a] :: [] => [[a]]
+  | [a] :: e :: w => if CanMerge a e then (a :: e) :: w else [a] :: toggle (e :: w)
+
+lemma allowed_sublist {e f : List ℕ} (h : Allowed e) (hf : f.Sublist e) : Allowed f := by
+  intro a ha b hb
+  exact h a (hf.subset ha) b (hf.subset hb)
+
+lemma good_tail {e : List ℕ} {w : List (List ℕ)} (h : Good (e :: w)) : Good w :=
+  fun f hf => h f (by simp [hf])
+
+lemma allowed_singleton (a : ℕ) : Allowed [a] := by
+  intro b hb c hc
+  simp only [List.mem_singleton] at hb hc
+  subst b
+  subst c
+  omega
+
+lemma good_singleton (a : ℕ) : GoodStep [a] := ⟨by simp, by simp, allowed_singleton a⟩
+
+lemma canMerge_of_good {a : ℕ} {e : List ℕ} (h : GoodStep (a :: e)) : CanMerge a e :=
+  ⟨(List.pairwise_cons.mp h.2.1).1, h.2.2⟩
+
+lemma good_of_canMerge {a : ℕ} {e : List ℕ} (h : GoodStep e) (hm : CanMerge a e) :
+    GoodStep (a :: e) := ⟨by simp, List.pairwise_cons.mpr ⟨hm.1, h.2.1⟩, hm.2⟩
+
+/-- The interference lemma: testing the largest selected value suffices. -/
+lemma canMerge_of_head {a b : ℕ} {e : List ℕ} (h : GoodStep (b :: e))
+    (hm : CanMerge a [b]) : CanMerge a (b :: e) := by
+  have hb : b ≤ a := hm.1 b (by simp)
+  have hba : b + 1 ≠ a := hm.2 b (by simp) a (by simp)
+  have htop : ∀ c ∈ b :: e, c ≤ b := by
+    intro c hc
+    rcases List.mem_cons.mp hc with rfl | hc
+    · rfl
+    · exact (List.pairwise_cons.mp h.2.1).1 c hc
+  refine ⟨fun c hc => (htop c hc).trans hb, ?_⟩
+  intro u hu v hv
+  rcases List.mem_cons.mp hu with hua | hu
+  · have hvle : v ≤ a := by
+      rcases List.mem_cons.mp hv with hva | hv
+      · omega
+      · exact (htop v hv).trans hb
+    omega
+  · rcases List.mem_cons.mp hv with hva | hv
+    · intro he
+      have hub := htop u hu
+      have hubne : u + 1 ≠ b := h.2.2 u hu b (by simp)
+      omega
+    · exact h.2.2 u hu v hv
+
+lemma canMerge_head {a b : ℕ} {e : List ℕ} (hm : CanMerge a (b :: e)) : CanMerge a [b] := by
+  refine ⟨?_, ?_⟩
+  · intro c hc
+    have he : c = b := by simpa using hc
+    exact he ▸ hm.1 b (by simp)
+  · exact allowed_sublist hm.2 (by simp)
+
+lemma toggle_good (w : List (List ℕ)) (h : Good w) : Good (toggle w) := by
+  induction w using toggle.induct with
+  | case1 => simp [toggle, Good]
+  | case2 w ih => exact False.elim ((h [] (by simp)).1 rfl)
+  | case3 a b e w =>
+    have he := h (a :: b :: e) (by simp)
+    have ht : GoodStep (b :: e) := ⟨by simp, (List.pairwise_cons.mp he.2.1).2,
+      allowed_sublist he.2.2 (List.sublist_cons_self _ _)⟩
+    intro f hf
+    simp only [toggle, List.mem_cons] at hf
+    rcases hf with rfl | rfl | hf
+    · exact good_singleton a
+    · exact ht
+    · exact h f (by simp [hf])
+  | case4 a => simpa only [toggle] using h
+  | case5 a e w hm =>
+    have he := h e (by simp)
+    intro f hf
+    simp only [toggle, if_pos hm, List.mem_cons] at hf
+    rcases hf with rfl | hf
+    · exact good_of_canMerge he hm
+    · exact h f (by simp [hf])
+  | case6 a e w hm ih =>
+    have hh := ih (good_tail h)
+    intro f hf
+    simp only [toggle, if_neg hm, List.mem_cons] at hf
+    rcases hf with rfl | hf
+    · exact good_singleton a
+    · exact hh f hf
+
+/-- A forbidden join at the preceding step stays forbidden after toggling the suffix. -/
+lemma toggle_barrier (a : ℕ) (e : List ℕ) (w : List (List ℕ))
+    (h : Good (e :: w)) (hn : ¬ CanMerge a e) :
+    ∃ f v, toggle (e :: w) = f :: v ∧ ¬ CanMerge a f := by
+  cases e with
+  | nil => exact False.elim ((h [] (by simp)).1 rfl)
+  | cons b e =>
+    cases e with
+    | nil =>
+      cases w with
+      | nil => exact ⟨[b], [], rfl, hn⟩
+      | cons f w =>
+        by_cases hm : CanMerge b f
+        · refine ⟨b :: f, w, ?_, fun hh => hn (canMerge_head hh)⟩
+          simp [toggle, hm]
+        · refine ⟨[b], toggle (f :: w), ?_, hn⟩
+          simp [toggle, hm]
+    | cons c e =>
+      refine ⟨[b], (c :: e) :: w, rfl, ?_⟩
+      intro hm
+      exact hn (canMerge_of_head (h _ (by simp)) hm)
+
+theorem toggle_involutive (w : List (List ℕ)) (h : Good w) : toggle (toggle w) = w := by
+  induction w using toggle.induct with
+  | case1 => rfl
+  | case2 w ih => exact False.elim ((h [] (by simp)).1 rfl)
+  | case3 a b e w =>
+    have hm := canMerge_of_good (h (a :: b :: e) (by simp))
+    simp [toggle, hm]
+  | case4 a => rfl
+  | case5 a e w hm =>
+    cases e with
+    | nil => exact False.elim ((h [] (by simp)).1 rfl)
+    | cons b e => simp [toggle, hm]
+  | case6 a e w hm ih =>
+    have ht := good_tail h
+    obtain ⟨f, v, he, hn⟩ := toggle_barrier a e w ht hm
+    have hi := ih ht
+    rw [toggle, if_neg hm, he]
+    rw [toggle, if_neg hn, ← he, hi]
+
+lemma toggle_length (w : List (List ℕ)) (h : Good w) :
+    toggle w = w ∨ (toggle w).length + 1 = w.length ∨ w.length + 1 = (toggle w).length := by
+  induction w using toggle.induct with
+  | case1 => exact Or.inl rfl
+  | case2 w ih => exact False.elim ((h [] (by simp)).1 rfl)
+  | case3 a b e w => right; right; simp [toggle]
+  | case4 a => exact Or.inl rfl
+  | case5 a e w hm => right; left; simp [toggle, hm]
+  | case6 a e w hm ih =>
+    rcases ih (good_tail h) with he | he | he
+    · left; simp [toggle, hm, he]
+    · right; left
+      simp only [toggle, if_neg hm, List.length_cons]
+      simp only [List.length_cons] at he
+      omega
+    · right; right
+      simp only [toggle, if_neg hm, List.length_cons]
+      simp only [List.length_cons] at he
+      omega
+
+theorem toggle_sign_reversing (w : List (List ℕ)) (h : Good w) (hne : toggle w ≠ w) :
+    (-1 : ℤ) ^ (toggle w).length = -((-1 : ℤ) ^ w.length) := by
+  rcases toggle_length w h with he | he | he
+  · exact False.elim (hne he)
+  · rw [← he, pow_succ]
+    ring
+  · rw [← he, pow_succ]
+    ring
+
+#print axioms toggle_involutive
+#print axioms toggle_sign_reversing
+end OMA.S_oeis_a369713.Walk
+
+namespace OMA.S_oeis_a369713.Walk
+open Classical
+
+/-- Apply one simultaneous unit bump to a multiset of natural parts. -/
+def bump (y : Multiset ℕ) (e : List ℕ) : Multiset ℕ :=
+  y - (e : Multiset ℕ) + (e : Multiset ℕ).map Nat.succ
+
+def Valid : Multiset ℕ → List (List ℕ) → Prop
+  | _, [] => True
+  | y, e :: w => (e : Multiset ℕ) ≤ y ∧ GoodStep e ∧ Valid (bump y e) w
+
+def finish : Multiset ℕ → List (List ℕ) → Multiset ℕ
+  | y, [] => y
+  | y, e :: w => finish (bump y e) w
+
+lemma valid_good {y : Multiset ℕ} {w : List (List ℕ)} (h : Valid y w) : Good w := by
+  induction w generalizing y with
+  | nil => simp [Good]
+  | cons e w ih =>
+    intro f hf
+    rcases List.mem_cons.mp hf with rfl | hf
+    · exact h.2.1
+    · exact ih h.2.2 f hf
+
+lemma split_valid {y : Multiset ℕ} (a : ℕ) (e : List ℕ)
+    (h : ((a :: e : List ℕ) : Multiset ℕ) ≤ y) :
+    ([a] : Multiset ℕ) ≤ y ∧ (e : Multiset ℕ) ≤ bump y [a] ∧
+      bump (bump y [a]) e = bump y (a :: e) := by
+  obtain ⟨z, rfl⟩ := exists_add_of_le h
+  have hy : ((a :: e : List ℕ) : Multiset ℕ) + z = {a} + ((e : Multiset ℕ) + z) := by
+    simp [← Multiset.cons_coe, Multiset.singleton_add]
+  rw [hy]
+  simp only [bump, ← Multiset.cons_coe, Multiset.coe_singleton, Multiset.coe_nil, Multiset.cons_zero,
+    add_tsub_cancel_left, Multiset.map_singleton]
+  constructor
+  · exact le_add_right le_rfl
+  constructor
+  · exact le_add_right (le_add_right le_rfl)
+  · change (((e : Multiset ℕ) + z + {a + 1}) - (e : Multiset ℕ)) +
+        (e : Multiset ℕ).map Nat.succ =
+        ({a} + ((e : Multiset ℕ) + z) - ({a} + (e : Multiset ℕ))) +
+          ({a + 1} + (e : Multiset ℕ).map Nat.succ)
+    have hL : ((e : Multiset ℕ) + z + {a + 1}) - (e : Multiset ℕ) = z + {a + 1} := by
+      rw [add_assoc, add_tsub_cancel_left]
+    have hR : ({a} + ((e : Multiset ℕ) + z) - ({a} + (e : Multiset ℕ))) = z := by
+      rw [← add_assoc, add_tsub_cancel_left]
+    rw [hL, hR]
+    ac_rfl
+
+lemma merge_valid {y : Multiset ℕ} (a : ℕ) (e : List ℕ)
+    (ha : ([a] : Multiset ℕ) ≤ y) (he : (e : Multiset ℕ) ≤ bump y [a])
+    (hm : CanMerge a e) : ((a :: e : List ℕ) : Multiset ℕ) ≤ y ∧
+      bump y (a :: e) = bump (bump y [a]) e := by
+  have hamem : a ∈ y := Multiset.mem_of_le ha (by simp)
+  obtain ⟨z, rfl⟩ := Multiset.exists_cons_of_mem hamem
+  have he' : (e : Multiset ℕ) ≤ z := by
+    apply Multiset.le_iff_count.mpr
+    intro b
+    by_cases hb : b = a + 1
+    · have hnot : b ∉ e := by intro hh; have := hm.1 b hh; omega
+      simp [hnot]
+    · have hh := Multiset.count_le_of_le b he
+      simpa [bump, Multiset.count_cons, hb, Ne.symm hb] using hh
+  have hcombined : ((a :: e : List ℕ) : Multiset ℕ) ≤ a ::ₘ z := Multiset.cons_le_cons a he'
+  exact ⟨hcombined, (split_valid a e hcombined).2.2.symm⟩
+
+theorem toggle_valid_finish (w : List (List ℕ)) (y : Multiset ℕ) (h : Valid y w) :
+    Valid y (toggle w) ∧ finish y (toggle w) = finish y w := by
+  induction w using toggle.induct generalizing y with
+  | case1 => exact ⟨trivial, rfl⟩
+  | case2 w ih => exact False.elim (h.2.1.1 rfl)
+  | case3 a b e w =>
+    have hs := split_valid a (b :: e) h.1
+    have hg := h.2.1
+    have ht : GoodStep (b :: e) := ⟨by simp, (List.pairwise_cons.mp hg.2.1).2,
+      allowed_sublist hg.2.2 (List.sublist_cons_self _ _)⟩
+    constructor
+    · change ([a] : Multiset ℕ) ≤ y ∧ GoodStep [a] ∧
+        (b :: e : Multiset ℕ) ≤ bump y [a] ∧ GoodStep (b :: e) ∧ Valid (bump (bump y [a]) (b :: e)) w
+      exact ⟨hs.1, good_singleton a, hs.2.1, ht, hs.2.2.symm ▸ h.2.2⟩
+    · change finish (bump (bump y [a]) (b :: e)) w = finish (bump y (a :: b :: e)) w
+      rw [hs.2.2]
+  | case4 a => exact ⟨h, rfl⟩
+  | case5 a e w hm =>
+    have hs := merge_valid a e h.1 h.2.2.1 hm
+    constructor
+    · rw [toggle, if_pos hm]
+      exact ⟨hs.1, good_of_canMerge h.2.2.2.1 hm, hs.2.symm ▸ h.2.2.2.2⟩
+    · rw [toggle, if_pos hm]
+      change finish (bump y (a :: e)) w = finish (bump (bump y [a]) e) w
+      rw [hs.2]
+  | case6 a e w hm ih =>
+    obtain ⟨hv, hf⟩ := ih (bump y [a]) h.2.2
+    rw [toggle, if_neg hm]
+    exact ⟨⟨h.1, h.2.1, hv⟩, hf⟩
+
+theorem valid_walk_involution (y : Multiset ℕ) (w : List (List ℕ)) (h : Valid y w) :
+    Valid y (toggle w) ∧ finish y (toggle w) = finish y w ∧ toggle (toggle w) = w ∧
+    (toggle w ≠ w → (-1 : ℤ) ^ (toggle w).length = -((-1 : ℤ) ^ w.length)) := by
+  have ht := toggle_valid_finish w y h
+  exact ⟨ht.1, ht.2, toggle_involutive w (valid_good h), toggle_sign_reversing w (valid_good h)⟩
+
+#print axioms valid_walk_involution
+end OMA.S_oeis_a369713.Walk
+
+namespace OMA.S_oeis_a369713.Walk
+open Classical
+
+def Next (last : Option ℕ) (v : ℕ) : Prop :=
+  match last with
+  | none => True
+  | some a => a < v ∨ v + 1 = a
+
+noncomputable def moves (y : Multiset ℕ) (last : Option ℕ) : Finset ℕ :=
+  y.toFinset.filter (Next last)
+
+noncomputable def upperValues (y : Multiset ℕ) (last : Option ℕ) : Finset ℕ :=
+  match last with
+  | none => y.toFinset
+  | some a => y.toFinset.filter (fun v => a < v)
+
+noncomputable def potential (y : Multiset ℕ) (last : Option ℕ) : ℕ := (upperValues y last).card
+
+noncomputable def fixedWords (y : Multiset ℕ) (last : Option ℕ) : ℕ → Finset (List ℕ)
+  | 0 => {[]}
+  | h + 1 => (moves y last).biUnion (fun v => (fixedWords (bump y [v]) (some v) h).image (List.cons v))
+
+noncomputable def walkConstant (x : ℝ) : ℝ := 1 + 1 / (x - 1) + x ^ 2
+
+lemma upper_after_bump_subset (y : Multiset ℕ) (v : ℕ) :
+    upperValues (bump y [v]) (some v) ⊆ insert (v + 1) (upperValues y (some v)) := by
+  classical
+  intro a ha
+  obtain ⟨ha, hva⟩ := Finset.mem_filter.mp ha
+  have hm : a ∈ bump y [v] := Multiset.mem_toFinset.mp ha
+  simp only [bump, Multiset.coe_singleton, Multiset.map_singleton, Multiset.mem_add,
+    Multiset.mem_singleton] at hm
+  rcases hm with hm | he
+  · apply Finset.mem_insert_of_mem
+    exact Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr (Multiset.mem_of_le (tsub_le_self) hm), hva⟩
+  · exact Finset.mem_insert.mpr (Or.inl he)
+
+lemma potential_after_bump_le (y : Multiset ℕ) (v : ℕ) :
+    potential (bump y [v]) (some v) ≤ (upperValues y (some v)).card + 1 :=
+  (Finset.card_le_card (upper_after_bump_subset y v)).trans (Finset.card_insert_le _ _)
+
+lemma upper_rank_eq {y : Multiset ℕ} {last : Option ℕ} {v : ℕ} (hv : v ∈ upperValues y last) :
+    upperValues y (some v) = (upperValues y last).filter (fun a => v < a) := by
+  classical
+  ext a
+  cases last with
+  | none => simp [upperValues]
+  | some b =>
+    have hb : b < v := (Finset.mem_filter.mp hv).2
+    simp only [upperValues, Finset.mem_filter]
+    constructor
+    · rintro ⟨hy, hva⟩
+      exact ⟨⟨hy, hb.trans hva⟩, hva⟩
+    · rintro ⟨⟨hy, _⟩, hva⟩
+      exact ⟨hy, hva⟩
+
+lemma descent_potential_le {y : Multiset ℕ} {a v : ℕ} (hv : v + 1 = a) :
+    potential (bump y [v]) (some v) ≤ potential y (some a) + 2 := by
+  classical
+  have hsub : upperValues y (some v) ⊆ insert a (upperValues y (some a)) := by
+    intro b hb
+    obtain ⟨hby, hvb⟩ := Finset.mem_filter.mp hb
+    by_cases hba : b = a
+    · exact Finset.mem_insert.mpr (Or.inl hba)
+    · exact Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨hby, by omega⟩)
+  have hh := (Finset.card_le_card hsub).trans (Finset.card_insert_le a (upperValues y (some a)))
+  have hh' := potential_after_bump_le y v
+  unfold potential at *
+  omega
+
+lemma rank_power_sum (S : Finset ℕ) (x : ℝ) :
+    (x - 1) * (∑ v ∈ S, x ^ ((S.filter (fun a => v < a)).card + 1)) = x * (x ^ S.card - 1) := by
+  classical
+  induction S using Finset.induction_on_max with
+  | empty => simp
+  | insert a S hmax ih =>
+    have ha : a ∉ S := by intro ha; have := hmax a ha; omega
+    have htop : (insert a S).filter (fun b => a < b) = ∅ := by
+      ext b
+      simp only [Finset.mem_filter, Finset.mem_insert, Finset.notMem_empty, iff_false]
+      rintro ⟨rfl | hb, hab⟩
+      · omega
+      · have := hmax b hb; omega
+    have hrank (v : ℕ) (hv : v ∈ S) :
+        ((insert a S).filter (fun b => v < b)).card = (S.filter (fun b => v < b)).card + 1 := by
+      rw [Finset.filter_insert]
+      simp [hmax v hv, ha]
+    rw [Finset.sum_insert ha, htop, Finset.card_empty, Finset.card_insert_of_notMem ha]
+    have he : (∑ v ∈ S, x ^ (((insert a S).filter (fun b => v < b)).card + 1)) =
+        x * ∑ v ∈ S, x ^ ((S.filter (fun b => v < b)).card + 1) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro v hv
+      rw [hrank v hv, pow_succ]
+      ring
+    rw [he]
+    simp only [pow_zero, one_mul, pow_succ]
+    simp only [pow_succ] at ih
+    linear_combination x * ih
+
+lemma rank_power_sum_le (S : Finset ℕ) {x : ℝ} (hx : 1 < x) :
+    (∑ v ∈ S, x ^ ((S.filter (fun a => v < a)).card + 1)) ≤
+      (1 + 1 / (x - 1)) * x ^ S.card := by
+  classical
+  have he := rank_power_sum S x
+  have hxpos : 0 < x - 1 := by linarith
+  apply (mul_le_mul_iff_right₀ hxpos).mp
+  have hc : (x - 1) * (1 + 1 / (x - 1)) = x := by field_simp [ne_of_gt hxpos]; ring
+  rw [← mul_assoc, hc, he]
+  nlinarith
+
+#print axioms rank_power_sum_le
+end OMA.S_oeis_a369713.Walk
+
+namespace OMA.S_oeis_a369713.Walk
+open Classical
+
+lemma weighted_moves_le (y : Multiset ℕ) (last : Option ℕ) {x : ℝ} (hx : 1 < x) :
+    (∑ v ∈ moves y last, x ^ potential (bump y [v]) (some v)) ≤
+      walkConstant x * x ^ potential y last := by
+  have hx0 : 0 ≤ x := by linarith
+  have hup : (∑ v ∈ upperValues y last, x ^ potential (bump y [v]) (some v)) ≤
+      (1 + 1 / (x - 1)) * x ^ potential y last := by
+    calc
+      _ ≤ ∑ v ∈ upperValues y last, x ^ (((upperValues y last).filter (fun a => v < a)).card + 1) := by
+        apply Finset.sum_le_sum
+        intro v hv
+        apply pow_le_pow_right₀ hx.le
+        rw [← upper_rank_eq hv]
+        exact potential_after_bump_le y v
+      _ ≤ _ := rank_power_sum_le _ hx
+  cases last with
+  | none =>
+    have he : moves y none = upperValues y none := by ext v; simp [moves, upperValues, Next]
+    rw [he]
+    have hp : 0 ≤ x ^ potential y none := pow_nonneg hx0 _
+    have hx2 : 0 ≤ x ^ 2 := sq_nonneg x
+    unfold walkConstant
+    nlinarith
+  | some a =>
+    let D := y.toFinset.filter (fun v => v + 1 = a)
+    have hD : D.card ≤ 1 := by
+      apply Finset.card_le_one.mpr
+      intro v hv w hw
+      have h1 := (Finset.mem_filter.mp hv).2
+      have h2 := (Finset.mem_filter.mp hw).2
+      omega
+    have hd : (∑ v ∈ D, x ^ potential (bump y [v]) (some v)) ≤ x ^ (potential y (some a) + 2) := by
+      calc
+        _ ≤ ∑ _v ∈ D, x ^ (potential y (some a) + 2) := by
+          apply Finset.sum_le_sum
+          intro v hv
+          exact pow_le_pow_right₀ hx.le (descent_potential_le (Finset.mem_filter.mp hv).2)
+        _ ≤ _ := by
+          have hc : (D.card : ℝ) ≤ 1 := by exact_mod_cast hD
+          simpa using mul_le_of_le_one_left (pow_nonneg hx0 (potential y (some a) + 2)) hc
+    have he : moves y (some a) = upperValues y (some a) ∪ D := by
+      ext v
+      simp [moves, upperValues, Next, D]
+      tauto
+    have hu : (∑ v ∈ moves y (some a), x ^ potential (bump y [v]) (some v)) ≤
+        (∑ v ∈ upperValues y (some a), x ^ potential (bump y [v]) (some v)) +
+        (∑ v ∈ D, x ^ potential (bump y [v]) (some v)) := by
+      rw [he]
+      have h := Finset.sum_union_inter (s₁ := upperValues y (some a)) (s₂ := D)
+        (f := fun v => x ^ potential (bump y [v]) (some v))
+      have hn : 0 ≤ ∑ v ∈ upperValues y (some a) ∩ D, x ^ potential (bump y [v]) (some v) :=
+        Finset.sum_nonneg (fun v _ => pow_nonneg hx0 _)
+      linarith
+    have hh := hu.trans (add_le_add hup hd)
+    rw [pow_add] at hh
+    unfold walkConstant
+    nlinarith
+
+lemma fixedWords_card_step_le (y : Multiset ℕ) (last : Option ℕ) (h : ℕ) :
+    (fixedWords y last (h + 1)).card ≤
+      ∑ v ∈ moves y last, (fixedWords (bump y [v]) (some v) h).card := by
+  conv => lhs; rw [fixedWords]
+  exact (Finset.card_biUnion_le).trans (Finset.sum_le_sum (fun v _ => Finset.card_image_le))
+
+theorem fixedWords_card_bound (y : Multiset ℕ) (last : Option ℕ) (h : ℕ)
+    (x : ℝ) (hx : 1 < x) :
+    ((fixedWords y last h).card : ℝ) ≤ x ^ potential y last * walkConstant x ^ h := by
+  have hx0 : 0 ≤ x := by linarith
+  have hC : 0 ≤ walkConstant x := by
+    have hm : 0 < x - 1 := by linarith
+    unfold walkConstant
+    positivity
+  induction h generalizing y last with
+  | zero => simpa [fixedWords] using (one_le_pow₀ hx.le : (1 : ℝ) ≤ x ^ potential y last)
+  | succ h ih =>
+    have hc : ((fixedWords y last (h + 1)).card : ℝ) ≤
+        ∑ v ∈ moves y last, ((fixedWords (bump y [v]) (some v) h).card : ℝ) := by
+      exact_mod_cast fixedWords_card_step_le y last h
+    calc
+      _ ≤ _ := hc
+      _ ≤ ∑ v ∈ moves y last, x ^ potential (bump y [v]) (some v) * walkConstant x ^ h :=
+        Finset.sum_le_sum (fun v _ => ih (bump y [v]) (some v))
+      _ = (∑ v ∈ moves y last, x ^ potential (bump y [v]) (some v)) * walkConstant x ^ h :=
+        (Finset.sum_mul _ _ _).symm
+      _ ≤ (walkConstant x * x ^ potential y last) * walkConstant x ^ h :=
+        mul_le_mul_of_nonneg_right (weighted_moves_le y last hx) (pow_nonneg hC h)
+      _ = _ := by rw [pow_succ]; ring
+
+theorem fixed_walk_count_bound (y : Multiset ℕ) (h : ℕ) (x : ℝ) (hx : 1 < x) :
+    ((fixedWords y none h).card : ℝ) ≤ x ^ y.toFinset.card * (1 + 1 / (x - 1) + x ^ 2) ^ h := by
+  simpa [potential, upperValues, walkConstant] using fixedWords_card_bound y none h x hx
+
+#print axioms fixed_walk_count_bound
+end OMA.S_oeis_a369713.Walk
+
+namespace OMA.S_oeis_a369713.Walk
+open Classical
+
+def Reduced : List (List ℕ) → Prop
+  | [] => True
+  | [a] :: w => Reduced w ∧ (match w with | [] => True | e :: _ => ¬ CanMerge a e)
+  | _ => False
+
+def WordCondition : Option ℕ → List ℕ → Prop
+  | _, [] => True
+  | last, a :: w => Next last a ∧ WordCondition (some a) w
+
+def singletons (w : List ℕ) : List (List ℕ) := w.map (fun a => [a])
+
+lemma canMerge_singleton_iff (a b : ℕ) : CanMerge a [b] ↔ ¬ Next (some a) b := by
+  constructor
+  · intro h hn
+    have hle := h.1 b (by simp)
+    have hne := h.2 b (by simp) a (by simp)
+    rcases hn with hn | hn <;> omega
+  · intro h
+    have hb : b ≤ a := by by_contra hh; exact h (Or.inl (by omega))
+    have hba : b + 1 ≠ a := fun he => h (Or.inr he)
+    refine ⟨?_, ?_⟩
+    · intro c hc
+      have he : c = b := by simpa using hc
+      omega
+    · intro u hu v hv
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hu hv
+      rcases hu with hu | hu <;> rcases hv with hv | hv <;> omega
+
+theorem toggle_fixed_iff_reduced (w : List (List ℕ)) (h : Good w) : toggle w = w ↔ Reduced w := by
+  induction w using toggle.induct with
+  | case1 => simp [toggle, Reduced]
+  | case2 w ih => exact False.elim ((h [] (by simp)).1 rfl)
+  | case3 a b e w => simp [toggle, Reduced]
+  | case4 a => simp [toggle, Reduced]
+  | case5 a e w hm =>
+    cases e with
+    | nil => exact False.elim ((h [] (by simp)).1 rfl)
+    | cons b e => simp [toggle, Reduced, hm]
+  | case6 a e w hm ih =>
+    simpa only [toggle, if_neg hm, List.cons.injEq, true_and, Reduced,
+      hm, if_false, not_false_eq_true, and_true] using ih (good_tail h)
+
+lemma reduced_singletons (w : List ℕ) : Reduced (singletons w) ↔ WordCondition none w := by
+  induction w with
+  | nil => simp [singletons, Reduced, WordCondition]
+  | cons a w ih =>
+    cases w with
+    | nil => simp [singletons, Reduced, WordCondition, Next]
+    | cons b w =>
+      change (Reduced (singletons (b :: w)) ∧ ¬ CanMerge a [b]) ↔ _
+      rw [ih, canMerge_singleton_iff, not_not]
+      simp only [WordCondition, Next]
+      tauto
+
+lemma reduced_is_singletons (w : List (List ℕ)) (h : Reduced w) : ∃ v, w = singletons v := by
+  induction w with
+  | nil => exact ⟨[], rfl⟩
+  | cons e w ih =>
+    cases e with
+    | nil => exact False.elim h
+    | cons a e =>
+      cases e with
+      | nil =>
+        obtain ⟨v, hv⟩ := ih h.1
+        exact ⟨a :: v, congrArg (List.cons [a]) hv⟩
+      | cons b e => exact False.elim h
+
+theorem fixed_walk_word_iff (y : Multiset ℕ) (w : List (List ℕ)) (h : Valid y w) :
+    toggle w = w ↔ ∃ v : List ℕ, w = singletons v ∧ WordCondition none v := by
+  rw [toggle_fixed_iff_reduced w (valid_good h)]
+  constructor
+  · intro hr
+    obtain ⟨v, hv⟩ := reduced_is_singletons w hr
+    exact ⟨v, hv, (reduced_singletons v).mp (hv ▸ hr)⟩
+  · rintro ⟨v, rfl, hv⟩
+    exact (reduced_singletons v).mpr hv
+
+lemma mem_fixedWords (y : Multiset ℕ) (last : Option ℕ) (h : ℕ) (v : List ℕ) :
+    v ∈ fixedWords y last h ↔ v.length = h ∧ Valid y (singletons v) ∧ WordCondition last v := by
+  induction h generalizing y last v with
+  | zero =>
+    simp only [fixedWords, Finset.mem_singleton]
+    constructor
+    · rintro rfl
+      exact ⟨rfl, trivial, trivial⟩
+    · rintro ⟨hv, _⟩
+      exact List.length_eq_zero_iff.mp hv
+  | succ h ih =>
+    cases v with
+    | nil => simp [fixedWords, List.length, singletons]
+    | cons a v =>
+      simp only [fixedWords, Finset.mem_biUnion, Finset.mem_image]
+      constructor
+      · rintro ⟨b, hb, u, hu, he⟩
+        obtain ⟨hba, huv⟩ := List.cons.inj he
+        subst b
+        subst u
+        obtain ⟨hlen, hv, hw⟩ := (ih _ _ _).mp hu
+        obtain ⟨ha, hnext⟩ := Finset.mem_filter.mp hb
+        have hamem := Multiset.mem_toFinset.mp ha
+        refine ⟨by simp [hlen], ?_, hnext, hw⟩
+        exact ⟨by simpa using hamem, good_singleton a, hv⟩
+      · rintro ⟨hlen, hv, hw⟩
+        refine ⟨a, ?_, v, ?_, rfl⟩
+        · exact Finset.mem_filter.mpr ⟨by simpa using hv.1, hw.1⟩
+        · apply (ih _ _ _).mpr
+          exact ⟨by simpa using hlen, hv.2.2, hw.2⟩
+
+theorem fixed_walk_enumeration (y : Multiset ℕ) (w : List (List ℕ)) (h : Valid y w) :
+    toggle w = w ↔ ∃ v ∈ fixedWords y none w.length, w = singletons v := by
+  rw [fixed_walk_word_iff y w h]
+  constructor
+  · rintro ⟨v, hv, hw⟩
+    refine ⟨v, (mem_fixedWords y none w.length v).mpr ⟨?_, hv ▸ h, hw⟩, hv⟩
+    simp [hv, singletons]
+  · rintro ⟨v, hv, hw⟩
+    exact ⟨v, hw, ((mem_fixedWords y none w.length v).mp hv).2.2⟩
+
+#print axioms fixed_walk_enumeration
+end OMA.S_oeis_a369713.Walk
+
+namespace OMA.S_oeis_a369713.Walk
+open Classical
+
+lemma map_succ_sum (e : List ℕ) : ((e : Multiset ℕ).map Nat.succ).sum = (e : Multiset ℕ).sum + e.length := by
+  induction e with
+  | nil => simp
+  | cons a e ih =>
+    simp only [← Multiset.cons_coe, Multiset.map_cons, Multiset.sum_cons, List.length_cons]
+    omega
+
+lemma bump_sum {y : Multiset ℕ} (e : List ℕ) (he : (e : Multiset ℕ) ≤ y) :
+    (bump y e).sum = y.sum + e.length := by
+  obtain ⟨z, rfl⟩ := exists_add_of_le he
+  simp only [bump, add_tsub_cancel_left, Multiset.sum_add, map_succ_sum]
+  omega
+
+lemma finish_sum {y : Multiset ℕ} {w : List (List ℕ)} (h : Valid y w) :
+    (finish y w).sum = y.sum + (w.map List.length).sum := by
+  induction w generalizing y with
+  | nil => simp [finish]
+  | cons e w ih =>
+    change (finish (bump y e) w).sum = _
+    rw [ih h.2.2, bump_sum e h.1]
+    simp
+    omega
+
+lemma singletons_sum_length (v : List ℕ) : ((singletons v).map List.length).sum = v.length := by
+  induction v with
+  | nil => rfl
+  | cons a v ih =>
+    change 1 + ((singletons v).map List.length).sum = v.length + 1
+    rw [ih]
+    omega
+
+noncomputable def fixedWalks (y : Multiset ℕ) (h : ℕ) : Finset (List (List ℕ)) :=
+  (fixedWords y none h).image singletons
+
+/-- This finite set contains exactly the fixed allowed walks with total size increment h. -/
+theorem mem_fixedWalks (y : Multiset ℕ) (h : ℕ) (w : List (List ℕ)) :
+    w ∈ fixedWalks y h ↔ Valid y w ∧ toggle w = w ∧ (finish y w).sum = y.sum + h := by
+  constructor
+  · intro hw
+    obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hw
+    obtain ⟨hlen, hvalid, hword⟩ := (mem_fixedWords y none h v).mp hv
+    refine ⟨hvalid, ?_, ?_⟩
+    · exact (toggle_fixed_iff_reduced _ (valid_good hvalid)).mpr ((reduced_singletons v).mpr hword)
+    · rw [finish_sum hvalid, singletons_sum_length, hlen]
+  · rintro ⟨hvalid, hfixed, hmass⟩
+    obtain ⟨v, he, hword⟩ := (fixed_walk_word_iff y w hvalid).mp hfixed
+    have hv : Valid y (singletons v) := he ▸ hvalid
+    have hlen : v.length = h := by
+      rw [he, finish_sum hv, singletons_sum_length] at hmass
+      omega
+    exact Finset.mem_image.mpr ⟨v, (mem_fixedWords y none h v).mpr ⟨hlen, hv, hword⟩, he.symm⟩
+
+/-- The requested combinatorial bound, for multisets of naturals and every x > 1. -/
+theorem fixed_walk_mass_count_bound (y : Multiset ℕ) (h : ℕ) (x : ℝ) (hx : 1 < x) :
+    ((fixedWalks y h).card : ℝ) ≤ x ^ y.toFinset.card * (1 + 1 / (x - 1) + x ^ 2) ^ h := by
+  have hc : (fixedWalks y h).card ≤ (fixedWords y none h).card := Finset.card_image_le
+  have hcr : ((fixedWalks y h).card : ℝ) ≤ ((fixedWords y none h).card : ℝ) := by exact_mod_cast hc
+  exact hcr.trans (fixed_walk_count_bound y h x hx)
+
+lemma canonical_step_exists (e : Multiset ℕ) (hne : e ≠ 0)
+    (ha : ∀ a ∈ e, ∀ b ∈ e, a + 1 ≠ b) :
+    ∃ l : List ℕ, GoodStep l ∧ (l : Multiset ℕ) = e := by
+  let l := e.sort (fun a b => b ≤ a)
+  have he : (l : Multiset ℕ) = e := Multiset.sort_eq _ _
+  refine ⟨l, ⟨?_, Multiset.pairwise_sort _ _, ?_⟩, he⟩
+  · intro hl
+    have hh := congrArg (fun v : List ℕ => (v : Multiset ℕ)) hl
+    exact hne (he.symm.trans hh)
+  · intro a ha' b hb'
+    apply ha a _ b _
+    · simpa [l] using ha'
+    · simpa [l] using hb'
+
+lemma canonical_step_unique {e f : List ℕ} (he : GoodStep e) (hf : GoodStep f)
+    (h : (e : Multiset ℕ) = (f : Multiset ℕ)) : e = f :=
+  (Multiset.coe_eq_coe.mp h).eq_of_pairwise' he.2.1 hf.2.1
+
+end OMA.S_oeis_a369713.Walk
+#print axioms OMA.S_oeis_a369713.Walk.valid_walk_involution
+#print axioms OMA.S_oeis_a369713.Walk.mem_fixedWalks
+#print axioms OMA.S_oeis_a369713.Walk.fixed_walk_mass_count_bound
+
+#print axioms OMA.S_oeis_a369713.a_le_partitionMass
+#print axioms OMA.S_oeis_a369713.partition_two_size_cancellation
+#print axioms OMA.S_oeis_a369713.partition_mu_two_equal_even
+#print axioms OMA.S_oeis_a369713.partition_mu_two_equal_odd

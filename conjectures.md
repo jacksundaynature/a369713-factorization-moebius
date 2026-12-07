@@ -174,7 +174,9 @@ The missing unrestricted statement requires a single c independent of all expone
 where every prime divisor has exponent at least two, as the maximum exponent grows across this class.
 Every fixed cap is covered; ∀E ∃c_E does not imply ∃c ∀n. The stronger paper bound n²/Ω(n) is not
 asserted as the Lean exponent-≤2 theorem's statement. See `lean/README.md` for exact declarations and
-verification provenance; general two-size cancellation is formalized only at a=b=1, not in full.
+verification provenance. General two-size cancellation, both Fibonacci formulas, the unconditional
+embedding a(n)≤S(τ(n)−1), and the walk involution and fixed-walk count are now formalized.
+Terminal truncation and the R-weighted extension are not formalized, hence neither is (W2) itself.
 
 The proposed scale is a(n) ≤ C^K H(n), with an absolute C and H the ordered-factorization count.
 It is equivalent, after changing the constant, to a(n) ≤ D^K K!/Π_i e_i!.
@@ -201,16 +203,27 @@ See `proofs/results_2026-12-06b.md` §§1, 9–14 and `proofs/results_2026-12-06
 
 ## 9. Distinct-size constants and the remaining mass bound
 
-ANS-110's block-sum approach gives an exact correction μ_P=ν+Σ_q e_q μ_P(q,top) and the homological
-bound B_K(P̄)≤B_K(V̄)+Σ_q B_K(X_q)B_K((q,top)). Its vector-poset vertex count is subexponential:
-≤exp(4(a+b)^(2/3)) for two colors, and exp(o(n)) uniformly for no-ones scalar starting partitions.
-Status: paper proofs (Codex; not refereed). These counts do not control chain homology or the source
-and upper-link terms. The reported first nonzero lower-fibre Euler defects occur at mass 31; exact
-Morse minima 10 at (4,4) and 15 at (5,4) exceed absolute Möbius values 8 and 13. These are finite,
-author-reported computations, not refereed. A recursive acyclic matching gives μ=−Φ(−1) and
-|μ|≤Φ(1) for distinct endpoints, but achieving Φ(1)≤D^n uniformly in mass remains conjectural.
-The singleton interval is trivial and handled separately. See `proofs/results_2026-12-06f.md` §§3–7;
-no new exponential upper bound is established.
+ANS-110's block-sum approach gives μ_P=ν+Σ_q e_q μ_P(q,top) and
+B_F(P̄)≤B_F(V̄)+Σ_q B_F(X_q)B_F((q,top)). Vertex counts are ≤exp(4(a+b)^(2/3))
+for two coordinates and exp(o(n)) uniformly for no-ones scalar starting partitions.
+Status: paper proofs, refereed by Codex in ANS-114, with q>bottom required for singleton-fibre
+contractibility and z≠(n) for μ=−Φ(−1). The mass-40 sweep, first defects at mass 31, and reduced
+Morse minima 10 at (4,4) and 15 at (5,4) were independently reproduced; the 328-trial pivot sweep was not.
+
+ANS-115, refereed in ANS-118, proves unit cancellation, reduction of defects to cores without 2 or 3,
+and contractibility for q>bottom if a≤3 or b≤2, hence m(a,b)=ν(a,b) on those strips.
+With K(a,b)=Σ_(bottom<q<top)|e_q μ_P(q,top)|, the two uniform estimates
+|ν(a,b)|≤A^(a+b) and K(a,b)≤B^(a+b) would imply an exponential bound on m(a,b).
+Both remain conjectural. The first is also necessary for official main at fixed distinct primes p,q:
+|ν(a,b)|≤a(p^a q^b)≤(max(p,q)^c)^(a+b), taking c≥0.
+The specific 59,962 matching polynomial was not independently reproduced by ANS-118;
+a different valid 132,136 polynomial independently establishes bad pivot choices at (5,5).
+
+ANS-116, refereed in ANS-117, proves non-Cohen–Macaulayness and no ordinary shelling for a,b≥5,
+and superexponential raw saturated-chain counts. These do not disprove exponential Möbius bounds.
+Achieving Φ(1)≤D^n by good matching choices remains conjectural; singleton intervals are treated
+separately. Two-coordinate estimates alone do not control all higher-dimensional sources and links.
+See `proofs/results_2026-12-07a.md`; no new uniform exponential bound is established.
 
 A per-part bound A C_d^{ℓ(z)} for all no-ones partitions with d distinct sizes requires C_d ≥ d−1,
 even if A depends on the fixed size set. A bound with C_d bounded independently of d is refuted.
@@ -232,8 +245,10 @@ The reports and their review limitations are `reviews/ANS-095-codex-referee-of-A
 `reviews/ANS-097-codex-referee-of-ANS-093.md`. ANS-098 was refereed in ANS-101, with the degree-108
 certificate qualification; ANS-102 was refereed in ANS-105, excluding independent certification of the
 finite-data-dependent norm enclosure. ANS-106 was refereed by Codex, separate run (ANS-109), with the
-boundary qualification b≥2 in its gcd-one example. ANS-110 remains not refereed; neither its written
-proofs nor its exact computational certificates received a new mathematical audit in this update.
+boundary qualification b≥2 in its gcd-one example. ANS-110 was refereed in ANS-114 with its two
+endpoint corrections; ANS-115 in ANS-118 with partial numerical reproduction and the specific matching
+polynomial qualification; ANS-116 in ANS-117, including all 325 declared pairs. No new mathematical
+review or numerical reproduction was performed for this editorial update.
 These paper results are not machine-checked. Only the declarations listed in `lean/README.md` have
 the reported Lean verification; the file was written by OpenAI Codex and recompiled by Claude.
 No human has checked the proofs or read the Lean file.

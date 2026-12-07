@@ -1,6 +1,6 @@
 # Machine-checked results for A369713
 
-**PROVED (Lean, compilation reported).** `A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it. The publication request reports exit code 0 and no errors. This editorial update copies the 2,289-line source unchanged, replacing the earlier 1,325-line file; that entire earlier file remains its byte-identical prefix. No Lean process was run in this editorial update.
+**PROVED (Lean, compilation reported).** `A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it. The publication request reports exit code 0 and no errors. This editorial update copies the 5,067-line source unchanged, replacing the earlier 2,289-line file; that entire earlier file remains its byte-identical prefix. No Lean process was run in this editorial update.
 
 The official open statement `main` is now proved on two classes: positive integers with a prime factor of exponent exactly one (c=2), and positive integers with all prime exponents at most E (c=2(E+1), for each fixed E). The earlier exponent-≤2 theorem retains the sharper c=2. The first class is the simple-prime case of Mirzavaziri–Yaqubi, not a claim of new mathematics. The unrestricted statement still needs a single c independent of the prime exponents on all powerful n>1, meaning every prime divisor has exponent at least two. Each individual n has finite exponents; the missing uniformity is as their maximum grows across this class. The case n=1 is already covered.
 
@@ -12,9 +12,9 @@ Use Lean 4 with Mathlib. Put `A369713.lean` in the root of a compatible Mathlib 
 lake env lean A369713.lean
 ```
 
-The reference toolchain and package manifest pin Lean `leanprover/lean4:v4.33.1` and Mathlib `v4.33.1`, commit `0df444a360eaa60ab8c11dca51a86af692955474`. These pins were read in this editorial update; compatibility with other versions was not tested.
+The reference toolchain and package manifest pin Lean `leanprover/lean4:v4.33.1` and Mathlib `v4.33.1`, commit `0df444a360eaa60ab8c11dca51a86af692955474`. These pins were recorded in the preceding editorial update; compatibility with other versions was not tested.
 
-ANS-108 reports a successful compile, four cosmetic linter warnings, and axiom lists containing only `[propext, Classical.choice, Quot.sound]` for its ten named target declarations. The publication request reports a separate successful recompilation and that exact axiom list for `main_simple_prime_factor`, `main_bounded_exponents_explicit`, `main_bounded_exponents`, `a_simple_prime_column`, `partition_two_size_cancellation_one_one`, and `main_exponents_le_two`. The first publication also reported separate axiom checks for `a_factorial_bound`, `moebius_exists_unique_on`, `follows_pointed_replicate`, `primePowerOrderIso`, and `partition_mu_repeated`. The source contains no `sorry`, `admit`, added `axiom`, or `native_decide`. Compilation and axiom results are attributed to those reported runs, not a new run here.
+ANS-108 reports a successful compile, four cosmetic linter warnings, and axiom lists containing only `[propext, Classical.choice, Quot.sound]` for its ten named target declarations. The previous publication request reports a separate successful recompilation and that exact axiom list for `main_simple_prime_factor`, `main_bounded_exponents_explicit`, `main_bounded_exponents`, `a_simple_prime_column`, `partition_two_size_cancellation_one_one`, and `main_exponents_le_two`. The first publication also reported separate axiom checks for `a_factorial_bound`, `moebius_exists_unique_on`, `follows_pointed_replicate`, `primePowerOrderIso`, and `partition_mu_repeated`. The source contains no `sorry`, `admit`, added `axiom`, or `native_decide`. Compilation and axiom results are attributed to those reported runs, not a new run here.
 
 ## Definitions and scope
 
@@ -22,11 +22,11 @@ The namespace is `OMA.S_oeis_a369713`. The official definitions `factorizations`
 
 `IntegerPartitions k` consists of multisets of positive integers summing to k. `Merges` groups parts by addition; `partitionMu` transports the official function through the prime-power isomorphism at p=2. `repeatedPartition s N hs` has N copies of s. `twoSize r s a b` has a copies of r and b copies of s; `BiRepresentation` records each block’s two multiplicities. `twoSizePartition` represents r^(a−t),s^(b−t),(r+s)^t.
 
-The two-size cancellation identity is formalized only for a=b=1. The general simultaneous-pair grouping argument, including arithmetic collisions such as 2r=s, and its survivor classification remain unfinished. The general cancellation identity and Fibonacci formulas are paper results, not formalized here. Fixed-row rationality, regional estimates, rescaling identities, and block-sum topology are also outside this Lean file.
+The general two-size cancellation identity for positive distinct sizes and positive multiplicities, both Fibonacci formulas, and the unconditional embedding a(n)≤S(τ(n)−1) are now formalized. Here S(k)=partitionMass k is the total absolute top Möbius mass over integer partitions of k. The nested namespace `Walk` formalizes the endpoint-preserving sign-reversing involution, exact fixed-walk enumeration, and the fixed-walk mass count. Terminal truncation and the R-weighted extension of `proofs/walk_bound.md` are not formalized, so (W2) itself is not a Lean theorem here. Fixed-row rationality, regional estimates, rescaling identities, and block-sum topology remain outside the Lean file.
 
 ## Main declarations, with statements verbatim
 
-Every block below is the exact declaration header from the source, with only the proof or implementation body omitted. The list includes all main declarations from both author reports and additional supporting bounds.
+Every block below is the exact declaration header from the source, with only the proof or implementation body omitted. The list includes all main declarations from all three author reports and additional supporting bounds.
 
 ### `factorizationPartialOrder`
 
@@ -282,6 +282,277 @@ Grouping a premerged pair of r parts is equivalent to a grouping of the original
 theorem partition_two_size_cancellation_one_one (r s : ℕ) (hr : 0 < r) (hs : 0 < s) : (∑ t : Fin 2, partitionMu (1 * r + 1 * s) (twoSizePartition r s 1 1 hr hs t)) = 0
 ```
 
-For positive r,s, the two terms μ(r,s)+μ(r+s) sum to zero. Only multiplicities a=b=1 are proved here; this declaration also allows r=s.
+For positive r,s, the two terms μ(r,s)+μ(r+s) sum to zero. This retained special-case declaration also allows r=s; the general theorem below assumes r≠s.
 
 The preserved author reports are [ANS-103](../reviews/ANS-103-codex-lean-report.md) and [ANS-108](../reviews/ANS-108-codex-lean-report-2.md). References to compilation logs and remaining-obligation files describe retained working artifacts, not additional published files.
+
+## Third-file verification provenance
+
+The publication request reports that the full 5,067-line file was recompiled on 2026-12-07 (exit code 0, zero errors), with axiom lists exactly `[propext, Classical.choice, Quot.sound]` for `a_le_partitionMass`, `partition_two_size_cancellation`, `partition_mu_two_equal_even`, `partition_mu_two_equal_odd`, `Walk.valid_walk_involution`, `Walk.mem_fixedWalks`, `Walk.fixed_walk_mass_count_bound`, `main_simple_prime_factor`, and `main_bounded_exponents_explicit`. [ANS-113](../reviews/ANS-113-codex-lean-report-3.md) is the third author report. No Lean compilation or axiom check was performed for this editorial update.
+
+## Additional declarations and definitions
+
+The previous declaration entries above are retained. The blocks below reproduce source headers, or complete short definitions, verbatim. Names prefixed by `Walk.` are in `OMA.S_oeis_a369713.Walk`; their source declarations use the short name inside that namespace.
+
+### `partitionMass`
+
+```lean
+noncomputable def partitionMass (k : ℕ) : ℕ := ∑ s : IntegerPartitions k, (partitionMu k s).natAbs
+```
+
+S(k), the sum of absolute top Möbius values over all integer partitions of k, including S(0)=1.
+
+### `a_le_partitionMass`
+
+```lean
+theorem a_le_partitionMass (n : ℕ) (hn : 0 < n) : a n ≤ partitionMass (n.divisors.card - 1)
+```
+
+For every positive n, a(n)≤S(τ(n)−1), with τ(n)=n.divisors.card. This unconditional embedding bound does not supply a polynomial bound on a(n).
+
+### `twoSizePartition`
+
+```lean
+def twoSizePartition (r s a b : ℕ) (hr : 0 < r) (hs : 0 < s)
+    (t : Fin (min a b + 1)) : IntegerPartitions (a * r + b * s)
+```
+
+The partition with a−t copies of r, b−t copies of s, and t copies of r+s. The finite index guarantees 0≤t≤min(a,b).
+
+### `partition_two_size_cancellation`
+
+```lean
+theorem partition_two_size_cancellation (r s a b : ℕ) (hr : 0 < r) (hs : 0 < s)
+    (hrs : r ≠ s) (ha : 0 < a) (hb : 0 < b) :
+    (∑ t : Fin (min a b + 1), partitionMu (a * r + b * s)
+      (twoSizePartition r s a b hr hs t)) = 0
+```
+
+For positive distinct r,s and a,b≥1, the sum of the top Möbius values of those min(a,b)+1 partitions is zero; no coprimality assumption is needed.
+
+### `twoEqualPartition`
+
+```lean
+def twoEqualPartition (r s m : ℕ) (hr : 0 < r) (hs : 0 < s) :
+    IntegerPartitions (2 * r + m * s)
+```
+
+The integer partition with two copies of r and m copies of s.
+
+### `partition_mu_two_equal_even`
+
+```lean
+theorem partition_mu_two_equal_even (r s j : ℕ) (hr : 0 < r) (hs : 0 < s) (hrs : r ≠ s) :
+    partitionMu (2 * r + (2 * j) * s) (twoEqualPartition r s (2 * j) hr hs) =
+      1 - 2 * (Nat.fib (j + 1) : ℤ)
+```
+
+For positive distinct r,s and j≥0, μ(r²,s^(2j))=1−2F_(j+1), where F_0=0 and F_1=1.
+
+### `partition_mu_two_equal_odd`
+
+```lean
+theorem partition_mu_two_equal_odd (r s j : ℕ) (hr : 0 < r) (hs : 0 < s) (hrs : r ≠ s) :
+    partitionMu (2 * r + (2 * j + 1) * s) (twoEqualPartition r s (2 * j + 1) hr hs) =
+      (Nat.fib (j + 3) : ℤ) - 1
+```
+
+For positive distinct r,s and j≥0, μ(r²,s^(2j+1))=F_(j+3)−1.
+
+### `Walk.Allowed`
+
+```lean
+def Allowed (e : List ℕ) : Prop := ∀ a ∈ e, ∀ b ∈ e, a + 1 ≠ b
+```
+
+A selection contains no two consecutive natural values; repeated equal values are allowed.
+
+### `Walk.GoodStep`
+
+```lean
+def GoodStep (e : List ℕ) : Prop := e ≠ [] ∧ e.Pairwise (fun a b => b ≤ a) ∧ Allowed e
+```
+
+A step is a nonempty list in decreasing order, retaining multiplicities, with an allowed selection.
+
+### `Walk.Good`
+
+```lean
+def Good (w : List (List ℕ)) : Prop := ∀ e ∈ w, GoodStep e
+```
+
+Every step in the walk is a good step.
+
+### `Walk.CanMerge`
+
+```lean
+def CanMerge (a : ℕ) (e : List ℕ) : Prop := (∀ b ∈ e, b ≤ a) ∧ Allowed (a :: e)
+```
+
+The singleton value can be prepended to the next step while retaining decreasing order and allowedness.
+
+### `Walk.toggle`
+
+```lean
+noncomputable def toggle : List (List ℕ) → List (List ℕ)
+  | [] => []
+  | [] :: w => [] :: toggle w
+  | (a :: b :: e) :: w => [a] :: (b :: e) :: w
+  | [a] :: [] => [[a]]
+  | [a] :: e :: w => if CanMerge a e then (a :: e) :: w else [a] :: toggle (e :: w)
+```
+
+At the first eligible position, split off a singleton or merge it into the next step; continue past ineligible singleton positions.
+
+### `Walk.bump`
+
+```lean
+def bump (y : Multiset ℕ) (e : List ℕ) : Multiset ℕ :=
+  y - (e : Multiset ℕ) + (e : Multiset ℕ).map Nat.succ
+```
+
+Replace every selected occurrence of a part by its successor; availability is required separately by Valid.
+
+### `Walk.Valid`
+
+```lean
+def Valid : Multiset ℕ → List (List ℕ) → Prop
+  | _, [] => True
+  | y, e :: w => (e : Multiset ℕ) ≤ y ∧ GoodStep e ∧ Valid (bump y e) w
+```
+
+Each step selects available occurrences, is a good step, and leaves a valid remaining walk after the bump.
+
+### `Walk.finish`
+
+```lean
+def finish : Multiset ℕ → List (List ℕ) → Multiset ℕ
+  | y, [] => y
+  | y, e :: w => finish (bump y e) w
+```
+
+Apply successive bumps to obtain the final multiset.
+
+### `Walk.valid_walk_involution`
+
+```lean
+theorem valid_walk_involution (y : Multiset ℕ) (w : List (List ℕ)) (h : Valid y w) :
+    Valid y (toggle w) ∧ finish y (toggle w) = finish y w ∧ toggle (toggle w) = w ∧
+    (toggle w ≠ w → (-1 : ℤ) ^ (toggle w).length = -((-1 : ℤ) ^ w.length))
+```
+
+On valid walks, toggle preserves validity and the endpoint, is involutive, and reverses (−1)^(number of steps) unless fixed.
+
+### `Walk.Next`
+
+```lean
+def Next (last : Option ℕ) (v : ℕ) : Prop :=
+  match last with
+  | none => True
+  | some a => a < v ∨ v + 1 = a
+```
+
+With no previous value, every value is permitted; otherwise the next value is larger, or exactly one less.
+
+### `Walk.moves`
+
+```lean
+noncomputable def moves (y : Multiset ℕ) (last : Option ℕ) : Finset ℕ :=
+  y.toFinset.filter (Next last)
+```
+
+The distinct currently available values permitted by Next.
+
+### `Walk.upperValues`
+
+```lean
+noncomputable def upperValues (y : Multiset ℕ) (last : Option ℕ) : Finset ℕ :=
+  match last with
+  | none => y.toFinset
+  | some a => y.toFinset.filter (fun v => a < v)
+```
+
+The distinct available values strictly greater than the last value, or all distinct values initially.
+
+### `Walk.potential`
+
+```lean
+noncomputable def potential (y : Multiset ℕ) (last : Option ℕ) : ℕ := (upperValues y last).card
+```
+
+The number of available upper values used in the counting argument.
+
+### `Walk.fixedWords`
+
+```lean
+noncomputable def fixedWords (y : Multiset ℕ) (last : Option ℕ) : ℕ → Finset (List ℕ)
+  | 0 => {[]}
+  | h + 1 => (moves y last).biUnion (fun v => (fixedWords (bump y [v]) (some v) h).image (List.cons v))
+```
+
+Recursively enumerate words of h singleton bumps following the availability and Next rules.
+
+### `Walk.walkConstant`
+
+```lean
+noncomputable def walkConstant (x : ℝ) : ℝ := 1 + 1 / (x - 1) + x ^ 2
+```
+
+The real counting constant C(x)=1+1/(x−1)+x².
+
+### `Walk.Reduced`
+
+```lean
+def Reduced : List (List ℕ) → Prop
+  | [] => True
+  | [a] :: w => Reduced w ∧ (match w with | [] => True | e :: _ => ¬ CanMerge a e)
+  | _ => False
+```
+
+Every step is a singleton, and no adjacent pair permits the toggle merge.
+
+### `Walk.WordCondition`
+
+```lean
+def WordCondition : Option ℕ → List ℕ → Prop
+  | _, [] => True
+  | last, a :: w => Next last a ∧ WordCondition (some a) w
+```
+
+Successive values obey Next, starting from the supplied optional previous value.
+
+### `Walk.singletons`
+
+```lean
+def singletons (w : List ℕ) : List (List ℕ) := w.map (fun a => [a])
+```
+
+Convert a value word into a walk of singleton steps.
+
+### `Walk.fixedWalks`
+
+```lean
+noncomputable def fixedWalks (y : Multiset ℕ) (h : ℕ) : Finset (List (List ℕ)) :=
+  (fixedWords y none h).image singletons
+```
+
+The finite set of fixed walks encoded by the singleton words with total mass increment h.
+
+### `Walk.mem_fixedWalks`
+
+```lean
+theorem mem_fixedWalks (y : Multiset ℕ) (h : ℕ) (w : List (List ℕ)) :
+    w ∈ fixedWalks y h ↔ Valid y w ∧ toggle w = w ∧ (finish y w).sum = y.sum + h
+```
+
+Membership is equivalent to validity, being fixed by toggle, and increasing the total sum by exactly h.
+
+### `Walk.fixed_walk_mass_count_bound`
+
+```lean
+theorem fixed_walk_mass_count_bound (y : Multiset ℕ) (h : ℕ) (x : ℝ) (hx : 1 < x) :
+    ((fixedWalks y h).card : ℝ) ≤ x ^ y.toFinset.card * (1 + 1 / (x - 1) + x ^ 2) ^ h
+```
+
+For every natural multiset y, h≥0 and real x>1, the number of fixed walks of mass increment h is at most x^d C(x)^h, where d counts distinct starting values. This is the combinatorial core, without terminal truncation or R-weights.
+
