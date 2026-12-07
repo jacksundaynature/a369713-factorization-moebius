@@ -132,9 +132,11 @@ Thus those identities alone cannot establish an absolute C with |μ(2^a,3^b)| �
 The perturbed arrays need not satisfy the full Möbius recurrence; the growth conjecture remains open.
 ANS-106 extends the obstruction to its partition-indexed rescaling identities through each target mass,
 even fixing all smaller-mass values: every target (2^a,3^b) with a,b≥3 remains mutable.
-Status: paper proof (Codex; not refereed). Its positive-degree terms preserve mass; mixed cores create
-strict-merge and upper-set intersection corrections. The sufficient mixed-core norm estimate
-B_b^(2,3)(4)≤3^b remains conjectural. See `proofs/results_2026-12-06e.md` §§11–13.
+Status: paper proof (Codex; refereed by Codex, separate run (ANS-109)). The gcd-one example at ANS-106
+lines 201–205 requires b≥2; the main claims are correct. Positive-degree terms preserve mass;
+mixed cores create strict-merge and upper-set intersection corrections. The sufficient mixed-core norm
+estimate B_b^(2,3)(4)≤3^b remains conjectural; the review establishes no infinite bound for that premise.
+See `proofs/results_2026-12-06e.md` §§11–13 and `proofs/results_2026-12-06f.md` §2.
 Joint floor statistics recover partitions, but the separate identities do not determine their joint
 signed sums. The multi-generator extension covers the stated coprime-complement semigroups only;
 these additional results from ANS-091 are also refereed by Codex, separate run (ANS-095).
@@ -164,9 +166,15 @@ If every prime exponent is at most a fixed E ≥ 1, an elementary consequence is
 a(n) ≤ C_E n²/K, with an explicit effective C_E; for E=2 one may take C_2=1.
 This does not provide a bound uniform as E tends to infinity.
 The elementary factorial bound and the restricted official theorem a(n)≤n² for positive n with every
-prime exponent ≤2 are now machine-checked in `lean/A369713.lean`. The latter is
-`main_exponents_le_two`, with c=2, including n=1. The stronger paper bound n²/Ω(n) is not asserted
-as that Lean theorem's statement. See `lean/README.md` for the exact declarations and verification provenance.
+prime exponent ≤2 are machine-checked in `lean/A369713.lean`, including n=1. The enlarged file also proves
+`main_simple_prime_factor` with c=2 whenever some prime has exponent exactly one, with no bound on the
+other exponents (Mirzavaziri–Yaqubi's simple-prime case), and `main_bounded_exponents_explicit` with
+c=2(E+1) for every fixed E. It proves a(qp^k)=2^k for distinct primes p,q and k≥0.
+The missing unrestricted statement requires a single c independent of all exponents on powerful n>1,
+where every prime divisor has exponent at least two, as the maximum exponent grows across this class.
+Every fixed cap is covered; ∀E ∃c_E does not imply ∃c ∀n. The stronger paper bound n²/Ω(n) is not
+asserted as the Lean exponent-≤2 theorem's statement. See `lean/README.md` for exact declarations and
+verification provenance; general two-size cancellation is formalized only at a=b=1, not in full.
 
 The proposed scale is a(n) ≤ C^K H(n), with an absolute C and H the ordered-factorization count.
 It is equivalent, after changing the constant, to a(n) ≤ D^K K!/Π_i e_i!.
@@ -193,6 +201,17 @@ See `proofs/results_2026-12-06b.md` §§1, 9–14 and `proofs/results_2026-12-06
 
 ## 9. Distinct-size constants and the remaining mass bound
 
+ANS-110's block-sum approach gives an exact correction μ_P=ν+Σ_q e_q μ_P(q,top) and the homological
+bound B_K(P̄)≤B_K(V̄)+Σ_q B_K(X_q)B_K((q,top)). Its vector-poset vertex count is subexponential:
+≤exp(4(a+b)^(2/3)) for two colors, and exp(o(n)) uniformly for no-ones scalar starting partitions.
+Status: paper proofs (Codex; not refereed). These counts do not control chain homology or the source
+and upper-link terms. The reported first nonzero lower-fibre Euler defects occur at mass 31; exact
+Morse minima 10 at (4,4) and 15 at (5,4) exceed absolute Möbius values 8 and 13. These are finite,
+author-reported computations, not refereed. A recursive acyclic matching gives μ=−Φ(−1) and
+|μ|≤Φ(1) for distinct endpoints, but achieving Φ(1)≤D^n uniformly in mass remains conjectural.
+The singleton interval is trivial and handled separately. See `proofs/results_2026-12-06f.md` §§3–7;
+no new exponential upper bound is established.
+
 A per-part bound A C_d^{ℓ(z)} for all no-ones partitions with d distinct sizes requires C_d ≥ d−1,
 even if A depends on the fixed size set. A bound with C_d bounded independently of d is refuted.
 The family (3,2^m,4^m,…,(2d−2)^m) proves this and forces D ≥ 4^{1/5} in any bound T_0(n) ≤ D^n.
@@ -212,7 +231,9 @@ conditional improvements. ANS-093 was written by Codex and refereed by Codex, se
 The reports and their review limitations are `reviews/ANS-095-codex-referee-of-ANS-091.md` and
 `reviews/ANS-097-codex-referee-of-ANS-093.md`. ANS-098 was refereed in ANS-101, with the degree-108
 certificate qualification; ANS-102 was refereed in ANS-105, excluding independent certification of the
-finite-data-dependent norm enclosure. ANS-106 is a paper proof by Codex, not refereed.
+finite-data-dependent norm enclosure. ANS-106 was refereed by Codex, separate run (ANS-109), with the
+boundary qualification b≥2 in its gcd-one example. ANS-110 remains not refereed; neither its written
+proofs nor its exact computational certificates received a new mathematical audit in this update.
 These paper results are not machine-checked. Only the declarations listed in `lean/README.md` have
 the reported Lean verification; the file was written by OpenAI Codex and recompiled by Claude.
 No human has checked the proofs or read the Lean file.

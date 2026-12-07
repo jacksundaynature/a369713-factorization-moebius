@@ -14,38 +14,40 @@ OpenAI Codex). No human has checked these proofs or read the Lean file.**
 
 ## Machine-checked (Lean)
 
-`lean/A369713.lean` was written by OpenAI Codex and recompiled by Claude (exit code 0, no errors).
+`lean/A369713.lean` is the 2,289-line file written by OpenAI Codex and recompiled by Claude
+(exit code 0, no errors). It replaces the earlier file and preserves its entire 1,325-line prefix.
 No human has read it. The machine-checked items are:
 
 - Factorization partial order and top, compatibility with `Refines`, existence and uniqueness of the
   official Möbius recurrence on the factorization domain, and well-definedness of `a n`.
 - The semiprime value a(pq)=2 and elementary factorial bound a(n)≤K!(K−1)!, K=Ω(n), n>1.
-- The pointed formula μ((qp^j),p^k)=(−1)^k for distinct primes p,q.
-- Ω(n)!≤n when all prime exponents are at most two, and `main_exponents_le_two`:
-  the official open statement `main` restricted to positive n with all prime exponents ≤2, with c=2.
+- The pointed formula μ((qp^j),p^k)=(−1)^k for distinct primes p,q; the signed-word formula for every
+  factorization of qp^k; and a(qp^k)=2^k for every k≥0 and distinct primes p,q.
+- `main_simple_prime_factor`: the official statement `main` for every positive n with a prime factor
+  of exponent exactly one, with c=2; all other prime exponents are unrestricted. The stronger bound
+  a(qN)≤N² holds for prime q∤N, N>0. The mathematics is Mirzavaziri–Yaqubi's simple-prime case.
+- `main_bounded_exponents_explicit` and `main_bounded_exponents`: for each fixed E, the official
+  statement `main` holds on all positive n whose prime exponents are ≤E, with c=2(E+1).
+- Ω(n)!≤n and the sharper `main_exponents_le_two` with c=2 when all prime exponents are ≤2,
+  including n=1.
 - Prime-power refinement equivalence, the order isomorphism between integer partitions of k and
   factorizations of p^k, its explicit map, and compatibility of the partition order with `Merges`.
 - The repeated-factor and repeated-part Möbius formulas 1, −1, 0, 0, ….
+- Two-size representation and pair-merging lemmas, and the two-size cancellation identity only for
+  a=b=1: μ(r,s)+μ(r+s)=0 for positive r,s. General two-size cancellation and Fibonacci formulas
+  are not formalized in this file.
 
 The three official definitions are unchanged. The reported axiom lists use only `propext`,
-`Classical.choice`, and `Quot.sound`; the declarations independently rechecked by Claude are named in
-`lean/README.md`. That file gives every listed declaration verbatim, its meaning, and compilation instructions
-for Lean v4.33.1 and Mathlib v4.33.1. See also `reviews/ANS-103-codex-lean-report.md`.
-Added in the second version of the file (2,289 lines; its first 1,325 lines are the first version unchanged;
-written by OpenAI Codex, recompiled by Claude with exit code 0 and the same three axioms):
+`Classical.choice`, and `Quot.sound`; the declarations separately rechecked by Claude are named in
+`lean/README.md`. That file gives all main declaration headers verbatim, their meanings, and compilation
+instructions for Lean v4.33.1 and Mathlib v4.33.1. See `reviews/ANS-108-codex-lean-report-2.md` and the
+retained first report `reviews/ANS-103-codex-lean-report.md`.
 
-- `main_simple_prime_factor`: the official statement `main` for every n > 0 having a prime q with q ∣ n and
-  q² ∤ n, with c = 2 (the mathematics is the simple-prime case of Mirzavaziri–Yaqubi).
-- `main_bounded_exponents_explicit`, `main_bounded_exponents`: `main` for every n > 0 whose prime exponents are
-  all ≤ E, with c = 2(E + 1), for each fixed E.
-- `a_simple_prime_column`: a(q·p^k) = 2^k for distinct primes p, q.
-- `partition_two_size_cancellation_one_one`: the two-size cancellation identity in the case a = b = 1 only.
-
-So what `main` still needs is exactly the n in which every prime has exponent ≥ 2 and the exponents are
-unbounded (this contains the prime powers). `lean/README.md` describes the first version; the declarations
-above are in the same file after line 1,325.
-
-The unrestricted `main`, fixed-row results, regional estimates, and rescaling identities are not proved by this Lean file.
+The unrestricted `main` still needs a single c, independent of the prime exponents, for all powerful
+n>1: every prime divisor p of n has exponent at least two. Every fixed exponent cap E is covered;
+the remaining uniformity problem is as the maximum exponent grows across this class. Each individual
+integer has finite exponents. The case n=1 is already covered. Fixed-row results, regional estimates,
+rescaling identities, and block-sum topology are not proved by this Lean file.
 
 ## Prior work
 
@@ -83,6 +85,18 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 
 | statement | where | status |
 |---|---|---|
+| Official main on integers with a simple prime factor: c=2; stronger a(qN)≤N² for prime q∤N, N>0 (Mirzavaziri–Yaqubi's case) | `lean/A369713.lean`, `main_simple_prime_factor`, `a_simple_prime_le_square`; `proofs/results_2026-12-06f.md` §1 | machine-checked (Lean) |
+| Official main for every fixed exponent cap E: c=2(E+1); this is not one c uniform in E | `lean/A369713.lean`, `main_bounded_exponents_explicit`, `main_bounded_exponents` | machine-checked (Lean) |
+| Distinct primes p,q: a(qp^k)=2^k for every k≥0; signed-word formula for every factorization | `lean/A369713.lean`, `a_simple_prime_column`, `follows_simple_prime_power_factorization` | machine-checked (Lean) |
+| Two-size cancellation formalized only for a=b=1, μ(r,s)+μ(r+s)=0 for positive r,s; general identity remains a paper result | `lean/A369713.lean`, `partition_two_size_cancellation_one_one` | machine-checked (Lean) |
+| Block-sum map is a surjective order map with lifting; point fibres are antichains and lower fibres are unions of cones | `proofs/results_2026-12-06f.md` §3; `reviews/ANS-110-codex-block-sum-quotient.md` §1 | paper proof (Codex; not refereed) |
+| Exact lower-fibre correction μ_P(bottom,top)=ν+Σ_q e_q μ_P(q,top); source and upper-link factors must be retained | `proofs/results_2026-12-06f.md` §4; `reviews/ANS-110-codex-block-sum-quotient.md` §2 | paper proof (Codex; not refereed) |
+| Total reduced Betti bound B_K(P̄)≤B_K(V̄)+Σ_q B_K(X_q)B_K((q,top)), for any field K | `proofs/results_2026-12-06f.md` §4; `reviews/ANS-110-codex-block-sum-quotient.md` Theorem 4 | paper proof (Codex; not refereed) |
+| Vector-poset size ≤exp(4(a+b)^(2/3)); uniformly for no-ones starting partitions of mass n, all lift sets have size ≤exp(o(n)); no chain-homology bound follows | `proofs/results_2026-12-06f.md` §5; `reviews/ANS-110-codex-block-sum-quotient.md` Theorems 5–6 | paper proof (Codex; not refereed) |
+| First point-fibre collision at mass 14, (a,b)=(4,2), q=(6,8), with contractible lower fibre | `proofs/results_2026-12-06f.md` §6; `reviews/ANS-110-codex-block-sum-quotient.md` §4 | paper proof (Codex; not refereed) |
+| Quotient correction tested on all 120 positive pairs of mass ≤40; first nonzero Euler defects at mass 31 yield 50−2−1=47; sphere types S^7 and S^8 certified by the author | `proofs/results_2026-12-06f.md` §6; `reviews/ANS-110-codex-block-sum-quotient.md` §§4,7 | numerical, exact (Codex; not refereed) |
+| Reduced Morse minima 10 at (4,4) and 15 at (5,4), exceeding absolute Möbius values 8 and 13; torsion already occurs in the vector (4,4) interval | `proofs/results_2026-12-06f.md` §6; `reviews/ANS-110-codex-block-sum-quotient.md` §§5,7 | numerical, exact (Codex; not refereed) |
+| Acyclic matching-tree polynomial Φ has nonnegative coefficients and μ=−Φ(−1) for distinct endpoints; Φ(1)≤D^n would suffice but remains unproved | `proofs/results_2026-12-06f.md` §7; `reviews/ANS-110-codex-block-sum-quotient.md` §6 | paper proof of construction and implication (Codex; not refereed); exponential bound conjectural |
 | Support lemma: μ(x, w) = 0 if w has no part 1 and ≥ ℓ₂(x) + 2 parts | `proofs/upper_bounds.md` §1 (Lemma 1) | paper proof |
 | Lemma 2: for w without parts ≤ 2, μ_𝒩(ν, w) ≠ 0 only if ℓ(w) ≤ ℓ(ν) | `proofs/upper_bounds.md` §1 | paper proof |
 | +1-layer recursion (ℓ(w) = ℓ(ν) + 1) | `proofs/upper_bounds.md` §4 | paper proof |
@@ -214,16 +228,16 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Core-length-only exponential bound is impossible: μ(6,12,…,3·2^j)=(−1)^{j−1}(j−1)!; constructed D_j are also nonexponential in j at fixed R | `proofs/results_2026-12-06e.md` §9; `reviews/ANS-102-codex-reverse-transfer.md` §7; referee `reviews/ANS-105-codex-referee-of-ANS-102.md` | paper proof (Codex; refereed by Codex, separate run) |
 | Uniform absolute row-norm bound A_b(R)≤A^b is equivalent, after changing constants, to \|m(a,b)\|≤C^{a+b}; the weighted contraction premise is unproved | `proofs/results_2026-12-06e.md` §9; `reviews/ANS-102-codex-reverse-transfer.md` (34)–(35); referee `reviews/ANS-105-codex-referee-of-ANS-102.md` | paper proof (Codex; refereed by Codex, separate run) |
 | Three-size bound with j=b+c; conditional distinct-size budgets C^ℓA^{d²} and C^{Σ i m_i}A^{d(d+1)/2} imply mass bases √C A² and CA | `proofs/results_2026-12-06e.md` §10; `reviews/ANS-102-codex-reverse-transfer.md` §8; referee `reviews/ANS-105-codex-referee-of-ANS-102.md` | paper proof (Codex; refereed by Codex, separate run) |
-| Scaled-core identity Σ_e x^{h(e)}F_Q^(r)=μ(λ), s≥2, s∤r, with indistinguishable choices and no binomial factors | `proofs/results_2026-12-06e.md` §11; `reviews/ANS-106-codex-rescaling-kernel.md` §1, Theorem 1 | paper proof (Codex; not refereed) |
-| Rescaling bump-choice count ≤(j+1)exp(2√(2j)); all positive-degree terms preserve mass ra+sj, so smaller-mass induction does not close | `proofs/results_2026-12-06e.md` §11; `reviews/ANS-106-codex-rescaling-kernel.md` §§1–2 | paper proof (Codex; not refereed) |
-| Explicit kernel at every (2^a,3^b), a,b≥3, preserves all scaled-core identities through target mass and all smaller-mass values while changing the target arbitrarily | `proofs/results_2026-12-06e.md` §11; `reviews/ANS-106-codex-rescaling-kernel.md` §3, Theorem 2 | paper proof (Codex; not refereed) |
-| Mixed-core strict correction: P_1(3,3,5)=δ_(3,3,7)+δ_(3,5,5)−δ_(5,8); omitting it gives −2 instead of μ(2,3,3,5)=−3 | `proofs/results_2026-12-06e.md` §12; `reviews/ANS-106-codex-rescaling-kernel.md` §4 | paper proof (Codex; not refereed) |
-| Simultaneous-transfer identity Σ_Eμ=Σ_Dμ; at (2²,3²,5) the intersection defect is exactly {(7,8)}, so the sum is −1 | `proofs/results_2026-12-06e.md` §12; `reviews/ANS-106-codex-rescaling-kernel.md` §5, Theorem 3 | paper proof (Codex; not refereed) |
-| Conditional mixed-core norm criterion B_b^(r,s)(R)≤A^b gives \|μ(r^a,s^b)\|≤R^a(A+1)^b; candidate B_b^(2,3)(4)≤3^b remains conjectural | `proofs/results_2026-12-06e.md` §13; `reviews/ANS-106-codex-rescaling-kernel.md` §6 | paper proof (Codex; not refereed) |
-| Conditional mass contraction and distinct-size budget would imply T_0(n)≤D^n; neither required expansion nor cancellation bound is established | `proofs/results_2026-12-06e.md` §13; `reviews/ANS-106-codex-rescaling-kernel.md` §7 | paper proof (Codex; not refereed) |
+| Scaled-core identity Σ_e x^{h(e)}F_Q^(r)=μ(λ), s≥2, s∤r, with indistinguishable choices and no binomial factors | `proofs/results_2026-12-06e.md` §11; `reviews/ANS-106-codex-rescaling-kernel.md` §1, Theorem 1 | paper proof (Codex; refereed by Codex, separate run (ANS-109); gcd-one example requires b≥2) |
+| Rescaling bump-choice count ≤(j+1)exp(2√(2j)); all positive-degree terms preserve mass ra+sj, so smaller-mass induction does not close | `proofs/results_2026-12-06e.md` §11; `reviews/ANS-106-codex-rescaling-kernel.md` §§1–2 | paper proof (Codex; refereed by Codex, separate run (ANS-109); gcd-one example requires b≥2) |
+| Explicit kernel at every (2^a,3^b), a,b≥3, preserves all scaled-core identities through target mass and all smaller-mass values while changing the target arbitrarily | `proofs/results_2026-12-06e.md` §11; `reviews/ANS-106-codex-rescaling-kernel.md` §3, Theorem 2 | paper proof (Codex; refereed by Codex, separate run (ANS-109); gcd-one example requires b≥2) |
+| Mixed-core strict correction: P_1(3,3,5)=δ_(3,3,7)+δ_(3,5,5)−δ_(5,8); omitting it gives −2 instead of μ(2,3,3,5)=−3 | `proofs/results_2026-12-06e.md` §12; `reviews/ANS-106-codex-rescaling-kernel.md` §4 | paper proof (Codex; refereed by Codex, separate run (ANS-109); gcd-one example requires b≥2) |
+| Simultaneous-transfer identity Σ_Eμ=Σ_Dμ; at (2²,3²,5) the intersection defect is exactly {(7,8)}, so the sum is −1 | `proofs/results_2026-12-06e.md` §12; `reviews/ANS-106-codex-rescaling-kernel.md` §5, Theorem 3 | paper proof (Codex; refereed by Codex, separate run (ANS-109); gcd-one example requires b≥2) |
+| Conditional mixed-core norm criterion B_b^(r,s)(R)≤A^b gives \|μ(r^a,s^b)\|≤R^a(A+1)^b; candidate B_b^(2,3)(4)≤3^b remains conjectural | `proofs/results_2026-12-06e.md` §13; `reviews/ANS-106-codex-rescaling-kernel.md` §6 | paper proof (Codex; refereed by Codex, separate run (ANS-109); gcd-one example requires b≥2) |
+| Conditional mass contraction and distinct-size budget would imply T_0(n)≤D^n; neither required expansion nor cancellation bound is established | `proofs/results_2026-12-06e.md` §13; `reviews/ANS-106-codex-rescaling-kernel.md` §7 | paper proof (Codex; refereed by Codex, separate run (ANS-109); gcd-one example requires b≥2) |
 | Long-row and diagonal data: row four through 270, row five through 110, diagonal through 20; m(20,20)=302011977998222 was not independently recomputed | `proofs/results_2026-12-06e.md` §14; `reviews/ANS-098-codex-all-rows.md` numerical sections; referee `reviews/ANS-101-codex-referee-of-ANS-098.md` | numerical (Codex; referee coverage limited to row four through 24, row five through 22, diagonal through 12) |
 | Fourth-row tail beyond 270 at weight 4 is <1.134·10^(−14); the resulting norm enclosure depends on inherited finite coefficients | `proofs/results_2026-12-06e.md` §14; `reviews/ANS-102-codex-reverse-transfer.md` §9, (41)–(42); referee `reviews/ANS-105-codex-referee-of-ANS-102.md` | paper tail bound refereed by Codex; finite-data-dependent enclosure not independently certified |
-| Finite candidate \|m(a,b)\|≤3^{a+b} passes all 741 available points, including the long rows and diagonal through 20; no infinite bound follows | `proofs/results_2026-12-06e.md` §14; `reviews/ANS-106-codex-rescaling-kernel.md` §8 | numerical (Codex; not refereed) |
+| Finite candidate \|m(a,b)\|≤3^{a+b} passes all 741 available points, including the long rows and diagonal through 20; no infinite bound follows | `proofs/results_2026-12-06e.md` §14; `reviews/ANS-106-codex-rescaling-kernel.md` §8 | numerical (Codex; report refereed in ANS-109; 69 nonempty pairs through mass 26 independently checked, not all 741) |
 | Separating-part formula: if v ∉ {Σ ε_i u_i : ε_i ∈ {−1,0,1}}, then μ((v, u_1, …, u_r), (k)) = (−1)^r r!/Π m_s! | `reviews/ANS-073-codex-walk-bound.md` §4.1 | paper proof (Codex; refereed by Claude) |
 | Exactly one part not divisible by d: μ = (−1)^r r!/Π m_s!, e.g. μ((2^a, 4^b, 3), (2a+4b+3)) = (−1)^{a+b} C(a+b, a); total mass of this family 2^{⌊k/d⌋} (d ∤ k); vector version with coordinate moduli, mass 2F(N) | `reviews/ANS-071-codex-blind-attack.md` §2–§3; `reviews/ANS-073-codex-walk-bound.md` §6.2 | paper proof (Codex; refereed by Claude) |
 | a(n) ≤ S(τ(n) − 1) (the factorization poset is an upper interval of P_{τ(n)−1}); any realization as an upper interval of some P_K needs K ≥ τ(n) − 2 (K ≥ τ(n) − 1 for squares) | `reviews/ANS-071-codex-blind-attack.md` §5; `reviews/ANS-073-codex-walk-bound.md` §6.1 | paper proof (Codex; refereed by Claude) |
@@ -276,14 +290,19 @@ Each with its concrete counterexample in `negative_results.md`:
   and exact fifth-row rate remain uncomputed. The numerical value m(20,20)=302011977998222 is now available,
   but was not independently recomputed by ANS-101.
   The separately refereed ANS-091 kernel leaves the stated aggregate identities insufficient. ANS-106
-  (paper proof, not refereed) extends this obstruction to all its scaled-core identities through each target
-  mass, while preserving smaller-mass values. These are obstructions to restricted identity systems,
-  not to the full Möbius recurrence or the growth conjecture. The necessary base D≥√2 remains no upper bound.
+  (refereed by Codex, separate run, ANS-109) extends this obstruction to its scaled-core identities through
+  each target mass while preserving smaller-mass values. Its gcd-one example at lines 201–205 needs b≥2;
+  the main claims are unchanged. These kernels concern restricted identities, not the full Möbius recurrence.
+  ANS-110 (not refereed) gives exact lower-fibre/link corrections and subexponential fibre cardinalities;
+  uncontrolled source and upper-link terms remain. Its positive matching polynomial supplies a sufficient
+  exponential-bound conjecture, not a proof of one. The necessary base D≥√2 remains no upper bound.
   For multiplicative factorizations, whole columns with a simple prime in fixed transverse m are rational
   with rate two. The entire p^a q² column and arbitrary fixed powerful m remain open. Bounded exponents
-  satisfy the elementary paper bound a(n)≤C_E n²/Ω(n), C_2=1; the Lean file proves a(n)≤n² for exponents≤2.
-  Unbounded exponents and the scale a(n)≤C^{Ω(n)}H(n) remain open.
-  See `proofs/results_2026-12-06e.md` for the current inventory and “What remains”, with earlier inventories
+  satisfy the elementary paper bound a(n)≤C_E n²/Ω(n), C_2=1. Lean proves the official bound with c=2
+  for every n with a simple prime factor, and c=2(E+1) for every fixed exponent cap E, retaining c=2 for E=2.
+  What remains for unrestricted main is one c uniform over all powerful n>1 (every prime exponent ≥2),
+  as the maximum exponent grows; n=1 is covered. The scale a(n)≤C^{Ω(n)}H(n) also remains open.
+  See `proofs/results_2026-12-06f.md` for the current inventory and “What remains”, with earlier inventories
   retained as historical records. The terminal ordering majorant remains false (287>276); exponential-loss
   ordering and Catalan-tree bounds remain sufficient but unproved. (M), (U2), (W1), and the unresolved
   range of (W2) retain their status in `conjectures.md`.
@@ -309,9 +328,11 @@ Each with its concrete counterexample in `negative_results.md`:
   referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is refereed by Codex, separate run (ANS-095); ANS-093 is refereed by Codex, separate run (ANS-097).
   The published copies preserve original line numbers. Statement inventories and review qualifications
   are in `proofs/results_2026-12-06b.md`, `proofs/results_2026-12-06c.md`,
-  `proofs/results_2026-12-06d.md`, and `proofs/results_2026-12-06e.md`. ANS-098 was refereed in ANS-101,
-  with the degree-108 certificate qualification; ANS-102 was refereed in ANS-105. ANS-106 is not refereed.
-  ANS-103 reports the Lean results. The earlier inventory retains the two corrections to ANS-077.
+  `proofs/results_2026-12-06d.md`, `proofs/results_2026-12-06e.md`, and `proofs/results_2026-12-06f.md`.
+  ANS-098 was refereed in ANS-101 with the degree-108 certificate qualification; ANS-102 in ANS-105.
+  ANS-106 was refereed in ANS-109: its gcd-one example at lines 201–205 requires b≥2; main claims stand.
+  ANS-110's block-sum quotient proofs and computations are not refereed. ANS-103 and ANS-108 report the
+  first and enlarged Lean files. The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
 ## License and credits
@@ -323,7 +344,9 @@ and refereed by separate Codex runs ANS-082, ANS-084, and ANS-087. ANS-085 and A
 refereed in separate Codex runs ANS-089 and ANS-090; ANS-091 in ANS-095; and ANS-093 in ANS-097.
 ANS-098 was refereed in ANS-101, with the explicit qualification that the degree-108 fourth-row certificate
 was not independently reproduced. ANS-102 was refereed in ANS-105; its finite-data-dependent norm enclosure
-was not independently certified. ANS-106 is a paper proof by Codex, not refereed.
+was not independently certified. ANS-106 was refereed by Codex, separate run (ANS-109), with the minor
+correction b≥2 in its gcd-one example. ANS-110 is by Codex and is not refereed; its finite computations
+have not been independently reproduced in this editorial update.
 `lean/A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it.
 Only the items listed in “Machine-checked (Lean)” are machine-checked. The summaries and patches were
 edited by Codex, with publication check by Claude; the reports retain their reading-independence qualifications.

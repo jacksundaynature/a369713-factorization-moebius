@@ -1,30 +1,32 @@
 # Machine-checked results for A369713
 
-**PROVED (Lean).** `A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it. The publication request reports exit code 0 and no errors. This editorial update copies the 1,325-line source unchanged and does not run Lean.
+**PROVED (Lean, compilation reported).** `A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it. The publication request reports exit code 0 and no errors. This editorial update copies the 2,289-line source unchanged, replacing the earlier 1,325-line file; that entire earlier file remains its byte-identical prefix. No Lean process was run in this editorial update.
 
-`main_exponents_le_two` is the official open statement `main` restricted to positive n with all prime exponents ≤ 2, with c = 2. It includes n = 1. The unrestricted `main` remains open. The statements below do not formalize the fixed-row, regional, or rescaling results in the paper reports.
+The official open statement `main` is now proved on two classes: positive integers with a prime factor of exponent exactly one (c=2), and positive integers with all prime exponents at most E (c=2(E+1), for each fixed E). The earlier exponent-≤2 theorem retains the sharper c=2. The first class is the simple-prime case of Mirzavaziri–Yaqubi, not a claim of new mathematics. The unrestricted statement still needs a single c independent of the prime exponents on all powerful n>1, meaning every prime divisor has exponent at least two. Each individual n has finite exponents; the missing uniformity is as their maximum grows across this class. The case n=1 is already covered.
 
 ## Compilation and versions
 
-Use Lean 4 with Mathlib. Put `A369713.lean` in the root of any project with the compatible Mathlib dependency, and run from that project:
+Use Lean 4 with Mathlib. Put `A369713.lean` in the root of a compatible Mathlib project and run from that project:
 
 ```sh
 lake env lean A369713.lean
 ```
 
-The reference environment pins Lean `leanprover/lean4:v4.33.1` and Mathlib `v4.33.1`, commit `0df444a360eaa60ab8c11dca51a86af692955474` (read from the reference project's toolchain and package manifest). Other versions have not been tested here.
+The reference toolchain and package manifest pin Lean `leanprover/lean4:v4.33.1` and Mathlib `v4.33.1`, commit `0df444a360eaa60ab8c11dca51a86af692955474`. These pins were read in this editorial update; compatibility with other versions was not tested.
 
-The source ends with `#print axioms` commands. The author's report records only `[propext, Classical.choice, Quot.sound]` for the declarations listed below. Claude separately recompiled and checked this exact axiom list for `main_exponents_le_two`, `a_factorial_bound`, `moebius_exists_unique_on`, `follows_pointed_replicate`, `primePowerOrderIso`, and `partition_mu_repeated`. No `sorry`, `admit`, added `axiom`, or `native_decide` occurs in the source. These compilation and axiom results are attributed to the reported runs, not a new run in this editorial task.
+ANS-108 reports a successful compile, four cosmetic linter warnings, and axiom lists containing only `[propext, Classical.choice, Quot.sound]` for its ten named target declarations. The publication request reports a separate successful recompilation and that exact axiom list for `main_simple_prime_factor`, `main_bounded_exponents_explicit`, `main_bounded_exponents`, `a_simple_prime_column`, `partition_two_size_cancellation_one_one`, and `main_exponents_le_two`. The first publication also reported separate axiom checks for `a_factorial_bound`, `moebius_exists_unique_on`, `follows_pointed_replicate`, `primePowerOrderIso`, and `partition_mu_repeated`. The source contains no `sorry`, `admit`, added `axiom`, or `native_decide`. Compilation and axiom results are attributed to those reported runs, not a new run here.
 
 ## Definitions and scope
 
-The namespace is `OMA.S_oeis_a369713`. The definitions `factorizations`, `Refines`, and `FollowsMoebius` are identical to the official `statements/oeis-a369713.lean` in `lefttosolve2/open-math-agents`; this was also checked by a text comparison in this update. `Factorization n` is the subtype of `factorizations n`, and `a n` is the sum of natural absolute values of the constructed Möbius function. Uniqueness is on that finite domain, not on arbitrary multisets outside it.
+The namespace is `OMA.S_oeis_a369713`. The official definitions `factorizations`, `Refines`, and `FollowsMoebius` lie in the unchanged prefix; the preceding publication reports their text comparison with `statements/oeis-a369713.lean` in `lefttosolve2/open-math-agents`. `Factorization n` is the subtype of `factorizations n`; `a n` is the sum of natural absolute values of the constructed Möbius function. Uniqueness applies on the finite factorization domain, not to arbitrary multisets outside it.
 
-`IntegerPartitions k` consists of multisets of positive integers summing to k. `Merges` groups parts by addition. `partitionMu` transports the official function through the prime-power isomorphism at p = 2. `repeatedPartition s N hs` is the partition with N copies of s. The factorial bound is elementary; the cube-free result is a restricted case of the original problem.
+`IntegerPartitions k` consists of multisets of positive integers summing to k. `Merges` groups parts by addition; `partitionMu` transports the official function through the prime-power isomorphism at p=2. `repeatedPartition s N hs` has N copies of s. `twoSize r s a b` has a copies of r and b copies of s; `BiRepresentation` records each block’s two multiplicities. `twoSizePartition` represents r^(a−t),s^(b−t),(r+s)^t.
+
+The two-size cancellation identity is formalized only for a=b=1. The general simultaneous-pair grouping argument, including arithmetic collisions such as 2r=s, and its survivor classification remain unfinished. The general cancellation identity and Fibonacci formulas are paper results, not formalized here. Fixed-row rationality, regional estimates, rescaling identities, and block-sum topology are also outside this Lean file.
 
 ## Main declarations, with statements verbatim
 
-Each block reproduces the declaration header directly from the source, omitting only its proof or implementation body.
+Every block below is the exact declaration header from the source, with only the proof or implementation body omitted. The list includes all main declarations from both author reports and additional supporting bounds.
 
 ### `factorizationPartialOrder`
 
@@ -156,8 +158,130 @@ theorem partition_mu_repeated (s N : ℕ) (hs : 0 < s) (hN : 0 < N) : partitionM
 
 A partition consisting of N identical positive parts has top Möbius value 1, −1, 0, 0, ….
 
-The preserved author report is [ANS-103](../reviews/ANS-103-codex-lean-report.md). Its references to compilation logs identify retained working artifacts, not additional published files.
+### `follows_simple_prime_power_factorization`
 
-## Second version (added later the same day)
+```lean
+theorem follows_simple_prime_power_factorization {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (k : ℕ) {mu : Multiset ℕ → ℤ} (hm : FollowsMoebius (q * p ^ k) mu) {x : Multiset ℕ} (hx : x ∈ factorizations (q * p ^ k)) : mu x = (-1 : ℤ) ^ (x.card - 1) * (((words k).filter (fun w => wordFactor p q k w = x)).card : ℤ)
+```
 
-`A369713.lean` is now a 2,289-line file whose first 1,325 lines are the file described above, unchanged. The added declarations `main_simple_prime_factor`, `main_bounded_exponents_explicit`, `main_bounded_exponents`, `a_simple_prime_column` and `partition_two_size_cancellation_one_one` are listed with their meaning in the repository README, section "Machine-checked (Lean)". Claude recompiled the whole file (exit code 0, no errors) and checked `#print axioms` = [propext, Classical.choice, Quot.sound] for these five and for `main_exponents_le_two`. No human has read the file.
+For distinct primes p and q and k ≥ 0, every factorization of qp^k has Möbius value equal to its signed number of representing words. Here words are positive integer lists of sum at most k; the marked factor is qp^(k−sum w), and the remaining factors are p^(w_i).
+
+### `a_simple_prime_column`
+
+```lean
+theorem a_simple_prime_column {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (k : ℕ) : a (q * p ^ k) = 2 ^ k
+```
+
+For distinct primes p and q, a(qp^k)=2^k for every k ≥ 0, including a(q)=1.
+
+### `card_boundedWords_le_square`
+
+```lean
+theorem card_boundedWords_le_square (n : ℕ) : (boundedWords n).card ≤ n ^ 2
+```
+
+There are at most n² ordered lists of integers greater than one with product at most n (including the empty list when permitted).
+
+### `a_simple_prime_eq_card`
+
+```lean
+theorem a_simple_prime_eq_card {q N : ℕ} (hq : q.Prime) (hN : 0 < N) (hqn : ¬ q ∣ N) :
+    a (q * N) = (divisorWords N).card
+```
+
+For prime q not dividing positive N, a(qN) equals the number of ordered lists of integers greater than one whose product divides N; the empty list is included.
+
+### `a_simple_prime_le_square`
+
+```lean
+theorem a_simple_prime_le_square {q N : ℕ} (hq : q.Prime) (hN : 0 < N) (hqn : ¬ q ∣ N) : a (q * N) ≤ N ^ 2
+```
+
+For prime q not dividing positive N, the stronger estimate a(qN)≤N² holds. This formalizes the simple-prime mechanism of Mirzavaziri–Yaqubi.
+
+### `main_simple_prime_factor`
+
+```lean
+theorem main_simple_prime_factor (n : ℕ) (hn : 0 < n) {q : ℕ} (hq : q.Prime) (hqd : q ∣ n) (hq2 : ¬ q ^ 2 ∣ n) : ∃ mu : Multiset ℕ → ℤ, FollowsMoebius n mu ∧ (∑ x ∈ factorizations n, ((mu x).natAbs : ℝ)) ≤ Real.rpow (n : ℝ) 2
+```
+
+The official statement main holds with c=2 for every positive n having a prime q with q dividing n and q² not dividing n; other prime exponents are unrestricted.
+
+### `omega_factorial_le_of_bounded_exponents`
+
+```lean
+theorem omega_factorial_le_of_bounded_exponents {n E : ℕ} (hn : 0 < n)
+    (he : ∀ p, n.factorization p ≤ E) : n.primeFactorsList.length.factorial ≤ n ^ (E + 1)
+```
+
+For positive n with every prime exponent at most E, Ω(n)!≤n^(E+1).
+
+### `a_le_of_bounded_exponents`
+
+```lean
+theorem a_le_of_bounded_exponents {n E : ℕ} (hn : 0 < n)
+    (he : ∀ p, n.factorization p ≤ E) : a n ≤ n ^ (2 * (E + 1))
+```
+
+For positive n with every prime exponent at most E, a(n)≤n^(2(E+1)), including n=1.
+
+### `main_bounded_exponents_explicit`
+
+```lean
+theorem main_bounded_exponents_explicit (E n : ℕ) (hn : 0 < n) (he : ∀ p, n.factorization p ≤ E) : ∃ mu : Multiset ℕ → ℤ, FollowsMoebius n mu ∧ (∑ x ∈ factorizations n, ((mu x).natAbs : ℝ)) ≤ Real.rpow (n : ℝ) (2 * (E + 1) : ℕ)
+```
+
+The official recurrence and bound hold with explicit c=2(E+1) whenever all prime exponents are at most E.
+
+### `main_bounded_exponents`
+
+```lean
+theorem main_bounded_exponents (E : ℕ) : ∃ c : ℝ, ∀ n : ℕ, 0 < n → (∀ p, n.factorization p ≤ E) → ∃ mu : Multiset ℕ → ℤ, FollowsMoebius n mu ∧ (∑ x ∈ factorizations n, ((mu x).natAbs : ℝ)) ≤ Real.rpow (n : ℝ) c
+```
+
+For each fixed E there is one exponent c valid for every positive n with prime exponents at most E. This is ∀E ∃c_E, not the unrestricted ∃c ∀n.
+
+### `two_size_representation_rigid`
+
+```lean
+theorem two_size_representation_rigid {ι : Type*} [Fintype ι] {r s : ℕ}
+    (hr : 0 < r) (hrs : r < s) (u v u' v' : ι → ℕ)
+    (hu : ∀ i, u i ≤ 1) (htotal : ∑ i, u i = ∑ i, u' i)
+    (hbin : ∀ i, r * u i + s * v i = r * u' i + s * v' i) : u = u' ∧ v = v'
+```
+
+For 0<r<s, equal indexed scalar block weights and equal total r-count force identical two-size representations if each original block has at most one r.
+
+### `two_size_multiset_representation_rigid`
+
+```lean
+theorem two_size_multiset_representation_rigid {r s : ℕ} (hr : 0 < r) (hrs : r < s) (c d : Multiset (ℕ × ℕ)) (hc : ∀ z ∈ c, z.1 ≤ 1) (hm : c.map (fun z => r * z.1 + s * z.2) = d.map (fun z => r * z.1 + s * z.2)) (ht : (c.map Prod.fst).sum = (d.map Prod.fst).sum) : c = d
+```
+
+The analogous rigidity holds for unordered multisets of two-size block counts, including arithmetic collisions allowed by the stated hypotheses.
+
+### `merges_two_size_iff`
+
+```lean
+theorem merges_two_size_iff {r s a b : ℕ} (hrs : r ≠ s) (y : Multiset ℕ) : Merges (twoSize r s a b) y ↔ BiRepresentation r s a b y
+```
+
+For distinct sizes r and s, grouping r^a,s^b is equivalent to a multiset of block multiplicity pairs with the required totals and scalar sums.
+
+### `merges_pair_iff`
+
+```lean
+theorem merges_pair_iff (r : ℕ) (v y : Multiset ℕ) : Merges ((r + r) ::ₘ v) y ↔ ∃ blocks : Multiset (Multiset ℕ), blocks.sum = r ::ₘ r ::ₘ v ∧ blocks.map Multiset.sum = y ∧ ∃ c ∈ blocks, 2 ≤ c.count r
+```
+
+Grouping a premerged pair of r parts is equivalent to a grouping of the original parts with at least two copies of r in one block.
+
+### `partition_two_size_cancellation_one_one`
+
+```lean
+theorem partition_two_size_cancellation_one_one (r s : ℕ) (hr : 0 < r) (hs : 0 < s) : (∑ t : Fin 2, partitionMu (1 * r + 1 * s) (twoSizePartition r s 1 1 hr hs t)) = 0
+```
+
+For positive r,s, the two terms μ(r,s)+μ(r+s) sum to zero. Only multiplicities a=b=1 are proved here; this declaration also allows r=s.
+
+The preserved author reports are [ANS-103](../reviews/ANS-103-codex-lean-report.md) and [ANS-108](../reviews/ANS-108-codex-lean-report-2.md). References to compilation logs and remaining-obligation files describe retained working artifacts, not additional published files.
