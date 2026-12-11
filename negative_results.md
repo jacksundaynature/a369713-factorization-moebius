@@ -136,3 +136,27 @@ y_λ = {(1,λ_1),…,(1,λ_a)}, λ a partition of b into at most a parts. The Bj
 ν(a,b) = Σ_λ μ(0̂,y_λ)μ(y_λ,1̂), valid in lattices, fails: the smallest counterexample is (a,b) = (3,2) with
 ν = 2 and right side 1; also (4,2): −3 against −1, (5,4): 13 against 7. In particular V_(3,2) is not a lattice.
 See `proofs/results_2026-12-11c.md` §2 and `reviews/ANS-128-claude-signed-cancellation.md` §3.
+
+## 14. The fibre theorem does not apply directly to the orbit map
+
+(ANS-132, not refereed; paper proof with computed Betti numbers.) Let G = S_a × S_b act on Π̄_n, n = a+b, and let
+Π̄_n → V̄_(a,b) be the orbit map. If the Björner–Wachs–Welker fibre theorem applied (in either orientation), its
+equivariant form would give β_d(V̄_(a,b)) ≤ dim H̃_d(Π̄_n)^G. At (5,2) the right side is 3 and β_d = 4; likewise
+(5,3): 7 < 8 and (6,2): 3 < 5. The lower fibres already fail at n = 4; the upper fibres first fail at (4,2), each
+time by exactly one degree. See `proofs/results_2026-12-11d.md` §3 and `reviews/ANS-132-claude-fibre-connectivity.md`.
+
+## 15. The thin-block family does not determine the diagonal
+
+(ANS-130, not refereed; numerical.) For thin cores {(l_1,1),…,(l_b,1)}, max |M|^(1/(a+b)) is 1.000, 1.204, 1.301,
+1.368, 1.380, 1.386, 1.392 for b = 1, …, 7 (a ≤ 2b+14), against |ν(k,k)|^(1/2k) ≈ 2.18 at k = 18: the family governs
+the row rates, not the diagonal amplitude. Also, the equal-parts recurrence at b = 4 has degree 7 in t = x^4, so the
+pattern "deg P_b = b" of ANS-129 fails at b = 4. See `proofs/results_2026-12-11d.md` §4 and
+`reviews/ANS-130-claude-two-top-degrees.md` §3.
+
+## 16. No product bound for two-block lower intervals
+
+(ANS-135, not refereed; paper proof.) A bound β_top((0̂,{u,v})) ≤ K β(u)β(v), with β the top Betti number of V̄_u
+and a constant K, would close the coatom inequality β_d ≤ Σ_c β_top((0̂,c)) with an exponential majorant. It fails:
+for x = {(1,i),(1,i)}, μ(0̂,x) = F_(i−1) by ANS-120 Theorem 3, so the total Betti number of (0̂,x) is at least F_(i−1),
+while V̄_(1,i) ≃ S^(i−2) (ANS-133) gives β(1,i) = 1. Small exceptions occur already for a+b ≤ 8, e.g. {(1,3),(1,2)}:
+2 against 1. See `proofs/results_2026-12-11d.md` §5 and `reviews/ANS-135-claude-top-betti-bound.md` §B.2.

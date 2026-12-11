@@ -1,0 +1,42 @@
+a,b,L,nu,beta_d,beta_d1,ratio,beta,chi_ok,other_dims,mod2,source
+2,1,3,1,1,0,0.0,1,True,0,H0=1,hm(all dims)
+3,1,4,-1,1,0,0.0,1,True,0,H1=1,hm(all dims)
+2,2,4,-1,1,0,0.0,1,True,0,H1=1,hm(all dims)
+4,1,5,1,1,0,0.0,1,True,0,H2=1,hm(all dims)
+3,2,5,2,2,0,0.0,2,True,0,H2=2,hm(all dims)
+5,1,6,-1,1,0,0.0,1,True,0,H3=1,hm(all dims)
+4,2,6,-3,3,0,0.0,3,True,0,H3=3,hm(all dims)
+3,3,6,-3,3,0,0.0,3,True,0,H3=3,hm(all dims)
+6,1,7,1,1,0,0.0,1,True,0,H4=1,hm(all dims)
+5,2,7,4,4,0,0.0,4,True,0,H4=4,hm(all dims)
+4,3,7,5,5,0,0.0,5,True,0,H4=5,hm(all dims)
+7,1,8,-1,1,0,0.0,1,True,0,H5=1,hm(all dims)
+6,2,8,-5,5,0,0.0,5,True,0,H5=5,hm(all dims)
+5,3,8,-8,8,0,0.0,8,True,0,H5=8,hm(all dims)
+4,4,8,-8,8,0,0.0,8,True,0,H4=1 H5=9,hm(all dims)
+8,1,9,1,1,0,0.0,1,True,0,H6=1,hm(all dims)
+7,2,9,7,7,0,0.0,7,True,0,H6=7,hm(all dims)
+6,3,9,13,13,0,0.0,13,True,0,H6=13,hm(all dims)
+5,4,9,13,14,1,0.0714,15,True,0,H5=1 H6=14,hm(all dims)
+9,1,10,-1,1,0,0.0,1,True,0,H7=1,hm(all dims)
+8,2,10,-9,9,0,0.0,9,True,0,H7=9,hm(all dims)
+7,3,10,-20,20,0,0.0,20,True,0,H7=20,hm(all dims)
+6,4,10,-22,24,2,0.0833,26,True,0,H6=2 H7=24,hm(all dims)
+5,5,10,-18,25,7,0.28,32,True,0,H6=7 H7=25,hm(all dims)
+10,1,11,1,1,0,0.0,1,True,0,H8=1,hm(all dims)
+9,2,11,12,12,0,0.0,12,True,0,H8=12,hm(all dims)
+8,3,11,29,29,0,0.0,29,True,0,H8=29,hm(all dims)
+7,4,11,37,40,3,0.075,43,True,0,H7=3 H8=40,hm(all dims)
+6,5,11,23,42,19,0.4524,61,True,0,H7=19 H8=42,hm(all dims)
+11,1,12,-1,1,0,0.0,1,True,0,H9=1,hm(all dims)
+10,2,12,-15,15,0,0.0,15,True,0,H9=15,hm(all dims)
+9,3,12,-42,42,0,0.0,42,True,0,H9=42,hm(all dims)
+8,4,12,-60,64,4,0.0625,68,True,0,H8=6 H9=66,"topk dims 0,1,2,3,4,5,6,7,8,9"
+7,5,12,-31,71,40,0.5634,111,True,0,H8=40 H9=71,"topk dims 0,1,2,3,4,5,6,7,8,9"
+6,6,12,-4,75,71,0.9467,146,True,,H8=74 H9=78,"topk dims 7,8,9"
+12,1,13,1,1,0,0.0,1,True,0,H10=1,hm(all dims)
+11,2,13,20,20,0,0.0,20,True,0,H10=20,hm(all dims)
+9,4,13,91,101,10,0.099,111,True,,H9=10 H10=101,"topk dims 9,10"
+8,5,13,50,122,72,0.5902,194,True,,H10=122,"topk dims 10 (beta_{d-1} from chi, assuming H=0 below d-1)"
+7,6,13,-57,132,189,1.4318,321,True,,H10=132,"topk dims 10 (beta_{d-1} from chi, assuming H=0 below d-1)"
+10,4,14,-134,156,22,0.141,178,True,,H11=158,"topk dims 11 (beta_{d-1} from chi, assuming H=0 below d-1)"

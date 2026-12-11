@@ -230,6 +230,12 @@ homology of the open interval of V_(a,b) lies only in dimensions a+b−3 and a+b
 those two Betti numbers would suffice if this persists (conjecture beyond the computed range); the diagonal
 sign change is conjectured to be the lower Betti number overtaking the top one. (P1) is the target at one
 inverse level (L3 of ANS-128). The blind report ANS-129 conjectures |ν(a,b)|≤3^(a+b), true for a+b≤24.
+Not refereed (addendum to ANS-127, ANS-130, ANS-132, ANS-133; `proofs/results_2026-12-11d.md`): the concentration
+was also found in all dimensions at (8,4), (7,5), (6,6), with ν(6,6)=71−75; overtaking (ratio 1.43 at (7,6), from χ)
+is numerically observed, unproved. Δ(S̄)≃Δ(V̄) is proved for all a,b. Conjecture G (ANS-132): H̃_i(W̄(v))=0 for
+i<|v|−4, checked on 708 upper intervals (a+b≤9) and 2,804 one-colour multisets (n≤22). ANS-129's "deg P_b=b"
+fails at b=4 (degree 7, ANS-130). ANS-135 (not refereed) shows that the product bound for two-block lower
+intervals fails and that the remaining sufficient statement is essentially as hard as the target.
 The specific 59,962 matching polynomial was not independently reproduced by ANS-118;
 a different valid 132,136 polynomial independently establishes bad pivot choices at (5,5).
 

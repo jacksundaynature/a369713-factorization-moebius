@@ -123,10 +123,15 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Γ_b≤3^(1−1/b); row rate = max_(c≤b) ρ(T_c)^(1/c); polyhedral proof that every fixed row is rational | `reviews/ANS-119-codex-rows-draft.md` §§3–4; `reviews/ANS-125-claude-rows-and-amplitude.md` Part 1 | GAP (ANS-125): the written weight inequality gives only rate ≤3; the other two are sketches. Numerically ρ(T_c)^(1/c)<3^(1−1/c) for c≤15 (`data/gamma_rows.csv`) |
 | Amplitude: by ν(a,b)=ν(b,a), a bound sup_a \|ν(a,b)\|Γ^(−a)≤B^b is equivalent to \|ν(a,b)\|≤A^(a+b); state-level positive majorants grow like merge-chain counts 1, 2, 6, 18, 74, … (at a=0) and cannot give B^b | `proofs/results_2026-12-11b.md` §2; `reviews/ANS-125-claude-rows-and-amplitude.md` Part 2 | equivalence: paper proof (elementary); majorant failure: numerical; sufficient statements (P1), (P3) open |
 | Homology of the open interval (0̂,1̂) of V_(a,b): χ̃=ν; reduced homology only in the top two dimensions d=a+b−3 and d−1; β_d=\|ν\| for b≤3; H̃_(d−1)≠0 for b≥4 and a≥5 (β_(d−1), β_d = 7, 25 at (5,5) and 19, 42 at (6,5)); torsion only 2-torsion at (4,4) (p=2,3 tested); best acyclic matchings found have 1–3.33 times Σβ critical cells | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md`; `data/nu_homology_table.csv` | numerical (34 pairs a≥b: a+b≤13 for b≤2, ≤12 for b=3, ≤11 for b≥4); **not refereed** |
-| The open intervals of V_(a,b) and of the support subposet S_(a,b) reduce to the same beat core, hence are homotopy equivalent | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md` §1; `data/nu_support_sizes.csv` | numerical for all 29 pairs with a+b≤11; no general proof; **not refereed** |
-| The diagonal sign change (ν(6,6)=−4, ν(7,7)=344) is β_(d−1) overtaking β_d | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md` conclusion 2 | conjecture ((6,6) not computed); **not refereed** |
+| The open intervals of V_(a,b) and of the support subposet S_(a,b) reduce to the same beat core, hence are homotopy equivalent | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md` §1; `data/nu_support_sizes.csv` | numerical for all 29 pairs with a+b≤11; proved for all a,b in `reviews/ANS-133-claude-betti-generators.md` §A (Quillen fibre lemma); **not refereed** |
+| The diagonal sign change (ν(6,6)=−4, ν(7,7)=344) is β_(d−1) overtaking β_d | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md` conclusion 2 and addendum | conjecture; numerically ν(6,6)=β_8−β_9=71−75 and β_(d−1)/β_d=0.28, 0.45, 0.95, 1.43 at (5,5), (6,5), (6,6), (7,6) (the last with β_9 derived from χ); **not refereed** |
 | Two cancellation routes closed: the Theorem-1 involution does not extend to repeated mixed blocks (w({(2,1),(2,1)})=1); the complementation identity ν=Σ_λ μ(0̂,y_λ)μ(y_λ,1̂) fails, first at (3,2) (ν=2, sum 1), and V_(3,2) is not a lattice. Lemmas: w((2,1)^m)=1; c(P,Q)=0 on cones; (P1) of ANS-125 is the target at one inverse level | `proofs/results_2026-12-11c.md` §2; `reviews/ANS-128-claude-signed-cancellation.md` | counterexamples: numerical, exact; L1–L3: paper proof (Claude); **not refereed** |
-| Blind rediscovery of ANS-120 Theorems 3–4 and (7)–(9) (given Theorems 1–2 as rules): big-mixed core recurrence, single-block fibre sums, two height-one blocks; row-b denominators contain a degree-b polynomial in t=x^b (b=2: t²+t−1, b=3: t³+t²−3t−1); \|ν(a,b)\|≤3^(a+b) for a+b≤24 | `proofs/results_2026-12-11c.md` §3; `reviews/ANS-129-claude-blind.md` | independent confirmation of known results, not new; paper proof (Claude, blind); **not refereed**; denominators for b≥4 and \|ν\|≤3^(a+b) in general: conjecture |
+| Blind rediscovery of ANS-120 Theorems 3–4 and (7)–(9) (given Theorems 1–2 as rules): big-mixed core recurrence, single-block fibre sums, two height-one blocks; row-b denominators contain a degree-b polynomial in t=x^b (b=2: t²+t−1, b=3: t³+t²−3t−1); \|ν(a,b)\|≤3^(a+b) for a+b≤24 | `proofs/results_2026-12-11c.md` §3; `reviews/ANS-129-claude-blind.md` | independent confirmation of known results, not new; paper proof (Claude, blind); **not refereed**; denominators for b≥4 and \|ν\|≤3^(a+b) in general: conjecture; "degree b" fails at b=4 for the equal-parts thin family (degree 7; ANS-130, not refereed) |
+| Betti numbers β_d, β_(d−1) of Δ((0̂,1̂)) in V_(a,b) to a+b=13 and (10,4): all dimensions at (8,4), (7,5), (6,6) (H̃ only in d, d−1; ν(6,6)=71−75); 2-torsion only, in H_(d−1)(Z); β_(d−1)=a−4 on row 4 breaks at a=9 | `proofs/results_2026-12-11d.md` §1; `reviews/ANS-127-claude-homology-morse.md` addendum; `data/nu_betti_table.csv` | numerical; (6,6) below d−2 from a single run; β_d at (8,5), (7,6), (10,4) by a probabilistic method and β_(d−1) there from χ assuming vanishing below d−1; **not refereed** |
+| Δ(S̄_(a,b)) ≃ Δ(V̄_(a,b)) for all a,b; V̄_(a,1) ≃ S^(a−2) (ordinal sum of a−1 two-element antichains); explicit generator of the first rational H̃_(d−1) at (5,4) from a 22-element 4-pseudomanifold below the coatom {(3,2),(2,2)} | `proofs/results_2026-12-11d.md` §2; `reviews/ANS-133-claude-betti-generators.md` §§A–C | paper proof (Claude) for the first two; generator: numerical; coatom conjecture of §F: conjecture; **not refereed** |
+| The Björner–Wachs–Welker fibre theorem does not apply directly to Π̄_n→V̄_(a,b) in either orientation ((5,2): 3<4); attachment Lemmas 1–2; rational reformulation H̃_i(V̄;Q)≅H_(i−1)(K) for i≤d−1; Conjecture G: H̃_i(W̄(v))=0 for i<\|v\|−4 | `proofs/results_2026-12-11d.md` §3; `reviews/ANS-132-claude-fibre-connectivity.md`; referee `reviews/ANS-135-claude-top-betti-bound.md` §A | Lemmas 1–2 and Props. 1, 3: paper proof (Claude), refereed by a separate Claude instance in ANS-135 (ACCEPT; ANS-135 itself not refereed); numerical claims and Conjecture G (708 upper intervals with a+b≤9, 2,804 one-colour multisets with n≤22): **not refereed** |
+| Thin blocks {(l_1,1),…,(l_b,1)}: exact one-dimensional recurrence; difference lemma in the number of parts 2; max \|M\|^(1/(a+b))≤1.392 in range, so the family does not determine the diagonal | `proofs/results_2026-12-11d.md` §4; `reviews/ANS-130-claude-two-top-degrees.md` §3 | recurrence and lemma: paper proof (Claude); size: numerical; polynomiality in z: conjecture; **not refereed** |
+| Coatom inequality: β_top of a bounded graded poset ≤ Σ over coatoms c of β_top((0̂,c)); the product bound β_top((0̂,{u,v}))≤Kβ(u)β(v) fails, with unbounded ratio ({(1,i),(1,i)}: F_(i−1) against 1); the remaining sufficient statement (exponential bound on two-block lower intervals) is essentially the target | `proofs/results_2026-12-11d.md` §5; `reviews/ANS-135-claude-top-betti-bound.md` §B | inequality and unboundedness: paper proof (Claude); tightness: numerical (a+b≤9); **not refereed** |
 | Walk core: valid endpoint-preserving sign-reversing involution, exact fixed-walk set, and x^d(1+1/(x−1)+x²)^h count for x>1 | `lean/A369713.lean`, `Walk.valid_walk_involution`, `Walk.mem_fixedWalks`, `Walk.fixed_walk_mass_count_bound` | machine-checked (Lean); does not formalize (W2) itself |
 | Unit cancellation preserves lower Möbius values; terminal-core sum is (1−x)(1−y)(1+x+y); block multiplicativity fails at total size four | `proofs/results_2026-12-07a.md` §3; `reviews/ANS-115-codex-quotient-defects.md` §§2–3; referee `reviews/ANS-118-codex-referee-of-ANS-115.md` | paper proof (Codex; refereed by Codex, separate run) |
 | Defects reduce to cores without 2 or 3; every lower fibre q>bottom is contractible if a≤3 or b≤2, hence m(a,b)=ν(a,b) for nonempty totals | `proofs/results_2026-12-07a.md` §3; `reviews/ANS-115-codex-quotient-defects.md` §5; referee `reviews/ANS-118-codex-referee-of-ANS-115.md` | paper proof (Codex; refereed by Codex, separate run) |
@@ -333,6 +338,12 @@ Each with its concrete counterexample in `negative_results.md`:
     w({(2,1),(2,1)}) = 1 (§12; ANS-128, not refereed).
 13. The Björner–Walker/Crapo complementation identity fails in V_(a,b): first at (a,b) = (3,2), ν = 2 against 1
     (§13; ANS-128, not refereed).
+14. The Björner–Wachs–Welker fibre theorem cannot be applied directly to the orbit map Π̄_n → V̄_(a,b):
+    at (5,2) it would give β_d ≤ 3, but β_d = 4 (§14; ANS-132, not refereed).
+15. The thin-block family does not determine the diagonal: max |M|^(1/(a+b)) ≤ 1.392 in the computed range against
+    about 2.18 for |ν(k,k)|^(1/2k); and "deg P_b = b" (ANS-129) fails at b = 4, degree 7 (§15; ANS-130, not refereed).
+16. No product bound for two-block lower intervals: β_top((0̂,{u,v})) ≤ K β(u)β(v) fails for every K; at
+    x = {(1,i),(1,i)} the ratio is at least F_(i−1) (§16; ANS-135, not refereed).
 
 ## Open
 
@@ -365,6 +376,12 @@ Each with its concrete counterexample in `negative_results.md`:
   sufficient signed statements (P1) and (P3) of ANS-125 are open. In the computed range (34 pairs; ANS-127, not
   refereed) the homology of the open intervals of V_(a,b) sits in the top two dimensions d=a+b−3 and d−1, so if
   this persists, exponential upper bounds on β_d and β_(d−1) would give the source bound; neither is proved.
+  Numerically observed, unproved (not refereed; `proofs/results_2026-12-11d.md`): the concentration in the top two
+  dimensions (all dimensions now also at (8,4), (7,5), (6,6)); Conjecture G of ANS-132 for the upper intervals;
+  and that the diagonal sign change is β_(d−1) overtaking β_d (ν(6,6)=71−75; ratio 1.43 at (7,6) from χ).
+  Δ(S̄)≃Δ(V̄) is proved for all a,b (ANS-133, not refereed). A coatom inequality bounds β_d by the top Betti
+  numbers of the coatom lower intervals, but the product bound for those fails, and the remaining sufficient
+  statement is essentially as hard as the target (ANS-135, not refereed).
   Extending the Theorem-1 involution to repeated mixed blocks and the complementation formula are impossible
   (ANS-128, not refereed); see `proofs/results_2026-12-11c.md`. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
   and superexponential raw chain counts; cancellation with controlled survivors remains possible.
@@ -404,6 +421,7 @@ Each with its concrete counterexample in `negative_results.md`:
   lower bounds for b≤15; `nu_sign_check.py` is the 24-line sign check for Conjecture 8.
   `nu_homology_table.csv` and `nu_support_sizes.csv` (ANS-127, not refereed) give the reduced homology of the
   open intervals of V_(a,b) for 34 pairs and the beat-core comparison with the support subposet.
+  `nu_betti_table.csv` (ANS-127 addendum, not refereed) gives β_d and β_(d−1) for 41 pairs up to (10,4).
 - `compute/`: the programs behind each table and claim; `compute/README.md` has a one-line usage note per program.
 - `reviews/`: reports by OpenAI Codex, the earlier referee report by Claude, and separate Codex
   referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is refereed by Codex, separate run (ANS-095); ANS-093 is refereed by Codex, separate run (ANS-097).
@@ -424,7 +442,11 @@ Each with its concrete counterexample in `negative_results.md`:
   the draft beforehand). ANS-125 §2.4 withdraws the diagonal-rate guess 3.2–3.3 in ANS-123 line 93; the data
   give about 2.80. ANS-127 (homology of the intervals; Claude, published as an English translation of its
   Japanese original), ANS-128 (signed cancellation; Claude) and ANS-129 (Claude, blind; its theorems are
-  independent rediscoveries of ANS-120) are **not refereed**. `proofs/results_2026-12-11c.md` is the latest inventory.
+  independent rediscoveries of ANS-120) are **not refereed**. The addendum to ANS-127 (lines 137–224, translated),
+  ANS-130, ANS-133 and ANS-135 (Claude) are **not refereed** either; in ANS-132 Lemmas 1–2 and Props. 1, 3 were
+  refereed by a separate Claude instance in ANS-135 (ACCEPT), its numerical claims and Conjecture G are not refereed;
+  the published ANS-129 carries an editorial
+  note after its line 119 on the degree correction. `proofs/results_2026-12-11d.md` is the latest inventory.
   The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
@@ -444,7 +466,9 @@ singleton-fibre contractibility and z≠(n) for μ=−Φ(−1). ANS-115 was refe
 ANS-116 was refereed in ANS-117, including all 325 declared numerical cases. ANS-120 (Codex, blind)
 was refereed by a separate Claude instance in ANS-123; ANS-122 is a numerical report by Claude. The
 unfinished Codex draft ANS-119 was refereed by Claude in ANS-125, not blind. ANS-127, ANS-128 and
-ANS-129 (blind) were written by Claude and are not refereed. The
+ANS-129 (blind) were written by Claude and are not refereed; so are the addendum to ANS-127 and
+ANS-130, ANS-133, ANS-135 (Claude). ANS-132's Lemmas 1–2 and Props. 1, 3 were refereed by Claude in
+ANS-135 (ACCEPT); its numerical claims and Conjecture G are not refereed. No novelty is claimed. The
 editorial updates themselves performed no new mathematical audit, Lean execution, or numerical
 reproduction; the latest one compared quoted numbers with the published CSV files.
 `lean/A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it.

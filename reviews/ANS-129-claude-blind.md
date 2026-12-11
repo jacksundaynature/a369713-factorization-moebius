@@ -117,3 +117,7 @@ M({(1,3),(1,2)}) = -2 while nu(1,3) nu(1,2) = -1, and Prop C gives F_{q+1} again
 - The orbit map Pi_n -> V with upper fibers gives only a tautology (I checked: B(q) reduces to zeta*g).
 - Thin family for k rows: the recursion of Thm A restricted to partitions removes at most one cell per row (or one row
   together with G). A transfer-matrix bound for this recursion that is uniform in k would settle the thin direction.
+
+---
+
+*Editorial note (added on publication; not part of the report, lines 1–119 unchanged).* Conjecture 2 (lines 38–39) cannot hold as stated at b = 4: for the equal-parts thin family M((n)^4), ANS-130 §3.4 finds that the recurrence in t = x^4 has an irreducible factor of degree 7 (not 4), whose dominant root gives the growth 7.0765 per t = Γ_4^4. So "deg P_b = b" and "the smallest root of P_b gives the thin growth" are incompatible at b = 4; the degree-b pattern of lines 14–16 is observed only for b = 2, 3. ANS-130 is not refereed either.

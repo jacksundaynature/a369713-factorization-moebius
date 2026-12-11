@@ -134,3 +134,91 @@ All in the working folder (not published).
 - `corecheck.py`: computes the Möbius values of the naive core poset.
 - `out/`: raw output per (a,b) and lists of critical chains.
 - `posets/`: the reduced posets.
+
+---
+
+## Addendum (2026-12-11 21:05 JST): extension to (6,6) and beyond, table of β_d and β_{d−1}
+
+Data and code: working folder, not published (`beta_table.csv`, `topk.cpp`, `top1.cpp`, `merge_ranks.py`, `collect2.py`, outputs of each run `out_a_b_*.txt`).
+
+### Conclusions
+
+1. **The conjecture was confirmed at (6,6), (7,5) and (8,4).** For these 3 pairs the ranks in all dimensions were computed. H̃ occurs only in d = a+b−3 and d−1 (table below).
+   - **ν(6,6) = −4 is β_8 − β_9 = 71 − 75.** As conjectured, it is a difference of 2 large numbers.
+2. **The overtaking of β_d by β_{d−1} already happens at (7,6).** β_10 = 132 was computed directly. β_9 = 189 is obtained from χ, assuming that everything below d−1 vanishes.
+   - Near the diagonal the ratio β_{d−1}/β_d increases monotonically: (5,5) 0.28 → (6,5) 0.45 → (6,6) 0.95 → (7,6) 1.43.
+   - Hence ν(7,7) = 344 > 0 indicates that the side β_10 > β_11 (next-to-top dimension dominant) has been entered. (7,7) itself could not be computed.
+3. **Growth.** The L-th roots of the maxima per antidiagonal all increase with L. The exponent is not yet determined.
+   - Total β: 32, 61, 146, 321 at L = 10, 11, 12, 13. Roots 1.414, 1.453, 1.515, 1.559.
+   - Maximum of β_d: 25, 42, 75, 132. Roots 1.38–1.46. Ratios per 1 step 1.68, 1.79, 1.76.
+   - Maximum of β_{d−1}: 7, 19, 71, 189. Ratios per 1 step 2.7, 3.7, 2.7.
+   - β_{d−1} grows faster and is the leading term for now. Neither shows signs of superexponential growth. They grow more slowly than the antidiagonals of |ν| (about 2.8 times per step, ANS-122), but since β ≥ |ν| they should eventually catch up.
+4. **Torsion (2-torsion only; nothing is visible mod 3).**
+   - (4,4): 1 in H_4.
+   - (8,4): 2 in H_8.
+   - (10,4): 2 in H_10 (because the mod 2 value 158 in the top dimension exceeds the rational 156).
+   - (6,6): 3 in H_8.
+   - In every case the position is the next-to-top H_{d−1}(Z).
+5. **No combinatorial identification was found.**
+   - Simple statistics made by hand (number of elements, number per number of blocks, mixed only, distinct blocks, size ≥ 2, and each restriction with ±1 shifts) were matched exhaustively (`v2/fish.py`), but none agreed with β_d, β_{d−1} or |ν|.
+   - Rows b ≤ 3 have β = |ν|, which is known. For example for b = 2, |ν(2k,2)| = 2F_{k+1} − 1 and |ν(2k+1,2)| = F_{k+3} − 1 (F the Fibonacci numbers), agreeing with the table for a ≤ 11.
+   - β_{d−1} of row 4 is 0, 1, 2, 3, 4 (= a − 4) for a = 4..8, but breaks down at a = 9 with 10 (computed directly) and at a = 10 with 22 (from χ).
+6. **Rationality of the generating function of row 4 cannot be decided.**
+   - The rational generating function of ν on row 4 (from the unfinished Codex row draft ANS-119; certificate not published) has a denominator of degree 57, so the 7 terms of β (a = 4..10) are no test.
+   - If the homology is concentrated in 2 dimensions, then β_d − β_{d−1} = |ν(a,4)|. Hence if one of β_d and β_{d−1} is rational, so is the other.
+
+### Table (rational values agree mod 1000003 and mod 998244353)
+
+In the column "dimensions computed", "all" means that the ranks in all dimensions were computed. "χ" means that β_{d−1} was obtained from χ = ν, assuming that everything below d−1 vanishes.
+
+| (a,b) | L | ν | β_d | β_{d−1} | β_{d−1}/β_d | mod 2 (torsion) | dimensions computed |
+|---|---|---|---|---|---|---|---|
+| (4,4) | 8 | −8 | 8 | 0 | 0 | H4=1 H5=9 | all (hm) |
+| (5,4) | 9 | 13 | 14 | 1 | 0.071 | same | all (hm) |
+| (6,4) | 10 | −22 | 24 | 2 | 0.083 | same | all (hm) |
+| (5,5) | 10 | −18 | 25 | 7 | 0.28 | same | all (hm) |
+| (7,4) | 11 | 37 | 40 | 3 | 0.075 | same | all (hm) |
+| (6,5) | 11 | 23 | 42 | 19 | 0.45 | same | all (hm) |
+| (8,4) | 12 | −60 | 64 | 4 | 0.063 | H8=6 H9=66 | all (note 1) |
+| (7,5) | 12 | −31 | 71 | 40 | 0.56 | same | all |
+| (6,6) | 12 | −4 | 75 | 71 | 0.95 | H8=74 H9=78 | d−2, d−1, d recomputed (note 2) |
+| (9,4) | 13 | 91 | 101 | 10 | 0.099 | same | d−1, d |
+| (8,5) | 13 | 50 | 122 | 72 | 0.59 | same | d only, χ |
+| (7,6) | 13 | −57 | 132 | 189 | 1.43 | same | d only, χ |
+| (10,4) | 14 | −134 | 156 | 22 | 0.14 | H11=158 | d only, χ |
+
+- β_d of row 4: 8, 14, 24, 40, 64, 101, 156. The ratio per 1 step decreases 1.75 → 1.55 (near Γ_4 = 1.631).
+- β_d of row 5: 25, 42, 71, 122. Ratios 1.68, 1.69, 1.72.
+- β_{d−1} of row 5: 7, 19, 40, 72. Ratios 2.7, 2.1, 1.8.
+- β_d on the diagonal: 1, 3, 8, 25, 75 (k = 2..6).
+- β_{d−1} on the diagonal: 0, 0, 0, 7, 71.
+
+### Method (computation without building the order complex) and justification
+
+- **Perfect ranking**: the rank of a chain of size s in lexicographic order is computed in O(s) by DP (the number of chains of each length starting from each element). The chains themselves are not stored.
+- **Sequential element matching only between sizes s and s−1** (Jonsson): only 1 byte per s-chain and 1 bit (or a 4-byte partner index) per (s−1)-chain are stored.
+  - A matching between 2 layers is acyclic, so the matrix of the matched part is a ±1 triangular matrix (invertible over Z). Hence rank ∂_s = number of pairs + rank(Schur complement) holds over every field.
+  - From β_{s−1} = |C_s| − rank ∂_s − rank ∂_{s+1}, the Betti numbers are determined by the ranks of each layer alone.
+- **2 ways of obtaining the Schur complement.**
+  - (a) `topk`: follow gradient paths exactly over Z (with memoization).
+  - (b) `top1` (top dimension only): coboundary flow. A random integer function w (rows are 20-bit pseudo-random numbers) is extended by solving in topological order over the matched chains, and projected onto the critical columns. This builds P·S (P is K × rows, K = number of columns + 40) exactly over Z, and its rank is taken modulo each prime.
+  - The rank in (b) is probabilistic; the probability of a drop is at most about p^{−40} for a prime p (at most r/p for large p).
+  - Checks: (b) agreed with (a) for all primes at (4,4), (5,5), (6,5), (8,4) and (6,6) (including the mod 2 torsion). (a) agreed with `hm` of the main computation (naive computation keeping all cells) at (4,4), (5,4), (5,5) (all dimensions) and (6,5), (7,4) (top 2 dimensions).
+- Indicative running times: the top dimension of (6,6) takes 13 seconds with (b). d−1 of (6,6) takes 16 minutes with (a).
+
+### Provenance of values from large runs
+
+All results are valid; some runs required large memory, and some values rest on a single run.
+- (6,6): the lower dimensions (H0–H6 = 0) come from the first full run only.
+  - Only d−2, d−1, d (H7 = 0, H8 = 71, H9 = 75) were recomputed in a second run.
+  - "d−2, d−1, d recomputed" in the table above means this; the lower dimensions rest on the single first run.
+- (8,4): the ranks of the low dimensions in the table (size ≤ 8, the part computed) are taken from the output of a full run that was stopped before it finished. The top 2 dimensions are from a separate run.
+- 3 other attempts were stopped before finishing: the first version of (7,6), the top dimension of (9,5), and the first attempt at (9,4).
+  - Later runs estimate the memory needed before starting.
+
+### Not reached
+
+- (7,7): there are 4.7×10^9 chains in the next-to-top dimension and 8.6×10^8 in the top dimension, which do not fit in the available memory with the present method (keeping 4-byte partner indices). (9,5) and (11,4) were stopped for the same reason.
+- Direct computation of β_{d−1} reaches only (9,4). For (8,5), (7,6) and (10,4) the values come from χ.
+- For (9,4), (8,5), (7,6) and (10,4), the vanishing below d−1 was not checked directly; only consistency with χ.
+- The (P3) argument on the number of critical cells was not advanced in this addendum.
