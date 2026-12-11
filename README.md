@@ -12,6 +12,21 @@ the bound S(k) := Σ_{x ⊢ k} |μ(x, (k))| ≤ C^k. Most of this repository is 
 The remaining proofs are paper proofs written by AI instances (Claude, made by Anthropic; and, where marked,
 OpenAI Codex). No human has checked these proofs or read the Lean file.**
 
+**Update (2026-12-11): the sign clause of Mirzavaziri–Yaqubi Conjecture 8 (arXiv:2611.18194) is false, and
+the counterexample is now confirmed by five independent computations.** For distinct primes p,q and
+n = p^7 q^6 (Ω = 13) the Möbius value at the prime factorization is ν(7,6) = −57 < 0, whereas the conjecture
+requires a value ≥ 0. The smallest such integer is 2^7·3^6 = 93,312. The first public refutation, at
+n = 2^7·3^7 (value +344), is the-omega-institute/trureturing issue #31640; the witness 93,312 was already
+listed under Negative results below. New in this update (numerical, exact): the five computations agree on
+−57, including a 24-line program written from the definition (`data/nu_sign_check.py`); among n = p^a q^b
+with a,b ≥ 2 and a+b ≤ 13 this is the only violation; all 15 two-prime values in the paper's Table 1 agree
+with ours; and the rule also fails at p^k q^k for every 7 ≤ k ≤ 19 and at p^(k+1) q^k for every 6 ≤ k ≤ 18
+(values outside the 15×15 square come from one algorithm only). Infinitely many counterexamples are likely
+but not proved. Whether Ω = 13 is the smallest possible Ω is unknown: integers with at least three distinct
+prime factors and 10 ≤ Ω ≤ 12 were not examined. The paper's main theorem (n with a prime factor of exponent
+one) is not affected. The paper's wording was checked from a summary of the paper. Details:
+`proofs/results_2026-12-11a.md` §0.
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude
@@ -63,7 +78,8 @@ rescaling identities, and block-sum topology are not proved by this Lean file.
 - M. Mirzavaziri and D. Yaqubi, arXiv:2611.18194 (v1, 13 Nov 2026). They determine μ when n has a simple prime
   factor q, with a(n) = 2H(n/q) there (H = number of ordered factorizations), and their Theorem 6 gives the Möbius
   function of pointed multiset-partition posets. Nothing is proved there for prime powers. Their Conjecture 8: μ
-  at the prime factorization is 0 or has sign (−1)^{Ω(n)+1}.
+  at the prime factorization is 0 or has sign (−1)^{Ω(n)+1}. Its sign clause is false (Negative results 3;
+  `proofs/results_2026-12-11a.md` §0).
 - the-omega-institute/trureturing, issue #31640 (opened 2026-11-19): a preregistered refutation of the sign clause
   of Conjecture 8 at n = 2^7·3^7 (value +344). It is earlier than our counterexample.
 - P. Hersh and R. Kleinberg, "A multiplicative deformation of the Möbius function for the poset of partitions of
@@ -94,11 +110,19 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 
 | statement | where | status |
 |---|---|---|
+| Sign clause of Mirzavaziri–Yaqubi Conjecture 8 fails: ν(7,6)=ν(6,7)=−57<0 at n=p^7q^6, Ω=13 (smallest integer 93,312); the only violation among a,b≥2, a+b≤13; also fails at p^kq^k for 7≤k≤19 and p^(k+1)q^k for 6≤k≤18; all 15 two-prime values of the paper's Table 1 agree | `proofs/results_2026-12-11a.md` §0; `data/nu_sign_check.py`; `data/nu_table.csv`; `negative_results.md` §3 | numerical, exact; −57 by five independent computations; values outside 15×15 by one algorithm; infinitely many failures conjectural; minimality in Ω open; first public refutation: trureturing #31640 |
+| Source support: adding an absent block z∈{(2,0),(1,1),(0,2)} negates the lower weight w, two copies give 0, a pure block of size ≥3 gives 0; only mixed cores of size ≥3 remain | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorems 1–2, (5); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
+| Signed core generating function (1+x+y)/((1+x)(1+y)(1−xy)); fibre sums 1_(a=b)−(−1)^(a+b)min(a,b); exact formula for ν(a,b) by multi-block cores; ν(a,1)=(−1)^a | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` (6)–(10); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found); a signed identity, not an absolute bound |
+| Two height-one blocks: w({(i,1),(i,1)})=F_(i−1), w({(i,1),(j,1)})=(−1)^(i+j)F_(i+1) for i<j; b=2 strip Σν(a,2)x^a=(−1+x²+x³)/((1+x)(1−x²−x⁴)), rate √φ (blind re-derivation of the known p^a q² bottom formulas) | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorem 3, (16)–(18); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
+| Exact core recurrence w(P)=−Σ_(Q≺P) c(P,Q)w(Q) over mixed cores, with c∈{−2,−1,0,1} | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorem 4; referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found); implementation identities (22)–(23) checked only by agreement of programs; GAP (ANS-122): the one-block check by (8) at ANS-120 line 541 is automatic and tests nothing, the values themselves are correct |
+| Orbit-space Euler characteristic E(a,b) has an explicit Lie-character formula; ν−E is an alternating sum of chain-lifting surpluses; E(5,2)=3≠4=ν(5,2) | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` (25)–(26) | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
+| ν(k,k) for k≤19 (ν(19,19)=6,961,199,440,431), near-diagonal values, antidiagonal maxima (complete for a+b≤35), rows b≤16; the finite observation \|ν(a,b)\|≤2^(a+b) fails from a+b=27 (\|ν(13,14)\|=150,098,316>2^27; ν(15,15)>2^30); hence A≥\|ν(18,18)\|^(1/36)=2.1807… | `proofs/results_2026-12-11a.md` §2; `reviews/ANS-122-claude-nu-data.md`; `reviews/ANS-120-codex-source-recurrence.md` §8; `data/nu_diagonal.csv`, `data/nu_antidiagonal_max.csv`, `data/nu_rows_summary.csv`, `data/nu_table.csv` | numerical, exact; k≤15 by ANS-120 and an independent implementation (ANS-122); k=16–19 by one algorithm only (two program versions) |
+| Growth of \|ν\| in the data range (diagonal k≤19, antidiagonals a+b≤35): consistent with exponential growth, about 2.8 per unit of a+b, with an oscillating local ratio; slowly superexponential growth is not excluded | `proofs/results_2026-12-11a.md` §2; `reviews/ANS-122-claude-nu-data.md` §0 | heuristic from about two oscillation periods; no bound is proved |
 | Walk core: valid endpoint-preserving sign-reversing involution, exact fixed-walk set, and x^d(1+1/(x−1)+x²)^h count for x>1 | `lean/A369713.lean`, `Walk.valid_walk_involution`, `Walk.mem_fixedWalks`, `Walk.fixed_walk_mass_count_bound` | machine-checked (Lean); does not formalize (W2) itself |
 | Unit cancellation preserves lower Möbius values; terminal-core sum is (1−x)(1−y)(1+x+y); block multiplicativity fails at total size four | `proofs/results_2026-12-07a.md` §3; `reviews/ANS-115-codex-quotient-defects.md` §§2–3; referee `reviews/ANS-118-codex-referee-of-ANS-115.md` | paper proof (Codex; refereed by Codex, separate run) |
 | Defects reduce to cores without 2 or 3; every lower fibre q>bottom is contractible if a≤3 or b≤2, hence m(a,b)=ν(a,b) for nonempty totals | `proofs/results_2026-12-07a.md` §3; `reviews/ANS-115-codex-quotient-defects.md` §5; referee `reviews/ANS-118-codex-referee-of-ANS-115.md` | paper proof (Codex; refereed by Codex, separate run) |
 | Defect inclusion–exclusion over common-refinement ideals, and E≤exp(4(a+b)^(2/3))S_low; upper-link weights still matter | `proofs/results_2026-12-07a.md` §3; `reviews/ANS-115-codex-quotient-defects.md` §5; referee `reviews/ANS-118-codex-referee-of-ANS-115.md` | paper proof (Codex; refereed by Codex, separate run) |
-| Source grid ν: 365 computed positive entries and 260 missing entries in the 25×25 square; source diagonals through 9 independently reproduced | `data/nu_source_table.csv`; `proofs/results_2026-12-07a.md` §4; `reviews/ANS-118-codex-referee-of-ANS-115.md` | numerical; ANS-118 reviews ANS-115 with partial finite coverage, not the whole grid or full mass-60 sweep |
+| Source grid ν: 365 computed positive entries and 260 missing entries in the 25×25 square; source diagonals through 9 independently reproduced | `data/nu_source_table.csv`; `proofs/results_2026-12-07a.md` §4; `reviews/ANS-118-codex-referee-of-ANS-115.md`; `reviews/ANS-122-claude-nu-data.md` §4 | numerical; ANS-118 reviews ANS-115 with partial finite coverage, not the whole grid or full mass-60 sweep; ANS-122's independent core program agrees with 214 grid entries inside 15×15 |
 | Matching polynomial depends on pivots; bad choices at (5,5) exceed 3^10, while uniformly good choices remain unproved | `proofs/results_2026-12-07a.md` §4; `reviews/ANS-115-codex-quotient-defects.md` §7; referee `reviews/ANS-118-codex-referee-of-ANS-115.md` | construction refereed; numerical: specific 59,962 polynomial not independently reproduced, a different valid 132,136 polynomial was reproduced |
 | For every a,b≥5 the proper-part complex of [(2^a,3^b),(2a+3b)] is not Cohen–Macaulay and has no ordinary shelling, EL- or CL-labelling | `proofs/results_2026-12-07a.md` §5; `reviews/ANS-116-codex-nonshellable.md` §1; referee `reviews/ANS-117-codex-referee-of-ANS-116.md` | paper proof (Codex; refereed by Codex, separate run) |
 | For positive r<s, saturated chains satisfy S_(q(q+1))(r,s)≥q!∏_(j=1)^(q−1)(j!)²; raw chain counts are superexponential | `proofs/results_2026-12-07a.md` §5; `reviews/ANS-116-codex-nonshellable.md` §2; referee `reviews/ANS-117-codex-referee-of-ANS-116.md` | paper proof (Codex; refereed by Codex, separate run); no superexponential Möbius claim |
@@ -283,7 +307,9 @@ Each with its concrete counterexample in `negative_results.md`:
 1. R2.H1 (sign alternation) is false: n = 93312 = 2^7·3^6, μ = −57 (§1). That sign alternation fails for
    integer partitions is due to Ziegler (1986); for prime powers our first explicit failure is at k = 22.
 2. R2.H2 (sub-additivity of signed sums) is false at n = 2^42, 2^43, 2^44 (§2).
-3. The sign clause of Conjecture 8 fails at n = 93312, a smaller counterexample than 2^7·3^7 (§3).
+3. The sign clause of Conjecture 8 fails at n = 93312, a smaller counterexample than 2^7·3^7 (§3). The value
+   −57 is now confirmed by five independent computations, and the rule also fails at p^k q^k (7 ≤ k ≤ 19)
+   and p^(k+1) q^k (6 ≤ k ≤ 18) in the computed data (`proofs/results_2026-12-11a.md` §0).
 4. No local split/merge involution on merge chains: three chains 322 → 63 at k = 10 (§4).
 5. Lemma (I) "inv ≤ C·r on critical chains" is false: x = 2³1^n, inv ≈ r²/8 (§5).
 6. Key injectivity for critical chains fails at k = 16 (x = 4·3·2⁴·1) (§6).
@@ -316,7 +342,10 @@ Each with its concrete counterexample in `negative_results.md`:
   ANS-115, refereed in ANS-118, reduces defects to cores without 2 or 3 and proves m=ν for a≤3 or b≤2.
   The two sufficient bounds |ν(a,b)|≤A^(a+b) and K(a,b)≤B^(a+b), with
   K=Σ_(bottom<q<top)|e_q μ_P(q,top)|, remain open. The source bound is also necessary for official main
-  at n=p^a q^b for fixed distinct primes. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
+  at n=p^a q^b for fixed distinct primes. ANS-120, refereed in ANS-123, gives an exact recurrence for ν over
+  mixed cores and the b=2 strip; exact data through ν(19,19) force A≥2.1807… and show that the finite
+  observation |ν(a,b)|≤2^(a+b) fails from a+b=27. In that range the growth looks exponential (about 2.8 per
+  unit of a+b); slowly superexponential growth is not excluded. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
   and superexponential raw chain counts; cancellation with controlled survivors remains possible.
   The positive matching-polynomial exponential bound is unproved. The necessary base D≥√2 is no upper bound.
   For multiplicative factorizations, whole columns with a simple prime in fixed transverse m are rational
@@ -325,7 +354,8 @@ Each with its concrete counterexample in `negative_results.md`:
   for every n with a simple prime factor, and c=2(E+1) for every fixed exponent cap E, retaining c=2 for E=2.
   What remains for unrestricted main is one c uniform over all powerful n>1 (every prime exponent ≥2),
   as the maximum exponent grows; n=1 is covered. The scale a(n)≤C^{Ω(n)}H(n) also remains open.
-  See `proofs/results_2026-12-07a.md` for the current inventory and “What remains”, with earlier inventories
+  See `proofs/results_2026-12-11a.md` and `proofs/results_2026-12-07a.md` for the current inventories and
+  “What remains”, with earlier inventories
   retained as historical records. The terminal ordering majorant remains false (287>276); exponential-loss
   ordering and Catalan-tree bounds remain sufficient but unproved. (M), (U2), (W1), and the unresolved
   range of (W2) retain their status in `conjectures.md`.
@@ -347,7 +377,9 @@ Each with its concrete counterexample in `negative_results.md`:
   a=270, row five through a=110, and the diagonal through 20. `data/README.md` records their schemas,
   algorithms, and independent referee coverage (row four through 24, row five through 22, diagonal through 12).
   `nu_source_table.csv` adds the source grid ν (not scalar m), with explicit `NOT_COMPUTED` entries;
-  ANS-118 reproduced source diagonals through 9, not all 365 positive entries.
+  ANS-118 reproduced source diagonals through 9, not all 365 positive entries. `nu_diagonal.csv`,
+  `nu_antidiagonal_max.csv`, `nu_rows_summary.csv` and `nu_table.csv` (ANS-122) extend ν to the diagonal
+  through 19 and long rows; `nu_sign_check.py` is the 24-line sign check for Conjecture 8.
 - `compute/`: the programs behind each table and claim; `compute/README.md` has a one-line usage note per program.
 - `reviews/`: reports by OpenAI Codex, the earlier referee report by Claude, and separate Codex
   referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is refereed by Codex, separate run (ANS-095); ANS-093 is refereed by Codex, separate run (ANS-097).
@@ -359,7 +391,9 @@ Each with its concrete counterexample in `negative_results.md`:
   ANS-110 was refereed in ANS-114, with the two endpoint qualifications above. ANS-115 was refereed in
   ANS-118 with partial numerical coverage: the specific 59,962 matching polynomial was not reproduced.
   ANS-116 was refereed in ANS-117, including its full 325-pair numerical domain. ANS-103, ANS-108,
-  and ANS-113 report the three successive Lean files. `proofs/results_2026-12-07a.md` is the latest inventory.
+  and ANS-113 report the three successive Lean files. ANS-120 (Codex, blind) was refereed by a separate
+  Claude instance in ANS-123 (no error found). ANS-122 is a numerical report by Claude, published as an
+  English translation of its Japanese original. `proofs/results_2026-12-11a.md` is the latest inventory.
   The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
@@ -376,9 +410,12 @@ was not independently certified. ANS-106 was refereed by Codex, separate run (AN
 correction b≥2 in its gcd-one example. ANS-110 was refereed in ANS-114, requiring q>bottom for
 singleton-fibre contractibility and z≠(n) for μ=−Φ(−1). ANS-115 was refereed in ANS-118; the particular
 59,962 matching polynomial and the full source grid were not independently reproduced there.
-ANS-116 was refereed in ANS-117, including all 325 declared numerical cases. This editorial update
-performed no new mathematical audit, Lean execution, or numerical reproduction.
+ANS-116 was refereed in ANS-117, including all 325 declared numerical cases. ANS-120 (Codex, blind)
+was refereed by a separate Claude instance in ANS-123; ANS-122 is a numerical report by Claude. The
+editorial updates themselves performed no new mathematical audit, Lean execution, or numerical
+reproduction; the latest one compared quoted numbers with the published CSV files.
 `lean/A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it.
 Only the items listed in “Machine-checked (Lean)” are machine-checked. The summaries and patches were
-edited by Codex, with publication check by Claude; the reports retain their reading-independence qualifications.
+edited by Codex (earlier updates) and by Claude (the 2026-12-11 update), with publication check by Claude;
+the reports retain their reading-independence qualifications.
 No human has checked the proofs. The human owner of this repository decided to publish it.

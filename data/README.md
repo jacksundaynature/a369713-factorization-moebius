@@ -21,3 +21,19 @@ The earlier editorial update verified copy identity, schema, contiguous ranges, 
 `nu_source_table.csv` (5,591 bytes) is the unchanged source table accompanying [ANS-115](../reviews/ANS-115-codex-quotient-defects.md). It is a rectangular grid: the first column indexes a=0,…,25; subsequent columns index b=0,…,25; cells give ν(a,b), the bottom-to-top Möbius value of the vector partition poset V_(a,b), not the scalar value m(a,b). The empty total is `NOT_APPLICABLE`. There are 365 computed positive cells, 260 positive `NOT_COMPUTED` cells, and 50 computed nonempty axis cells. Missing cells are not zero.
 
 **NUMERICAL, exact, author data.** The complete positive range a+b≤26 and square through 13 are included. ANS-118 independently reproduced source diagonals through 9 and the stated 183-pair source/target/defect audit, not all 365 grid entries or the full mass-60 sweep. [ANS-118](../reviews/ANS-118-codex-referee-of-ANS-115.md) records the precise coverage. This editorial update verified byte identity and grid structure, not the underlying enumeration. See [current inventory](../proofs/results_2026-12-07a.md), §4.
+
+## Source values ν through the diagonal k=19, and the Conjecture 8 sign check
+
+**NUMERICAL, exact.** Four CSV files from [ANS-122](../reviews/ANS-122-claude-nu-data.md) and one program. All values are ν(a,b), the bottom-to-top Möbius value of V_(a,b) (equivalently, μ at the prime factorization of p^a q^b), not the scalar m(a,b). ν(a,b)=ν(b,a).
+
+| File | Rows excluding header | Content |
+|---|---:|---|
+| `nu_table.csv` | 2,068 | `a,b,nu,source` for a≥b: all values used in ANS-122, with the method that produced each (`proved` for formulas, `core engine ...` for the core recurrence, rational generating functions, or the upper-transfer program) |
+| `nu_diagonal.csv` | 19 | k, ν(k,k) for 1≤k≤19, ratio to the previous value, \|ν\|^(1/(2k)), ln\|ν\| and its first and second differences |
+| `nu_antidiagonal_max.csv` | 37 | L=a+b for 2≤L≤38, whether all points are available, max\|ν\|, its position, M^(1/L), and the missing points as `a:b` |
+| `nu_rows_summary.csv` | 14 | for 3≤b≤16: largest a computed, ν at that a, root, geometric mean of the last 12 ratios, comparison rate Γ_b (b≤6), amplitude |
+| `nu_sign_check.py` | — | 24-line program from the definition; prints ν(a,b) for a≥b≥2, a+b≤13 and flags violations of the sign rule of Conjecture 8 |
+
+Coverage and verification (ANS-122 §4): diagonal through k=19, antidiagonals complete for a+b≤35, rows to a=399 (b=3, rational function), 150 (b=4), 90 (b=5), 60 (b=6) and shorter for larger b. A naive computation from the definition agrees on all 96 points with a+b≤14; the core program agrees with [`nu_source_table.csv`](nu_source_table.csv) on 214 points inside 15×15 and with an upper-transfer program of different theory on 188 row points. **The diagonal values for k=16–19 were computed by one algorithm only (two program versions).** The comparison rates Γ_b and the b=3, b=4 rational functions come from an unpublished, unrefereed Codex note; that note is not part of this repository. Floating-point columns are rounded diagnostics.
+
+Editorial changes: `nu_diagonal.csv`, `nu_antidiagonal_max.csv` and `nu_sign_check.py` are byte-identical to the working files. In `nu_rows_summary.csv` one header field was renamed to `Gamma_b_unrefereed_row_note`, and in the `source` column of `nu_table.csv` two labels that named an internal task were replaced by neutral descriptions; no number was changed. See [the inventory](../proofs/results_2026-12-11a.md), §§0 and 2.

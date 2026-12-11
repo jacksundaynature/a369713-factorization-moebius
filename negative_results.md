@@ -22,6 +22,14 @@ S±(n) ≤ 1 + Σ_{1<d<n, d|n} S±(d) fails at n = 2^42, 2^43, 2^44 (and holds f
 refuted earlier at n = 2^7·3^7 (μ = +344) in the-omega-institute/trureturing issue #31640; ours is a smaller
 counterexample. The vanishing clause holds for prime powers (`proofs/basic.md` §0).
 
+Confirmation and extent (2026-12-11; numerical, exact): five independent computations give −57 (the ANS-115
+source table, its referee ANS-118, the blind report ANS-120, its referee ANS-123, and the 24-line program
+`data/nu_sign_check.py`). Among n = p^a q^b with a,b ≥ 2 and a+b ≤ 13 it is the only violation. The rule
+also fails at p^k q^k for 7 ≤ k ≤ 19 (ν(k,k) > 0 while Ω is even) and at p^(k+1) q^k for 6 ≤ k ≤ 18
+(ν(k+1,k) < 0 while Ω is odd); values outside the 15×15 square come from one algorithm only. Infinitely many
+counterexamples are likely but not proved. Integers with at least three distinct prime factors and
+10 ≤ Ω ≤ 12 were not examined, so minimality in Ω is open. See `proofs/results_2026-12-11a.md` §0.
+
 ## 4. A local split/merge involution on merge chains does not exist
 
 Elementary steps: a unit bump, or a slack-0 merge of two parts. All fixed-point chains ν → z of the split/merge

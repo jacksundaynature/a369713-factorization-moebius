@@ -1,0 +1,2069 @@
+a,b,nu,source
+1,0,1,proved b=1
+1,1,-1,proved b=1
+2,0,-1,proved b=2 (ANS-120 eq.17)
+2,1,1,proved b=2 (ANS-120 eq.17)
+2,2,-1,proved b=2 (ANS-120 eq.17)
+3,0,0,b=3 rational GF (unpublished Codex row note)
+3,1,-1,b=3 rational GF (unpublished Codex row note)
+3,2,2,b=3 rational GF (unpublished Codex row note)
+3,3,-3,b=3 rational GF (unpublished Codex row note)
+4,0,0,proved
+4,1,1,proved b=1
+4,2,-3,proved b=2 (ANS-120 eq.17)
+4,3,5,b=3 rational GF (unpublished Codex row note)
+4,4,-8,core engine core_120_4.csv
+5,0,0,proved
+5,1,-1,proved b=1
+5,2,4,proved b=2 (ANS-120 eq.17)
+5,3,-8,b=3 rational GF (unpublished Codex row note)
+5,4,13,core engine core_120_4.csv
+5,5,-18,core engine core_60_6.csv
+6,0,0,proved
+6,1,1,proved b=1
+6,2,-5,proved b=2 (ANS-120 eq.17)
+6,3,13,b=3 rational GF (unpublished Codex row note)
+6,4,-22,core engine core_120_4.csv
+6,5,23,core engine core_60_6.csv
+6,6,-4,core engine core_60_6.csv
+7,0,0,proved
+7,1,-1,proved b=1
+7,2,7,proved b=2 (ANS-120 eq.17)
+7,3,-20,b=3 rational GF (unpublished Codex row note)
+7,4,37,core engine core_120_4.csv
+7,5,-31,core engine core_60_6.csv
+7,6,-57,core engine core_60_6.csv
+7,7,344,core engine core_19_19.csv
+8,0,0,proved
+8,1,1,proved b=1
+8,2,-9,proved b=2 (ANS-120 eq.17)
+8,3,29,b=3 rational GF (unpublished Codex row note)
+8,4,-60,core engine core_120_4.csv
+8,5,50,core engine core_60_6.csv
+8,6,173,core engine core_60_6.csv
+8,7,-1018,core engine core_19_19.csv
+8,8,3250,core engine core_19_19.csv
+9,0,0,proved
+9,1,-1,proved b=1
+9,2,12,proved b=2 (ANS-120 eq.17)
+9,3,-42,b=3 rational GF (unpublished Codex row note)
+9,4,91,core engine core_120_4.csv
+9,5,-75,core engine core_60_6.csv
+9,6,-374,core engine core_60_6.csv
+9,7,2241,core engine core_19_19.csv
+9,8,-7824,core engine core_19_19.csv
+9,9,20880,core engine core_19_19.csv
+10,0,0,proved
+10,1,1,proved b=1
+10,2,-15,proved b=2 (ANS-120 eq.17)
+10,3,60,b=3 rational GF (unpublished Codex row note)
+10,4,-134,core engine core_120_4.csv
+10,5,105,core engine core_60_6.csv
+10,6,692,core engine core_60_6.csv
+10,7,-4272,core engine core_19_19.csv
+10,8,15982,core engine core_19_19.csv
+10,9,-47073,core engine core_19_19.csv
+10,10,117708,core engine core_19_19.csv
+11,0,0,proved
+11,1,-1,proved b=1
+11,2,20,proved b=2 (ANS-120 eq.17)
+11,3,-85,b=3 rational GF (unpublished Codex row note)
+11,4,180,core engine core_120_4.csv
+11,5,-82,core engine core_60_6.csv
+11,6,-1278,core engine core_60_6.csv
+11,7,7193,core engine core_19_19.csv
+11,8,-27489,core engine core_19_19.csv
+11,9,89761,core engine core_19_19.csv
+11,10,-254924,core engine core_19_19.csv
+11,11,661048,core engine core_19_19.csv
+12,0,0,proved
+12,1,1,proved b=1
+12,2,-25,proved b=2 (ANS-120 eq.17)
+12,3,125,b=3 rational GF (unpublished Codex row note)
+12,4,-244,core engine core_120_4.csv
+12,5,-120,core engine core_60_6.csv
+12,6,2656,core engine core_60_6.csv
+12,7,-11557,core engine core_19_19.csv
+12,8,40222,core engine core_19_19.csv
+12,9,-140163,core engine core_19_19.csv
+12,10,470671,core engine core_19_19.csv
+12,11,-1553713,core engine core_19_19.csv
+12,12,4751910,core engine core_19_19.csv
+13,0,0,proved
+13,1,-1,proved b=1
+13,2,33,proved b=2 (ANS-120 eq.17)
+13,3,-181,b=3 rational GF (unpublished Codex row note)
+13,4,292,core engine core_120_4.csv
+13,5,815,core engine core_60_6.csv
+13,6,-5960,core engine core_60_6.csv
+13,7,18576,core engine core_19_19.csv
+13,8,-45369,core engine core_19_19.csv
+13,9,159669,core engine core_19_19.csv
+13,10,-705030,core engine core_19_19.csv
+13,11,3333559,core engine core_19_19.csv
+13,12,-13563465,core engine core_19_19.csv
+13,13,47924458,core engine core_19_19.csv
+14,0,0,proved
+14,1,1,proved b=1
+14,2,-41,proved b=2 (ANS-120 eq.17)
+14,3,258,b=3 rational GF (unpublished Codex row note)
+14,4,-349,core engine core_120_4.csv
+14,5,-2481,core engine core_60_6.csv
+14,6,13929,core engine core_60_6.csv
+14,7,-33960,core engine core_19_19.csv
+14,8,29167,core engine core_19_19.csv
+14,9,-26690,core engine core_19_19.csv
+14,10,651064,core engine core_19_19.csv
+14,11,-6373157,core engine core_19_19.csv
+14,12,35599221,core engine core_19_19.csv
+14,13,-150098316,core engine core_19_19.csv
+14,14,527466250,core engine core_19_19.csv
+15,0,0,proved
+15,1,-1,proved b=1
+15,2,54,proved b=2 (ANS-120 eq.17)
+15,3,-380,b=3 rational GF (unpublished Codex row note)
+15,4,363,core engine core_120_4.csv
+15,5,6052,core engine core_60_6.csv
+15,6,-33195,core engine core_60_6.csv
+15,7,72058,core engine core_19_19.csv
+15,8,30776,core engine core_19_19.csv
+15,9,-503314,core engine core_19_19.csv
+15,10,444328,core engine core_19_19.csv
+15,11,10927388,core engine core_19_19.csv
+15,12,-87086833,core engine core_19_19.csv
+15,13,421206776,core engine core_19_19.csv
+15,14,-1609338730,core engine core_19_19.csv
+15,15,5207967512,core engine core_19_19.csv
+16,0,0,proved
+16,1,1,proved b=1
+16,2,-67,proved b=2 (ANS-120 eq.17)
+16,3,552,b=3 rational GF (unpublished Codex row note)
+16,4,-420,core engine core_120_4.csv
+16,5,-13129,core engine core_60_6.csv
+16,6,76053,core engine core_60_6.csv
+16,7,-171875,core engine core_19_19.csv
+16,8,-137982,core engine core_19_19.csv
+16,9,1940285,core engine core_19_19.csv
+16,10,-4521710,core engine core_19_19.csv
+16,11,-16248882,core engine core_19_19.csv
+16,12,198924325,core engine core_19_19.csv
+16,13,-1085713148,core engine core_19_19.csv
+16,14,4413040091,core engine core_19_19.csv
+16,15,-14878043141,core engine core_19_19.csv
+16,16,43572269696,core engine core_19_19.csv
+17,0,0,proved
+17,1,-1,proved b=1
+17,2,88,proved b=2 (ANS-120 eq.17)
+17,3,-792,b=3 rational GF (unpublished Codex row note)
+17,4,279,core engine core_120_4.csv
+17,5,26579,core engine core_60_6.csv
+17,6,-164532,core engine core_60_6.csv
+17,7,414906,core engine core_19_19.csv
+17,8,243797,core engine core_19_19.csv
+17,9,-5087754,core engine core_19_19.csv
+17,10,15065248,core engine core_19_19.csv
+17,11,19848610,core engine core_19_19.csv
+17,12,-428082224,core engine core_19_19.csv
+17,13,2575903284,core engine core_19_19.csv
+17,14,-10957303843,core engine core_19_19.csv
+17,15,38055036683,core engine core_19_19.csv
+17,16,-113012089017,core engine core_19_19.csv
+17,17,295067901249,core engine core_19_19.csv
+18,0,0,proved
+18,1,1,proved b=1
+18,2,-109,proved b=2 (ANS-120 eq.17)
+18,3,1179,b=3 rational GF (unpublished Codex row note)
+18,4,-72,core engine core_120_4.csv
+18,5,-51003,core engine core_60_6.csv
+18,6,341515,core engine core_60_6.csv
+18,7,-975218,core engine core_19_19.csv
+18,8,-106060,core engine core_19_19.csv
+18,9,11268809,core engine core_19_19.csv
+18,10,-39063857,core engine core_19_19.csv
+18,11,-16157400,core engine core_19_19.csv
+18,12,877869908,core engine core_19_19.csv
+18,13,-5695986550,core engine core_19_19.csv
+18,14,24902453852,core engine core_19_19.csv
+18,15,-87505658617,core engine core_19_19.csv
+18,16,260241021840,core engine core_19_19.csv
+18,17,-676585909387,core engine core_19_19.csv
+18,18,1546806628271,core engine core_19_19.csv
+19,0,0,proved
+19,1,-1,proved b=1
+19,2,143,proved b=2 (ANS-120 eq.17)
+19,3,-1727,b=3 rational GF (unpublished Codex row note)
+19,4,-698,core engine core_120_4.csv
+19,5,94292,core engine core_60_6.csv
+19,6,-673628,core engine core_60_6.csv
+19,7,2169856,core engine core_19_19.csv
+19,8,-858805,core engine core_19_19.csv
+19,9,-21993401,core engine core_19_19.csv
+19,10,86893378,core engine core_19_19.csv
+19,11,-8492204,core engine core_19_19.csv
+19,12,-1702756350,core engine core_19_19.csv
+19,13,11706353683,core engine core_19_19.csv
+19,14,-51629229767,core engine core_19_19.csv
+19,15,181391695366,core engine core_19_19.csv
+19,16,-530114390572,core engine core_19_19.csv
+19,17,1356823523498,core engine core_19_19.csv
+19,18,-3138082445869,core engine core_19_19.csv
+19,19,6961199440431,core engine core_19_19.csv
+20,0,0,proved
+20,1,1,proved b=1
+20,2,-177,proved b=2 (ANS-120 eq.17)
+20,3,2492,b=3 rational GF (unpublished Codex row note)
+20,4,1470,core engine core_120_4.csv
+20,5,-169997,core engine core_60_6.csv
+20,6,1288432,core engine core_60_6.csv
+20,7,-4574601,core engine core_21_16.csv
+20,8,3964141,core engine core_21_16.csv
+20,9,38903767,core engine core_21_16.csv
+20,10,-175144435,core engine core_21_16.csv
+20,11,71337726,core engine core_21_16.csv
+20,12,3138952582,core engine core_21_16.csv
+20,13,-22186467182,core engine core_21_16.csv
+20,14,96180634077,core engine core_21_16.csv
+20,15,-328310044610,core engine core_21_16.csv
+20,16,919144891813,core engine core_21_16.csv
+21,0,0,proved
+21,1,-1,proved b=1
+21,2,232,proved b=2 (ANS-120 eq.17)
+21,3,-3726,b=3 rational GF (unpublished Codex row note)
+21,4,-4105,core engine core_120_4.csv
+21,5,301890,core engine core_60_6.csv
+21,6,-2372021,core engine core_60_6.csv
+21,7,9054990,core engine core_21_16.csv
+21,8,-11638487,core engine core_21_16.csv
+21,9,-61601493,core engine core_21_16.csv
+21,10,321030659,core engine core_21_16.csv
+21,11,-238292244,core engine core_21_16.csv
+21,12,-5166169067,core engine core_21_16.csv
+21,13,37592272510,core engine core_21_16.csv
+21,14,-155831070709,core engine core_21_16.csv
+21,15,499275395632,core engine core_21_16.csv
+21,16,-1290804474131,core engine core_21_16.csv
+22,0,0,proved
+22,1,1,proved b=1
+22,2,-287,proved b=2 (ANS-120 eq.17)
+22,3,5476,b=3 rational GF (unpublished Codex row note)
+22,4,7778,core engine core_120_4.csv
+22,5,-534976,core engine core_60_6.csv
+22,6,4279009,core engine core_60_6.csv
+22,7,-17039963,core engine core_24_14.csv
+22,8,27640549,core engine core_24_14.csv
+22,9,86908868,core engine core_24_14.csv
+22,10,-534837330,core engine core_24_14.csv
+22,11,567991915,core engine core_24_14.csv
+22,12,7193589215,core engine core_24_14.csv
+22,13,-51878891013,core engine core_24_14.csv
+22,14,189491976151,core engine core_24_14.csv
+23,0,0,proved
+23,1,-1,proved b=1
+23,2,376,proved b=2 (ANS-120 eq.17)
+23,3,-7924,b=3 rational GF (unpublished Codex row note)
+23,4,-15912,core engine core_120_4.csv
+23,5,946046,core engine core_60_6.csv
+23,6,-7462009,core engine core_60_6.csv
+23,7,30194917,core engine core_24_14.csv
+23,8,-55444233,core engine core_24_14.csv
+23,9,-99392081,core engine core_24_14.csv
+23,10,762261769,core engine core_24_14.csv
+23,11,-1246832815,core engine core_24_14.csv
+23,12,-5238797052,core engine core_24_14.csv
+23,13,37350413940,core engine core_24_14.csv
+23,14,-54629648313,core engine core_24_14.csv
+24,0,0,proved
+24,1,1,proved b=1
+24,2,-465,proved b=2 (ANS-120 eq.17)
+24,3,11882,b=3 rational GF (unpublished Codex row note)
+24,4,24783,core engine core_120_4.csv
+24,5,-1664246,core engine core_60_6.csv
+24,6,13022924,core engine core_60_6.csv
+24,7,-50415558,core engine core_24_14.csv
+24,8,92989002,core engine core_24_14.csv
+24,9,77843373,core engine core_24_14.csv
+24,10,-728862147,core engine core_24_14.csv
+24,11,2121478478,core engine core_24_14.csv
+24,12,-11999124024,core engine core_24_14.csv
+24,13,102454242760,core engine core_24_14.csv
+24,14,-691017930960,core engine core_24_14.csv
+25,0,0,proved
+25,1,-1,proved b=1
+25,2,609,proved b=2 (ANS-120 eq.17)
+25,3,-17499,b=3 rational GF (unpublished Codex row note)
+25,4,-47428,core engine core_120_4.csv
+25,5,2913659,core engine core_60_6.csv
+25,6,-22172527,core engine core_60_6.csv
+25,7,78458405,core engine core_40_8.csv
+25,8,-123340816,core engine core_40_8.csv
+25,9,38472158,core engine core_32_10.csv
+25,10,-442380644,core engine core_32_10.csv
+26,0,0,proved
+26,1,1,proved b=1
+26,2,-753,proved b=2 (ANS-120 eq.17)
+26,3,25358,b=3 rational GF (unpublished Codex row note)
+26,4,78448,core engine core_120_4.csv
+26,5,-5102903,core engine core_60_6.csv
+26,6,38278990,core engine core_60_6.csv
+26,7,-110614999,core engine core_40_8.csv
+26,8,62548413,core engine core_40_8.csv
+26,9,-285148337,core engine core_32_10.csv
+26,10,5579778048,core engine core_32_10.csv
+27,0,0,proved
+27,1,-1,proved b=1
+27,2,986,proved b=2 (ANS-120 eq.17)
+27,3,-38067,b=3 rational GF (unpublished Codex row note)
+27,4,-142375,core engine core_120_4.csv
+27,5,8963850,core engine core_60_6.csv
+27,6,-65137526,core engine core_60_6.csv
+27,7,130929507,core engine core_40_8.csv
+27,8,283259059,core engine core_40_8.csv
+27,9,813139853,core engine core_32_10.csv
+27,10,-23078549156,core engine core_32_10.csv
+28,0,0,proved
+28,1,1,proved b=1
+28,2,-1219,proved b=2 (ANS-120 eq.17)
+28,3,56107,b=3 rational GF (unpublished Codex row note)
+28,4,213645,core engine core_120_4.csv
+28,5,-15753883,core engine core_60_6.csv
+28,6,113259122,core engine core_60_6.csv
+28,7,-96911041,core engine core_40_8.csv
+28,8,-1514041536,core engine core_40_8.csv
+28,9,-1508727778,core engine core_32_10.csv
+28,10,75315275655,core engine core_32_10.csv
+29,0,0,proved
+29,1,-1,proved b=1
+29,2,1596,proved b=2 (ANS-120 eq.17)
+29,3,-81354,b=3 rational GF (unpublished Codex row note)
+29,4,-384698,core engine core_120_4.csv
+29,5,27588855,core engine core_60_6.csv
+29,6,-194098782,core engine core_60_6.csv
+29,7,-88786838,core engine core_40_8.csv
+29,8,4853040730,core engine core_40_8.csv
+29,9,2163074073,core engine core_32_10.csv
+29,10,-220658844254,core engine core_32_10.csv
+30,0,0,proved
+30,1,1,proved b=1
+30,2,-1973,proved b=2 (ANS-120 eq.17)
+30,3,122193,b=3 rational GF (unpublished Codex row note)
+30,4,618832,core engine core_120_4.csv
+30,5,-48118482,core engine core_60_6.csv
+30,6,342257586,core engine core_60_6.csv
+30,7,628536216,core engine core_40_8.csv
+30,8,-13340382993,core engine core_40_8.csv
+30,9,-1288275582,core engine core_32_10.csv
+30,10,600067286480,core engine core_32_10.csv
+31,0,0,proved
+31,1,-1,proved b=1
+31,2,2583,proved b=2 (ANS-120 eq.17)
+31,3,-180168,b=3 rational GF (unpublished Codex row note)
+31,4,-1088080,core engine core_120_4.csv
+31,5,83910316,core engine core_60_6.csv
+31,6,-595697435,core engine core_60_6.csv
+31,7,-1928272817,core engine core_40_8.csv
+31,8,32578116690,core engine core_40_8.csv
+31,9,-5226057437,core engine core_32_10.csv
+31,10,-1555383396780,core engine core_32_10.csv
+32,0,0,proved
+32,1,1,proved b=1
+32,2,-3193,proved b=2 (ANS-120 eq.17)
+32,3,261307,b=3 rational GF (unpublished Codex row note)
+32,4,1614519,core engine core_120_4.csv
+32,5,-147174723,core engine core_60_6.csv
+32,6,1069890188,core engine core_60_6.csv
+32,7,4833548485,core engine core_40_8.csv
+32,8,-75983236347,core engine core_40_8.csv
+32,9,29275277148,core engine core_32_10.csv
+32,10,3867975134710,core engine core_32_10.csv
+33,0,0,proved
+33,1,-1,proved b=1
+33,2,4180,proved b=2 (ANS-120 eq.17)
+33,3,-392560,b=3 rational GF (unpublished Codex row note)
+33,4,-2849465,core engine core_120_4.csv
+33,5,258405256,core engine core_60_6.csv
+33,6,-1893076068,core engine core_60_6.csv
+33,7,-11051593954,core engine core_40_8.csv
+33,8,165374991326,core engine core_40_8.csv
+34,0,0,proved
+34,1,1,proved b=1
+34,2,-5167,proved b=2 (ANS-120 eq.17)
+34,3,578892,b=3 rational GF (unpublished Codex row note)
+34,4,4538505,core engine core_120_4.csv
+34,5,-452543236,core engine core_60_6.csv
+34,6,3434366488,core engine core_60_6.csv
+34,7,24054121907,core engine core_40_8.csv
+34,8,-353247817427,core engine core_40_8.csv
+35,0,0,proved
+35,1,-1,proved b=1
+35,2,6764,proved b=2 (ANS-120 eq.17)
+35,3,-839681,b=3 rational GF (unpublished Codex row note)
+35,4,-7895823,core engine core_120_4.csv
+35,5,790222853,core engine core_60_6.csv
+35,6,-6115554165,core engine core_60_6.csv
+35,7,-50520944744,core engine core_40_8.csv
+35,8,723588799824,core engine core_40_8.csv
+36,0,0,proved
+36,1,1,proved b=1
+36,2,-8361,proved b=2 (ANS-120 eq.17)
+36,3,1261555,b=3 rational GF (unpublished Codex row note)
+36,4,11672349,core engine core_120_4.csv
+36,5,-1380094721,core engine core_60_6.csv
+36,6,11178774413,core engine core_60_6.csv
+36,7,103451722635,core engine core_40_8.csv
+36,8,-1474447757718,core engine core_40_8.csv
+37,0,0,proved
+37,1,-1,proved b=1
+37,2,10945,proved b=2 (ANS-120 eq.17)
+37,3,-1860471,b=3 rational GF (unpublished Codex row note)
+37,4,-20469439,core engine core_120_4.csv
+37,5,2423154918,core engine core_60_6.csv
+37,6,-20063619149,core engine core_60_6.csv
+37,7,-206806258340,core engine core_40_8.csv
+37,8,2921240752782,core engine core_40_8.csv
+38,0,0,proved
+38,1,1,proved b=1
+38,2,-13529,proved b=2 (ANS-120 eq.17)
+38,3,2698714,b=3 rational GF (unpublished Codex row note)
+38,4,32505082,core engine core_120_4.csv
+38,5,-4261221083,core engine core_60_6.csv
+38,6,37048462782,core engine core_60_6.csv
+38,7,406458669489,core engine core_40_8.csv
+38,8,-5803051469225,core engine core_40_8.csv
+39,0,0,proved
+39,1,-1,proved b=1
+39,2,17710,proved b=2 (ANS-120 eq.17)
+39,3,-4054732,b=3 rational GF (unpublished Codex row note)
+39,4,-56347791,core engine core_120_4.csv
+39,5,7469010455,core engine core_60_6.csv
+39,6,-67128268871,core engine core_60_6.csv
+39,7,-789943719122,core engine core_40_8.csv
+39,8,11298534228345,core engine core_40_8.csv
+40,0,0,proved
+40,1,1,proved b=1
+40,2,-21891,proved b=2 (ANS-120 eq.17)
+40,3,5979818,b=3 rational GF (unpublished Codex row note)
+40,4,83193519,core engine core_120_4.csv
+40,5,-13049097805,core engine core_60_6.csv
+40,6,124294508680,core engine core_60_6.csv
+40,7,1531123422505,core engine core_40_8.csv
+40,8,-22161334701371,core engine core_40_8.csv
+41,0,0,proved
+41,1,-1,proved b=1
+41,2,28656,proved b=2 (ANS-120 eq.17)
+41,3,-8674178,b=3 rational GF (unpublished Codex row note)
+41,4,-145560329,core engine core_120_4.csv
+41,5,22803562199,core engine core_60_6.csv
+41,6,-225440018976,core engine core_60_6.csv
+42,0,0,proved
+42,1,1,proved b=1
+42,2,-35421,proved b=2 (ANS-120 eq.17)
+42,3,13032835,b=3 rational GF (unpublished Codex row note)
+42,4,230900393,core engine core_120_4.csv
+42,5,-40054732200,core engine core_60_6.csv
+42,6,418848137717,core engine core_60_6.csv
+43,0,0,proved
+43,1,-1,proved b=1
+43,2,46367,proved b=2 (ANS-120 eq.17)
+43,3,-19220659,b=3 rational GF (unpublished Codex row note)
+43,4,-399774576,core engine core_120_4.csv
+43,5,70449058316,core engine core_60_6.csv
+43,6,-763236053395,core engine core_60_6.csv
+44,0,0,proved
+44,1,1,proved b=1
+44,2,-57313,proved b=2 (ANS-120 eq.17)
+44,3,27881174,b=3 rational GF (unpublished Codex row note)
+44,4,589998387,core engine core_120_4.csv
+44,5,-123540688204,core engine core_60_6.csv
+44,6,1426786619238,core engine core_60_6.csv
+45,0,0,proved
+45,1,-1,proved b=1
+45,2,75024,proved b=2 (ANS-120 eq.17)
+45,3,-41891268,b=3 rational GF (unpublished Codex row note)
+45,4,-1031543041,core engine core_120_4.csv
+45,5,215895351414,core engine core_60_6.csv
+45,6,-2614034228206,core engine core_60_6.csv
+46,0,0,proved
+46,1,1,proved b=1
+46,2,-92735,proved b=2 (ANS-120 eq.17)
+46,3,61780888,b=3 rational GF (unpublished Codex row note)
+46,4,1635825745,core engine core_120_4.csv
+46,5,-377350877988,core engine core_60_6.csv
+46,6,4880510576750,core engine core_60_6.csv
+47,0,0,proved
+47,1,-1,proved b=1
+47,2,121392,proved b=2 (ANS-120 eq.17)
+47,3,-89618528,b=3 rational GF (unpublished Codex row note)
+47,4,-2831093563,core engine core_120_4.csv
+47,5,663029925914,core engine core_60_6.csv
+47,6,-8915928146368,core engine core_60_6.csv
+48,0,0,proved
+48,1,1,proved b=1
+48,2,-150049,proved b=2 (ANS-120 eq.17)
+48,3,134651428,b=3 rational GF (unpublished Codex row note)
+48,4,4177694772,core engine core_120_4.csv
+48,5,-1166377194584,core engine core_60_6.csv
+48,6,16638207268735,core engine core_60_6.csv
+49,0,0,proved
+49,1,-1,proved b=1
+49,2,196417,proved b=2 (ANS-120 eq.17)
+49,3,-198583005,b=3 rational GF (unpublished Codex row note)
+49,4,-7302456500,core engine core_120_4.csv
+49,5,2045494129262,core engine core_60_6.csv
+49,6,-30444292182770,core engine core_60_6.csv
+50,0,0,proved
+50,1,1,proved b=1
+50,2,-242785,proved b=2 (ANS-120 eq.17)
+50,3,288062058,b=3 rational GF (unpublished Codex row note)
+50,4,11579231873,core engine core_120_4.csv
+50,5,-3575249606543,core engine core_60_6.csv
+50,6,57063200871659,core engine core_60_6.csv
+51,0,0,proved
+51,1,-1,proved b=1
+51,2,317810,proved b=2 (ANS-120 eq.17)
+51,3,-432812171,b=3 rational GF (unpublished Codex row note)
+51,4,-20037477986,core engine core_120_4.csv
+51,5,6249392336783,core engine core_60_6.csv
+51,6,-104818975970740,core engine core_60_6.csv
+52,0,0,proved
+52,1,1,proved b=1
+52,2,-392835,proved b=2 (ANS-120 eq.17)
+52,3,638308673,b=3 rational GF (unpublished Codex row note)
+52,4,29567312835,core engine core_120_4.csv
+52,5,-10980765834159,core engine core_60_6.csv
+52,6,195942333398461,core engine core_60_6.csv
+53,0,0,proved
+53,1,-1,proved b=1
+53,2,514228,proved b=2 (ANS-120 eq.17)
+53,3,-925922932,b=3 rational GF (unpublished Codex row note)
+53,4,-51679103426,core engine core_120_4.csv
+53,5,19318685549990,core engine core_60_6.csv
+53,6,-358521338668577,core engine core_60_6.csv
+54,0,0,proved
+54,1,1,proved b=1
+54,2,-635621,proved b=2 (ANS-120 eq.17)
+54,3,1391196053,b=3 rational GF (unpublished Codex row note)
+54,4,81944277820,core engine core_120_4.csv
+54,5,-33880998540207,core engine core_60_6.csv
+54,6,669749732603433,core engine core_60_6.csv
+55,0,0,proved
+55,1,-1,proved b=1
+55,2,832039,proved b=2 (ANS-120 eq.17)
+55,3,-2051727492,b=3 rational GF (unpublished Codex row note)
+55,4,-141797079354,core engine core_120_4.csv
+55,5,59219547768321,core engine core_60_6.csv
+55,6,-1226896074467613,core engine core_60_6.csv
+56,0,0,proved
+56,1,1,proved b=1
+56,2,-1028457,proved b=2 (ANS-120 eq.17)
+56,3,2976211657,b=3 rational GF (unpublished Codex row note)
+56,4,209234749206,core engine core_120_4.csv
+56,5,-103520022855309,core engine core_60_6.csv
+56,6,2300483352178536,core engine core_60_6.csv
+57,0,0,proved
+57,1,-1,proved b=1
+57,2,1346268,proved b=2 (ANS-120 eq.17)
+57,3,-4471748206,b=3 rational GF (unpublished Codex row note)
+57,4,-365703907982,core engine core_120_4.csv
+57,5,181899545706863,core engine core_60_6.csv
+57,6,-4228796408333600,core engine core_60_6.csv
+58,0,0,proved
+58,1,1,proved b=1
+58,2,-1664079,proved b=2 (ANS-120 eq.17)
+58,3,6594907420,b=3 rational GF (unpublished Codex row note)
+58,4,579873498829,core engine core_120_4.csv
+58,5,-320020995660595,core engine core_60_6.csv
+58,6,7908110120068467,core engine core_60_6.csv
+59,0,0,proved
+59,1,-1,proved b=1
+59,2,2178308,proved b=2 (ANS-120 eq.17)
+59,3,-9566495093,b=3 rational GF (unpublished Codex row note)
+59,4,-1003410909623,core engine core_120_4.csv
+59,5,561272057303059,core engine core_60_6.csv
+59,6,-14476653893184360,core engine core_60_6.csv
+60,0,0,proved
+60,1,1,proved b=1
+60,2,-2692537,proved b=2 (ANS-120 eq.17)
+60,3,14373627721,b=3 rational GF (unpublished Codex row note)
+60,4,1480627491077,core engine core_120_4.csv
+60,5,-981045451903582,core engine core_60_6.csv
+60,6,27045013466521414,core engine core_60_6.csv
+61,0,0,proved
+61,1,-1,proved b=1
+61,2,3524577,proved b=2 (ANS-120 eq.17)
+61,3,-21198140273,b=3 rational GF (unpublished Codex row note)
+61,4,-2587859924996,core engine core_120_4.csv
+61,5,1714932911191930,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+62,0,0,proved
+62,1,1,proved b=1
+62,2,-4356617,proved b=2 (ANS-120 eq.17)
+62,3,30749773170,b=3 rational GF (unpublished Codex row note)
+62,4,4103418961061,core engine core_120_4.csv
+62,5,-3013455337005325,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+63,0,0,proved
+63,1,-1,proved b=1
+63,2,5702886,proved b=2 (ANS-120 eq.17)
+63,3,-46201434452,b=3 rational GF (unpublished Codex row note)
+63,4,-7100540128572,core engine core_120_4.csv
+63,5,5301706929807395,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+64,0,0,proved
+64,1,1,proved b=1
+64,2,-7049155,proved b=2 (ANS-120 eq.17)
+64,3,68137599852,b=3 rational GF (unpublished Codex row note)
+64,4,10477535653183,core engine core_120_4.csv
+64,5,-9298444952686812,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+65,0,0,proved
+65,1,-1,proved b=1
+65,2,9227464,proved b=2 (ANS-120 eq.17)
+65,3,-98839602020,b=3 rational GF (unpublished Codex row note)
+65,4,-18312792798123,core engine core_120_4.csv
+65,5,16252968900891500,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+66,0,0,proved
+66,1,1,proved b=1
+66,2,-11405773,proved b=2 (ANS-120 eq.17)
+66,3,148506181915,b=3 rational GF (unpublished Codex row note)
+66,4,29037605710684,core engine core_120_4.csv
+66,5,-28411461282529921,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+67,0,0,proved
+67,1,-1,proved b=1
+67,2,14930351,proved b=2 (ANS-120 eq.17)
+67,3,-219016031423,b=3 rational GF (unpublished Codex row note)
+67,4,-50246615971317,core engine core_120_4.csv
+67,5,49924188696416699,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+68,0,0,proved
+68,1,1,proved b=1
+68,2,-18454929,proved b=2 (ANS-120 eq.17)
+68,3,317702083120,b=3 rational GF (unpublished Codex row note)
+68,4,74143851190347,core engine core_120_4.csv
+68,5,-87834805018358352,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+69,0,0,proved
+69,1,-1,proved b=1
+69,2,24157816,proved b=2 (ANS-120 eq.17)
+69,3,-477346351426,b=3 rational GF (unpublished Codex row note)
+69,4,-129589894250478,core engine core_120_4.csv
+69,5,154050520735677657,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+70,0,0,proved
+70,1,1,proved b=1
+70,2,-29860703,proved b=2 (ANS-120 eq.17)
+70,3,703987552764,b=3 rational GF (unpublished Codex row note)
+70,4,205484026161673,core engine core_120_4.csv
+70,5,-269268436019104825,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+71,0,0,proved
+71,1,-1,proved b=1
+71,2,39088168,proved b=2 (ANS-120 eq.17)
+71,3,-1021196077092,b=3 rational GF (unpublished Codex row note)
+71,4,-355569494727023,core engine core_120_4.csv
+71,5,470705463977173139,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+72,0,0,proved
+72,1,1,proved b=1
+72,2,-48315633,proved b=2 (ANS-120 eq.17)
+72,3,1534343800590,b=3 rational GF (unpublished Codex row note)
+72,4,524678358350520,core engine core_120_4.csv
+72,5,-827118920159140811,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+73,0,0,proved
+73,1,-1,proved b=1
+73,2,63245985,proved b=2 (ANS-120 eq.17)
+73,3,-2262841088679,b=3 rational GF (unpublished Codex row note)
+73,4,-917042625026429,core engine core_120_4.csv
+73,5,1455202897855949550,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+74,0,0,proved
+74,1,1,proved b=1
+74,2,-78176337,proved b=2 (ANS-120 eq.17)
+74,3,3282450711158,b=3 rational GF (unpublished Codex row note)
+74,4,1454108602836413,core engine core_120_4.csv
+74,5,-2552243211948743872,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+75,0,0,proved
+75,1,-1,proved b=1
+75,2,102334154,proved b=2 (ANS-120 eq.17)
+75,3,-4931871570027,b=3 rational GF (unpublished Codex row note)
+75,4,-2516190571838548,core engine core_120_4.csv
+75,5,4461133290648770811,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+76,0,0,proved
+76,1,1,proved b=1
+76,2,-126491971,proved b=2 (ANS-120 eq.17)
+76,3,7273494786087,b=3 rational GF (unpublished Codex row note)
+76,4,3712892443134480,core engine core_120_4.csv
+76,5,-7798462964900835210,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+77,0,0,proved
+77,1,-1,proved b=1
+77,2,165580140,proved b=2 (ANS-120 eq.17)
+77,3,-10550846126118,b=3 rational GF (unpublished Codex row note)
+77,4,-6489465959917090,core engine core_120_4.csv
+77,5,13703423423377913491,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+78,0,0,proved
+78,1,1,proved b=1
+78,2,-204668309,proved b=2 (ANS-120 eq.17)
+78,3,15852612157881,b=3 rational GF (unpublished Codex row note)
+78,4,10290026292664265,core engine core_120_4.csv
+78,5,-24109337823637253684,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+79,0,0,proved
+79,1,-1,proved b=1
+79,2,267914295,proved b=2 (ANS-120 eq.17)
+79,3,-23379337892776,b=3 rational GF (unpublished Codex row note)
+79,4,-17805874812308761,core engine core_120_4.csv
+79,5,42284755578542894028,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+80,0,0,proved
+80,1,1,proved b=1
+80,2,-331160281,proved b=2 (ANS-120 eq.17)
+80,3,33913793010983,b=3 rational GF (unpublished Codex row note)
+80,4,26274366103441845,core engine core_120_4.csv
+80,5,-73910787310149832995,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+81,0,0,proved
+81,1,-1,proved b=1
+81,2,433494436,proved b=2 (ANS-120 eq.17)
+81,3,-50955364241604,b=3 rational GF (unpublished Codex row note)
+81,4,-45922862781630115,core engine core_120_4.csv
+81,5,129202834532792194534,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+82,0,0,proved
+82,1,1,proved b=1
+82,2,-535828591,proved b=2 (ANS-120 eq.17)
+82,3,75148667374220,b=3 rational GF (unpublished Codex row note)
+82,4,72817637077509009,core engine core_120_4.csv
+82,5,-227034654035657141664,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+83,0,0,proved
+83,1,-1,proved b=1
+83,2,701408732,proved b=2 (ANS-120 eq.17)
+83,3,-109009774446353,b=3 rational GF (unpublished Codex row note)
+83,4,-126003755326014628,core engine core_120_4.csv
+83,5,399437600092494998394,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+84,0,0,proved
+84,1,1,proved b=1
+84,2,-866988873,proved b=2 (ANS-120 eq.17)
+84,3,163786833311071,b=3 rational GF (unpublished Codex row note)
+84,4,185931283263081693,core engine core_120_4.csv
+84,5,-700563896131096006008,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+85,0,0,proved
+85,1,-1,proved b=1
+85,2,1134903169,proved b=2 (ANS-120 eq.17)
+85,3,-241551845227715,b=3 rational GF (unpublished Codex row note)
+85,4,-324974461605283144,core engine core_120_4.csv
+85,5,1224536639453529743928,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+86,0,0,proved
+86,1,1,proved b=1
+86,2,-1402817465,proved b=2 (ANS-120 eq.17)
+86,3,350392270222250,b=3 rational GF (unpublished Codex row note)
+86,4,515296166587097243,core engine core_120_4.csv
+86,5,-2140604197038533686157,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+87,0,0,proved
+87,1,-1,proved b=1
+87,2,1836311902,proved b=2 (ANS-120 eq.17)
+87,3,-526463252015220,b=3 rational GF (unpublished Codex row note)
+87,4,-891669386504558098,core engine core_120_4.csv
+87,5,3761461932561587461693,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+88,0,0,proved
+88,1,1,proved b=1
+88,2,-2269806339,proved b=2 (ANS-120 eq.17)
+88,3,776424865162830,b=3 rational GF (unpublished Codex row note)
+88,4,1315748419846816958,core engine core_120_4.csv
+88,5,-6617797842558118516818,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+89,0,0,proved
+89,1,-1,proved b=1
+89,2,2971215072,proved b=2 (ANS-120 eq.17)
+89,3,-1126272792100318,b=3 rational GF (unpublished Codex row note)
+89,4,-2299691885350174417,core engine core_120_4.csv
+89,5,11606801425786660247006,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+90,0,0,proved
+90,1,1,proved b=1
+90,2,-3672623805,proved b=2 (ANS-120 eq.17)
+90,3,1692221225113283,b=3 rational GF (unpublished Codex row note)
+90,4,3646509554015583208,core engine core_120_4.csv
+90,5,-20287881641095737150649,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+91,0,0,proved
+91,1,-1,proved b=1
+91,2,4807526975,proved b=2 (ANS-120 eq.17)
+91,3,-2495677773340099,b=3 rational GF (unpublished Codex row note)
+91,4,-6309926771154977077,core engine core_120_4.csv
+92,0,0,proved
+92,1,1,proved b=1
+92,2,-5942430145,proved b=2 (ANS-120 eq.17)
+92,3,3620200872074922,b=3 rational GF (unpublished Codex row note)
+92,4,9310935771619189862,core engine core_120_4.csv
+93,0,0,proved
+93,1,-1,proved b=1
+93,2,7778742048,proved b=2 (ANS-120 eq.17)
+93,3,-5439340094042024,b=3 rational GF (unpublished Codex row note)
+93,4,-16273843708365288187,core engine core_120_4.csv
+94,0,0,proved
+94,1,1,proved b=1
+94,2,-9615053951,proved b=2 (ANS-120 eq.17)
+94,3,8021906339953392,b=3 rational GF (unpublished Codex row note)
+94,4,25804643012844684047,core engine core_120_4.csv
+95,0,0,proved
+95,1,-1,proved b=1
+95,2,12586269024,proved b=2 (ANS-120 eq.17)
+95,3,-11636483138100768,b=3 rational GF (unpublished Codex row note)
+95,4,-44652402174851678928,core engine core_120_4.csv
+96,0,0,proved
+96,1,1,proved b=1
+96,2,-15557484097,proved b=2 (ANS-120 eq.17)
+96,3,17483778255222024,b=3 rational GF (unpublished Codex row note)
+96,4,65889140830888507642,core engine core_120_4.csv
+97,0,0,proved
+97,1,-1,proved b=1
+97,2,20365011073,proved b=2 (ANS-120 eq.17)
+97,3,-25784971928035289,b=3 rational GF (unpublished Codex row note)
+97,4,-115162387877877621910,core engine core_120_4.csv
+98,0,0,proved
+98,1,1,proved b=1
+98,2,-25172538049,proved b=2 (ANS-120 eq.17)
+98,3,37403377494274706,b=3 rational GF (unpublished Codex row note)
+98,4,182607403522343312115,core engine core_120_4.csv
+99,0,0,proved
+99,1,-1,proved b=1
+99,2,32951280098,proved b=2 (ANS-120 eq.17)
+99,3,-56198453634592563,b=3 rational GF (unpublished Codex row note)
+99,4,-315984193174516553645,core engine core_120_4.csv
+100,0,0,proved
+100,1,1,proved b=1
+100,2,-40730022147,proved b=2 (ANS-120 eq.17)
+100,3,82881144350716861,b=3 rational GF (unpublished Codex row note)
+100,4,466266675634033236135,core engine core_120_4.csv
+101,0,0,proved
+101,1,-1,proved b=1
+101,2,53316291172,proved b=2 (ANS-120 eq.17)
+101,3,-120226414748847616,b=3 rational GF (unpublished Codex row note)
+101,4,-814950437606202969030,core engine core_120_4.csv
+102,0,0,proved
+102,1,1,proved b=1
+102,2,-65902560197,proved b=2 (ANS-120 eq.17)
+102,3,180639799064955293,b=3 rational GF (unpublished Codex row note)
+102,4,1292227323735771912071,core engine core_120_4.csv
+103,0,0,proved
+103,1,-1,proved b=1
+103,2,86267571271,proved b=2 (ANS-120 eq.17)
+103,3,-266406498640230036,b=3 rational GF (unpublished Codex row note)
+103,4,-2236072592400181130477,core engine core_120_4.csv
+104,0,0,proved
+104,1,1,proved b=1
+104,2,-106632582345,proved b=2 (ANS-120 eq.17)
+104,3,386446138602714293,b=3 rational GF (unpublished Codex row note)
+104,4,3299551557909962657363,core engine core_120_4.csv
+105,0,0,proved
+105,1,-1,proved b=1
+105,2,139583862444,proved b=2 (ANS-120 eq.17)
+105,3,-580634072574233874,b=3 rational GF (unpublished Codex row note)
+105,4,-5767023756851764258264,core engine core_120_4.csv
+106,0,0,proved
+106,1,1,proved b=1
+106,2,-172535142543,proved b=2 (ANS-120 eq.17)
+106,3,856315668343369084,b=3 rational GF (unpublished Codex row note)
+106,4,9144489470334788397566,core engine core_120_4.csv
+107,0,0,proved
+107,1,-1,proved b=1
+107,2,225851433716,proved b=2 (ANS-120 eq.17)
+107,3,-1242161453062713141,b=3 rational GF (unpublished Codex row note)
+107,4,-15823641819786345550058,core engine core_120_4.csv
+108,0,0,proved
+108,1,1,proved b=1
+108,2,-279167724889,proved b=2 (ANS-120 eq.17)
+108,3,1866343563153061653,b=3 rational GF (unpublished Codex row note)
+108,4,23349385999005009356461,core engine core_120_4.csv
+109,0,0,proved
+109,1,-1,proved b=1
+109,2,365435296161,proved b=2 (ANS-120 eq.17)
+109,3,-2752472359319617677,b=3 rational GF (unpublished Codex row note)
+109,4,-40810534892358714910486,core engine core_120_4.csv
+110,0,0,proved
+110,1,1,proved b=1
+110,2,-451702867433,proved b=2 (ANS-120 eq.17)
+110,3,3992704083042003298,b=3 rational GF (unpublished Codex row note)
+110,4,64711283117058506081046,core engine core_120_4.csv
+111,0,0,proved
+111,1,-1,proved b=1
+111,2,591286729878,proved b=2 (ANS-120 eq.17)
+111,3,-5999024962968460684,b=3 rational GF (unpublished Codex row note)
+111,4,-111976526420582263274431,core engine core_120_4.csv
+112,0,0,proved
+112,1,1,proved b=1
+112,2,-730870592323,proved b=2 (ANS-120 eq.17)
+112,3,8847326247661989168,b=3 rational GF (unpublished Codex row note)
+112,4,165232704927769265499903,core engine core_120_4.csv
+113,0,0,proved
+113,1,-1,proved b=1
+113,2,956722026040,proved b=2 (ANS-120 eq.17)
+113,3,-12833827563586005776,b=3 rational GF (unpublished Codex row note)
+113,4,-288797104779836430899250,core engine core_120_4.csv
+114,0,0,proved
+114,1,1,proved b=1
+114,2,-1182573459757,proved b=2 (ANS-120 eq.17)
+114,3,19282784379484206811,b=3 rational GF (unpublished Codex row note)
+114,4,457931543189878575813507,core engine core_120_4.csv
+115,0,0,proved
+115,1,-1,proved b=1
+115,2,1548008755919,proved b=2 (ANS-120 eq.17)
+115,3,-28438135433962213023,b=3 rational GF (unpublished Codex row note)
+115,4,-792405606855950816882744,core engine core_120_4.csv
+116,0,0,proved
+116,1,1,proved b=1
+116,2,-1913444052081,proved b=2 (ANS-120 eq.17)
+116,3,41252025320737304356,b=3 rational GF (unpublished Codex row note)
+116,4,1169274722479566251142233,core engine core_120_4.csv
+117,0,0,proved
+117,1,-1,proved b=1
+117,2,2504730781960,proved b=2 (ANS-120 eq.17)
+117,3,-61981034538268016278,b=3 rational GF (unpublished Codex row note)
+117,4,-2043682301331248248011239,core engine core_120_4.csv
+118,0,0,proved
+118,1,1,proved b=1
+118,2,-3096017511839,proved b=2 (ANS-120 eq.17)
+118,3,91409260190229007316,b=3 rational GF (unpublished Codex row note)
+118,4,3240567771627102864051321,core engine core_120_4.csv
+119,0,0,proved
+119,1,-1,proved b=1
+119,2,4052739537880,proved b=2 (ANS-120 eq.17)
+119,3,-132597199442755912244,b=3 rational GF (unpublished Codex row note)
+119,4,-5607484591038820132544844,core engine core_120_4.csv
+120,0,0,proved
+120,1,1,proved b=1
+120,2,-5009461563921,proved b=2 (ANS-120 eq.17)
+120,3,199226863031319791602,b=3 rational GF (unpublished Codex row note)
+120,4,8274411403764590515692482,core engine core_120_4.csv
+121,0,0,proved
+121,1,-1,proved b=1
+121,2,6557470319841,proved b=2 (ANS-120 eq.17)
+121,3,-293818589756987242387,b=3 rational GF (unpublished Codex row note)
+121,4,-14462185675799859622009140,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+122,0,0,proved
+122,1,1,proved b=1
+122,2,-8105479075761,proved b=2 (ANS-120 eq.17)
+122,3,426209796085419031838,b=3 rational GF (unpublished Codex row note)
+122,4,22931985457576769928043395,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+123,0,0,proved
+123,1,-1,proved b=1
+123,2,10610209857722,proved b=2 (ANS-120 eq.17)
+123,3,-640378839252743180739,b=3 rational GF (unpublished Codex row note)
+123,4,-39681550941141795526033529,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+124,0,0,proved
+124,1,1,proved b=1
+124,2,-13114940639683,proved b=2 (ANS-120 eq.17)
+124,3,944426894027228517859,b=3 rational GF (unpublished Codex row note)
+124,4,58554147107080496117704506,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+125,0,0,proved
+125,1,-1,proved b=1
+125,2,17167680177564,proved b=2 (ANS-120 eq.17)
+125,3,-1369974562378275699746,b=3 rational GF (unpublished Codex row note)
+125,4,-102342137257978272579819560,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+126,0,0,proved
+126,1,1,proved b=1
+126,2,-21220419715445,proved b=2 (ANS-120 eq.17)
+126,3,2058382346251281313825,b=3 rational GF (unpublished Codex row note)
+126,4,162278956724802589360074155,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+127,0,0,proved
+127,1,-1,proved b=1
+127,2,27777890035287,proved b=2 (ANS-120 eq.17)
+127,3,-3035690011648443784872,b=3 rational GF (unpublished Codex row note)
+127,4,-280807813181132668628616042,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+128,0,0,proved
+128,1,1,proved b=1
+128,2,-34335360355129,proved b=2 (ANS-120 eq.17)
+128,3,4403536283777490214995,b=3 rational GF (unpublished Codex row note)
+128,4,414360366776617667281497803,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+129,0,0,proved
+129,1,-1,proved b=1
+129,2,44945570212852,proved b=2 (ANS-120 eq.17)
+129,3,-6616299014975267326712,b=3 rational GF (unpublished Codex row note)
+129,4,-724227533445227694212563863,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+130,0,0,proved
+130,1,1,proved b=1
+130,2,-55555780070575,proved b=2 (ANS-120 eq.17)
+130,3,9757678339215572626124,b=3 rational GF (unpublished Codex row note)
+130,4,1148372427142439578142345259,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+131,0,0,proved
+131,1,-1,proved b=1
+131,2,72723460248140,proved b=2 (ANS-120 eq.17)
+131,3,-14154373617625327308865,b=3 rational GF (unpublished Codex row note)
+131,4,-1987145816675150288935261319,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+132,0,0,proved
+132,1,1,proved b=1
+132,2,-89891140425705,proved b=2 (ANS-120 eq.17)
+132,3,21266900551924340109131,b=3 rational GF (unpublished Codex row note)
+132,4,2932234898016959522575841236,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+133,0,0,proved
+133,1,-1,proved b=1
+133,2,117669030460993,proved b=2 (ANS-120 eq.17)
+133,3,-31364298135267933141231,b=3 rational GF (unpublished Codex row note)
+133,4,-5125020194922429922719016952,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+134,0,0,proved
+134,1,1,proved b=1
+134,2,-145446920496281,proved b=2 (ANS-120 eq.17)
+134,3,45496682574275196437626,b=3 rational GF (unpublished Codex row note)
+134,4,8126495622816975503587200810,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+135,0,0,proved
+135,1,-1,proved b=1
+135,2,190392490709134,proved b=2 (ANS-120 eq.17)
+135,3,-68358618324497006335996,b=3 rational GF (unpublished Codex row note)
+135,4,-14062103373072872675752997161,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+136,0,0,proved
+136,1,1,proved b=1
+136,2,-235338060921987,proved b=2 (ANS-120 eq.17)
+136,3,100814882733370928260594,b=3 rational GF (unpublished Codex row note)
+136,4,20750057647632625909423541717,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+137,0,0,proved
+137,1,-1,proved b=1
+137,2,308061521170128,proved b=2 (ANS-120 eq.17)
+137,3,-146240885056673426402330,b=3 rational GF (unpublished Codex row note)
+137,4,-36267375633033954952565967444,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+138,0,0,proved
+138,1,1,proved b=1
+138,2,-380784981418269,proved b=2 (ANS-120 eq.17)
+138,3,219726456510440091785923,b=3 rational GF (unpublished Codex row note)
+138,4,57507416190571507096390746192,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+139,0,0,proved
+139,1,-1,proved b=1
+139,2,498454011879263,proved b=2 (ANS-120 eq.17)
+139,3,-324051267996165145292339,b=3 rational GF (unpublished Codex row note)
+139,4,-99510941582632795841753465362,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+140,0,0,proved
+140,1,1,proved b=1
+140,2,-616123042340257,proved b=2 (ANS-120 eq.17)
+140,3,470064964126670148331134,b=3 rational GF (unpublished Codex row note)
+140,4,146838472142701302840644380787,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+141,0,0,proved
+141,1,-1,proved b=1
+141,2,806515533049392,proved b=2 (ANS-120 eq.17)
+141,3,-706271087303892941579948,b=3 rational GF (unpublished Codex row note)
+141,4,-256647288264515697668123324955,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+142,0,0,proved
+142,1,1,proved b=1
+142,2,-996908023758527,proved b=2 (ANS-120 eq.17)
+142,3,1041604388586598430991624,b=3 rational GF (unpublished Codex row note)
+142,4,406953140745090258031910819718,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+143,0,0,proved
+143,1,-1,proved b=1
+143,2,1304969544928656,proved b=2 (ANS-120 eq.17)
+143,3,-1510939094862408674953280,b=3 rational GF (unpublished Codex row note)
+143,4,-704192483303979841628298373863,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+144,0,0,proved
+144,1,1,proved b=1
+144,2,-1613031066098785,proved b=2 (ANS-120 eq.17)
+144,3,2270181100097621910184876,b=3 rational GF (unpublished Codex row note)
+144,4,1039107325268135672618726692950,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+145,0,0,proved
+145,1,-1,proved b=1
+145,2,2111485077978049,proved b=2 (ANS-120 eq.17)
+145,3,-3348049551022589510001653,b=3 rational GF (unpublished Codex row note)
+145,4,-1816173059789688132669336894411,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+146,0,0,proved
+146,1,1,proved b=1
+146,2,-2609939089857313,proved b=2 (ANS-120 eq.17)
+146,3,4856641363657222746783610,b=3 rational GF (unpublished Codex row note)
+146,4,2879817417190473353905324799339,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+147,0,0,proved
+147,1,-1,proved b=1
+147,2,3416454622906706,proved b=2 (ANS-120 eq.17)
+147,3,-7297087931086318580343547,b=3 rational GF (unpublished Codex row note)
+147,4,-4983241497441902517173170670550,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+148,0,0,proved
+148,1,1,proved b=1
+148,2,-4222970155956099,proved b=2 (ANS-120 eq.17)
+148,3,10761701773658201815699065,b=3 rational GF (unpublished Codex row note)
+148,4,7353277500605392207564126222195,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+149,0,0,proved
+149,1,-1,proved b=1
+149,2,5527939700884756,proved b=2 (ANS-120 eq.17)
+149,3,-15610798221707406766967724,b=3 rational GF (unpublished Codex row note)
+149,4,-12852208980742164037778268859379,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+150,0,0,proved
+150,1,1,proved b=1
+150,2,-6832909245813413,proved b=2 (ANS-120 eq.17)
+150,3,23455173806052684709630245,b=3 rational GF (unpublished Codex row note)
+150,4,20379123604232862872076657449680,"Codex upper-transfer program, unpublished (rebuilt and reproduced; checked vs core engine on overlap)"
+151,0,0,proved
+151,1,-1,proved b=1
+151,2,8944394323791463,proved b=2 (ANS-120 eq.17)
+151,3,-34591550483410596526101828,b=3 rational GF (unpublished Codex row note)
+152,0,0,proved
+152,1,1,proved b=1
+152,2,-11055879401769513,proved b=2 (ANS-120 eq.17)
+152,3,50178096933917034372728033,b=3 rational GF (unpublished Codex row note)
+153,0,0,proved
+153,1,-1,proved b=1
+153,2,14472334024676220,proved b=2 (ANS-120 eq.17)
+153,3,-75392428249146750799043862,b=3 rational GF (unpublished Codex row note)
+154,0,0,proved
+154,1,1,proved b=1
+154,2,-17888788647582927,proved b=2 (ANS-120 eq.17)
+154,3,111188303672867401883997276,b=3 rational GF (unpublished Codex row note)
+155,0,0,proved
+155,1,-1,proved b=1
+155,2,23416728348467684,proved b=2 (ANS-120 eq.17)
+155,3,-161288447659801287138362517,b=3 rational GF (unpublished Codex row note)
+156,0,0,proved
+156,1,1,proved b=1
+156,2,-28944668049352441,proved b=2 (ANS-120 eq.17)
+156,3,242335370622406618526412513,b=3 rational GF (unpublished Codex row note)
+157,0,0,proved
+157,1,-1,proved b=1
+157,2,37889062373143905,proved b=2 (ANS-120 eq.17)
+157,3,-357394759728354600362388745,b=3 rational GF (unpublished Codex row note)
+158,0,0,proved
+158,1,1,proved b=1
+158,2,-46833456696935369,proved b=2 (ANS-120 eq.17)
+158,3,518432641691613489020841938,b=3 rational GF (unpublished Codex row note)
+159,0,0,proved
+159,1,-1,proved b=1
+159,2,61305790721611590,proved b=2 (ANS-120 eq.17)
+159,3,-778943366310313921668645156,b=3 rational GF (unpublished Codex row note)
+160,0,0,proved
+160,1,1,proved b=1
+160,2,-75778124746287811,proved b=2 (ANS-120 eq.17)
+160,3,1148781032374520606445055604,b=3 rational GF (unpublished Codex row note)
+161,0,0,proved
+161,1,-1,proved b=1
+161,2,99194853094755496,proved b=2 (ANS-120 eq.17)
+161,3,-1666408275800724719828154140,b=3 rational GF (unpublished Codex row note)
+162,0,0,proved
+162,1,1,proved b=1
+162,2,-122611581443223181,proved b=2 (ANS-120 eq.17)
+162,3,2503773041304201632733297883,b=3 rational GF (unpublished Codex row note)
+163,0,0,proved
+163,1,-1,proved b=1
+163,2,160500643816367087,proved b=2 (ANS-120 eq.17)
+163,3,-3692549553179049017813551967,b=3 rational GF (unpublished Codex row note)
+164,0,0,proved
+164,1,1,proved b=1
+164,2,-198389706189510993,proved b=2 (ANS-120 eq.17)
+164,3,5356369021433986361366935448,b=3 rational GF (unpublished Codex row note)
+165,0,0,proved
+165,1,-1,proved b=1
+165,2,259695496911122584,proved b=2 (ANS-120 eq.17)
+165,3,-8047927119600512201342119818,b=3 rational GF (unpublished Codex row note)
+166,0,0,proved
+166,1,1,proved b=1
+166,2,-321001287632734175,proved b=2 (ANS-120 eq.17)
+166,3,11869034932183313059523316204,b=3 rational GF (unpublished Codex row note)
+167,0,0,proved
+167,1,-1,proved b=1
+167,2,420196140727489672,proved b=2 (ANS-120 eq.17)
+167,3,-17217082698411070314908111908,b=3 rational GF (unpublished Codex row note)
+168,0,0,proved
+168,1,1,proved b=1
+168,2,-519390993822245169,proved b=2 (ANS-120 eq.17)
+168,3,25868611033795424315091005462,b=3 rational GF (unpublished Codex row note)
+169,0,0,proved
+169,1,-1,proved b=1
+169,2,679891637638612257,proved b=2 (ANS-120 eq.17)
+169,3,-38150873317354467589938438175,b=3 rational GF (unpublished Codex row note)
+170,0,0,proved
+170,1,1,proved b=1
+170,2,-840392281454979345,proved b=2 (ANS-120 eq.17)
+170,3,55341208840866472586263110150,b=3 rational GF (unpublished Codex row note)
+171,0,0,proved
+171,1,-1,proved b=1
+171,2,1100087778366101930,proved b=2 (ANS-120 eq.17)
+171,3,-83149987179682583513881831355,b=3 rational GF (unpublished Codex row note)
+172,0,0,proved
+172,1,1,proved b=1
+172,2,-1359783275277224515,proved b=2 (ANS-120 eq.17)
+172,3,122629105331067666811525071711,b=3 rational GF (unpublished Codex row note)
+173,0,0,proved
+173,1,-1,proved b=1
+173,2,1779979416004714188,proved b=2 (ANS-120 eq.17)
+173,3,-177884340199576501712330499774,b=3 rational GF (unpublished Codex row note)
+174,0,0,proved
+174,1,1,proved b=1
+174,2,-2200175556732203861,proved b=2 (ANS-120 eq.17)
+174,3,267270645453242662655394372489,b=3 rational GF (unpublished Codex row note)
+175,0,0,proved
+175,1,-1,proved b=1
+175,2,2880067194370816119,proved b=2 (ANS-120 eq.17)
+175,3,-394169154378374154964990329800,b=3 rational GF (unpublished Codex row note)
+176,0,0,proved
+176,1,1,proved b=1
+176,2,-3559958832009428377,proved b=2 (ANS-120 eq.17)
+176,3,571777146741184907408346490175,b=3 rational GF (unpublished Codex row note)
+177,0,0,proved
+177,1,-1,proved b=1
+177,2,4660046610375530308,proved b=2 (ANS-120 eq.17)
+177,3,-859093312505615147164973935884,b=3 rational GF (unpublished Codex row note)
+178,0,0,proved
+178,1,1,proved b=1
+178,2,-5760134388741632239,proved b=2 (ANS-120 eq.17)
+178,3,1266985695148835664116557615372,b=3 rational GF (unpublished Codex row note)
+179,0,0,proved
+179,1,-1,proved b=1
+179,2,7540113804746346428,proved b=2 (ANS-120 eq.17)
+179,3,-1837874571582264751351106852497,b=3 rational GF (unpublished Codex row note)
+180,0,0,proved
+180,1,1,proved b=1
+180,2,-9320093220751060617,proved b=2 (ANS-120 eq.17)
+180,3,2761400595790405520636434341047,b=3 rational GF (unpublished Codex row note)
+181,0,0,proved
+181,1,-1,proved b=1
+181,2,12200160415121876737,proved b=2 (ANS-120 eq.17)
+181,3,-4072497134493813480503138096379,b=3 rational GF (unpublished Codex row note)
+182,0,0,proved
+182,1,1,proved b=1
+182,2,-15080227609492692857,proved b=2 (ANS-120 eq.17)
+182,3,5907516521288402659749336539978,b=3 rational GF (unpublished Codex row note)
+183,0,0,proved
+183,1,-1,proved b=1
+183,2,19740274219868223166,proved b=2 (ANS-120 eq.17)
+183,3,-8876024454423589046418882578532,b=3 rational GF (unpublished Codex row note)
+184,0,0,proved
+184,1,1,proved b=1
+184,2,-24400320830243753475,proved b=2 (ANS-120 eq.17)
+184,3,13090307944251901950660981566614,b=3 rational GF (unpublished Codex row note)
+185,0,0,proved
+185,1,-1,proved b=1
+185,2,31940434634990099904,proved b=2 (ANS-120 eq.17)
+185,3,-18988646988706287823190769974070,b=3 rational GF (unpublished Codex row note)
+186,0,0,proved
+186,1,1,proved b=1
+186,2,-39480548439736446333,proved b=2 (ANS-120 eq.17)
+186,3,28530380646555557512728108132483,b=3 rational GF (unpublished Codex row note)
+187,0,0,proved
+187,1,-1,proved b=1
+187,2,51680708854858323071,proved b=2 (ANS-120 eq.17)
+187,3,-42076435272100683668369525172483,b=3 rational GF (unpublished Codex row note)
+188,0,0,proved
+188,1,1,proved b=1
+188,2,-63880869269980199809,proved b=2 (ANS-120 eq.17)
+188,3,61035582915825001377970539601234,b=3 rational GF (unpublished Codex row note)
+189,0,0,proved
+189,1,-1,proved b=1
+189,2,83621143489848422976,proved b=2 (ANS-120 eq.17)
+189,3,-91705765798299856063966772626384,b=3 rational GF (unpublished Codex row note)
+190,0,0,proved
+190,1,1,proved b=1
+190,2,-103361417709716646143,proved b=2 (ANS-120 eq.17)
+190,3,135247116626060139475266418979040,b=3 rational GF (unpublished Codex row note)
+191,0,0,proved
+191,1,-1,proved b=1
+191,2,135301852344706746048,proved b=2 (ANS-120 eq.17)
+191,3,-196187879214892889297353052229056,b=3 rational GF (unpublished Codex row note)
+192,0,0,proved
+192,1,1,proved b=1
+192,2,-167242286979696845953,proved b=2 (ANS-120 eq.17)
+192,3,294771653587031536658209543424272,b=3 rational GF (unpublished Codex row note)
+193,0,0,proved
+193,1,-1,proved b=1
+193,2,218922995834555169025,proved b=2 (ANS-120 eq.17)
+193,3,-434727477206029200143507800534065,b=3 rational GF (unpublished Codex row note)
+194,0,0,proved
+194,1,1,proved b=1
+194,2,-270603704689413492097,proved b=2 (ANS-120 eq.17)
+194,3,630610573571797381446838926305314,b=3 rational GF (unpublished Codex row note)
+195,0,0,proved
+195,1,-1,proved b=1
+195,2,354224848179261915074,proved b=2 (ANS-120 eq.17)
+195,3,-947490345912838908525867294757603,b=3 rational GF (unpublished Codex row note)
+196,0,0,proved
+196,1,1,proved b=1
+196,2,-437845991669110338051,proved b=2 (ANS-120 eq.17)
+196,3,1397353112972047056237420295399541,b=3 rational GF (unpublished Codex row note)
+197,0,0,proved
+197,1,-1,proved b=1
+197,2,573147844013817084100,proved b=2 (ANS-120 eq.17)
+197,3,-2026984017014460032259899291534456,b=3 rational GF (unpublished Codex row note)
+198,0,0,proved
+198,1,1,proved b=1
+198,2,-708449696358523830149,proved b=2 (ANS-120 eq.17)
+198,3,3045536925527248406171844655061293,b=3 rational GF (unpublished Codex row note)
+199,0,0,proved
+199,1,-1,proved b=1
+199,2,927372692193078999175,proved b=2 (ANS-120 eq.17)
+199,3,-4491539699496110229380502267744148,b=3 rational GF (unpublished Codex row note)
+200,0,0,proved
+200,1,1,proved b=1
+200,2,-1146295688027634168201,proved b=2 (ANS-120 eq.17)
+200,3,6515374745400284588929183748670029,b=3 rational GF (unpublished Codex row note)
+201,0,0,proved
+201,1,-1,proved b=1
+201,2,1500520536206896083276,proved b=2 (ANS-120 eq.17)
+201,3,-9789329468907552590383191716507514,b=3 rational GF (unpublished Codex row note)
+202,0,0,proved
+202,1,1,proved b=1
+202,2,-1854745384386157998351,proved b=2 (ANS-120 eq.17)
+202,3,14437244734254348544235419298088124,b=3 rational GF (unpublished Codex row note)
+203,0,0,proved
+203,1,-1,proved b=1
+203,2,2427893228399975082452,proved b=2 (ANS-120 eq.17)
+203,3,-20942497679643516417600611611229333,b=3 rational GF (unpublished Codex row note)
+204,0,0,proved
+204,1,1,proved b=1
+204,2,-3001041072413792166553,proved b=2 (ANS-120 eq.17)
+204,3,31466034986337067268795552509816237,b=3 rational GF (unpublished Codex row note)
+205,0,0,proved
+205,1,-1,proved b=1
+205,2,3928413764606871165729,proved b=2 (ANS-120 eq.17)
+205,3,-46405920789287108805849339866598885,b=3 rational GF (unpublished Codex row note)
+206,0,0,proved
+206,1,1,proved b=1
+206,2,-4855786456799950164905,proved b=2 (ANS-120 eq.17)
+206,3,67315883767316373809471119290813378,b=3 rational GF (unpublished Codex row note)
+207,0,0,proved
+207,1,-1,proved b=1
+207,2,6356306993006846248182,proved b=2 (ANS-120 eq.17)
+207,3,-101141897502391505990598004590884636,b=3 rational GF (unpublished Codex row note)
+208,0,0,proved
+208,1,1,proved b=1
+208,2,-7856827529213742331459,proved b=2 (ANS-120 eq.17)
+208,3,149163467402619564732402936630130232,b=3 rational GF (unpublished Codex row note)
+209,0,0,proved
+209,1,-1,proved b=1
+209,2,10284720757613717413912,proved b=2 (ANS-120 eq.17)
+209,3,-216374774236192353257084785734988936,b=3 rational GF (unpublished Codex row note)
+210,0,0,proved
+210,1,1,proved b=1
+210,2,-12712613986013692496365,proved b=2 (ANS-120 eq.17)
+210,3,325102398024604032650206374565952027,b=3 rational GF (unpublished Codex row note)
+211,0,0,proved
+211,1,-1,proved b=1
+211,2,16641027750620563662095,proved b=2 (ANS-120 eq.17)
+211,3,-479459078262891454458822730458890751,b=3 rational GF (unpublished Codex row note)
+212,0,0,proved
+212,1,1,proved b=1
+212,2,-20569441515227434827825,proved b=2 (ANS-120 eq.17)
+212,3,695497708796249917163124864884540044,b=3 rational GF (unpublished Codex row note)
+213,0,0,proved
+213,1,-1,proved b=1
+213,2,26925748508234281076008,proved b=2 (ANS-120 eq.17)
+213,3,-1044983056589866536672421575778913566,b=3 rational GF (unpublished Codex row note)
+214,0,0,proved
+214,1,1,proved b=1
+214,2,-33282055501241127324191,proved b=2 (ANS-120 eq.17)
+214,3,1541134781402006819303021788140192580,b=3 rational GF (unpublished Codex row note)
+215,0,0,proved
+215,1,-1,proved b=1
+215,2,43566776258854844738104,proved b=2 (ANS-120 eq.17)
+215,3,-2235552016857625730936988261097784564,b=3 rational GF (unpublished Codex row note)
+216,0,0,proved
+216,1,1,proved b=1
+216,2,-53851497016468562152017,proved b=2 (ANS-120 eq.17)
+216,3,3358909670291812136676873097311796858,b=3 rational GF (unpublished Codex row note)
+217,0,0,proved
+217,1,-1,proved b=1
+217,2,70492524767089125814113,proved b=2 (ANS-120 eq.17)
+217,3,-4953699955066292347635485158249326923,b=3 rational GF (unpublished Codex row note)
+218,0,0,proved
+218,1,1,proved b=1
+218,2,-87133552517709689476209,proved b=2 (ANS-120 eq.17)
+218,3,7185778985132934756717004862442893358,b=3 rational GF (unpublished Codex row note)
+219,0,0,proved
+219,1,-1,proved b=1
+219,2,114059301025943970552218,proved b=2 (ANS-120 eq.17)
+219,3,-10796609669440698914052834493148340563,b=3 rational GF (unpublished Codex row note)
+220,0,0,proved
+220,1,1,proved b=1
+220,2,-140985049534178251628227,proved b=2 (ANS-120 eq.17)
+220,3,15922775568337992407750654532429270939,b=3 rational GF (unpublished Codex row note)
+221,0,0,proved
+221,1,-1,proved b=1
+221,2,184551825793033096366332,proved b=2 (ANS-120 eq.17)
+221,3,-23097391263460180083924877983541912826,b=3 rational GF (unpublished Codex row note)
+222,0,0,proved
+222,1,1,proved b=1
+222,2,-228118602051887941104437,proved b=2 (ANS-120 eq.17)
+222,3,34703755622024042342162955000977893105,b=3 rational GF (unpublished Codex row note)
+223,0,0,proved
+223,1,-1,proved b=1
+223,2,298611126818977066918551,proved b=2 (ANS-120 eq.17)
+223,3,-51180891878678262751584426967396935176,b=3 rational GF (unpublished Codex row note)
+224,0,0,proved
+224,1,1,proved b=1
+224,2,-369103651586066192732665,proved b=2 (ANS-120 eq.17)
+224,3,74242400758655849277554650551970835179,b=3 rational GF (unpublished Codex row note)
+225,0,0,proved
+225,1,-1,proved b=1
+225,2,483162952612010163284884,proved b=2 (ANS-120 eq.17)
+225,3,-111548966865221013803864826398770210816,b=3 rational GF (unpublished Codex row note)
+226,0,0,proved
+226,1,1,proved b=1
+226,2,-597222253637954133837103,proved b=2 (ANS-120 eq.17)
+226,3,164511751249306488314868450276370737228,b=3 rational GF (unpublished Codex row note)
+227,0,0,proved
+227,1,-1,proved b=1
+227,2,781774079430987230203436,proved b=2 (ANS-120 eq.17)
+227,3,-238638814554294793159871824777011512577,b=3 rational GF (unpublished Codex row note)
+228,0,0,proved
+228,1,1,proved b=1
+228,2,-966325905224020326569769,proved b=2 (ANS-120 eq.17)
+228,3,358554046548246384839704599704140172451,b=3 rational GF (unpublished Codex row note)
+229,0,0,proved
+229,1,-1,proved b=1
+229,2,1264937032042997393488321,proved b=2 (ANS-120 eq.17)
+229,3,-528793370058259735288439123264079863271,b=3 rational GF (unpublished Codex row note)
+230,0,0,proved
+230,1,1,proved b=1
+230,2,-1563548158861974460406873,proved b=2 (ANS-120 eq.17)
+230,3,767061453158080048673245246899463447322,b=3 rational GF (unpublished Codex row note)
+231,0,0,proved
+231,1,-1,proved b=1
+231,2,2046711111473984623691758,proved b=2 (ANS-120 eq.17)
+231,3,-1152507350887936125980815670510212822188,b=3 rational GF (unpublished Codex row note)
+232,0,0,proved
+232,1,1,proved b=1
+232,2,-2529874064085994786976643,proved b=2 (ANS-120 eq.17)
+232,3,1699710969545407431428601393101213378874,b=3 rational GF (unpublished Codex row note)
+233,0,0,proved
+233,1,-1,proved b=1
+233,2,3311648143516982017180080,proved b=2 (ANS-120 eq.17)
+233,3,-2465580773269879089902052914923431006258,b=3 rational GF (unpublished Codex row note)
+234,0,0,proved
+234,1,1,proved b=1
+234,2,-4093422222947969247383517,proved b=2 (ANS-120 eq.17)
+234,3,3704527132346833748978286784836008414979,b=3 rational GF (unpublished Codex row note)
+235,0,0,proved
+235,1,-1,proved b=1
+235,2,5358359254990966640871839,proved b=2 (ANS-120 eq.17)
+235,3,-5463414527445175541259374852291349249331,b=3 rational GF (unpublished Codex row note)
+236,0,0,proved
+236,1,1,proved b=1
+236,2,-6623296287033964034360161,proved b=2 (ANS-120 eq.17)
+236,3,7925164958413422525219532166892744940070,b=3 rational GF (unpublished Codex row note)
+237,0,0,proved
+237,1,-1,proved b=1
+237,2,8670007398507948658051920,proved b=2 (ANS-120 eq.17)
+237,3,-11907534701380190988075971425314097881108,b=3 rational GF (unpublished Codex row note)
+238,0,0,proved
+238,1,1,proved b=1
+238,2,-10716718509981933281743679,proved b=2 (ANS-120 eq.17)
+238,3,17561161181822674319918286826711181249912,b=3 rational GF (unpublished Codex row note)
+239,0,0,proved
+239,1,-1,proved b=1
+239,2,14028366653498915298923760,proved b=2 (ANS-120 eq.17)
+239,3,-25474014195352066616887404168702202365344,b=3 rational GF (unpublished Codex row note)
+240,0,0,proved
+240,1,1,proved b=1
+240,2,-17340014797015897316103841,proved b=2 (ANS-120 eq.17)
+240,3,38274623885599470587225385390268089222196,b=3 rational GF (unpublished Codex row note)
+241,0,0,proved
+241,1,-1,proved b=1
+241,2,22698374052006863956975681,proved b=2 (ANS-120 eq.17)
+241,3,-56447187103367791069585633939323679606157,b=3 rational GF (unpublished Codex row note)
+242,0,0,proved
+242,1,1,proved b=1
+242,2,-28056733306997830597847521,proved b=2 (ANS-120 eq.17)
+242,3,81881626771199743285979691758075921015690,b=3 rational GF (unpublished Codex row note)
+243,0,0,proved
+243,1,-1,proved b=1
+243,2,36726740705505779255899442,proved b=2 (ANS-120 eq.17)
+243,3,-123026879225831769000773840811282357118443,b=3 rational GF (unpublished Codex row note)
+244,0,0,proved
+244,1,1,proved b=1
+244,2,-45396748104013727913951363,proved b=2 (ANS-120 eq.17)
+244,3,181439307964480871987415813792390870804657,b=3 rational GF (unpublished Codex row note)
+245,0,0,proved
+245,1,-1,proved b=1
+245,2,59425114757512643212875124,proved b=2 (ANS-120 eq.17)
+245,3,-263193729550537873949606947276037220457828,b=3 rational GF (unpublished Codex row note)
+246,0,0,proved
+246,1,1,proved b=1
+246,2,-73453481411011558511798885,proved b=2 (ANS-120 eq.17)
+246,3,395447726861714586601470936398801062681781,b=3 rational GF (unpublished Codex row note)
+247,0,0,proved
+247,1,-1,proved b=1
+247,2,96151855463018422468774567,proved b=2 (ANS-120 eq.17)
+247,3,-583203949814987732711914788489785110755460,b=3 rational GF (unpublished Codex row note)
+248,0,0,proved
+248,1,1,proved b=1
+248,2,-118850229515025286425750249,proved b=2 (ANS-120 eq.17)
+248,3,845988801227461298517913129417485380008953,b=3 rational GF (unpublished Codex row note)
+249,0,0,proved
+249,1,-1,proved b=1
+249,2,155576970220531065681649692,proved b=2 (ANS-120 eq.17)
+249,3,-1271095435925376058217961264617417455926590,b=3 rational GF (unpublished Codex row note)
+250,0,0,proved
+250,1,1,proved b=1
+250,2,-192303710926036844937549135,proved b=2 (ANS-120 eq.17)
+250,3,1874603970306076279053574545322422523449756,b=3 rational GF (unpublished Codex row note)
+251,0,0,proved
+251,1,-1,proved b=1
+251,2,251728825683549488150424260,proved b=2 (ANS-120 eq.17)
+251,3,-2719278506461722026217366643770417439453749,b=3 rational GF (unpublished Codex row note)
+252,0,0,proved
+252,1,1,proved b=1
+252,2,-311153940441062131363299385,proved b=2 (ANS-120 eq.17)
+252,3,4085707155412010992254580889439771073327737,b=3 rational GF (unpublished Codex row note)
+253,0,0,proved
+253,1,-1,proved b=1
+253,2,407305795904080553832073953,proved b=2 (ANS-120 eq.17)
+253,3,-6025576552768735697885222610664661810284577,b=3 rational GF (unpublished Codex row note)
+254,0,0,proved
+254,1,1,proved b=1
+254,2,-503457651367098976300848521,proved b=2 (ANS-120 eq.17)
+254,3,8740630591062089503220406113452700477896754,b=3 rational GF (unpublished Codex row note)
+255,0,0,proved
+255,1,-1,proved b=1
+255,2,659034621587630041982498214,proved b=2 (ANS-120 eq.17)
+255,3,-13132769175299694448380232996537929613212276,b=3 rational GF (unpublished Codex row note)
+256,0,0,proved
+256,1,1,proved b=1
+256,2,-814611591808161107664147907,proved b=2 (ANS-120 eq.17)
+256,3,19368129678797295639997327588826622843532156,b=3 rational GF (unpublished Codex row note)
+257,0,0,proved
+257,1,-1,proved b=1
+257,2,1066340417491710595814572168,proved b=2 (ANS-120 eq.17)
+257,3,-28095181478420529237360671854711033493119060,b=3 rational GF (unpublished Codex row note)
+258,0,0,proved
+258,1,1,proved b=1
+258,2,-1318069243175260083964996429,proved b=2 (ANS-120 eq.17)
+258,3,42212919245385718279177318614436142457021851,b=3 rational GF (unpublished Codex row note)
+259,0,0,proved
+259,1,-1,proved b=1
+259,2,1725375039079340637797070383,proved b=2 (ANS-120 eq.17)
+259,3,-62255361618854546338823630831822107817415039,b=3 rational GF (unpublished Codex row note)
+260,0,0,proved
+260,1,1,proved b=1
+260,2,-2132680834983421191629144337,proved b=2 (ANS-120 eq.17)
+260,3,90306896519861955189085055033815383517783808,b=3 rational GF (unpublished Codex row note)
+261,0,0,proved
+261,1,-1,proved b=1
+261,2,2791715456571051233611642552,proved b=2 (ANS-120 eq.17)
+261,3,-135685819756044838293657607950406585910933586,b=3 rational GF (unpublished Codex row note)
+262,0,0,proved
+262,1,1,proved b=1
+262,2,-3450750078158681275594140767,proved b=2 (ANS-120 eq.17)
+262,3,200108637982592198958582997473628284485476060,b=3 rational GF (unpublished Codex row note)
+263,0,0,proved
+263,1,-1,proved b=1
+263,2,4517090495650391871408712936,proved b=2 (ANS-120 eq.17)
+263,3,-290275240446944305301395430842704483568556964,b=3 rational GF (unpublished Codex row note)
+264,0,0,proved
+264,1,1,proved b=1
+264,2,-5583430913142102467223285105,proved b=2 (ANS-120 eq.17)
+264,3,436137609338220538711769909469117970576593438,b=3 rational GF (unpublished Codex row note)
+265,0,0,proved
+265,1,-1,proved b=1
+265,2,7308805952221443105020355489,proved b=2 (ANS-120 eq.17)
+265,3,-643213145887833847574575295663880338430294039,b=3 rational GF (unpublished Codex row note)
+266,0,0,proved
+266,1,1,proved b=1
+266,2,-9034180991300783742817425873,proved b=2 (ANS-120 eq.17)
+266,3,933037436382274341855910675707217800730318486,b=3 rational GF (unpublished Codex row note)
+267,0,0,proved
+267,1,-1,proved b=1
+267,2,11825896447871834976429068426,proved b=2 (ANS-120 eq.17)
+267,3,-1401885728525320736149790017743324355183674763,b=3 rational GF (unpublished Codex row note)
+268,0,0,proved
+268,1,1,proved b=1
+268,2,-14617611904442886210040710979,proved b=2 (ANS-120 eq.17)
+268,3,2067492714027239195343485253633447191958925719,b=3 rational GF (unpublished Codex row note)
+269,0,0,proved
+269,1,-1,proved b=1
+269,2,19134702400093278081449423916,proved b=2 (ANS-120 eq.17)
+269,3,-2999080653073905375680042402930542502241711062,b=3 rational GF (unpublished Codex row note)
+270,0,0,proved
+270,1,1,proved b=1
+270,2,-23651792895743669952858136853,proved b=2 (ANS-120 eq.17)
+270,3,4506108975158137908867482354748684450216666457,b=3 rational GF (unpublished Codex row note)
+271,0,0,proved
+271,1,-1,proved b=1
+271,2,30960598847965113057878492343,proved b=2 (ANS-120 eq.17)
+271,3,-6645582649986959234646448059090593629821577320,b=3 rational GF (unpublished Codex row note)
+272,0,0,proved
+272,1,1,proved b=1
+272,2,-38269404800186556162898847833,proved b=2 (ANS-120 eq.17)
+272,3,9640004155157046163594642453656140823886876759,b=3 rational GF (unpublished Codex row note)
+273,0,0,proved
+273,1,-1,proved b=1
+273,2,50095301248058391139327916260,proved b=2 (ANS-120 eq.17)
+273,3,-14484075044661513924040467172520259735257062612,b=3 rational GF (unpublished Codex row note)
+274,0,0,proved
+274,1,1,proved b=1
+274,2,-61921197695930226115756984687,proved b=2 (ANS-120 eq.17)
+274,3,21361027518100283051708254135241347742993345420,b=3 rational GF (unpublished Codex row note)
+275,0,0,proved
+275,1,-1,proved b=1
+275,2,81055900096023504197206408604,proved b=2 (ANS-120 eq.17)
+275,3,-30986055682162769524608059088191747173172004497,b=3 rational GF (unpublished Codex row note)
+276,0,0,proved
+276,1,1,proved b=1
+276,2,-100190602496116782278655832521,proved b=2 (ANS-120 eq.17)
+276,3,46556448380617358944839093854566139300804161039,b=3 rational GF (unpublished Codex row note)
+277,0,0,proved
+277,1,-1,proved b=1
+277,2,131151201344081895336534324865,proved b=2 (ANS-120 eq.17)
+277,3,-68661172490260569194427725211181189666842669235,b=3 rational GF (unpublished Codex row note)
+278,0,0,proved
+278,1,1,proved b=1
+278,2,-162111800192047008394412817209,proved b=2 (ANS-120 eq.17)
+278,3,99599090548571449361738777315300839841161160426,b=3 rational GF (unpublished Codex row note)
+279,0,0,proved
+279,1,-1,proved b=1
+279,2,212207101440105399533740733470,proved b=2 (ANS-120 eq.17)
+279,3,-149647311211355452849690266381469993187452860372,b=3 rational GF (unpublished Codex row note)
+280,0,0,proved
+280,1,1,proved b=1
+280,2,-262302402688163790673068649731,proved b=2 (ANS-120 eq.17)
+280,3,220698962338895031400344981709694323113699756766,b=3 rational GF (unpublished Codex row note)
+281,0,0,proved
+281,1,-1,proved b=1
+281,2,343358302784187294870275058336,proved b=2 (ANS-120 eq.17)
+281,3,-320143323172720071446229748580438125872768589838,b=3 rational GF (unpublished Codex row note)
+282,0,0,proved
+282,1,1,proved b=1
+282,2,-424414202880210799067481466941,proved b=2 (ANS-120 eq.17)
+282,3,481014306970022203569869425826455859127905660227,b=3 rational GF (unpublished Codex row note)
+283,0,0,proved
+283,1,-1,proved b=1
+283,2,555565404224292694404015791807,proved b=2 (ANS-120 eq.17)
+283,3,-709397031988845380343754416205022811264948574659,b=3 rational GF (unpublished Codex row note)
+284,0,0,proved
+284,1,1,proved b=1
+284,2,-686716605568374589740550116673,proved b=2 (ANS-120 eq.17)
+284,3,1029043004384568894175819963968423470286294905850,b=3 rational GF (unpublished Codex row note)
+285,0,0,proved
+285,1,-1,proved b=1
+285,2,898923707008479989274290850144,proved b=2 (ANS-120 eq.17)
+285,3,-1546133783740804704614459450006271431270365660280,b=3 rational GF (unpublished Codex row note)
+286,0,0,proved
+286,1,1,proved b=1
+286,2,-1111130808448585388808031583615,proved b=2 (ANS-120 eq.17)
+286,3,2280228885815170603237180505113581567241702791632,b=3 rational GF (unpublished Codex row note)
+287,0,0,proved
+287,1,-1,proved b=1
+287,2,1454489111232772683678306641952,proved b=2 (ANS-120 eq.17)
+287,3,-3307673245777855304611950863170407696890492126944,b=3 rational GF (unpublished Codex row note)
+288,0,0,proved
+288,1,1,proved b=1
+288,2,-1797847414016959978548581700289,proved b=2 (ANS-120 eq.17)
+288,3,4969768346981080864563557509463800159751549760536,b=3 rational GF (unpublished Codex row note)
+289,0,0,proved
+289,1,-1,proved b=1
+289,2,2353412818241252672952597492097,proved b=2 (ANS-120 eq.17)
+289,3,-7329384727095462158654950949836073189876357172489,b=3 rational GF (unpublished Codex row note)
+290,0,0,proved
+290,1,1,proved b=1
+290,2,-2908978222465545367356613283905,proved b=2 (ANS-120 eq.17)
+290,3,10631919418545414736565442804899208435085002676402,b=3 rational GF (unpublished Codex row note)
+291,0,0,proved
+291,1,-1,proved b=1
+291,2,3807901929474025356630904134050,proved b=2 (ANS-120 eq.17)
+291,3,-15974424517714025094735262552571216051397109261075,b=3 rational GF (unpublished Codex row note)
+292,0,0,proved
+292,1,1,proved b=1
+292,2,-4706825636482505345905194984195,proved b=2 (ANS-120 eq.17)
+292,3,23558986035112711698858278938416778325605825713709,b=3 rational GF (unpublished Codex row note)
+293,0,0,proved
+293,1,-1,proved b=1
+293,2,6161314747715278029583501626148,proved b=2 (ANS-120 eq.17)
+293,3,-34174388497029530620132459313899609531859205229424,b=3 rational GF (unpublished Codex row note)
+294,0,0,proved
+294,1,1,proved b=1
+294,2,-7615803858948050713261808268101,proved b=2 (ANS-120 eq.17)
+294,3,51346908116382351444154885717171176882672511862461,b=3 rational GF (unpublished Codex row note)
+295,0,0,proved
+295,1,-1,proved b=1
+295,2,9969216677189303386214405760199,proved b=2 (ANS-120 eq.17)
+295,3,-75726113946618426651992607259972826599452131500820,b=3 rational GF (unpublished Codex row note)
+296,0,0,proved
+296,1,1,proved b=1
+296,2,-12322629495430556059167003252297,proved b=2 (ANS-120 eq.17)
+296,3,109847411663856151292350869883427629333772126216421,b=3 rational GF (unpublished Codex row note)
+297,0,0,proved
+297,1,-1,proved b=1
+297,2,16130531424904581415797907386348,proved b=2 (ANS-120 eq.17)
+297,3,-165045380519879998562636362194620946539663095066466,b=3 rational GF (unpublished Codex row note)
+298,0,0,proved
+298,1,1,proved b=1
+298,2,-19938433354378606772428811520399,proved b=2 (ANS-120 eq.17)
+298,3,243407943147872529496181149768499184934085863022076,b=3 rational GF (unpublished Codex row note)
+299,0,0,proved
+299,1,-1,proved b=1
+299,2,26099748102093884802012313146548,proved b=2 (ANS-120 eq.17)
+299,3,-353084704070052569760619626159283289098090581180533,b=3 rational GF (unpublished Codex row note)
+300,0,0,proved
+300,1,1,proved b=1
+300,2,-32261062849809162831595814772697,proved b=2 (ANS-120 eq.17)
+300,3,530508625158308322037328709748462800450264687778885,b=3 rational GF (unpublished Codex row note)
+301,0,0,proved
+301,1,-1,proved b=1
+301,2,42230279526998466217810220532897,proved b=2 (ANS-120 eq.17)
+301,3,-782390957355123303441677777627053603076103894831293,b=3 rational GF (unpublished Codex row note)
+302,0,0,proved
+302,1,1,proved b=1
+302,2,-52199496204187769604024626293097,proved b=2 (ANS-120 eq.17)
+302,3,1134927135376984329954077289047377887096184664506402,b=3 rational GF (unpublished Codex row note)
+303,0,0,proved
+303,1,-1,proved b=1
+303,2,68330027629092351019822533679446,proved b=2 (ANS-120 eq.17)
+303,3,-1705224347878422613230467605722838171007784646518316,b=3 rational GF (unpublished Codex row note)
+304,0,0,proved
+304,1,1,proved b=1
+304,2,-84460559053996932435620441065795,proved b=2 (ANS-120 eq.17)
+304,3,2514854701266624013169221875389687167562945415992640,b=3 rational GF (unpublished Codex row note)
+305,0,0,proved
+305,1,-1,proved b=1
+305,2,110560307156090817237632754212344,proved b=2 (ANS-120 eq.17)
+305,3,-3648018698537149408330500623417989321052872448460672,b=3 rational GF (unpublished Codex row note)
+306,0,0,proved
+306,1,1,proved b=1
+306,2,-136660055258184702039645067358893,proved b=2 (ANS-120 eq.17)
+306,3,5481136288273696163166095164722356366933955532244571,b=3 rational GF (unpublished Codex row note)
+307,0,0,proved
+307,1,-1,proved b=1
+307,2,178890334785183168257455287891791,proved b=2 (ANS-120 eq.17)
+307,3,-8083547118007122813453162254027615920830854279764191,b=3 rational GF (unpublished Codex row note)
+308,0,0,proved
+308,1,1,proved b=1
+308,2,-221120614312181634475265508424689,proved b=2 (ANS-120 eq.17)
+308,3,11725898526918379985184959533142062561156711428684788,b=3 rational GF (unpublished Codex row note)
+309,0,0,proved
+309,1,-1,proved b=1
+309,2,289450641941273985495088042104136,proved b=2 (ANS-120 eq.17)
+309,3,-17618124587541202780691424390141444471359386555449894,b=3 rational GF (unpublished Codex row note)
+310,0,0,proved
+310,1,1,proved b=1
+310,2,-357780669570366336514910575783583,proved b=2 (ANS-120 eq.17)
+310,3,25983105097932869150087030859845481326979404360430516,b=3 rational GF (unpublished Codex row note)
+311,0,0,proved
+311,1,-1,proved b=1
+311,2,468340976726457153752543329995928,proved b=2 (ANS-120 eq.17)
+311,3,-37690787143915305033931301933796799117426822069985076,b=3 rational GF (unpublished Codex row note)
+312,0,0,proved
+312,1,1,proved b=1
+312,2,-578901283882547970990176084208273,proved b=2 (ANS-120 eq.17)
+312,3,56630285703018881892009900729423851610004330552052226,b=3 rational GF (unpublished Codex row note)
+313,0,0,proved
+313,1,-1,proved b=1
+313,2,757791618667731139247631372100065,proved b=2 (ANS-120 eq.17)
+313,3,-83518007710539106250545032958174372734206121945039235,b=3 rational GF (unpublished Codex row note)
+314,0,0,proved
+314,1,1,proved b=1
+314,2,-936681953452914307505086659991857,proved b=2 (ANS-120 eq.17)
+314,3,121150241260127145678648364711114470592384305190155326,b=3 rational GF (unpublished Codex row note)
+315,0,0,proved
+315,1,-1,proved b=1
+315,2,1226132595394188293000174702095994,proved b=2 (ANS-120 eq.17)
+315,3,-182027845408324152293555031413690642934438422679337827,b=3 rational GF (unpublished Codex row note)
+316,0,0,proved
+316,1,1,proved b=1
+316,2,-1515583237335462278495262744200131,proved b=2 (ANS-120 eq.17)
+316,3,268453581111543065088268967480340983608766915915759699,b=3 rational GF (unpublished Codex row note)
+317,0,0,proved
+317,1,-1,proved b=1
+317,2,1983924214061919432247806074196060,proved b=2 (ANS-120 eq.17)
+317,3,-389415612397378362084691436533998148333423026211741778,b=3 rational GF (unpublished Codex row note)
+318,0,0,proved
+318,1,1,proved b=1
+318,2,-2452265190788376586000349404191989,proved b=2 (ANS-120 eq.17)
+318,3,585095697340450135991983570580354335941960212034591169,b=3 rational GF (unpublished Codex row note)
+319,0,0,proved
+319,1,-1,proved b=1
+319,2,3210056809456107725247980776292055,proved b=2 (ANS-120 eq.17)
+319,3,-862895645947235432365264904539351842233527465331863016,b=3 rational GF (unpublished Codex row note)
+320,0,0,proved
+320,1,1,proved b=1
+320,2,-3967848428123838864495612148392121,proved b=2 (ANS-120 eq.17)
+320,3,1251706291308346926898791372379312116475226561755370627,b=3 rational GF (unpublished Codex row note)
+321,0,0,proved
+321,1,-1,proved b=1
+321,2,5193981023518027157495786850488116,proved b=2 (ANS-120 eq.17)
+321,3,-1880684651726655678377495842425329799150314728231033992,b=3 rational GF (unpublished Codex row note)
+322,0,0,proved
+322,1,1,proved b=1
+322,2,-6420113618912215450495961552584111,proved b=2 (ANS-120 eq.17)
+322,3,2773622511242710255933518648140222137575143189966284236,b=3 rational GF (unpublished Codex row note)
+323,0,0,proved
+323,1,-1,proved b=1
+323,2,8404037832974134882743767626780172,proved b=2 (ANS-120 eq.17)
+323,3,-4023384245062291997102417188960820027166718406287672897,b=3 rational GF (unpublished Codex row note)
+324,0,0,proved
+324,1,1,proved b=1
+324,2,-10387962047036054314991573700976233,proved b=2 (ANS-120 eq.17)
+324,3,6045121807112093018830916066442653090458465974048329723,b=3 rational GF (unpublished Codex row note)
+325,0,0,proved
+325,1,-1,proved b=1
+325,2,13598018856492162040239554477268289,proved b=2 (ANS-120 eq.17)
+325,3,-8915309598563823135077551881479677271350190119314930271,b=3 rational GF (unpublished Codex row note)
+326,0,0,proved
+326,1,1,proved b=1
+326,2,-16808075665948269765487535253560345,proved b=2 (ANS-120 eq.17)
+326,3,12932443414097844556121351502727774049641958754406621626,b=3 rational GF (unpublished Codex row note)
+327,0,0,proved
+327,1,-1,proved b=1
+327,2,22002056689466296922983322104048462,proved b=2 (ANS-120 eq.17)
+327,3,-19430954375722484598878260471172934734583752438341405916,b=3 rational GF (unpublished Codex row note)
+328,0,0,proved
+328,1,1,proved b=1
+328,2,-27196037712984324080479108954536579,proved b=2 (ANS-120 eq.17)
+328,3,28656655660986944228800909388039902109392186082579185794,b=3 rational GF (unpublished Codex row note)
+329,0,0,proved
+329,1,-1,proved b=1
+329,2,35600075545958458963222876581316752,proved b=2 (ANS-120 eq.17)
+329,3,-41569008196047478738567680324764830059617368107752140746,b=3 rational GF (unpublished Codex row note)
+330,0,0,proved
+330,1,1,proved b=1
+330,2,-44004113378932593845966644208096925,proved b=2 (ANS-120 eq.17)
+330,3,62457300282552891137088201637536127495059408560841486915,b=3 rational GF (unpublished Codex row note)
+331,0,0,proved
+331,1,-1,proved b=1
+331,2,57602132235424755886206198685365215,proved b=2 (ANS-120 eq.17)
+331,3,-92111654070281945565546761397459161461951605177086176691,b=3 rational GF (unpublished Codex row note)
+332,0,0,proved
+332,1,1,proved b=1
+332,2,-71200151091916917926445753162633505,proved b=2 (ANS-120 eq.17)
+332,3,133616083757177988774721975288061444201327344671375344078,b=3 rational GF (unpublished Codex row note)
+333,0,0,proved
+333,1,-1,proved b=1
+333,2,93202207781383214849429075266681968,proved b=2 (ANS-120 eq.17)
+333,3,-200757733416269064991311949317338664129303512146817509884,b=3 rational GF (unpublished Codex row note)
+334,0,0,proved
+334,1,1,proved b=1
+334,2,-115204264470849511772412397370730431,proved b=2 (ANS-120 eq.17)
+334,3,296076308273268957790363641698937709223896811494522758376,b=3 rational GF (unpublished Codex row note)
+335,0,0,proved
+335,1,-1,proved b=1
+335,2,150804340016807970735635273952047184,proved b=2 (ANS-120 eq.17)
+335,3,-429484816053483600506612254686221388613957443367471523968,b=3 rational GF (unpublished Codex row note)
+336,0,0,proved
+336,1,1,proved b=1
+336,2,-186404415562766429698858150533363937,proved b=2 (ANS-120 eq.17)
+336,3,645299546155637601512145789118379185148386192562952583100,b=3 rational GF (unpublished Codex row note)
+337,0,0,proved
+337,1,-1,proved b=1
+337,2,244006547798191185585064349218729153,proved b=2 (ANS-120 eq.17)
+337,3,-951683923229101874707836777106232387024249853578075238309,b=3 rational GF (unpublished Codex row note)
+338,0,0,proved
+338,1,1,proved b=1
+338,2,-301608680033615941471270547904094369,proved b=2 (ANS-120 eq.17)
+338,3,1380501523721581311555991059021960779983582306666037747354,b=3 rational GF (unpublished Codex row note)
+339,0,0,proved
+339,1,-1,proved b=1
+339,2,394810887814999156320699623170776338,proved b=2 (ANS-120 eq.17)
+339,3,-2074199071600628978390661115034940092079402681274833744219,b=3 rational GF (unpublished Codex row note)
+340,0,0,proved
+340,1,1,proved b=1
+340,2,-488013095596382371170128698437458307,proved b=2 (ANS-120 eq.17)
+340,3,3059016423890292636348327211620175708834694767051662268393,b=3 rational GF (unpublished Codex row note)
+341,0,0,proved
+341,1,-1,proved b=1
+341,2,638817435613190341905763972389505492,proved b=2 (ANS-120 eq.17)
+341,3,-4437373303461049546399863456464042284363377018694209393564,b=3 rational GF (unpublished Codex row note)
+342,0,0,proved
+342,1,1,proved b=1
+342,2,-789621775629998312641399246341552677,proved b=2 (ANS-120 eq.17)
+342,3,6667139027541255471692817184905860797257290724240636277317,b=3 rational GF (unpublished Codex row note)
+343,0,0,proved
+343,1,-1,proved b=1
+343,2,1033628323428189498226463595560281831,proved b=2 (ANS-120 eq.17)
+343,3,-9832656886626710825962454770267821804304437343238539256388,b=3 rational GF (unpublished Codex row note)
+344,0,0,proved
+344,1,1,proved b=1
+344,2,-1277634871226380683811527944779010985,proved b=2 (ANS-120 eq.17)
+344,3,14263136618051246350248969173727866244459755919381194375185,b=3 rational GF (unpublished Codex row note)
+345,0,0,proved
+345,1,-1,proved b=1
+345,2,1672445759041379840132227567949787324,proved b=2 (ANS-120 eq.17)
+345,3,-21430316608068757791956966880634143298702888661433789964006,b=3 rational GF (unpublished Codex row note)
+346,0,0,proved
+346,1,1,proved b=1
+346,2,-2067256646856378996452927191120563663,proved b=2 (ANS-120 eq.17)
+346,3,31605303160541323239527854745317408734723756943189204770012,b=3 rational GF (unpublished Codex row note)
+347,0,0,proved
+347,1,-1,proved b=1
+347,2,2706074082469569338358691163510069156,proved b=2 (ANS-120 eq.17)
+347,3,-45846281633893207285590779918625680237759062470171754742357,b=3 rational GF (unpublished Codex row note)
+348,0,0,proved
+348,1,1,proved b=1
+348,2,-3344891518082759680264455135899574649,proved b=2 (ANS-120 eq.17)
+348,3,68883889780146899869173056711773350601286554027267172395537,b=3 rational GF (unpublished Codex row note)
+349,0,0,proved
+349,1,-1,proved b=1
+349,2,4378519841510949178490918731459856481,proved b=2 (ANS-120 eq.17)
+349,3,-101589549944360387908197691794599872299641013405754491268281,b=3 rational GF (unpublished Codex row note)
+350,0,0,proved
+350,1,1,proved b=1
+350,2,-5412148164939138676717382327020138313,proved b=2 (ANS-120 eq.17)
+350,3,147364608216269818660621445473140864673373566311202249178770,b=3 rational GF (unpublished Codex row note)
+351,0,0,proved
+351,1,-1,proved b=1
+351,2,7084593923980518516849609894969925638,proved b=2 (ANS-120 eq.17)
+351,3,-221414846920968201927783319831048334305305260018994670843204,b=3 rational GF (unpublished Codex row note)
+352,0,0,proved
+352,1,1,proved b=1
+352,2,-8757039683021898356981837462919712963,proved b=2 (ANS-120 eq.17)
+352,3,326541296106995776138158475358849203829342359817214139288196,b=3 rational GF (unpublished Codex row note)
+353,0,0,proved
+353,1,-1,proved b=1
+353,2,11463113765491467695340528626429782120,proved b=2 (ANS-120 eq.17)
+353,3,-473676969664651416917206147164320408013420005484397307873036,b=3 rational GF (unpublished Codex row note)
+354,0,0,proved
+354,1,1,proved b=1
+354,2,-14169187847961037033699219789939851277,proved b=2 (ANS-120 eq.17)
+354,3,711698113934982747860566049324284210218499445422817394930523,b=3 rational GF (unpublished Codex row note)
+355,0,0,proved
+355,1,-1,proved b=1
+355,2,18547707689471986212190138521399707759,proved b=2 (ANS-120 eq.17)
+355,3,-1049608135104806393083145263125830075052944335914207704332063,b=3 rational GF (unpublished Codex row note)
+356,0,0,proved
+356,1,1,proved b=1
+356,2,-22926227530982935390681057252859564241,proved b=2 (ANS-120 eq.17)
+356,3,1522549235576330862126649107047476408475874520294222418024552,b=3 rational GF (unpublished Codex row note)
+357,0,0,proved
+357,1,-1,proved b=1
+357,2,30010821454963453907530667147829489880,proved b=2 (ANS-120 eq.17)
+357,3,-2287625298945769545640308411092127614359517042260179683208090,b=3 rational GF (unpublished Codex row note)
+358,0,0,proved
+358,1,1,proved b=1
+358,2,-37095415378943972424380277042799415519,proved b=2 (ANS-120 eq.17)
+358,3,3373776151477054567479396572941739556688534354154082760984780,b=3 rational GF (unpublished Codex row note)
+359,0,0,proved
+359,1,-1,proved b=1
+359,2,48558529144435440119720805669229197640,proved b=2 (ANS-120 eq.17)
+359,3,-4893960068177374184636532022833608768767670000055862312736420,b=3 rational GF (unpublished Codex row note)
+360,0,0,proved
+360,1,1,proved b=1
+360,2,-60021642909926907815061334295658979761,proved b=2 (ANS-120 eq.17)
+360,3,7353159163851323182853707962769618718991745312184361773679910,b=3 rational GF (unpublished Codex row note)
+361,0,0,proved
+361,1,-1,proved b=1
+361,2,78569350599398894027251472817058687521,proved b=2 (ANS-120 eq.17)
+361,3,-10844395293428974319383176506592199541289205038559241847966351,b=3 rational GF (unpublished Codex row note)
+362,0,0,proved
+362,1,1,proved b=1
+362,2,-97117058288870880239441611338458395281,proved b=2 (ANS-120 eq.17)
+362,3,15730752470443801999119039028383982306765464514977412048328742,b=3 rational GF (unpublished Codex row note)
+363,0,0,proved
+363,1,-1,proved b=1
+363,2,127127879743834334146972278486287885162,proved b=2 (ANS-120 eq.17)
+363,3,-23635404676564756346340866250076699561116253533390447609285083,b=3 rational GF (unpublished Codex row note)
+364,0,0,proved
+364,1,1,proved b=1
+364,2,-157138701198797788054502945634117375043,proved b=2 (ANS-120 eq.17)
+364,3,34857353896659171132545780829592508105503205133917600600519375,b=3 rational GF (unpublished Codex row note)
+365,0,0,proved
+365,1,-1,proved b=1
+365,2,205697230343233228174223751303346572684,proved b=2 (ANS-120 eq.17)
+365,3,-50563668243932449319867000000938079280588189024693876039665518,b=3 rational GF (unpublished Codex row note)
+366,0,0,proved
+366,1,1,proved b=1
+366,2,-254255759487668668293944556972575770325,proved b=2 (ANS-120 eq.17)
+366,3,75971747894599822676235998301907589787980988870095524918294313,b=3 rational GF (unpublished Codex row note)
+367,0,0,proved
+367,1,-1,proved b=1
+367,2,332825110087067562321196029789634457847,proved b=2 (ANS-120 eq.17)
+367,3,-112042680831929433149541122422427984301110286086157960888506760,b=3 rational GF (unpublished Codex row note)
+368,0,0,proved
+368,1,1,proved b=1
+368,2,-411394460686466456348447502606693145369,proved b=2 (ANS-120 eq.17)
+368,3,162527797134063775774083507008364611379762361589003177854555759,b=3 rational GF (unpublished Codex row note)
+369,0,0,proved
+369,1,-1,proved b=1
+369,2,538522340430300790495419781092981030532,proved b=2 (ANS-120 eq.17)
+369,3,-244197489196512901192195153193029850206067474831492660590454812,b=3 rational GF (unpublished Codex row note)
+370,0,0,proved
+370,1,1,proved b=1
+370,2,-665650220174135124642392059579268915695,proved b=2 (ANS-120 eq.17)
+370,3,360141001099018496261785971590284261467544858353832241418039820,b=3 rational GF (unpublished Codex row note)
+371,0,0,proved
+371,1,-1,proved b=1
+371,2,871347450517368352816615810882615488380,proved b=2 (ANS-120 eq.17)
+371,3,-522416307175679974642998481997647931113109809276725997554970385,b=3 rational GF (unpublished Codex row note)
+372,0,0,proved
+372,1,1,proved b=1
+372,2,-1077044680860601580990839562185962061065,proved b=2 (ANS-120 eq.17)
+372,3,784928810807573769906480591630920440845067159831183059080339815,b=3 rational GF (unpublished Codex row note)
+373,0,0,proved
+373,1,-1,proved b=1
+373,2,1409869790947669143312035591975596518913,proved b=2 (ANS-120 eq.17)
+373,3,-1157608330232325750802353256363688260598241656013737084542072811,b=3 rational GF (unpublished Codex row note)
+374,0,0,proved
+374,1,1,proved b=1
+374,2,-1742694901034736705633231621765230976761,proved b=2 (ANS-120 eq.17)
+374,3,1679213050417171250383211953000370325438503600394487294479767178,b=3 rational GF (unpublished Codex row note)
+375,0,0,proved
+375,1,-1,proved b=1
+375,2,2281217241465037496128651402858212007294,proved b=2 (ANS-120 eq.17)
+375,3,-2523012173724634388235400929783883582953287965454946312913145540,b=3 rational GF (unpublished Codex row note)
+376,0,0,proved
+376,1,1,proved b=1
+376,2,-2819739581895338286624071183951193037827,proved b=2 (ANS-120 eq.17)
+376,3,3720923310964066315519304618258921058961159540308885534155716902,b=3 rational GF (unpublished Codex row note)
+377,0,0,proved
+377,1,-1,proved b=1
+377,2,3691087032412706639440686994833808526208,proved b=2 (ANS-120 eq.17)
+377,3,-5397527661293129950018550833990394296048858248871184703139681382,b=3 rational GF (unpublished Codex row note)
+378,0,0,proved
+378,1,1,proved b=1
+378,2,-4562434482930074992257302805716424014589,proved b=2 (ANS-120 eq.17)
+378,3,8109767842784964033420488227789541339498863581364529337229286659,b=3 rational GF (unpublished Codex row note)
+379,0,0,proved
+379,1,-1,proved b=1
+379,2,5972304273877744135569338397692020533503,proved b=2 (ANS-120 eq.17)
+379,3,-11960237262025506201098481139550167176014175418586561445591148547,b=3 rational GF (unpublished Codex row note)
+380,0,0,proved
+380,1,1,proved b=1
+380,2,-7382174064825413278881373989667617052417,proved b=2 (ANS-120 eq.17)
+380,3,17349379727120881125795865972973905282471968537731315406343805602,b=3 rational GF (unpublished Codex row note)
+381,0,0,proved
+381,1,-1,proved b=1
+381,2,9663391306290450775010025392525829059712,proved b=2 (ANS-120 eq.17)
+381,3,-26067386891271952718590385021521587160604811549717351265520630176,b=3 rational GF (unpublished Codex row note)
+382,0,0,proved
+382,1,1,proved b=1
+382,2,-11944608547755488271138676795384041067007,proved b=2 (ANS-120 eq.17)
+382,3,38444026766808259168012394780545734326405444140054832786387054016,b=3 rational GF (unpublished Codex row note)
+383,0,0,proved
+383,1,-1,proved b=1
+383,2,15635695580168194910579363790217849593216,proved b=2 (ANS-120 eq.17)
+383,3,-55766453792238602077022936799911739818026260261670643627691295104,b=3 rational GF (unpublished Codex row note)
+384,0,0,proved
+384,1,1,proved b=1
+384,2,-19326782612580901550020050785051658119425,proved b=2 (ANS-120 eq.17)
+384,3,83788916342876187800956242362570419238360010265061636820877995552,b=3 rational GF (unpublished Codex row note)
+385,0,0,proved
+385,1,-1,proved b=1
+385,2,25299086886458645685589389182743678652929,proved b=2 (ANS-120 eq.17)
+385,3,-123571394251486217389616360862928449096269348298442174270596557409,b=3 rational GF (unpublished Codex row note)
+386,0,0,proved
+386,1,1,proved b=1
+386,2,-31271391160336389821158727580435699186433,proved b=2 (ANS-120 eq.17)
+386,3,179251213442543557406846125538718730440501891073872061586277973058,b=3 rational GF (unpublished Codex row note)
+387,0,0,proved
+387,1,-1,proved b=1
+387,2,40934782466626840596168752972961528246146,proved b=2 (ANS-120 eq.17)
+387,3,-269324368077115552088038623881443303536185978763537732390925293507,b=3 rational GF (unpublished Codex row note)
+388,0,0,proved
+388,1,1,proved b=1
+388,2,-50598173772917291371178778365487357305859,proved b=2 (ANS-120 eq.17)
+388,3,397197972259241405135762996229780914439199313616794794152585540837,b=3 rational GF (unpublished Codex row note)
+389,0,0,proved
+389,1,-1,proved b=1
+389,2,66233869353085486281758142155705206899076,proved b=2 (ANS-120 eq.17)
+389,3,-576170714392748393171765447443094025857059964945555512980181371624,b=3 rational GF (unpublished Codex row note)
+390,0,0,proved
+390,1,1,proved b=1
+390,2,-81869564933253681192337505945923056492293,proved b=2 (ANS-120 eq.17)
+390,3,865694633682950891346481728985378742686313135005957482728133208653,b=3 rational GF (unpublished Codex row note)
+391,0,0,proved
+391,1,-1,proved b=1
+391,2,107168651819712326877926895128666735145223,proved b=2 (ANS-120 eq.17)
+391,3,-1276721284262402173628892954771725458087461845008771723941966088468,b=3 rational GF (unpublished Codex row note)
+392,0,0,proved
+392,1,1,proved b=1
+392,2,-132467738706170972563516284311410413798153,proved b=2 (ANS-120 eq.17)
+392,3,1851996902828550134845119531068089068193655525648867956899130755197,b=3 rational GF (unpublished Codex row note)
+393,0,0,proved
+393,1,-1,proved b=1
+393,2,173402521172797813159685037284371942044300,proved b=2 (ANS-120 eq.17)
+393,3,-2782619352783092038326527568475009112356765373516348543754446886090,b=3 rational GF (unpublished Codex row note)
+394,0,0,proved
+394,1,1,proved b=1
+394,2,-214337303639424653755853790257333470290447,proved b=2 (ANS-120 eq.17)
+394,3,4103790430794961708632825499682028839605315500344667791707887210812,b=3 rational GF (unpublished Codex row note)
+395,0,0,proved
+395,1,-1,proved b=1
+395,2,280571172992510140037611932413038677189524,proved b=2 (ANS-120 eq.17)
+395,3,-5952910209435855240300277915108642499997524650818287322091295625941,b=3 rational GF (unpublished Codex row note)
+396,0,0,proved
+396,1,1,proved b=1
+396,2,-346805042345595626319370074568743884088601,proved b=2 (ANS-120 eq.17)
+396,3,8944228323955111454238025810528962776220423276791465381600548535005,b=3 rational GF (unpublished Codex row note)
+397,0,0,proved
+397,1,-1,proved b=1
+397,2,453973694165307953197296969697410619233825,proved b=2 (ANS-120 eq.17)
+397,3,-13190894604388045894391606457588031062464209032425980304913042141461,b=3 rational GF (unpublished Codex row note)
+398,0,0,proved
+398,1,1,proved b=1
+398,2,-561142345985020280075223864826077354379049,proved b=2 (ANS-120 eq.17)
+398,3,19134556816743367462574187828950922542329169513158174410192836222594,b=3 rational GF (unpublished Codex row note)
+399,0,0,proved
+399,1,-1,proved b=1
+399,2,734544867157818093234908902110449296423350,proved b=2 (ANS-120 eq.17)
+399,3,-28749609690965475509694123271076518698331722068884787205827959243452,b=3 rational GF (unpublished Codex row note)
+400,0,0,proved
+400,1,1,proved b=1
+400,2,-907947388330615906394593939394821238467651,proved b=2 (ANS-120 eq.17)
+400,3,42399752959696697218178751917674396568910480752613836982505047507528,b=3 rational GF (unpublished Codex row note)

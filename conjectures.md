@@ -216,6 +216,11 @@ With K(a,b)=Σ_(bottom<q<top)|e_q μ_P(q,top)|, the two uniform estimates
 |ν(a,b)|≤A^(a+b) and K(a,b)≤B^(a+b) would imply an exponential bound on m(a,b).
 Both remain conjectural. The first is also necessary for official main at fixed distinct primes p,q:
 |ν(a,b)|≤a(p^a q^b)≤(max(p,q)^c)^(a+b), taking c≥0.
+ANS-120, refereed in ANS-123 (no error found), proves an exact recurrence for ν over mixed cores
+and the b=2 strip formula. Exact data through ν(19,19) (ANS-122; k=16–19 by one algorithm only)
+force A≥|ν(18,18)|^(1/36)=2.1807…; the finite observation |ν(a,b)|≤2^(a+b) fails from a+b=27.
+The data are consistent with exponential growth of about 2.8 per unit of a+b, but do not exclude
+slowly superexponential growth. See `proofs/results_2026-12-11a.md`.
 The specific 59,962 matching polynomial was not independently reproduced by ANS-118;
 a different valid 132,136 polynomial independently establishes bad pivot choices at (5,5).
 
