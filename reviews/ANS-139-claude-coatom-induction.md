@@ -184,3 +184,7 @@ The 28-element counts are finite computer checks; the rest of the argument is by
   the start of n ≥ 21. So two jobs ran at the same time for about 10 minutes; this does not affect the results.
 - Two runs hit the time limit: one-colour n = 33.., and two-colour (8,8). They were stopped, and their ranges are reported as not
   covered.
+
+---
+
+*Editorial note (2026-12-12; added on publication, not part of the report, lines 1–186 unchanged).* **Correction to lines 24 and 158:** top-two concentration for V_bar_{a,b} itself is refuted by Krstic's data (betti.json of the Zenodo record of A. Krstic, preprint, 29 November 2026, DOI 10.5281/zenodo.24662811; numerical, not reproduced here; read in ANS-145, not refereed): the smallest two-colour counterexample is (8,6) (d = 11): H~_9 has rank 1 at the odd primes and 4 at p = 2, H~_10 = 400, H~_11 = 226, mu = 173; further two-colour shapes with homology at d-2 are (8,7), (9,6), (8,8), (10,6), (11,6), (12,6), (13,6). In those data the homology is in the top two dimensions for every two-colour shape with a+b <= 13 and for (7,7), (9,5), (10,4). The whole V_bar_{10,5} is top two in those data, so the counterexample of §3 is a failure of upper intervals only. The hook-shape statement cited in line 159 is Babson–Hersh Theorem 5.1, which Krstic reports as consistent with the computations (the discrepancy concerns their Proposition 5.1). See ANS-145 and `proofs/results_2026-12-12b.md`.

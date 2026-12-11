@@ -31,7 +31,7 @@ extended to k = 20 on 2026-12-11, `proofs/results_2026-12-11b.md` §0). Infinite
 counterexamples are likely but not proved. Integers with at least three distinct prime factors and
 10 ≤ Ω ≤ 12 were not examined, so minimality in Ω is open. See `proofs/results_2026-12-11a.md` §0.
 
-Note (2026-12-12): A. Krstic (preprint, Zenodo, 29 November 2026, DOI 10.5281/zenodo.24662811), Theorem 1(c), gives the same value −57 for λ = (7,6). According to the description of the record it also contains a computational check that this counterexample is minimal; that check was not examined here, and "minimality in Ω is open" above refers to this repository's computations. See `proofs/results_2026-12-12a.md` §2.
+Note (2026-12-12): A. Krstic (preprint, Zenodo, 29 November 2026, DOI 10.5281/zenodo.24662811), Theorem 1(c), gives the same value −57 for λ = (7,6). According to the description of the record it also contains a computational check that this counterexample is minimal; that check was not examined here, and "minimality in Ω is open" above refers to this repository's computations. See `proofs/results_2026-12-12a.md` §2. Krstic's Table 1 tabulates the signs of μ for two colours with a+b ≤ 17 (`proofs/results_2026-12-12b.md` §3).
 
 ## 4. A local split/merge involution on merge chains does not exist
 
@@ -170,7 +170,7 @@ interval W̄(v) has H̃_i = 0 for i < |v|−4. For v = {(3,0),(2,0),(2,0),(1,1),
 of V_(10,5)), W̄(v) has dimension 5 and H̃_3 = 30, H̃_4 = 11, H̃_5 = 1260; independently of the low-degree output, the
 top Betti number 1260 and μ(v,1̂) = −1279 force rational homology below degree 4. For the one-colour λ = (8,7,4,3,3,2,2,1)
 ⊢ 30, H̃_3 = 6, H̃_4 = 176, H̃_5 = 1262. Each contains a rank-4 interval whose open part is S² ⊔ S² (two disjoint pairings).
-Concentration for the full V̄_(a,b) is not refuted: every interval of V_(a,b) with a+b ≤ 10 is top two.
+Concentration for the full V̄_(a,b) is not refuted: every interval of V_(a,b) with a+b ≤ 10 is top two. (Correction 2026-12-12: concentration for the full V̄_(a,b) is refuted by Krstic's data (numerical, not reproduced here; ANS-145, not refereed) at (8,6); see §21.)
 See `proofs/results_2026-12-11f.md` §0 and `reviews/ANS-139-claude-coatom-induction.md` §3.
 
 ## 18. The coatom induction breaks at the coatom step
@@ -195,3 +195,16 @@ relates ν to μ_(ζ_r), not to PL. See `proofs/results_2026-12-12a.md` §4.
 (ANS-142, not refereed; paper proof.) For a finite G-CW complex X, χ(X/G) = (1/|G|) Σ_g χ(X^g). If
 X/G ≅ Δ(V̄_(a,b)) and χ(X^g) = χ(Δ(Π̄_n)^g) for all g (for instance if X is G-homotopy equivalent to Δ(Π̄_n)),
 then χ̃(Δ(V̄_(a,b))) = PL. This fails at (5,2) (ν = 4, PL = 3). See `proofs/results_2026-12-12a.md` §4.
+
+## 21. Top-two concentration for V̄_(a,b) is false
+
+(Krstic's data, `betti.json` of the Zenodo record DOI 10.5281/zenodo.24662811; numerical, not reproduced here; read
+in ANS-145, not refereed.) The conjecture that H̃(Δ(V̄_(a,b))) is concentrated in the top two dimensions d = a+b−3 and
+d−1 fails. The smallest two-colour case is (8,6), d = 11: H̃_9 has rank 1 at every odd prime used and rank 4 at p = 2,
+H̃_10 = 400, H̃_11 = 226, and μ = −1 + 400 − 226 = 173 = ν(8,6). Further two-colour shapes with homology at d−2:
+(8,7), (9,6), (8,8), (10,6), (11,6), (12,6), (13,6). The concentration holds in those data for every two-colour shape
+with a+b ≤ 13 and for (7,7), (9,5), (10,4). With three or more colours: 2-torsion at d−2 from n = 10 ((4,4,2),
+(4,2,2,2), (2,2,2,2,2)), rational homology at d−2 from n = 11 ((4,4,3), (5,4,2)), homology at d−3 for (5,4,4) and
+torsion at d−4 for (4,4,4,2). Torsion occurs at the primes 2 and 3 and not only in H_(d−1). Consequently the
+"overtaking = sign change" description and "2-torsion only, in H_(d−1)" are statements about the range a+b ≤ 13.
+See `proofs/results_2026-12-12b.md` §1.

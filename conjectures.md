@@ -228,15 +228,17 @@ See `proofs/results_2026-12-11a.md` and `proofs/results_2026-12-11b.md`.
 Not refereed (ANS-127, ANS-128, ANS-129; `proofs/results_2026-12-11c.md`): in 34 computed pairs the reduced
 homology of the open interval of V_(a,b) lies only in dimensions a+b−3 and a+b−4, so an exponential bound on
 those two Betti numbers would suffice if this persists (conjecture beyond the computed range); the diagonal
-sign change is conjectured to be the lower Betti number overtaking the top one. (P1) is the target at one
+sign change is conjectured to be the lower Betti number overtaking the top one. **Correction (2026-12-12):** the concentration conjecture is refuted by Krstic's data (numerical, not reproduced here; ANS-145, not refereed), first at (8,6) with
+H̃_(d−2) ≠ 0; it holds there for two colours with a+b≤13 and for (7,7), (9,5), (10,4). The overtaking description is limited to a+b≤13; from (8,6) on three or more
+dimensions contribute. (P1) is the target at one
 inverse level (L3 of ANS-128). The blind report ANS-129 conjectures |ν(a,b)|≤3^(a+b), true for a+b≤24.
 Not refereed (addendum to ANS-127, ANS-130, ANS-132, ANS-133; `proofs/results_2026-12-11d.md`): the concentration
 was also found in all dimensions at (8,4), (7,5), (6,6), with ν(6,6)=71−75; overtaking (ratio 1.43 at (7,6), from χ)
 is numerically observed, unproved. Δ(S̄)≃Δ(V̄) is proved for all a,b. Conjecture G (ANS-132): H̃_i(W̄(v))=0 for
 i<|v|−4, checked on 708 upper intervals (a+b≤9) and 2,804 one-colour multisets (n≤22).
-**Correction (2026-12-11):** Conjecture G is false for upper intervals (numerically refuted in ANS-139, not refereed: counterexamples W̄(v) for v={(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} in V_(10,5), H̃_3=30 in dimension 5, and the one-colour W̄(8,7,4,3,3,2,2,1), H̃_3=6; concentration for the full V̄_(a,b) is not refuted and holds for all intervals with a+b≤10).
+**Correction (2026-12-11):** Conjecture G is false for upper intervals (numerically refuted in ANS-139, not refereed: counterexamples W̄(v) for v={(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} in V_(10,5), H̃_3=30 in dimension 5, and the one-colour W̄(8,7,4,3,3,2,2,1), H̃_3=6; concentration for the full V̄_(a,b) is not refuted by ANS-139 and holds for all intervals with a+b≤10; it is refuted by Krstic's data (numerical, not reproduced here; ANS-145, not refereed) at (8,6)).
 Top-two concentration for V̄_(a,b) itself remains a conjecture (all dimensions computed for 37 pairs; every interval
-with a+b≤10), but no induction over upper intervals can prove it (ANS-139; `proofs/results_2026-12-11f.md`). ANS-129's "deg P_b=b"
+with a+b≤10), but no induction over upper intervals can prove it (ANS-139; `proofs/results_2026-12-11f.md`). **Correction (2026-12-12): refuted by Krstic's data (numerical, not reproduced here; ANS-145, not refereed)** at (8,6); it holds there for two colours with a+b≤13 and for (7,7), (9,5), (10,4) (`proofs/results_2026-12-12b.md`). ANS-129's "deg P_b=b"
 fails at b=4 (degree 7, ANS-130). ANS-135 (not refereed) shows that the product bound for two-block lower
 intervals fails and that the remaining sufficient statement is essentially as hard as the target.
 The specific 59,962 matching polynomial was not independently reproduced by ANS-118;
