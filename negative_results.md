@@ -25,8 +25,9 @@ counterexample. The vanishing clause holds for prime powers (`proofs/basic.md` �
 Confirmation and extent (2026-12-11; numerical, exact): five independent computations give −57 (the ANS-115
 source table, its referee ANS-118, the blind report ANS-120, its referee ANS-123, and the 24-line program
 `data/nu_sign_check.py`). Among n = p^a q^b with a,b ≥ 2 and a+b ≤ 13 it is the only violation. The rule
-also fails at p^k q^k for 7 ≤ k ≤ 19 (ν(k,k) > 0 while Ω is even) and at p^(k+1) q^k for 6 ≤ k ≤ 18
-(ν(k+1,k) < 0 while Ω is odd); values outside the 15×15 square come from one algorithm only. Infinitely many
+also fails at p^k q^k for 7 ≤ k ≤ 20 (ν(k,k) > 0 while Ω is even) and at p^(k+1) q^k for 6 ≤ k ≤ 19
+(ν(k+1,k) < 0 while Ω is odd); values outside the 17×17 square come from one algorithm only (the range was
+extended to k = 20 on 2026-12-11, `proofs/results_2026-12-11b.md` §0). Infinitely many
 counterexamples are likely but not proved. Integers with at least three distinct prime factors and
 10 ≤ Ω ≤ 12 were not examined, so minimality in Ω is open. See `proofs/results_2026-12-11a.md` §0.
 

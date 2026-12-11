@@ -156,3 +156,108 @@ Supplementary data: the n-th root of the quantity corresponding to ANS-120's (27
 - The asymptotic growth rates and amplitudes of rows b ≥ 7. A proof of Γ_b ≤ 3^{1−1/b}.
 - The judgement "exponential" is a heuristic from about 2 periods of oscillation data, not a proof.
 - (C1), R1, R3–R5 of the row note, and the degree-bound part of the b = 4 certificate.
+
+---
+
+## Addendum (2026-12-11 13:54 JST): k = 20, independent confirmation, row amplitudes
+
+### A. Diagonal k = 20 (NUMERICAL, core recurrence)
+
+**ν(20,20) = 65,196,773,447,548**, **ν(19,20) = −17,201,668,893,938**.
+
+- Computed with version 7 of the core recurrence. 2,971 seconds with 16 threads (11:24–12:13 JST), 2,094 × 10^8 nodes, within the limit of 75 minutes.
+- Comparisons: all 360 points overlapping with the 19×19 run and all 319 points overlapping with (21,16) agree. 0 disagreements with the closed formulas for b ≤ 3 and with the Codex transfer rows (196 points).
+- Updated root: |ν(20,20)|^{1/40} = 2.2149, hence **A ≥ 2.2149** (previously 2.1807).
+- The ratio is ν(20,20)/ν(19,19) = **9.37**. The ratio, which had fallen from 11.0 to 4.5 over k = 14–19, rises again here.
+- The geometric means over windows of length 8 are 7.90, 7.78, 7.83, 7.76, 7.55, **7.80** (window 13–20). There is still no upward trend, and the earlier judgement "consistent with exponential growth" is unchanged (heuristic).
+- **ν(20,21) was not computed.** The (21,20) rectangle is about 1.9 times as heavy as (20,20) and was not expected to fit in 75 minutes. For this reason the neighbouring values stop at ν(19,20). Of the request's "2 hours in total", 50 minutes were used for k = 20.
+- Antidiagonals: L = 36 is now complete as well (maximum at (18,18)). L = 39, 40 are partial. The maxima are at (19,20) and (20,20), with roots 2.1846 and 2.2149. The 16-window average of the local growth of the antidiagonal maximum M(L) stays near 2.80 (2.786 for window 21–36).
+
+### B. Range in which k = 16–19 was checked by a method other than the core recurrence
+
+A new program `full_engine.cpp` (newly written for this addendum) was used. It has 2 modes.
+
+- **Mode 0 (whole poset)**: handles all multisets of blocks with |v| ≥ 2 and computes w(P) = −Σ_{Q<P} w(Q) by the definition. The only thing used is padding with units (ANS-120 (2)).
+- **Mode 1 (support poset)**: drops only the elements that vanish by Theorems 1 and 2 of ANS-120 (pure blocks of size 3 or more, repeated blocks of size 2) and computes the rest by the definition.
+
+| what is independent | what is shared |
+|---|---|
+| No reduction to cores, no coefficient c(P,Q) collecting the atoms, no use of (9). The element set is different (the support poset has about 3–8 times as many elements as the cores). The down-set enumeration is written differently, trying the children of a trie in order. No mirror symmetry: (a,b) and (b,a) are computed separately. int128. | The principle of the down-set enumeration (add the blocks of Q in nonincreasing order, carrying the set of multisets of residual capacities). Mode 1 depends on Theorems 1 and 2. |
+
+Results (all with 0 disagreements):
+
+| comparison | points |
+|---|---|
+| mode 0 vs mode 1, common points in 10×10 | 103 |
+| mode 0 vs naive computation, 8×8 | 82 |
+| mode 1 vs core recurrence, **all mixed points of 16×16 (including ν(16,16))**, 510 seconds | 255 |
+| mode 1 vs core recurrence, **all mixed points of 17×17 (including ν(17,17))**, 2,757 seconds | 288 |
+| symmetric pairs (a,b), (b,a) within the same run, 16×16 and 17×17 | 121 / 137 |
+
+The agreement of mode 0 and mode 1 (10×10) is also a numerical check of Theorems 1 and 2 themselves.
+
+- **What was confirmed: ν(16,16) and ν(17,17) agree between 2 computations of different lineage.**
+- **ν(18,18), ν(19,19), ν(20,20) come from the core recurrence only.** Computing k = 18 in mode 1 is expected to take about 3 hours (a factor 5.4 from k = 16 to 17). That exceeds the limit, so it was not computed.
+- Computation modulo primes was not pursued, because it does not reduce the number of nodes. Extending the row transfer (T) close to the diagonal is not practical either: at b = 12 the 1 point (6,12) takes 135 seconds.
+
+### C. Row growth rates Γ_b and amplitudes C_b (b = 2–15)
+
+**Computing Γ_b.** The candidate Γ_b = ρ(T_b)^{1/b} of the row draft was recomputed with `gamma_rows.py`. The indices of T_b are Dyck words of length 2b, and a transition is allowed only when the right adjacency mask and the left adjacency mask are disjoint. The matrix was factored through the masks, and the power method was run with a partial-sum transform.
+
+- For b ≤ 6 the values agree with those of the row draft to 9 digits. This time they were extended **up to b = 15**.
+- For b ≤ 7 the average row ratio (last 10 steps) agrees with Γ_b: 1.928 vs 1.935 at b = 7.
+- b = 8 is still at 1.941 vs 2.004 at a = 48, still converging. b ≥ 9 is not yet asymptotic (the ratios fluctuate between 1.8 and 2.9).
+
+**Lower bounds for C_b.** Lower bound of C_b = max_{a ≤ a_max} |ν(a,b)|/Γ_b^a. Own rectangles were added for the rows: (48,8), (36,10), (28,12). All have 0 disagreements against (T) and the closed formulas.
+
+| b | Γ_b | 3^{1−1/b} | ratio | a_max | mean of the last ratios | lower bound of C_b | a attaining the max | ln(lower bound) | \|ν\|/Γ^a at the last 5 points |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 2 | 1.2720 | 1.7321 | 0.734 | 400 | 1.272 | 1.49 | 83 | 0.40 | 1.45–1.49 (converged) |
+| 3 | 1.4758 | 2.0801 | 0.710 | 400 | 1.476 | 1.31 | 7 | 0.27 | 1.04 (converged) |
+| 4 | 1.6310 | 2.2795 | 0.716 | 150 | 1.638 | 1.21 | 7 | 0.19 | 0.28 (converged) |
+| 5 | 1.7533 | 2.4082 | 0.728 | 90 | 1.753 | 2.34 | 28 | 0.85 | 2.29 (converged) |
+| 6 | 1.8525 | 2.4981 | 0.742 | 60 | 1.852 | 5.69 | 20 | 1.74 | 2.33 (converged) |
+| 7 | 1.9348 | 2.5643 | 0.755 | 48 | 1.928 | 8.66 | 21 | 2.16 | 5.25→5.03 |
+| 8 | 2.0045 | 2.6151 | 0.767 | 48 | 1.941 | 19.8 | 36 | 2.99 | 15.8→14.1 (decreasing) |
+| 9 | 2.0643 | 2.6553 | 0.778 | 36 | 2.229 | 33.5 | 10 | 3.51 | 2.5–4.6 (fluctuating) |
+| 10 | 2.1164 | 2.6879 | 0.787 | 36 | 2.668 | 194 | 36 | 5.27 | 147→194 (increasing) |
+| 11 | 2.1622 | 2.7149 | 0.796 | 28 | 2.653 | 149 | 12 | 5.00 | 7–117 (fluctuating) |
+| 12 | 2.2028 | 2.7375 | 0.805 | 28 | 2.075 | 647 | 16 | 6.47 | 70–346 |
+| 13 | 2.2392 | 2.7569 | 0.812 | 24 | 1.921 | 2,881 | 17 | 7.97 | |
+| 14 | 2.2719 | 2.7736 | 0.819 | 24 | 2.050 | 9,577 | 18 | 9.17 | |
+| 15 | 2.3016 | 2.7881 | 0.826 | 21 | 2.924 | 26,670 | 17 | 10.19 | |
+
+(CSV: `nu_row_amplitudes.csv`, `gamma_rows.csv`. The rows b = 13–15 only reach a ≤ 21–24.)
+
+**Does Γ_b follow 3^{1−1/b}?** No. Γ_b is always smaller than 3^{1−1/b}, and the ratio rises slowly from 0.71 (b=3) to 0.826 (b=15). ρ(T_{b+1})/ρ(T_b) increases, 2.678, 2.703, 2.725, 2.744, 2.760 (b = 10→11 through 14→15), but the increments 0.025, 0.022, 0.019, 0.016 shrink geometrically. Extrapolation gives lim Γ_b ≈ 2.86 (HEURISTIC). Whether it reaches 3 is unknown. Boundedness depends on the row draft's upper bound 3^{1−1/b}, whose proof remains unverified.
+
+**Is C_b exponential or factorial? (NUMERICAL, only about the lower bounds)**
+- For b ≤ 6, where the amplitude has converged, C_b ≈ 1.5, 1.0, 0.28, 2.3, 2.3 (limit values). Small.
+- For b ≥ 7 only lower bounds are available. The increments of ln(lower bound) in b are 0.66, 0.89, 0.42, 0.83, 0.53, 1.75, −0.26, 1.47, 1.49, 1.20, 1.02 for b = 5–15. The average is about 0.93, and the slope over b = 10–15 is about 0.98.
+- If it were factorial (C_b ~ b!^c), the increments would grow like c·ln b: for c = 1, 2.3 at b = 10 and 2.7 at b = 15. The actual increments for b = 12–15 go down instead, 1.47 → 1.02.
+- **Therefore, in the data range, the lower bound of C_b is exponential (roughly e^{1.0b} ≈ 2.7^b), and no factorial acceleration is visible.**
+- 3 caveats.
+  - (i) For b ≥ 9 the lower bound is determined by values near the diagonal, at a ≈ b+2–6. It only shows the same information as the diagonal growth in another form.
+  - (ii) The rows b ≥ 8 are not yet asymptotic. At b = 10, |ν|/Γ^a is still rising at a = 36, so the true C_b may be larger than this lower bound.
+  - (iii) Γ_b is used only as an upper bound. If the actual growth rate is smaller, the definition of C_b changes.
+- Consistency check (HEURISTIC): putting C_k ≈ e^{1.0k} and Γ_k ≈ 2.2–2.3 into |ν(k,k)| ≈ C_k Γ_k^k gives a 1-step diagonal ratio of ≈ 2.7 × 2.3 ≈ 6–8. This is of the same order as the observed window averages 7.6–7.9.
+
+### D. Added files (working folder, not published)
+
+| file | content |
+|---|---|
+| `full_engine.cpp` | for independent confirmation. Whole poset / support poset |
+| `support_16_16.*`, `support_17_17.*` | its results |
+| `core_20_20.*` | k = 20 |
+| `core_48_8.*`, `core_36_10.*`, `core_28_12.*` | rectangles for the rows |
+| `gamma_rows.py`, `gamma_rows.csv` | Γ_b, b ≤ 15 |
+| `row_amplitude.py` → `nu_row_amplitudes.csv`, `row_amplitude_output.txt` | row amplitudes |
+| `nu_table.csv`, `nu_diagonal*.csv`, `nu_antidiagonal_max.csv`, `analysis_output.txt` | updated to include k = 20 |
+
+### E. Still not checked at the time of this addendum
+
+- Confirmation of ν(18,18)–ν(20,20) by a computation of different lineage.
+- ν(20,21) and the missing points of the antidiagonals L ≥ 37.
+- The asymptotic amplitudes of the rows b ≥ 8 (lower bounds only).
+- The value of lim Γ_b, and a proof of Γ_b ≤ 3^{1−1/b}.
+- The judgement "exponential" is still a heuristic, not a proof.
