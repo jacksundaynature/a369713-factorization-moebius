@@ -225,6 +225,11 @@ draft refereed in ANS-125); the claimed Γ_b≤3^(1−1/b) is a GAP. By symmetry
 bound is equivalent to the source bound; positive majorants fail numerically, and the signed
 statements (P1), (P3) of ANS-125 remain conjectural.
 See `proofs/results_2026-12-11a.md` and `proofs/results_2026-12-11b.md`.
+Not refereed (ANS-127, ANS-128, ANS-129; `proofs/results_2026-12-11c.md`): in 34 computed pairs the reduced
+homology of the open interval of V_(a,b) lies only in dimensions a+b−3 and a+b−4, so an exponential bound on
+those two Betti numbers would suffice if this persists (conjecture beyond the computed range); the diagonal
+sign change is conjectured to be the lower Betti number overtaking the top one. (P1) is the target at one
+inverse level (L3 of ANS-128). The blind report ANS-129 conjectures |ν(a,b)|≤3^(a+b), true for a+b≤24.
 The specific 59,962 matching polynomial was not independently reproduced by ANS-118;
 a different valid 132,136 polynomial independently establishes bad pivot choices at (5,5).
 

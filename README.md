@@ -122,6 +122,11 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Row transfer of ν: recurrence R1, mixed-triple formula R2, operator expression R3, homogeneous inverse with 0≤N≤3^h | `proofs/results_2026-12-11b.md` §1; `reviews/ANS-119-codex-rows-draft.md` §§1–4; referee `reviews/ANS-125-claude-rows-and-amplitude.md` | paper proof (unfinished Codex draft; refereed by Claude (ANS-125), not blind) |
 | Γ_b≤3^(1−1/b); row rate = max_(c≤b) ρ(T_c)^(1/c); polyhedral proof that every fixed row is rational | `reviews/ANS-119-codex-rows-draft.md` §§3–4; `reviews/ANS-125-claude-rows-and-amplitude.md` Part 1 | GAP (ANS-125): the written weight inequality gives only rate ≤3; the other two are sketches. Numerically ρ(T_c)^(1/c)<3^(1−1/c) for c≤15 (`data/gamma_rows.csv`) |
 | Amplitude: by ν(a,b)=ν(b,a), a bound sup_a \|ν(a,b)\|Γ^(−a)≤B^b is equivalent to \|ν(a,b)\|≤A^(a+b); state-level positive majorants grow like merge-chain counts 1, 2, 6, 18, 74, … (at a=0) and cannot give B^b | `proofs/results_2026-12-11b.md` §2; `reviews/ANS-125-claude-rows-and-amplitude.md` Part 2 | equivalence: paper proof (elementary); majorant failure: numerical; sufficient statements (P1), (P3) open |
+| Homology of the open interval (0̂,1̂) of V_(a,b): χ̃=ν; reduced homology only in the top two dimensions d=a+b−3 and d−1; β_d=\|ν\| for b≤3; H̃_(d−1)≠0 for b≥4 and a≥5 (β_(d−1), β_d = 7, 25 at (5,5) and 19, 42 at (6,5)); torsion only 2-torsion at (4,4) (p=2,3 tested); best acyclic matchings found have 1–3.33 times Σβ critical cells | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md`; `data/nu_homology_table.csv` | numerical (34 pairs a≥b: a+b≤13 for b≤2, ≤12 for b=3, ≤11 for b≥4); **not refereed** |
+| The open intervals of V_(a,b) and of the support subposet S_(a,b) reduce to the same beat core, hence are homotopy equivalent | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md` §1; `data/nu_support_sizes.csv` | numerical for all 29 pairs with a+b≤11; no general proof; **not refereed** |
+| The diagonal sign change (ν(6,6)=−4, ν(7,7)=344) is β_(d−1) overtaking β_d | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md` conclusion 2 | conjecture ((6,6) not computed); **not refereed** |
+| Two cancellation routes closed: the Theorem-1 involution does not extend to repeated mixed blocks (w({(2,1),(2,1)})=1); the complementation identity ν=Σ_λ μ(0̂,y_λ)μ(y_λ,1̂) fails, first at (3,2) (ν=2, sum 1), and V_(3,2) is not a lattice. Lemmas: w((2,1)^m)=1; c(P,Q)=0 on cones; (P1) of ANS-125 is the target at one inverse level | `proofs/results_2026-12-11c.md` §2; `reviews/ANS-128-claude-signed-cancellation.md` | counterexamples: numerical, exact; L1–L3: paper proof (Claude); **not refereed** |
+| Blind rediscovery of ANS-120 Theorems 3–4 and (7)–(9) (given Theorems 1–2 as rules): big-mixed core recurrence, single-block fibre sums, two height-one blocks; row-b denominators contain a degree-b polynomial in t=x^b (b=2: t²+t−1, b=3: t³+t²−3t−1); \|ν(a,b)\|≤3^(a+b) for a+b≤24 | `proofs/results_2026-12-11c.md` §3; `reviews/ANS-129-claude-blind.md` | independent confirmation of known results, not new; paper proof (Claude, blind); **not refereed**; denominators for b≥4 and \|ν\|≤3^(a+b) in general: conjecture |
 | Walk core: valid endpoint-preserving sign-reversing involution, exact fixed-walk set, and x^d(1+1/(x−1)+x²)^h count for x>1 | `lean/A369713.lean`, `Walk.valid_walk_involution`, `Walk.mem_fixedWalks`, `Walk.fixed_walk_mass_count_bound` | machine-checked (Lean); does not formalize (W2) itself |
 | Unit cancellation preserves lower Möbius values; terminal-core sum is (1−x)(1−y)(1+x+y); block multiplicativity fails at total size four | `proofs/results_2026-12-07a.md` §3; `reviews/ANS-115-codex-quotient-defects.md` §§2–3; referee `reviews/ANS-118-codex-referee-of-ANS-115.md` | paper proof (Codex; refereed by Codex, separate run) |
 | Defects reduce to cores without 2 or 3; every lower fibre q>bottom is contractible if a≤3 or b≤2, hence m(a,b)=ν(a,b) for nonempty totals | `proofs/results_2026-12-07a.md` §3; `reviews/ANS-115-codex-quotient-defects.md` §5; referee `reviews/ANS-118-codex-referee-of-ANS-115.md` | paper proof (Codex; refereed by Codex, separate run) |
@@ -324,6 +329,10 @@ Each with its concrete counterexample in `negative_results.md`:
 9. Shift invariance fails for cores with three or more parts (§9).
 10. "D_ℓ ≤ C^ℓ" fails on staircase cores (§10).
 11. "y_a^{1/a} → e" is doubtful: Δ ln y_a exceeds 1 from a = 13 on (§11).
+12. The sign-reversing involution of ANS-120 Theorem 1 does not extend to repeated mixed blocks:
+    w({(2,1),(2,1)}) = 1 (§12; ANS-128, not refereed).
+13. The Björner–Walker/Crapo complementation identity fails in V_(a,b): first at (a,b) = (3,2), ν = 2 against 1
+    (§13; ANS-128, not refereed).
 
 ## Open
 
@@ -353,7 +362,11 @@ Each with its concrete counterexample in `negative_results.md`:
   unit of a+b); slowly superexponential growth is not excluded. Each fixed row satisfies
   limsup_a |ν(a,b)|^(1/a)≤3 (ANS-119 draft, refereed in ANS-125), but with a factorial amplitude; by symmetry
   a uniform amplitude bound is equivalent to the source bound, and positive majorants cannot supply it. The
-  sufficient signed statements (P1) and (P3) of ANS-125 are open. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
+  sufficient signed statements (P1) and (P3) of ANS-125 are open. In the computed range (34 pairs; ANS-127, not
+  refereed) the homology of the open intervals of V_(a,b) sits in the top two dimensions d=a+b−3 and d−1, so if
+  this persists, exponential upper bounds on β_d and β_(d−1) would give the source bound; neither is proved.
+  Extending the Theorem-1 involution to repeated mixed blocks and the complementation formula are impossible
+  (ANS-128, not refereed); see `proofs/results_2026-12-11c.md`. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
   and superexponential raw chain counts; cancellation with controlled survivors remains possible.
   The positive matching-polynomial exponential bound is unproved. The necessary base D≥√2 is no upper bound.
   For multiplicative factorizations, whole columns with a simple prime in fixed transverse m are rational
@@ -389,6 +402,8 @@ Each with its concrete counterexample in `negative_results.md`:
   `nu_antidiagonal_max.csv`, `nu_rows_summary.csv` and `nu_table.csv` (ANS-122) extend ν to the diagonal
   through 20 and long rows; `gamma_rows.csv` and `nu_row_amplitudes.csv` give the row rates Γ_b and amplitude
   lower bounds for b≤15; `nu_sign_check.py` is the 24-line sign check for Conjecture 8.
+  `nu_homology_table.csv` and `nu_support_sizes.csv` (ANS-127, not refereed) give the reduced homology of the
+  open intervals of V_(a,b) for 34 pairs and the beat-core comparison with the support subposet.
 - `compute/`: the programs behind each table and claim; `compute/README.md` has a one-line usage note per program.
 - `reviews/`: reports by OpenAI Codex, the earlier referee report by Claude, and separate Codex
   referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is refereed by Codex, separate run (ANS-095); ANS-093 is refereed by Codex, separate run (ANS-097).
@@ -407,7 +422,9 @@ Each with its concrete counterexample in `negative_results.md`:
   fixed rows of ν: the Codex run stopped when its usage allowance ran out, and there is no final answer. It is
   published only as the object of the Claude referee report ANS-125 (two GAPs, no error; the referee had read
   the draft beforehand). ANS-125 §2.4 withdraws the diagonal-rate guess 3.2–3.3 in ANS-123 line 93; the data
-  give about 2.80. `proofs/results_2026-12-11b.md` is the latest inventory.
+  give about 2.80. ANS-127 (homology of the intervals; Claude, published as an English translation of its
+  Japanese original), ANS-128 (signed cancellation; Claude) and ANS-129 (Claude, blind; its theorems are
+  independent rediscoveries of ANS-120) are **not refereed**. `proofs/results_2026-12-11c.md` is the latest inventory.
   The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
@@ -426,7 +443,8 @@ singleton-fibre contractibility and z≠(n) for μ=−Φ(−1). ANS-115 was refe
 59,962 matching polynomial and the full source grid were not independently reproduced there.
 ANS-116 was refereed in ANS-117, including all 325 declared numerical cases. ANS-120 (Codex, blind)
 was refereed by a separate Claude instance in ANS-123; ANS-122 is a numerical report by Claude. The
-unfinished Codex draft ANS-119 was refereed by Claude in ANS-125, not blind. The
+unfinished Codex draft ANS-119 was refereed by Claude in ANS-125, not blind. ANS-127, ANS-128 and
+ANS-129 (blind) were written by Claude and are not refereed. The
 editorial updates themselves performed no new mathematical audit, Lean execution, or numerical
 reproduction; the latest one compared quoted numbers with the published CSV files.
 `lean/A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it.

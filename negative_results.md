@@ -119,3 +119,20 @@ Hence y_a^{1/a} probably converges to a limit above e. (Heuristic only: the incr
 0.0080, 0.0068, shrink by a factor of about 0.85; extrapolating geometrically gives Δ → about 1.05, i.e.
 y_a^{1/a} → about e^{1.05} ≈ 2.85.) It cannot exceed 5.22: y_a ≤ C(1.55)^a by
 `proofs/upper_bounds.md` §6.
+
+## 12. The Theorem-1 involution does not extend to repeated mixed blocks
+
+(ANS-128, not refereed; numerical, exact.) In the core recurrence of ANS-120, adding an absent size-2 block negates
+the weight and two copies give 0 (Theorem 1). For mixed blocks of size ≥ 3 nothing of the kind holds: among the
+194,216 core weights with σ ≤ (15,15), only 822 are zero, and the smallest repeated mixed block already has
+w({(2,1),(2,1)}) = 1. Also w((3,3)^m) = −3, −8, 194, 586, −48073 for m = 1, …, 5. The largest weights sit on
+two-block cores with distinct blocks, so an involution deleting repeated blocks would not remove them anyway.
+See `proofs/results_2026-12-11c.md` §2 and `reviews/ANS-128-claude-signed-cancellation.md` §1.
+
+## 13. The complementation formula fails in V_(a,b)
+
+(ANS-128, not refereed; numerical, exact.) For x = {(a,0),(0,1)^b} the complements of x are exactly
+y_λ = {(1,λ_1),…,(1,λ_a)}, λ a partition of b into at most a parts. The Björner–Walker/Crapo identity
+ν(a,b) = Σ_λ μ(0̂,y_λ)μ(y_λ,1̂), valid in lattices, fails: the smallest counterexample is (a,b) = (3,2) with
+ν = 2 and right side 1; also (4,2): −3 against −1, (5,4): 13 against 7. In particular V_(3,2) is not a lattice.
+See `proofs/results_2026-12-11c.md` §2 and `reviews/ANS-128-claude-signed-cancellation.md` §3.
