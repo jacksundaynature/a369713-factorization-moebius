@@ -205,6 +205,8 @@ H̃_10 = 400, H̃_11 = 226, and μ = −1 + 400 − 226 = 173 = ν(8,6). Further
 (8,7), (9,6), (8,8), (10,6), (11,6), (12,6), (13,6). The concentration holds in those data for every two-colour shape
 with a+b ≤ 13 and for (7,7), (9,5), (10,4). With three or more colours: 2-torsion at d−2 from n = 10 ((4,4,2),
 (4,2,2,2), (2,2,2,2,2)), rational homology at d−2 from n = 11 ((4,4,3), (5,4,2)), homology at d−3 for (5,4,4) and
-torsion at d−4 for (4,4,4,2). Torsion occurs at the primes 2 and 3 and not only in H_(d−1). Consequently the
+torsion at d−4 for (4,4,4,2). The values for (4,4,2) and (4,4,3) were reproduced numerically here with separate code (ANS-148, not refereed):
+(4,4,2) mod 2 H5 = 2, H6 = 4, H7 = 322, mod 3 and mod 1000003 H6 = 2, H7 = 322, so H̃_5(ℤ) is a nonzero 2-group;
+(4,4,3) H6 = 1, H7 = 12, H8 = 1058 at six primes. (8,6) is not reproduced. Torsion occurs at the primes 2 and 3 and not only in H_(d−1). Consequently the
 "overtaking = sign change" description and "2-torsion only, in H_(d−1)" are statements about the range a+b ≤ 13.
 See `proofs/results_2026-12-12b.md` §1.

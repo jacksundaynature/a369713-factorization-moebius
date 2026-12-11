@@ -231,7 +231,7 @@ those two Betti numbers would suffice if this persists (conjecture beyond the co
 sign change is conjectured to be the lower Betti number overtaking the top one. **Correction (2026-12-12):** the concentration conjecture is refuted by Krstic's data (numerical, not reproduced here; ANS-145, not refereed), first at (8,6) with
 H̃_(d−2) ≠ 0; it holds there for two colours with a+b≤13 and for (7,7), (9,5), (10,4). The overtaking description is limited to a+b≤13; from (8,6) on three or more
 dimensions contribute. (P1) is the target at one
-inverse level (L3 of ANS-128). The blind report ANS-129 conjectures |ν(a,b)|≤3^(a+b), true for a+b≤24.
+inverse level (L3 of ANS-128). (Correction 2026-12-12: (P1) implies the target; the converse needs the target for all upper intervals with b tags (constant (1+1/Γ)B), not only for ν (ANS-147, not refereed).) The blind report ANS-129 conjectures |ν(a,b)|≤3^(a+b), true for a+b≤24.
 Not refereed (addendum to ANS-127, ANS-130, ANS-132, ANS-133; `proofs/results_2026-12-11d.md`): the concentration
 was also found in all dimensions at (8,4), (7,5), (6,6), with ν(6,6)=71−75; overtaking (ratio 1.43 at (7,6), from χ)
 is numerically observed, unproved. Δ(S̄)≃Δ(V̄) is proved for all a,b. Conjecture G (ANS-132): H̃_i(W̄(v))=0 for

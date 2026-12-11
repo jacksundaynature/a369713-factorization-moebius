@@ -93,3 +93,7 @@ gap is within the fit error. Nothing here is proved.
 ## Files (working folder, not published)
 `rep.py` (repeated blocks, zero cores), `h1.py` (multiplicity relations), `bw.py` (complements and the identity, from
 the definition), `prony.py` (diagonal recurrences).
+
+---
+
+*Editorial note (2026-12-12; added on publication, not part of the report, lines 1–95 unchanged).* **Corrections (from ANS-147, a re-verification by the author of this report, not an independent referee; ANS-147 itself is not refereed).** (1) Lines 34–35: the illustration "P={(10,1),(1,10)}, Q={(9,1)} … c != 0" is wrong. The fitting family there is {∅,(1,1),(0,2),{(1,1),(0,2)}}, a cone with apex (1,1), so c = 0. Lemma L2 itself is unaffected; the intended point (c ≠ 0 is not a local property of σ(P) − σ(Q)) needs a different example. (2) Line 53 (L3) and line 8 (summary), also line 88: "(P1) is equivalent to the target" overstates what is proved. Proved: (P1) ⇒ target (conditional on the H-bound of ANS-098/ANS-125); and conversely the target **for all upper intervals with b tags** ⇒ (P1), with constant (1+1/Γ)B (the 2(1+1/Γ)B of line 59 is valid but loose). The target for ν alone is not known to imply (P1). ANS-147 accepts L1, L2, the complements of §3, the failure of the Björner–Walker identity and the numerical values of §1.1 (in the stated range).

@@ -90,3 +90,7 @@ a Morse matching.
 
 ## Files (working folder, not published)
 `thin.py` (recurrence of 3.1), `verify.py`, `growth.py`, `table.py`, `bm.py`.
+
+---
+
+*Editorial note (2026-12-12; added on publication, not part of the report, lines 1–92 unchanged).* §3.1 and §3.2 were refereed by a separate Claude instance in ANS-148 (ACCEPT; ANS-148 itself is not refereed), with one wording point: in line 23, "both fit" means that (1,1) and (2,0) fit **within the same matching** (two empty slots; or an empty slot with l ≥ 3; or an empty slot together with an occupied slot of residual ≥ 2).
