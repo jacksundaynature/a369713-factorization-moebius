@@ -233,7 +233,10 @@ inverse level (L3 of ANS-128). The blind report ANS-129 conjectures |ν(a,b)|≤
 Not refereed (addendum to ANS-127, ANS-130, ANS-132, ANS-133; `proofs/results_2026-12-11d.md`): the concentration
 was also found in all dimensions at (8,4), (7,5), (6,6), with ν(6,6)=71−75; overtaking (ratio 1.43 at (7,6), from χ)
 is numerically observed, unproved. Δ(S̄)≃Δ(V̄) is proved for all a,b. Conjecture G (ANS-132): H̃_i(W̄(v))=0 for
-i<|v|−4, checked on 708 upper intervals (a+b≤9) and 2,804 one-colour multisets (n≤22). ANS-129's "deg P_b=b"
+i<|v|−4, checked on 708 upper intervals (a+b≤9) and 2,804 one-colour multisets (n≤22).
+**Correction (2026-12-11):** Conjecture G is false for upper intervals (numerically refuted in ANS-139, not refereed: counterexamples W̄(v) for v={(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} in V_(10,5), H̃_3=30 in dimension 5, and the one-colour W̄(8,7,4,3,3,2,2,1), H̃_3=6; concentration for the full V̄_(a,b) is not refuted and holds for all intervals with a+b≤10).
+Top-two concentration for V̄_(a,b) itself remains a conjecture (all dimensions computed for 37 pairs; every interval
+with a+b≤10), but no induction over upper intervals can prove it (ANS-139; `proofs/results_2026-12-11f.md`). ANS-129's "deg P_b=b"
 fails at b=4 (degree 7, ANS-130). ANS-135 (not refereed) shows that the product bound for two-block lower
 intervals fails and that the remaining sufficient statement is essentially as hard as the target.
 The specific 59,962 matching polynomial was not independently reproduced by ANS-118;

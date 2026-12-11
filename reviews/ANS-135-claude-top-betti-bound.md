@@ -82,3 +82,7 @@ beta_d + beta_{d-1} needs target 2 as much as target 1.
 ## Files (working folder, not published)
 `betatab.py` (beta_d table loader with small-case conventions), `testT.py` (product test), `coatsum.py` and
 `coatsum_9.txt` (coatom inequality data), `orbits.py` (recheck of ANS-132 table (b)).
+
+---
+
+*Editorial note (added on publication; not part of the report, lines 1–84 unchanged).* Conjecture G of ANS-132 (line 16) was later found false for upper intervals (numerically, ANS-139, not refereed): W_bar(v) for v = {(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} in V_{10,5} has H~_3 = 30 in dimension 5. Concentration for the full V_bar_{a,b} is not refuted and holds for all intervals with a+b ≤ 10. ANS-139 also shows that the coatom statement needed in §B.3 is not implied by conditions on proper intervals.

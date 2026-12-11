@@ -95,3 +95,7 @@ The smallest failing v is at n=6. In every failure v contains a block (2,1) or t
 ## Files (working folder, not published)
 fibre.py (fibres and Z pieces; uses the program hm of ANS-127), zcheck.py, s1check.py (orbit chains via canonical forests),
 wposet.py, upper_all.py, upper_int.py, vposet.py (b=0), outputs fib_*.txt, s1_78.txt, upper8.txt, upper9.txt, upperint.txt.
+
+---
+
+*Editorial note (added on publication; not part of the report, lines 1–97 unchanged).* **Correction: Conjecture G (lines 37–40) is false for upper intervals** (numerically refuted in ANS-139, not refereed). Counterexamples: v = {(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)}, an upper interval of V_{10,5}, where W_bar(v) has dimension 5 and H~_3 = 30, H~_4 = 11, H~_5 = 1260; and the one-colour λ = (8,7,4,3,3,2,2,1) ⊢ 30, with H~_3 = 6, H~_4 = 176, H~_5 = 1262. The sufficient statement (M2) (line 46), which includes Conjecture G, therefore cannot hold in this form. Concentration for the full interval V_bar_{a,b} is not refuted: all intervals of V_{a,b} with a+b ≤ 10 have homology only in their top two degrees (ANS-139). Lemmas 1–2 and Props. 1, 3 of this report were refereed in ANS-135 (ACCEPT) and are not affected.

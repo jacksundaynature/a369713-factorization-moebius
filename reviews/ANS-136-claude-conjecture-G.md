@@ -156,3 +156,7 @@ The extraction loses symbols: "Π", "λ" and "Δ" come out blank. In the quotes 
   - Kozlov's book.
 
 **Conclusion.** Within this search I found no published answer to Question 1.1 for orbit posets. I make no priority claim.
+
+---
+
+*Editorial note (added on publication; not part of the report, lines 1–158 unchanged).* **Correction to §B: Conjecture G is false for upper intervals** (numerically refuted in ANS-139, not refereed): W_bar(v) for v = {(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} (in V_{10,5}) has H~_3 = 30 in dimension 5, and the one-colour W_bar(8,7,4,3,3,2,2,1) has H~_3 = 6 in dimension 5. The two upper intervals rechecked in §B are consistent with Conjecture G but do not test it at these sizes. Concentration for the full V_bar_{a,b} is not refuted and holds for all intervals with a+b ≤ 10 (ANS-139). Separately, the low dimensions of (6,6) mentioned in A2 item 3 were later recomputed in a second, separate run (ANS-127, recheck), with the same result.

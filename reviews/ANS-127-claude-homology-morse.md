@@ -222,3 +222,15 @@ All results are valid; some runs required large memory, and some values rest on 
 - Direct computation of β_{d−1} reaches only (9,4). For (8,5), (7,6) and (10,4) the values come from χ.
 - For (9,4), (8,5), (7,6) and (10,4), the vanishing below d−1 was not checked directly; only consistency with χ.
 - The (P3) argument on the number of critical cells was not advanced in this addendum.
+
+### Recheck (2026-12-11 22:17 JST): values recomputed with smaller runs only
+
+Policy: before each run its memory was estimated (`topk` prints the estimate per size), and runs above a fixed bound were not started. Each run was limited in time, run with nice -n 15, one at a time, with reduced memo limits set by arguments. The beat cores of V and S are the same file, so the values were recomputed on the same poset layer by layer (with matchings between 2 layers).
+
+- **(6,6): all dimensions rechecked by a second, separate run of the same programs.** The result is H̃_0–H̃_7 = 0, H̃_8 = 71, H̃_9 = 75 (mod 3, 1000003, 998244353), and mod 2 H8 = 74, H9 = 78. It agrees exactly with the values of the earlier runs.
+  - Each size s = 2–9 was computed within the bound; size 9 took 20 minutes.
+  - The top dimension (s = 10) was computed with `top1`.
+- **(8,4): all dimensions rechecked by a second, separate run of the same programs.** The result is H̃_0–H̃_7 = 0, H̃_8 = 4, H̃_9 = 64, and mod 2 H8 = 6, H9 = 66. It agrees with the values of the run that had been stopped.
+  - Each size s = 2–10 was computed within the bound.
+- The outputs of the earlier runs were renamed to exclude them from the comparison. `merge_ranks.py` now combines only the runs within the bound.
+- Values in the table above not yet recomputed within this bound: all dimensions of (7,5), (7,6), (10,4), and β_9 of (9,4). They were computed earlier under a larger limit and have not been recomputed.

@@ -142,10 +142,12 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | The diagonal sign change (ν(6,6)=−4, ν(7,7)=344) is β_(d−1) overtaking β_d | `proofs/results_2026-12-11c.md` §1; `reviews/ANS-127-claude-homology-morse.md` conclusion 2 and addendum | conjecture; numerically ν(6,6)=β_8−β_9=71−75 and β_(d−1)/β_d=0.28, 0.45, 0.95, 1.43 at (5,5), (6,5), (6,6), (7,6) (the last with β_9 derived from χ); **not refereed** |
 | Two cancellation routes closed: the Theorem-1 involution does not extend to repeated mixed blocks (w({(2,1),(2,1)})=1); the complementation identity ν=Σ_λ μ(0̂,y_λ)μ(y_λ,1̂) fails, first at (3,2) (ν=2, sum 1), and V_(3,2) is not a lattice. Lemmas: w((2,1)^m)=1; c(P,Q)=0 on cones; (P1) of ANS-125 is the target at one inverse level | `proofs/results_2026-12-11c.md` §2; `reviews/ANS-128-claude-signed-cancellation.md` | counterexamples: numerical, exact; L1–L3: paper proof (Claude); **not refereed** |
 | Blind rediscovery of ANS-120 Theorems 3–4 and (7)–(9) (given Theorems 1–2 as rules): big-mixed core recurrence, single-block fibre sums, two height-one blocks; row-b denominators contain a degree-b polynomial in t=x^b (b=2: t²+t−1, b=3: t³+t²−3t−1); \|ν(a,b)\|≤3^(a+b) for a+b≤24 | `proofs/results_2026-12-11c.md` §3; `reviews/ANS-129-claude-blind.md` | independent confirmation of known results, not new; paper proof (Claude, blind); **not refereed**; denominators for b≥4 and \|ν\|≤3^(a+b) in general: conjecture; "degree b" fails at b=4 for the equal-parts thin family (degree 7; ANS-130, not refereed) |
-| Betti numbers β_d, β_(d−1) of Δ((0̂,1̂)) in V_(a,b) to a+b=13 and (10,4): all dimensions at (8,4), (7,5), (6,6) (H̃ only in d, d−1; ν(6,6)=71−75); 2-torsion only, in H_(d−1)(Z); β_(d−1)=a−4 on row 4 breaks at a=9 | `proofs/results_2026-12-11d.md` §1; `reviews/ANS-127-claude-homology-morse.md` addendum; `data/nu_betti_table.csv` | numerical; (6,6) below d−2 from a single run; β_d at (8,5), (7,6), (10,4) by a probabilistic method and β_(d−1) there from χ assuming vanishing below d−1; **not refereed** |
+| Betti numbers β_d, β_(d−1) of Δ((0̂,1̂)) in V_(a,b) to a+b=13 and (10,4): all dimensions at (8,4), (7,5), (6,6) (H̃ only in d, d−1; ν(6,6)=71−75); 2-torsion only, in H_(d−1)(Z); β_(d−1)=a−4 on row 4 breaks at a=9 | `proofs/results_2026-12-11d.md` §1; `reviews/ANS-127-claude-homology-morse.md` addendum; `data/nu_betti_table.csv` | numerical; all dimensions of (6,6) and (8,4) confirmed by a second, separate run (ANS-127 recheck); (7,5) all dimensions, (7,6), (10,4) and β_9 of (9,4) not rerun; β_d at (8,5), (7,6), (10,4) by a probabilistic method and β_(d−1) there from χ assuming vanishing below d−1; **not refereed** |
 | Δ(S̄_(a,b)) ≃ Δ(V̄_(a,b)) for all a,b; V̄_(a,1) ≃ S^(a−2) (ordinal sum of a−1 two-element antichains); explicit generator of the first rational H̃_(d−1) at (5,4) from a 22-element 4-pseudomanifold below the coatom {(3,2),(2,2)} | `proofs/results_2026-12-11d.md` §2; `reviews/ANS-133-claude-betti-generators.md` §§A–C | paper proof (Claude) for §§A–B, refereed by a separate Claude instance in ANS-136 (ACCEPT; Q+z to be read as merging two singletons into z; ANS-136 itself not refereed); generator: numerical; coatom conjecture of §F: conjecture; §§C–F **not refereed** |
 | Babson–Hersh Question 1.1 answered in the negative for λ=(4,4) and (5,4): H̃_4(Δ(V̄_(4,4));ℤ)⊇ℤ/2 (no wedge of spheres of any dimensions); H̃_5(Δ(V̄_(5,4));ℚ)≠0 with top dimension 6 (no wedge of top-dimensional spheres) | `proofs/results_2026-12-11e.md`; `reviews/ANS-137-claude-integral-certificate.md`; `data/cert_4_4_torsion.json`, `data/cert_5_4_rational.json`; `compute/multiset_partition_homology.py` | the two classes: computer-checked certificates (cycle, witness and cocycle checked by the script; simplices checked to lie in the complex); full values ℤ/2, ℤ^8 and ℤ, ℤ^14: numerical (Smith form; agree with two mod p computations); values already in ANS-110/ANS-127; **not refereed** |
-| The Björner–Wachs–Welker fibre theorem does not apply directly to Π̄_n→V̄_(a,b) in either orientation ((5,2): 3<4); attachment Lemmas 1–2; rational reformulation H̃_i(V̄;Q)≅H_(i−1)(K) for i≤d−1; Conjecture G: H̃_i(W̄(v))=0 for i<\|v\|−4 | `proofs/results_2026-12-11d.md` §3; `reviews/ANS-132-claude-fibre-connectivity.md`; referee `reviews/ANS-135-claude-top-betti-bound.md` §A | Lemmas 1–2 and Props. 1, 3: paper proof (Claude), refereed by a separate Claude instance in ANS-135 (ACCEPT; ANS-135 itself not refereed); numerical claims and Conjecture G (708 upper intervals with a+b≤9, 2,804 one-colour multisets with n≤22): **not refereed** |
+| The Björner–Wachs–Welker fibre theorem does not apply directly to Π̄_n→V̄_(a,b) in either orientation ((5,2): 3<4); attachment Lemmas 1–2; rational reformulation H̃_i(V̄;Q)≅H_(i−1)(K) for i≤d−1; Conjecture G: H̃_i(W̄(v))=0 for i<\|v\|−4 | `proofs/results_2026-12-11d.md` §3; `reviews/ANS-132-claude-fibre-connectivity.md`; referee `reviews/ANS-135-claude-top-betti-bound.md` §A | Lemmas 1–2 and Props. 1, 3: paper proof (Claude), refereed by a separate Claude instance in ANS-135 (ACCEPT; ANS-135 itself not refereed); numerical claims and Conjecture G (708 upper intervals with a+b≤9, 2,804 one-colour multisets with n≤22): **not refereed**. **Correction: Conjecture G is false for upper intervals** (numerically refuted in ANS-139, not refereed: counterexamples W̄(v) for v={(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} in V_(10,5), H̃_3=30 in dimension 5, and the one-colour W̄(8,7,4,3,3,2,2,1), H̃_3=6; concentration for the full V̄_(a,b) is not refuted and holds for all intervals with a+b≤10) |
+| **Conjecture G is false for upper intervals**: W̄(v) for v={(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} (in V_(10,5)) has H̃_3=30, H̃_4=11, H̃_5=1260 (dimension 5); the one-colour W̄(8,7,4,3,3,2,2,1) has H̃_3=6; each contains a rank-4 interval S²⊔S². All intervals of V_(a,b) with a+b≤10 are top two (depth≥dim); depth≥dim fails from mass 15. Coatom induction reduces to the surjectivity (S_k), which no local condition implies | `proofs/results_2026-12-11f.md` §§0–1; `reviews/ANS-139-claude-coatom-induction.md` | counterexamples: numerical (three programs); S²⊔S² and the framework: paper proof (Claude); **not refereed** |
+| Orbit model: [x^a y^b]PLog(1+x+y) = χ̃(Δ(Π̄_n)/G) = E(a,b) of ANS-120 (25), and ν−PL is the chain-lifting correction (26); m(x)=μ(0̂,x) is not a function of the ν-values of the blocks (m({(3,1),(2,1)})=−2, m({(3,1),(1,2)})=−1); the correction is not small; the target ⟺ exponential bound on ν−PL | `proofs/results_2026-12-11f.md` §2; `reviews/ANS-140-claude-two-block-system.md` | restates published results (ANS-120 (25)–(26); block multiplicativity failures of ANS-115, ANS-129 §4, ANS-135 §B.2) in plethystic form; paper proof (Claude) and numerical; **not refereed** |
 | Thin blocks {(l_1,1),…,(l_b,1)}: exact one-dimensional recurrence; difference lemma in the number of parts 2; max \|M\|^(1/(a+b))≤1.392 in range, so the family does not determine the diagonal | `proofs/results_2026-12-11d.md` §4; `reviews/ANS-130-claude-two-top-degrees.md` §3 | recurrence and lemma: paper proof (Claude); size: numerical; polynomiality in z: conjecture; **not refereed** |
 | Coatom inequality: β_top of a bounded graded poset ≤ Σ over coatoms c of β_top((0̂,c)); the product bound β_top((0̂,{u,v}))≤Kβ(u)β(v) fails, with unbounded ratio ({(1,i),(1,i)}: F_(i−1) against 1); the remaining sufficient statement (exponential bound on two-block lower intervals) is essentially the target | `proofs/results_2026-12-11d.md` §5; `reviews/ANS-135-claude-top-betti-bound.md` §B | inequality and unboundedness: paper proof (Claude); tightness: numerical (a+b≤9); **not refereed** |
 | Walk core: valid endpoint-preserving sign-reversing involution, exact fixed-walk set, and x^d(1+1/(x−1)+x²)^h count for x>1 | `lean/A369713.lean`, `Walk.valid_walk_involution`, `Walk.mem_fixedWalks`, `Walk.fixed_walk_mass_count_bound` | machine-checked (Lean); does not formalize (W2) itself |
@@ -360,6 +362,11 @@ Each with its concrete counterexample in `negative_results.md`:
     about 2.18 for |ν(k,k)|^(1/2k); and "deg P_b = b" (ANS-129) fails at b = 4, degree 7 (§15; ANS-130, not refereed).
 16. No product bound for two-block lower intervals: β_top((0̂,{u,v})) ≤ K β(u)β(v) fails for every K; at
     x = {(1,i),(1,i)} the ratio is at least F_(i−1) (§16; ANS-135, not refereed).
+17. Conjecture G (ANS-132) is false for upper intervals: W̄(v) has H̃_3 = 30 in dimension 5 for
+    v = {(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} in V_(10,5), and H̃_3 = 6 for the one-colour (8,7,4,3,3,2,2,1)
+    (§17; ANS-139, not refereed). Concentration for the full V̄_(a,b) is not refuted.
+18. The coatom induction breaks at the step k = R−2: the required surjectivity (S_k) is not implied by any condition
+    on proper intervals, and fails for some upper intervals (§18; ANS-139, not refereed).
 
 ## Open
 
@@ -393,11 +400,16 @@ Each with its concrete counterexample in `negative_results.md`:
   refereed) the homology of the open intervals of V_(a,b) sits in the top two dimensions d=a+b−3 and d−1, so if
   this persists, exponential upper bounds on β_d and β_(d−1) would give the source bound; neither is proved.
   Numerically observed, unproved (not refereed; `proofs/results_2026-12-11d.md`): the concentration in the top two
-  dimensions (all dimensions now also at (8,4), (7,5), (6,6)); Conjecture G of ANS-132 for the upper intervals;
+  dimensions (all dimensions now also at (8,4), (7,5), (6,6)); Conjecture G of ANS-132 for the upper intervals
+  (numerically refuted in ANS-139, not refereed: counterexamples W̄(v) for v={(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} in V_(10,5), H̃_3=30 in dimension 5, and the one-colour W̄(8,7,4,3,3,2,2,1), H̃_3=6; concentration for the full V̄_(a,b) is not refuted and holds for all intervals with a+b≤10);
   and that the diagonal sign change is β_(d−1) overtaking β_d (ν(6,6)=71−75; ratio 1.43 at (7,6) from χ).
   Δ(S̄)≃Δ(V̄) is proved for all a,b (ANS-133, not refereed). A coatom inequality bounds β_d by the top Betti
   numbers of the coatom lower intervals, but the product bound for those fails, and the remaining sufficient
-  statement is essentially as hard as the target (ANS-135, not refereed).
+  statement is essentially as hard as the target (ANS-135, not refereed). CONJECTURE (unproved): H̃(Δ(V̄_(a,b)))
+  is concentrated in the top two dimensions. Evidence: all dimensions for 37 pairs (a+b≤13 for b≤2, ≤12 for b=3,
+  ≤11 for b≥4, plus (8,4), (7,5), (6,6)) and every interval of V_(a,b) with a+b≤10 (ANS-139). Since it fails for
+  upper intervals and depth≥dim fails from mass 15, a proof must use the full interval
+  (`proofs/results_2026-12-11f.md`; not refereed). ANS-140 restates the orbit-space correction of ANS-120 (26).
   Extending the Theorem-1 involution to repeated mixed blocks and the complementation formula are impossible
   (ANS-128, not refereed); see `proofs/results_2026-12-11c.md`. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
   and superexponential raw chain counts; cancellation with controlled survivors remains possible.
@@ -462,11 +474,15 @@ Each with its concrete counterexample in `negative_results.md`:
   Japanese original), ANS-128 (signed cancellation; Claude) and ANS-129 (Claude, blind; its theorems are
   independent rediscoveries of ANS-120) are **not refereed**. The addendum to ANS-127 (lines 137–224, translated),
   ANS-130, ANS-133 and ANS-135 (Claude) are **not refereed** either; in ANS-132 Lemmas 1–2 and Props. 1, 3 were
-  refereed by a separate Claude instance in ANS-135 (ACCEPT), its numerical claims and Conjecture G are not refereed;
+  refereed by a separate Claude instance in ANS-135 (ACCEPT), its numerical claims and Conjecture G are not refereed
+  (Conjecture G was later found false for upper intervals, ANS-139);
   the published ANS-129 carries an editorial
   note after its line 119 on the degree correction. ANS-136 (referee of ANS-133 §§A–B, ACCEPT, and a literature
   check) and ANS-137 (integral certificates) are by Claude and **not refereed**; the published ANS-133 carries an
-  editorial note after its line 113. `proofs/results_2026-12-11e.md` is the latest inventory.
+  editorial note after its line 113. ANS-139 (Conjecture G false for upper intervals; coatom induction) and
+  ANS-140 (orbit model) are by Claude and **not refereed**; ANS-127 has a translated recheck section (lines 225–236),
+  and the published ANS-132 and ANS-136 carry editorial notes on the correction of Conjecture G.
+  `proofs/results_2026-12-11f.md` is the latest inventory.
   The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
@@ -489,7 +505,9 @@ unfinished Codex draft ANS-119 was refereed by Claude in ANS-125, not blind. ANS
 ANS-129 (blind) were written by Claude and are not refereed; so are the addendum to ANS-127 and
 ANS-130, ANS-133, ANS-135 (Claude). ANS-132's Lemmas 1–2 and Props. 1, 3 were refereed by Claude in
 ANS-135 (ACCEPT); its numerical claims and Conjecture G are not refereed. ANS-133 §§A–B were refereed by
-Claude in ANS-136 (ACCEPT); ANS-136 and ANS-137 are not refereed. No novelty is claimed. The
+Claude in ANS-136 (ACCEPT); ANS-136 and ANS-137 are not refereed; so are ANS-139, ANS-140 and the recheck
+section of ANS-127. Conjecture G of ANS-132 was found false for upper intervals (ANS-139); the earlier statements
+are kept and marked as corrected. No novelty is claimed. The
 editorial updates themselves performed no new mathematical audit, Lean execution, or numerical
 reproduction; the latest one compared quoted numbers with the published CSV files.
 `lean/A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it.
