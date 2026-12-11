@@ -61,3 +61,14 @@ Qualifications that must be read with the table:
 - **The top-dimension method is probabilistic.** β_d at (8,5), (7,6), (10,4) (and the top dimension of (6,6)) comes from a random-projection rank (`top1` in the report; the `source` column lists these as `topk dims 10` or `11`), with failure probability about p^(−40) per prime p. It agreed with the exact method at (4,4), (5,5), (6,5), (8,4) and (6,6).
 - In the `mod2` column, H8=74 H9=78 at (6,6) against rational 71, 75 is the effect of three copies of Z/2 in H_8(Z) (each raises the mod 2 Betti numbers in degrees 8 and 9 by one). Likewise H8=6 H9=66 at (8,4) (two copies), H4=1 H5=9 at (4,4) (one copy), and H11=158 at (10,4) (top dimension only; two copies in H_10(Z)).
 - Ranks were computed mod 2, 3, 1000003 and 998244353; the rational values are those mod 1000003 and 998244353, which agree. See [the inventory](../proofs/results_2026-12-11d.md), §1.
+
+## Integral certificates for (4,4) and (5,4) (not refereed; mechanically checkable)
+
+Two JSON files from [ANS-137](../reviews/ANS-137-claude-integral-certificate.md), byte-identical to the working files. Each is an object with keys `dim`, `modulus`, `times`, `cycle`, `witness`, `cocycle`; a simplex is written as a list of elements of V̄_(a,b) (from bottom to top), each element as a list of vectors [i,j], and each chain or cochain as a list of [simplex, coefficient].
+
+| File | Size (bytes) | SHA-256 | Content |
+|---|---:|---|---|
+| `cert_4_4_torsion.json` | 707,205 | `f5c7f123fefcabfff4e2c8b21ac3333bcbd903623b4fa62ce3574019ea8d124f` | degree 4, modulus 2: integral cycle z (2,544 simplices), witness w with ∂w = 2z (848 simplices), mod 2 cocycle φ (28 simplices) with φ(z) = 1 |
+| `cert_5_4_rational.json` | 458,448 | `b9ca35cb79f34a699bf482616a4d200268d843f73aebe6322debcd046b814b50` | degree 5, modulus 0: integral cycle z (1,536 simplices), integral cocycle φ (91 simplices) with φ(z) = 2 |
+
+Check with `python3 compute/multiset_partition_homology.py 4 4 data/cert_4_4_torsion.json` (about 0.5 s) and `... 5 4 data/cert_5_4_rational.json` (about 11 s, about 1 GB of memory). The program (SHA-256 `bd9b83903488be5af12e54a43381f00266534cb366feadd0c93a96300a7d0fb9`) rebuilds the order complex from the definition, verifies the boundary identities and the cocycle condition over every simplex one dimension up, and then prints the integral homology. The program does not itself test that each simplex of a certificate lies in the complex; this was checked separately in the verification of this update (every simplex is a strictly increasing chain of V̄_(a,b) present in the complex). See [the inventory](../proofs/results_2026-12-11e.md), §3.

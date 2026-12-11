@@ -111,3 +111,7 @@ Neither is proved.
 
 ## Files (working folder, not published)
 `hom.py` (Betti numbers of S or V intervals), `local.py`, `local2.py`, `shrink.py`, `boundary.py`, `cuts.py`, `coat.py`.
+
+---
+
+*Editorial note (added on publication; not part of the report, lines 1–113 unchanged).* §A and §B were refereed by a separate Claude instance in ANS-136: both ACCEPT. The rest of this report (§§C–F) is not refereed. The referee noted one gap in the write-up of §A: the operation Q+z (lines 25–33) is not defined explicitly. The intended reading is "merge two singletons of the types making up z into one block z"; as a multiset the result is unique, so it does not depend on which pair is merged. The referee also notes that the hypothesis "no repeated atom" in case (ii) is not needed. ANS-136 itself is not refereed.

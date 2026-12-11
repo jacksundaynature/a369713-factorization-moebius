@@ -27,6 +27,14 @@ prime factors and 10 ≤ Ω ≤ 12 were not examined. The paper's main theorem (
 one) is not affected. The paper's wording was checked from a summary of the paper. Details:
 `proofs/results_2026-12-11a.md` §0 and, for k = 20, `proofs/results_2026-12-11b.md` §0.
 
+**Babson–Hersh Question 1.1 (not refereed; certificates checkable).** Babson and Hersh (arXiv:math/0311265, p.6)
+ask: "Is the poset of partitions of a multiset always homotopy equivalent to a wedge of spheres of top dimension?"
+For the shapes λ = (4,4) and (5,4) the answer is negative: H̃_4(Δ(V̄_(4,4)); ℤ) ⊇ ℤ/2, so Δ(V̄_(4,4)) is not homotopy
+equivalent to any wedge of spheres; and H̃_5(Δ(V̄_(5,4)); ℚ) ≠ 0 below the top dimension 6, so Δ(V̄_(5,4)) is not a
+wedge of spheres of top dimension (mixed dimensions are not excluded). The homology values were already published
+(ANS-110, ANS-127); this update adds integral certificates, checked by `compute/multiset_partition_homology.py`.
+No published answer was found in the search described in `proofs/results_2026-12-11e.md` §4; no priority is claimed.
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude
@@ -89,6 +97,13 @@ rescaling identities, and block-sum topology are not proved by this Lean file.
 - E. Babson and P. Hersh, "Discrete Morse functions from lexicographic orders", Trans. Amer. Math. Soc. 357
   (2005), arXiv:math/0311265; the lexicographic Morse route below uses their framework. Their Proposition 5.1
   (hook shapes λ = (m, 1^k): μ = 0 iff m > 3k) appears to contain the vanishing μ(1^k, (k)) = 0.
+  Their Question 1.1 (p.6) asks whether the poset of partitions of a multiset (their quotient poset Π_n/S_λ,
+  pp.12–13; for λ = (a,b) our V_(a,b)) is always homotopy equivalent to a wedge of spheres of top dimension; they
+  answer it affirmatively for hook shapes (§5, Theorem 5.1). The shapes (4,4) and (5,4) answer it in the negative
+  (`proofs/results_2026-12-11e.md`); the puzzle of their Section 5.8 is not treated here.
+- S. Donau, arXiv:1202.4368 and arXiv:1204.2693, and G. Arone and L. Brantner, arXiv:1801.01491, study quotient
+  complexes Δ(Π̄_n)/G and quotient spaces of the partition complex, a different object from the orbit poset Π_n/S_λ
+  (abstracts only read). Hersh–Kleinberg's cited work on the refinement complex and Kozlov's book were not checked.
 - G. M. Ziegler, "On the poset of partitions of an integer", J. Combin. Theory Ser. A 42 (1986), 215–222: the
   poset of partitions of n under refinement is not Cohen–Macaulay for n ≥ 19, and its Möbius function does not
   alternate in sign in general. (We have not read the paper itself, only its abstract as reported and citations of
@@ -128,7 +143,8 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Two cancellation routes closed: the Theorem-1 involution does not extend to repeated mixed blocks (w({(2,1),(2,1)})=1); the complementation identity ν=Σ_λ μ(0̂,y_λ)μ(y_λ,1̂) fails, first at (3,2) (ν=2, sum 1), and V_(3,2) is not a lattice. Lemmas: w((2,1)^m)=1; c(P,Q)=0 on cones; (P1) of ANS-125 is the target at one inverse level | `proofs/results_2026-12-11c.md` §2; `reviews/ANS-128-claude-signed-cancellation.md` | counterexamples: numerical, exact; L1–L3: paper proof (Claude); **not refereed** |
 | Blind rediscovery of ANS-120 Theorems 3–4 and (7)–(9) (given Theorems 1–2 as rules): big-mixed core recurrence, single-block fibre sums, two height-one blocks; row-b denominators contain a degree-b polynomial in t=x^b (b=2: t²+t−1, b=3: t³+t²−3t−1); \|ν(a,b)\|≤3^(a+b) for a+b≤24 | `proofs/results_2026-12-11c.md` §3; `reviews/ANS-129-claude-blind.md` | independent confirmation of known results, not new; paper proof (Claude, blind); **not refereed**; denominators for b≥4 and \|ν\|≤3^(a+b) in general: conjecture; "degree b" fails at b=4 for the equal-parts thin family (degree 7; ANS-130, not refereed) |
 | Betti numbers β_d, β_(d−1) of Δ((0̂,1̂)) in V_(a,b) to a+b=13 and (10,4): all dimensions at (8,4), (7,5), (6,6) (H̃ only in d, d−1; ν(6,6)=71−75); 2-torsion only, in H_(d−1)(Z); β_(d−1)=a−4 on row 4 breaks at a=9 | `proofs/results_2026-12-11d.md` §1; `reviews/ANS-127-claude-homology-morse.md` addendum; `data/nu_betti_table.csv` | numerical; (6,6) below d−2 from a single run; β_d at (8,5), (7,6), (10,4) by a probabilistic method and β_(d−1) there from χ assuming vanishing below d−1; **not refereed** |
-| Δ(S̄_(a,b)) ≃ Δ(V̄_(a,b)) for all a,b; V̄_(a,1) ≃ S^(a−2) (ordinal sum of a−1 two-element antichains); explicit generator of the first rational H̃_(d−1) at (5,4) from a 22-element 4-pseudomanifold below the coatom {(3,2),(2,2)} | `proofs/results_2026-12-11d.md` §2; `reviews/ANS-133-claude-betti-generators.md` §§A–C | paper proof (Claude) for the first two; generator: numerical; coatom conjecture of §F: conjecture; **not refereed** |
+| Δ(S̄_(a,b)) ≃ Δ(V̄_(a,b)) for all a,b; V̄_(a,1) ≃ S^(a−2) (ordinal sum of a−1 two-element antichains); explicit generator of the first rational H̃_(d−1) at (5,4) from a 22-element 4-pseudomanifold below the coatom {(3,2),(2,2)} | `proofs/results_2026-12-11d.md` §2; `reviews/ANS-133-claude-betti-generators.md` §§A–C | paper proof (Claude) for §§A–B, refereed by a separate Claude instance in ANS-136 (ACCEPT; Q+z to be read as merging two singletons into z; ANS-136 itself not refereed); generator: numerical; coatom conjecture of §F: conjecture; §§C–F **not refereed** |
+| Babson–Hersh Question 1.1 answered in the negative for λ=(4,4) and (5,4): H̃_4(Δ(V̄_(4,4));ℤ)⊇ℤ/2 (no wedge of spheres of any dimensions); H̃_5(Δ(V̄_(5,4));ℚ)≠0 with top dimension 6 (no wedge of top-dimensional spheres) | `proofs/results_2026-12-11e.md`; `reviews/ANS-137-claude-integral-certificate.md`; `data/cert_4_4_torsion.json`, `data/cert_5_4_rational.json`; `compute/multiset_partition_homology.py` | the two classes: computer-checked certificates (cycle, witness and cocycle checked by the script; simplices checked to lie in the complex); full values ℤ/2, ℤ^8 and ℤ, ℤ^14: numerical (Smith form; agree with two mod p computations); values already in ANS-110/ANS-127; **not refereed** |
 | The Björner–Wachs–Welker fibre theorem does not apply directly to Π̄_n→V̄_(a,b) in either orientation ((5,2): 3<4); attachment Lemmas 1–2; rational reformulation H̃_i(V̄;Q)≅H_(i−1)(K) for i≤d−1; Conjecture G: H̃_i(W̄(v))=0 for i<\|v\|−4 | `proofs/results_2026-12-11d.md` §3; `reviews/ANS-132-claude-fibre-connectivity.md`; referee `reviews/ANS-135-claude-top-betti-bound.md` §A | Lemmas 1–2 and Props. 1, 3: paper proof (Claude), refereed by a separate Claude instance in ANS-135 (ACCEPT; ANS-135 itself not refereed); numerical claims and Conjecture G (708 upper intervals with a+b≤9, 2,804 one-colour multisets with n≤22): **not refereed** |
 | Thin blocks {(l_1,1),…,(l_b,1)}: exact one-dimensional recurrence; difference lemma in the number of parts 2; max \|M\|^(1/(a+b))≤1.392 in range, so the family does not determine the diagonal | `proofs/results_2026-12-11d.md` §4; `reviews/ANS-130-claude-two-top-degrees.md` §3 | recurrence and lemma: paper proof (Claude); size: numerical; polynomiality in z: conjecture; **not refereed** |
 | Coatom inequality: β_top of a bounded graded poset ≤ Σ over coatoms c of β_top((0̂,c)); the product bound β_top((0̂,{u,v}))≤Kβ(u)β(v) fails, with unbounded ratio ({(1,i),(1,i)}: F_(i−1) against 1); the remaining sufficient statement (exponential bound on two-block lower intervals) is essentially the target | `proofs/results_2026-12-11d.md` §5; `reviews/ANS-135-claude-top-betti-bound.md` §B | inequality and unboundedness: paper proof (Claude); tightness: numerical (a+b≤9); **not refereed** |
@@ -422,6 +438,8 @@ Each with its concrete counterexample in `negative_results.md`:
   `nu_homology_table.csv` and `nu_support_sizes.csv` (ANS-127, not refereed) give the reduced homology of the
   open intervals of V_(a,b) for 34 pairs and the beat-core comparison with the support subposet.
   `nu_betti_table.csv` (ANS-127 addendum, not refereed) gives β_d and β_(d−1) for 41 pairs up to (10,4).
+  `cert_4_4_torsion.json` and `cert_5_4_rational.json` (ANS-137, not refereed) are the integral certificates for
+  (4,4) and (5,4), checked by `compute/multiset_partition_homology.py`; SHA-256 sums are in `data/README.md`.
 - `compute/`: the programs behind each table and claim; `compute/README.md` has a one-line usage note per program.
 - `reviews/`: reports by OpenAI Codex, the earlier referee report by Claude, and separate Codex
   referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is refereed by Codex, separate run (ANS-095); ANS-093 is refereed by Codex, separate run (ANS-097).
@@ -446,7 +464,9 @@ Each with its concrete counterexample in `negative_results.md`:
   ANS-130, ANS-133 and ANS-135 (Claude) are **not refereed** either; in ANS-132 Lemmas 1–2 and Props. 1, 3 were
   refereed by a separate Claude instance in ANS-135 (ACCEPT), its numerical claims and Conjecture G are not refereed;
   the published ANS-129 carries an editorial
-  note after its line 119 on the degree correction. `proofs/results_2026-12-11d.md` is the latest inventory.
+  note after its line 119 on the degree correction. ANS-136 (referee of ANS-133 §§A–B, ACCEPT, and a literature
+  check) and ANS-137 (integral certificates) are by Claude and **not refereed**; the published ANS-133 carries an
+  editorial note after its line 113. `proofs/results_2026-12-11e.md` is the latest inventory.
   The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
@@ -468,7 +488,8 @@ was refereed by a separate Claude instance in ANS-123; ANS-122 is a numerical re
 unfinished Codex draft ANS-119 was refereed by Claude in ANS-125, not blind. ANS-127, ANS-128 and
 ANS-129 (blind) were written by Claude and are not refereed; so are the addendum to ANS-127 and
 ANS-130, ANS-133, ANS-135 (Claude). ANS-132's Lemmas 1–2 and Props. 1, 3 were refereed by Claude in
-ANS-135 (ACCEPT); its numerical claims and Conjecture G are not refereed. No novelty is claimed. The
+ANS-135 (ACCEPT); its numerical claims and Conjecture G are not refereed. ANS-133 §§A–B were refereed by
+Claude in ANS-136 (ACCEPT); ANS-136 and ANS-137 are not refereed. No novelty is claimed. The
 editorial updates themselves performed no new mathematical audit, Lean execution, or numerical
 reproduction; the latest one compared quoted numbers with the published CSV files.
 `lean/A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it.

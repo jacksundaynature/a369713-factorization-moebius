@@ -60,3 +60,15 @@ Small Python experiments behind individual claims (run from `fc/`; they import `
 - `assembly.py`, `binrec.py`, `six.py`, `catrec.py`, `iv.py`, `invol.py`: checks of the assembly lemma, the
   bins-of-v recursion, the balanced-6 theorem and the involution.
 - the remaining files are earlier experiments, kept as they were used.
+
+## Integral homology of V̄_(a,b) and certificate checking
+
+- `multiset_partition_homology.py a b [certificate.json] [--no-homology]` (Python 3, standard library only; ANS-137,
+  not refereed): builds the proper part of V_(a,b) (multisets of nonzero vectors summing to (a,b), ordered by
+  merging) and its order complex, prints the f-vector and, unless `--no-homology` is given, the reduced integral
+  homology in every degree (unit-pivot elimination over ℤ, then the Smith form of the remaining block). With a
+  certificate file it checks ∂z = 0, ∂w = times·z (if a witness is given), the cocycle condition of φ on every
+  simplex one dimension up (mod `modulus`, or exactly if it is 0), and φ(z) ≠ 0. Example:
+  `python3 multiset_partition_homology.py 4 4 ../data/cert_4_4_torsion.json` prints "certificate in degree 4
+  verified (modulus 2, pairing 1, witness multiple 2)" and H̃_4 = ℤ^0 + ℤ/2, H̃_5 = ℤ^8 (about 0.5 s). The (5,4)
+  run takes about 11 s and 1 GB.
