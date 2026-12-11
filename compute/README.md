@@ -70,5 +70,7 @@ Small Python experiments behind individual claims (run from `fc/`; they import `
   certificate file it checks ∂z = 0, ∂w = times·z (if a witness is given), the cocycle condition of φ on every
   simplex one dimension up (mod `modulus`, or exactly if it is 0), and φ(z) ≠ 0. Example:
   `python3 multiset_partition_homology.py 4 4 ../data/cert_4_4_torsion.json` prints "certificate in degree 4
-  verified (modulus 2, pairing 1, witness multiple 2)" and H̃_4 = ℤ^0 + ℤ/2, H̃_5 = ℤ^8 (about 0.5 s). The (5,4)
+  verified (modulus 2, pairing 1, witness multiple 2)" and H̃_4 = ℤ^0 + ℤ/2, H̃_5 = ℤ^8 (about 0.5 s). The two
+  certificates confirm Theorem 1(a),(b) of Krstic 2026 (Zenodo, DOI 10.5281/zenodo.24662811), which answered
+  Babson–Hersh Question 1.1 first (`proofs/results_2026-12-12a.md` §1). The (5,4)
   run takes about 11 s and 1 GB.

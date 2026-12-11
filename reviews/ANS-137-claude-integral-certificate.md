@@ -85,3 +85,7 @@ x (a maximal element of V_bar) gives the long exact sequence that lifts that cla
   ANS-127).
 - No smaller support for the torsion cycle; no identification of a subcomplex homeomorphic to RP^2 or a Moore space.
 - Babson–Hersh's second question (the puzzle of their §5.8) was not considered.
+
+---
+
+*Editorial note (added on publication; not part of the report, lines 1–87 unchanged).* **Correction on priority (2026-12-12).** The two statements of this report (an element of order 2 in H~_4 for (4,4); a rational class in H~_5 for (5,4)) are Theorem 1(a),(b) of A. Krstic (preprint, Zenodo, 29 November 2026, DOI 10.5281/zenodo.24662811), proved there with integral certificates; the statement in line 16 that both pairs answer Question 1.1 in the negative is that earlier result. The certificates of this report are later, independently made confirmations, not new results. See ANS-143 (not refereed) and `proofs/results_2026-12-12a.md`.

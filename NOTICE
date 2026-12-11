@@ -11,6 +11,8 @@ Cited, not reproduced beyond short statements:
 - M. Mirzavaziri and D. Yaqubi, arXiv:2611.18194 (the simple-prime-factor case, Theorem 6, Conjecture 8);
 - P. Hersh and R. Kleinberg, Contemporary Mathematics 479 (the value mu' of their Theorem 3.1);
 - E. Babson and P. Hersh, arXiv:math/0311265 (lexicographic discrete Morse functions);
+- A. Krstic, Zenodo, DOI 10.5281/zenodo.24662811 (2026; Theorem 1, the negative answer to Babson-Hersh
+  Question 1.1, and the apparent discrepancy in their Proposition 5.1);
 - G. M. Ziegler (1986), on the poset of partitions of an integer;
 - the-omega-institute/trureturing issue #31640 (the first refutation of the sign clause of Conjecture 8);
 - the Left to Solve statement oeis-a369713 and reductions R1, R2 in lefttosolve2/open-math-agents

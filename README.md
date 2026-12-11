@@ -27,13 +27,26 @@ prime factors and 10 ≤ Ω ≤ 12 were not examined. The paper's main theorem (
 one) is not affected. The paper's wording was checked from a summary of the paper. Details:
 `proofs/results_2026-12-11a.md` §0 and, for k = 20, `proofs/results_2026-12-11b.md` §0.
 
-**Babson–Hersh Question 1.1 (not refereed; certificates checkable).** Babson and Hersh (arXiv:math/0311265, p.6)
-ask: "Is the poset of partitions of a multiset always homotopy equivalent to a wedge of spheres of top dimension?"
-For the shapes λ = (4,4) and (5,4) the answer is negative: H̃_4(Δ(V̄_(4,4)); ℤ) ⊇ ℤ/2, so Δ(V̄_(4,4)) is not homotopy
-equivalent to any wedge of spheres; and H̃_5(Δ(V̄_(5,4)); ℚ) ≠ 0 below the top dimension 6, so Δ(V̄_(5,4)) is not a
-wedge of spheres of top dimension (mixed dimensions are not excluded). The homology values were already published
-(ANS-110, ANS-127); this update adds integral certificates, checked by `compute/multiset_partition_homology.py`.
-No published answer was found in the search described in `proofs/results_2026-12-11e.md` §4; no priority is claimed.
+**Note (2026-12-12; not refereed).** A. Krstic (preprint, Zenodo, 29 November 2026, DOI 10.5281/zenodo.24662811), Theorem 1(c), gives the same value μ = −57 for λ = (7,6).
+According to the description of the Zenodo record, the preprint also contains a computational check that this
+counterexample to the sign conjecture is minimal; that check was not examined here, and the statements on minimality
+in this repository refer to its own computations only. For the failure of the sign conjecture the preprint cites a
+GitHub repository dated 27 November 2026 (a Lean-checked value −57 at 2^7·3^6) and a GitHub issue dated
+19 November 2026 (at 2^7·3^7); whether these are this repository and issue #31640 was not checked
+(`reviews/ANS-143-claude-literature-check.md`, `proofs/results_2026-12-12a.md` §2).
+
+**Babson–Hersh Question 1.1: answered first by Krstic (correction of 2026-12-12; not refereed).** Babson and Hersh
+(arXiv:math/0311265, p.6) ask: "Is the poset of partitions of a multiset always homotopy equivalent to a wedge of
+spheres of top dimension?" A. Krstic (preprint, Zenodo, 29 November 2026, DOI 10.5281/zenodo.24662811)
+answered this question first. Theorem 1(a) there gives an element of order 2 in H̃_4(Δ(V̄_(4,4)); ℤ) (so Δ(V̄_(4,4))
+is not homotopy equivalent to any wedge of spheres), and Theorem 1(b) a direct summand ℤ in H̃_5(Δ(V̄_(5,4)); ℤ) below
+the top dimension 6; both come with integral certificates. The certificates of this repository
+(`data/cert_4_4_torsion.json`, `data/cert_5_4_rational.json`, checked by `compute/multiset_partition_homology.py`)
+are later, independently made confirmations of Krstic's Theorem 1(a),(b), not new results. The statement of the
+2026-12-11 version that no published answer had been found came from an insufficient literature search. The values
+agree: (4,4) H̃_4 = ℤ/2, H̃_5 = ℤ^8; (5,4) H̃_5 = ℤ, H̃_6 = ℤ^14; (7,6) β_9 = 189, β_10 = 132 (here β_9 from χ).
+The homology values also appear in ANS-110 and ANS-127. See `proofs/results_2026-12-12a.md` §1 and
+`reviews/ANS-143-claude-literature-check.md` (not refereed).
 
 ## Machine-checked (Lean)
 
@@ -96,14 +109,31 @@ rescaling identities, and block-sum topology are not proved by this Lean file.
   our generic-core theorem.
 - E. Babson and P. Hersh, "Discrete Morse functions from lexicographic orders", Trans. Amer. Math. Soc. 357
   (2005), arXiv:math/0311265; the lexicographic Morse route below uses their framework. Their Proposition 5.1
-  (hook shapes λ = (m, 1^k): μ = 0 iff m > 3k) appears to contain the vanishing μ(1^k, (k)) = 0.
+  (hook shapes λ = (m, 1^k): μ = 0 iff m > 3k) appears to contain the vanishing μ(1^k, (k)) = 0. Krstic (below)
+  reports an "apparent discrepancy": (4,1), (5,1), (6,1) and (7,1,1) satisfy the hypothesis of Proposition 5.1 but
+  have μ ≠ 0; the preprint leaves open whether this bears on the proof of their Theorem 5.1. The published values
+  ν(a,1) = (−1)^a here are nonzero, as Krstic states; the paraphrase above was not rechecked against the paper. The
+  direct proof of the vanishing in `proofs/basic.md` §0 does not use Proposition 5.1.
   Their Question 1.1 (p.6) asks whether the poset of partitions of a multiset (their quotient poset Π_n/S_λ,
   pp.12–13; for λ = (a,b) our V_(a,b)) is always homotopy equivalent to a wedge of spheres of top dimension; they
-  answer it affirmatively for hook shapes (§5, Theorem 5.1). The shapes (4,4) and (5,4) answer it in the negative
-  (`proofs/results_2026-12-11e.md`); the puzzle of their Section 5.8 is not treated here.
+  answer it affirmatively for hook shapes (§5, Theorem 5.1). Krstic (below) answered it first, in the negative, for
+  (4,4) and (5,4); the certificates in `proofs/results_2026-12-11e.md` are later, independent confirmations. The
+  puzzle of their Section 5.8 is not treated here.
 - S. Donau, arXiv:1202.4368 and arXiv:1204.2693, and G. Arone and L. Brantner, arXiv:1801.01491, study quotient
   complexes Δ(Π̄_n)/G and quotient spaces of the partition complex, a different object from the orbit poset Π_n/S_λ
-  (abstracts only read). Hersh–Kleinberg's cited work on the refinement complex and Kozlov's book were not checked.
+  (abstracts only read). Hersh–Kleinberg, Contemp. Math. 479 (preprint version), contains no answer to Question 1.1
+  (`reviews/ANS-143-claude-literature-check.md` §1; the answer is Krstic's, below). Kozlov's book, the full text
+  of Ziegler 1986 and Sundaram were not checked.
+- A. Krstic, "The Poset of Partitions of a Multiset Is Not Always a Wedge of Top-Dimensional Spheres", preprint,
+  Zenodo, 29 November 2026, DOI 10.5281/zenodo.24662811 (version 1.0.0: 10.5281/zenodo.24662812), CC BY 4.0.
+  Theorem 1 answers Babson–Hersh Question 1.1 in the negative: (a) λ = (4,4), an element of order 2 in H̃_4;
+  (b) λ = (5,4), a direct summand ℤ in H̃_5; (c) λ = (7,6), μ = −57. (a) and (b) come with integral chain/cochain
+  certificates ((a) is also formalized in Lean 4). The preprint also reports homology for 254 shapes (computational),
+  a computational check that the known counterexample to the Mirzavaziri–Yaqubi sign conjecture is minimal, and an
+  apparent discrepancy with Babson–Hersh Proposition 5.1. Agreement with this repository: (4,4) H̃_4 = ℤ/2,
+  H̃_5 = ℤ^8; (5,4) H̃_5 = ℤ, H̃_6 = ℤ^14; (7,6) β_9 = 189, β_10 = 132; and in the 41 pairs of
+  `data/nu_betti_table.csv`, β_(d−1) = 0 for b ≤ 3 and β_(d−1) > 0 for b ≥ 4 except (4,4), as the preprint reports.
+  Read from its LaTeX source (`reviews/ANS-143-claude-literature-check.md`, not refereed).
 - G. M. Ziegler, "On the poset of partitions of an integer", J. Combin. Theory Ser. A 42 (1986), 215–222: the
   poset of partitions of n under refinement is not Cohen–Macaulay for n ≥ 19, and its Möbius function does not
   alternate in sign in general. (We have not read the paper itself, only its abstract as reported and citations of
@@ -125,7 +155,7 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 
 | statement | where | status |
 |---|---|---|
-| Sign clause of Mirzavaziri–Yaqubi Conjecture 8 fails: ν(7,6)=ν(6,7)=−57<0 at n=p^7q^6, Ω=13 (smallest integer 93,312); the only violation among a,b≥2, a+b≤13; also fails at p^kq^k for 7≤k≤20 and p^(k+1)q^k for 6≤k≤19; all 15 two-prime values of the paper's Table 1 agree | `proofs/results_2026-12-11a.md` §0; `proofs/results_2026-12-11b.md` §0; `data/nu_sign_check.py`; `data/nu_table.csv`; `negative_results.md` §3 | numerical, exact; −57 by five independent computations; values outside 17×17 by one algorithm; infinitely many failures conjectural; minimality in Ω open; first public refutation: trureturing #31640 |
+| Sign clause of Mirzavaziri–Yaqubi Conjecture 8 fails: ν(7,6)=ν(6,7)=−57<0 at n=p^7q^6, Ω=13 (smallest integer 93,312); the only violation among a,b≥2, a+b≤13; also fails at p^kq^k for 7≤k≤20 and p^(k+1)q^k for 6≤k≤19; all 15 two-prime values of the paper's Table 1 agree | `proofs/results_2026-12-11a.md` §0; `proofs/results_2026-12-11b.md` §0; `data/nu_sign_check.py`; `data/nu_table.csv`; `negative_results.md` §3 | numerical, exact; −57 by five independent computations; values outside 17×17 by one algorithm; infinitely many failures conjectural; minimality in Ω open in this repository's computations; first public refutation: trureturing #31640; Krstic 2026 (Zenodo) Theorem 1(c) gives the same value and reports a computational minimality check (not examined here; `proofs/results_2026-12-12a.md` §2) |
 | Source support: adding an absent block z∈{(2,0),(1,1),(0,2)} negates the lower weight w, two copies give 0, a pure block of size ≥3 gives 0; only mixed cores of size ≥3 remain | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorems 1–2, (5); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
 | Signed core generating function (1+x+y)/((1+x)(1+y)(1−xy)); fibre sums 1_(a=b)−(−1)^(a+b)min(a,b); exact formula for ν(a,b) by multi-block cores; ν(a,1)=(−1)^a | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` (6)–(10); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found); a signed identity, not an absolute bound |
 | Two height-one blocks: w({(i,1),(i,1)})=F_(i−1), w({(i,1),(j,1)})=(−1)^(i+j)F_(i+1) for i<j; b=2 strip Σν(a,2)x^a=(−1+x²+x³)/((1+x)(1−x²−x⁴)), rate √φ (blind re-derivation of the known p^a q² bottom formulas) | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorem 3, (16)–(18); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
@@ -144,10 +174,11 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Blind rediscovery of ANS-120 Theorems 3–4 and (7)–(9) (given Theorems 1–2 as rules): big-mixed core recurrence, single-block fibre sums, two height-one blocks; row-b denominators contain a degree-b polynomial in t=x^b (b=2: t²+t−1, b=3: t³+t²−3t−1); \|ν(a,b)\|≤3^(a+b) for a+b≤24 | `proofs/results_2026-12-11c.md` §3; `reviews/ANS-129-claude-blind.md` | independent confirmation of known results, not new; paper proof (Claude, blind); **not refereed**; denominators for b≥4 and \|ν\|≤3^(a+b) in general: conjecture; "degree b" fails at b=4 for the equal-parts thin family (degree 7; ANS-130, not refereed) |
 | Betti numbers β_d, β_(d−1) of Δ((0̂,1̂)) in V_(a,b) to a+b=13 and (10,4): all dimensions at (8,4), (7,5), (6,6) (H̃ only in d, d−1; ν(6,6)=71−75); 2-torsion only, in H_(d−1)(Z); β_(d−1)=a−4 on row 4 breaks at a=9 | `proofs/results_2026-12-11d.md` §1; `reviews/ANS-127-claude-homology-morse.md` addendum; `data/nu_betti_table.csv` | numerical; all dimensions of (6,6) and (8,4) confirmed by a second, separate run (ANS-127 recheck); (7,5) all dimensions, (7,6), (10,4) and β_9 of (9,4) not rerun; β_d at (8,5), (7,6), (10,4) by a probabilistic method and β_(d−1) there from χ assuming vanishing below d−1; **not refereed** |
 | Δ(S̄_(a,b)) ≃ Δ(V̄_(a,b)) for all a,b; V̄_(a,1) ≃ S^(a−2) (ordinal sum of a−1 two-element antichains); explicit generator of the first rational H̃_(d−1) at (5,4) from a 22-element 4-pseudomanifold below the coatom {(3,2),(2,2)} | `proofs/results_2026-12-11d.md` §2; `reviews/ANS-133-claude-betti-generators.md` §§A–C | paper proof (Claude) for §§A–B, refereed by a separate Claude instance in ANS-136 (ACCEPT; Q+z to be read as merging two singletons into z; ANS-136 itself not refereed); generator: numerical; coatom conjecture of §F: conjecture; §§C–F **not refereed** |
-| Babson–Hersh Question 1.1 answered in the negative for λ=(4,4) and (5,4): H̃_4(Δ(V̄_(4,4));ℤ)⊇ℤ/2 (no wedge of spheres of any dimensions); H̃_5(Δ(V̄_(5,4));ℚ)≠0 with top dimension 6 (no wedge of top-dimensional spheres) | `proofs/results_2026-12-11e.md`; `reviews/ANS-137-claude-integral-certificate.md`; `data/cert_4_4_torsion.json`, `data/cert_5_4_rational.json`; `compute/multiset_partition_homology.py` | the two classes: computer-checked certificates (cycle, witness and cocycle checked by the script; simplices checked to lie in the complex); full values ℤ/2, ℤ^8 and ℤ, ℤ^14: numerical (Smith form; agree with two mod p computations); values already in ANS-110/ANS-127; **not refereed** |
+| Independent confirmation of Krstic 2026 Theorem 1(a),(b) (Zenodo, DOI 10.5281/zenodo.24662811), which answered Babson–Hersh Question 1.1 in the negative for λ=(4,4) and (5,4): H̃_4(Δ(V̄_(4,4));ℤ)⊇ℤ/2 (no wedge of spheres of any dimensions); H̃_5(Δ(V̄_(5,4));ℚ)≠0 with top dimension 6 (no wedge of top-dimensional spheres) | `proofs/results_2026-12-11e.md`; `proofs/results_2026-12-12a.md` §1; `reviews/ANS-137-claude-integral-certificate.md`; `data/cert_4_4_torsion.json`, `data/cert_5_4_rational.json`; `compute/multiset_partition_homology.py` | independent confirmation of Krstic 2026 Theorem 1 (a)(b); not new; the two classes: computer-checked certificates (cycle, witness and cocycle checked by the script; simplices checked to lie in the complex); full values ℤ/2, ℤ^8 and ℤ, ℤ^14: numerical (Smith form; agree with two mod p computations); values already in ANS-110/ANS-127; **not refereed** |
 | The Björner–Wachs–Welker fibre theorem does not apply directly to Π̄_n→V̄_(a,b) in either orientation ((5,2): 3<4); attachment Lemmas 1–2; rational reformulation H̃_i(V̄;Q)≅H_(i−1)(K) for i≤d−1; Conjecture G: H̃_i(W̄(v))=0 for i<\|v\|−4 | `proofs/results_2026-12-11d.md` §3; `reviews/ANS-132-claude-fibre-connectivity.md`; referee `reviews/ANS-135-claude-top-betti-bound.md` §A | Lemmas 1–2 and Props. 1, 3: paper proof (Claude), refereed by a separate Claude instance in ANS-135 (ACCEPT; ANS-135 itself not refereed); numerical claims and Conjecture G (708 upper intervals with a+b≤9, 2,804 one-colour multisets with n≤22): **not refereed**. **Correction: Conjecture G is false for upper intervals** (numerically refuted in ANS-139, not refereed: counterexamples W̄(v) for v={(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} in V_(10,5), H̃_3=30 in dimension 5, and the one-colour W̄(8,7,4,3,3,2,2,1), H̃_3=6; concentration for the full V̄_(a,b) is not refuted and holds for all intervals with a+b≤10) |
 | **Conjecture G is false for upper intervals**: W̄(v) for v={(3,0),(2,0)^2,(1,1)^2,(1,0),(0,2),(0,1)} (in V_(10,5)) has H̃_3=30, H̃_4=11, H̃_5=1260 (dimension 5); the one-colour W̄(8,7,4,3,3,2,2,1) has H̃_3=6; each contains a rank-4 interval S²⊔S². All intervals of V_(a,b) with a+b≤10 are top two (depth≥dim); depth≥dim fails from mass 15. Coatom induction reduces to the surjectivity (S_k), which no local condition implies | `proofs/results_2026-12-11f.md` §§0–1; `reviews/ANS-139-claude-coatom-induction.md` | counterexamples: numerical (three programs); S²⊔S² and the framework: paper proof (Claude); **not refereed** |
 | Orbit model: [x^a y^b]PLog(1+x+y) = χ̃(Δ(Π̄_n)/G) = E(a,b) of ANS-120 (25), and ν−PL is the chain-lifting correction (26); m(x)=μ(0̂,x) is not a function of the ν-values of the blocks (m({(3,1),(2,1)})=−2, m({(3,1),(1,2)})=−1); the correction is not small; the target ⟺ exponential bound on ν−PL | `proofs/results_2026-12-11f.md` §2; `reviews/ANS-140-claude-two-block-system.md` | restates published results (ANS-120 (25)–(26); block multiplicativity failures of ANS-115, ANS-129 §4, ANS-135 §B.2) in plethystic form; paper proof (Claude) and numerical; **not refereed** |
+| Chain-lifting correction of ANS-120 (26), D=ν−PL=Σ_c(−1)^(dim c)(1−r(c)): r(c) is not a product over levels but the number of isomorphism classes of levelled forests (level-i labels x_i, each label the sum of its children's); r(c)≥∏ step counts, strict for the one-colour chain {3,2}>{2,2,1}>{2,1,1,1} (r=2, steps 1·1); D=−Σ_j D_j with D_j=Σ_(r(c)>j)(−1)^(dim c), and D_j=0 for a+b≤8 except three entries | `proofs/results_2026-12-12a.md` §4; `reviews/ANS-142-claude-lifting-correction.md` | forest formula and inequality: paper proof (Claude); forest count = PL for a+b≤9 and (10,0), (9,1), (8,2), (7,3), D_j: numerical; ANS-120 (25)–(26) unchanged; **not refereed** |
 | Thin blocks {(l_1,1),…,(l_b,1)}: exact one-dimensional recurrence; difference lemma in the number of parts 2; max \|M\|^(1/(a+b))≤1.392 in range, so the family does not determine the diagonal | `proofs/results_2026-12-11d.md` §4; `reviews/ANS-130-claude-two-top-degrees.md` §3 | recurrence and lemma: paper proof (Claude); size: numerical; polynomiality in z: conjecture; **not refereed** |
 | Coatom inequality: β_top of a bounded graded poset ≤ Σ over coatoms c of β_top((0̂,c)); the product bound β_top((0̂,{u,v}))≤Kβ(u)β(v) fails, with unbounded ratio ({(1,i),(1,i)}: F_(i−1) against 1); the remaining sufficient statement (exponential bound on two-block lower intervals) is essentially the target | `proofs/results_2026-12-11d.md` §5; `reviews/ANS-135-claude-top-betti-bound.md` §B | inequality and unboundedness: paper proof (Claude); tightness: numerical (a+b≤9); **not refereed** |
 | Walk core: valid endpoint-preserving sign-reversing involution, exact fixed-walk set, and x^d(1+1/(x−1)+x²)^h count for x>1 | `lean/A369713.lean`, `Walk.valid_walk_involution`, `Walk.mem_fixedWalks`, `Walk.fixed_walk_mass_count_bound` | machine-checked (Lean); does not formalize (W2) itself |
@@ -320,7 +351,7 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | (M) ∧ (U2) ⇒ S(k) ≤ (2e^c max(√A, B))^k | `reviews/ANS-073-codex-walk-bound.md` §5 | paper proof (Codex; refereed by Claude) |
 | Generic cores: μ(ν ∪ 1^m, (k)) = (−1)^{ℓ+m−1}(ℓ+m−1)!/m! (the value is Mirzavaziri–Yaqubi Thm 6; new: the genericity criterion that identifies the intervals) | `proofs/upper_bounds.md` §13 | paper proof |
 | Stratum identity: for 2 ≤ v < k and every j, Σ_{z ⊢ k, Σ⌊z_i/v⌋ = j} μ(z, (k)) = 0 | `proofs/upper_bounds.md` §14 | paper proof |
-| μ(1^k, (k)) = 0 for k ≥ 3 (vanishing clause of Conjecture 8 for prime powers; apparently already in Babson–Hersh Prop. 5.1 — we give a two-line direct proof) | `proofs/basic.md` §0 | paper proof |
+| μ(1^k, (k)) = 0 for k ≥ 3 (vanishing clause of Conjecture 8 for prime powers; apparently contained in Babson–Hersh Prop. 5.1, for which Krstic 2026 reports an apparent discrepancy at (4,1), (5,1), (6,1), (7,1,1) — the two-line direct proof here does not use Prop. 5.1) | `proofs/basic.md` §0; `proofs/results_2026-12-12a.md` §3 | paper proof |
 | Cores p^a: the merge layer vanishes; μ(2^a, (k)) = −Σ_{r≥1} μ(3^r 2^{a−r}, (k)) | `proofs/merge_vanishing.md` §1–§2 | paper proof |
 | Crosscut identity over merge types | `proofs/crosscut.md` §1 | paper proof |
 | μ(ν, (k)) = −Σ_y G(ν, y)·X̃(y, (k)) | `proofs/crosscut.md` §2 | paper proof |
@@ -342,7 +373,8 @@ Each with its concrete counterexample in `negative_results.md`:
 3. The sign clause of Conjecture 8 fails at n = 93312, a smaller counterexample than 2^7·3^7 (§3). The value
    −57 is now confirmed by five independent computations, and the rule also fails at p^k q^k (7 ≤ k ≤ 20)
    and p^(k+1) q^k (6 ≤ k ≤ 19) in the computed data (`proofs/results_2026-12-11a.md` §0,
-   `proofs/results_2026-12-11b.md` §0).
+   `proofs/results_2026-12-11b.md` §0). Krstic 2026 (Zenodo, Theorem 1(c)) gives the same value
+   (`proofs/results_2026-12-12a.md` §2).
 4. No local split/merge involution on merge chains: three chains 322 → 63 at k = 10 (§4).
 5. Lemma (I) "inv ≤ C·r on critical chains" is false: x = 2³1^n, inv ≈ r²/8 (§5).
 6. Key injectivity for critical chains fails at k = 16 (x = 4·3·2⁴·1) (§6).
@@ -367,6 +399,11 @@ Each with its concrete counterexample in `negative_results.md`:
     (§17; ANS-139, not refereed). Concentration for the full V̄_(a,b) is not refuted.
 18. The coatom induction breaks at the step k = R−2: the required surjectivity (S_k) is not implied by any condition
     on proper intervals, and fails for some upper intervals (§18; ANS-139, not refereed).
+19. The perturbation expansion in ζ_r − ζ does not reach PL: r(c) is not a product of step counts, and the
+    multiplicative surrogate μ_(ζ_r) differs from PL ((5,0): −1 vs 0; (5,2): −5 vs 3; (6,2): 8 vs −3) (§19; ANS-142,
+    not refereed).
+20. No orbit-space (Burnside / regularisation) construction gives ν: if X/G ≅ Δ(V̄_(a,b)) and χ(X^g) = χ(Δ(Π̄_n)^g)
+    for all g, then χ̃(Δ(V̄_(a,b))) = PL, false at (5,2) (ν = 4, PL = 3) (§20; ANS-142, not refereed).
 
 ## Open
 
@@ -410,6 +447,8 @@ Each with its concrete counterexample in `negative_results.md`:
   ≤11 for b≥4, plus (8,4), (7,5), (6,6)) and every interval of V_(a,b) with a+b≤10 (ANS-139). Since it fails for
   upper intervals and depth≥dim fails from mass 15, a proof must use the full interval
   (`proofs/results_2026-12-11f.md`; not refereed). ANS-140 restates the orbit-space correction of ANS-120 (26).
+  ANS-142 (not refereed) describes the multiplicities r(c) in (26) as forest counts and finds heavy cancellation
+  (`proofs/results_2026-12-12a.md` §4); the open step is |Σ_c (−1)^(dim c)(r(c) − 1)| ≤ A^(a+b).
   Extending the Theorem-1 involution to repeated mixed blocks and the complementation formula are impossible
   (ANS-128, not refereed); see `proofs/results_2026-12-11c.md`. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
   and superexponential raw chain counts; cancellation with controlled survivors remains possible.
@@ -451,7 +490,7 @@ Each with its concrete counterexample in `negative_results.md`:
   open intervals of V_(a,b) for 34 pairs and the beat-core comparison with the support subposet.
   `nu_betti_table.csv` (ANS-127 addendum, not refereed) gives β_d and β_(d−1) for 41 pairs up to (10,4).
   `cert_4_4_torsion.json` and `cert_5_4_rational.json` (ANS-137, not refereed) are the integral certificates for
-  (4,4) and (5,4), checked by `compute/multiset_partition_homology.py`; SHA-256 sums are in `data/README.md`.
+  (4,4) and (5,4) (later, independent confirmations of Krstic 2026 Theorem 1(a),(b)), checked by `compute/multiset_partition_homology.py`; SHA-256 sums are in `data/README.md`.
 - `compute/`: the programs behind each table and claim; `compute/README.md` has a one-line usage note per program.
 - `reviews/`: reports by OpenAI Codex, the earlier referee report by Claude, and separate Codex
   referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is refereed by Codex, separate run (ANS-095); ANS-093 is refereed by Codex, separate run (ANS-097).
@@ -482,7 +521,10 @@ Each with its concrete counterexample in `negative_results.md`:
   editorial note after its line 113. ANS-139 (Conjecture G false for upper intervals; coatom induction) and
   ANS-140 (orbit model) are by Claude and **not refereed**; ANS-127 has a translated recheck section (lines 225–236),
   and the published ANS-132 and ANS-136 carry editorial notes on the correction of Conjecture G.
-  `proofs/results_2026-12-11f.md` is the latest inventory.
+  ANS-142 (structure of the chain-lifting correction) and ANS-143 (literature check: Krstic 2026 answered
+  Babson–Hersh Question 1.1 first) are by Claude and **not refereed**; the published ANS-136 and ANS-137 carry
+  editorial notes on this priority correction.
+  `proofs/results_2026-12-12a.md` is the latest inventory.
   The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
@@ -505,9 +547,10 @@ unfinished Codex draft ANS-119 was refereed by Claude in ANS-125, not blind. ANS
 ANS-129 (blind) were written by Claude and are not refereed; so are the addendum to ANS-127 and
 ANS-130, ANS-133, ANS-135 (Claude). ANS-132's Lemmas 1–2 and Props. 1, 3 were refereed by Claude in
 ANS-135 (ACCEPT); its numerical claims and Conjecture G are not refereed. ANS-133 §§A–B were refereed by
-Claude in ANS-136 (ACCEPT); ANS-136 and ANS-137 are not refereed; so are ANS-139, ANS-140 and the recheck
+Claude in ANS-136 (ACCEPT); ANS-136 and ANS-137 are not refereed; so are ANS-139, ANS-140, ANS-142, ANS-143 and the recheck
 section of ANS-127. Conjecture G of ANS-132 was found false for upper intervals (ANS-139); the earlier statements
-are kept and marked as corrected. No novelty is claimed. The
+are kept and marked as corrected. No novelty is claimed. Babson–Hersh Question 1.1 was answered first by
+A. Krstic (Zenodo, 2026); the certificates here confirm that answer. The
 editorial updates themselves performed no new mathematical audit, Lean execution, or numerical
 reproduction; the latest one compared quoted numbers with the published CSV files.
 `lean/A369713.lean` was written by OpenAI Codex and recompiled by Claude; no human has read it.

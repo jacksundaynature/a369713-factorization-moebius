@@ -64,7 +64,7 @@ Qualifications that must be read with the table:
 
 ## Integral certificates for (4,4) and (5,4) (not refereed; mechanically checkable)
 
-Two JSON files from [ANS-137](../reviews/ANS-137-claude-integral-certificate.md), byte-identical to the working files. Each is an object with keys `dim`, `modulus`, `times`, `cycle`, `witness`, `cocycle`; a simplex is written as a list of elements of V̄_(a,b) (from bottom to top), each element as a list of vectors [i,j], and each chain or cochain as a list of [simplex, coefficient].
+These certificates are later, independently made confirmations of Theorem 1(a),(b) of A. Krstic (preprint, Zenodo, 29 November 2026, DOI 10.5281/zenodo.24662811), which answered Babson–Hersh Question 1.1 first, with its own certificates; they are not new results (`proofs/results_2026-12-12a.md` §1). Two JSON files from [ANS-137](../reviews/ANS-137-claude-integral-certificate.md), byte-identical to the working files. Each is an object with keys `dim`, `modulus`, `times`, `cycle`, `witness`, `cocycle`; a simplex is written as a list of elements of V̄_(a,b) (from bottom to top), each element as a list of vectors [i,j], and each chain or cochain as a list of [simplex, coefficient].
 
 | File | Size (bytes) | SHA-256 | Content |
 |---|---:|---|---|
