@@ -628,7 +628,9 @@ Each with its concrete counterexample in `negative_results.md`:
   ANS-155 are not refereed; all three copies carry editorial notes.
   ANS-158, ANS-162 and ANS-166 (OpenAI Codex, rounds 1, 3 and 4) are progress reports on Lemmas 2 and 3; ANS-167 (OpenAI Codex, the same model, in a
   separate session) referees ANS-162 §§1–3 and the completed ANS-119; ANS-165 (Claude) is a data report on Lemma 2;
-  ANS-155 is published in its extended version. ANS-158, ANS-162 §§4–8, ANS-166, ANS-167 and ANS-165 are not refereed; all
+  ANS-155 is published in its extended version. ANS-170 (Claude, a separate session of the same model family as the
+  project lead) referees ANS-158: ACCEPT WITH REPAIRS, three expository gaps closed in the report, no error found; its
+  check scripts are in `scripts/referee158/`. ANS-162 §§4–8, ANS-166, ANS-167, ANS-170 and ANS-165 are not refereed; all
   copies carry editorial notes. `reviews/ANS-119-codex-rows.md` is the completed ANS-119; the unfinished draft stays as
   `reviews/ANS-119-codex-rows-draft.md`.
   `proofs/results_2026-12-12g.md` is the latest inventory; `proofs/results_2026-12-12f.md` contains the proof of Lemma 1 by hand,
@@ -671,7 +673,7 @@ The recursions for Lemma 1 (b = 3) were first found numerically in ANS-155 (Clau
 proof by hand is by OpenAI Codex (ANS-161), refereed by a separate Claude instance in ANS-163 (ACCEPT, one minor table
 correction; ANS-161 §6 not refereed). ANS-162 (OpenAI Codex) §§1–3 and the completed ANS-119 (OpenAI Codex) were
 refereed by OpenAI Codex in a separate session in ANS-167 (ACCEPT for both; the referee is the same model as the
-author); ANS-158 and ANS-166 (Codex) and ANS-165 (Claude) are not refereed. Conjecture G of ANS-132 was found false for upper intervals (ANS-139); the earlier statements
+author); ANS-158 (Codex) was refereed by Claude in a separate session in ANS-170 (ACCEPT WITH REPAIRS; no human has checked it); ANS-166 (Codex) and ANS-165 (Claude) are not refereed. Conjecture G of ANS-132 was found false for upper intervals (ANS-139); the earlier statements
 are kept and marked as corrected. No novelty is claimed, except for Theorem A, and only within the literature
 search recorded in ANS-152 Part A (`proofs/results_2026-12-12d.md` §0). Babson–Hersh Question 1.1 was answered first by
 A. Krstic (Zenodo, 2026); the certificates here confirm that answer. The
