@@ -221,7 +221,8 @@ and the b=2 strip formula. Exact data through ν(20,20) (ANS-122; k=18–20 by o
 force A≥|ν(20,20)|^(1/40)=2.2149…; the finite observation |ν(a,b)|≤2^(a+b) fails from a+b=27.
 The data are consistent with exponential growth of about 2.8 per unit of a+b, but do not exclude
 slowly superexponential growth. Each fixed row has limsup_a |ν(a,b)|^(1/a)≤3 (paper proof, ANS-119
-draft refereed in ANS-125); the claimed Γ_b≤3^(1−1/b) is a GAP. By symmetry a uniform row amplitude
+draft refereed in ANS-125); Γ_b≤3^(1−1/b) is proved in the completed ANS-119 and refereed by Codex in a separate
+session (ANS-167, ACCEPT; the same model as the author; `proofs/results_2026-12-12g.md` §5). By symmetry a uniform row amplitude
 bound is equivalent to the source bound; positive majorants fail numerically, and the signed
 statements (P1), (P3) of ANS-125 remain conjectural.
 See `proofs/results_2026-12-11a.md` and `proofs/results_2026-12-11b.md`.
