@@ -12,7 +12,7 @@ the bound S(k) := Σ_{x ⊢ k} |μ(x, (k))| ≤ C^k. Most of this repository is 
 The remaining proofs are paper proofs written by AI instances (Claude, made by Anthropic; and, where marked,
 OpenAI Codex). No human has checked these proofs or read the Lean file.**
 
-**Theorem A (2026-12-12; the proof was refereed internally by a separate Claude instance and is not peer-reviewed):
+**Theorem A (2026-12-12; the proof was refereed internally by two independent models (Claude instance: ACCEPT; Codex: MINOR, repairs applied); not peer-reviewed; no human has checked it):
 for every a ≥ 2, the order complex of the proper part of the poset of partitions of the multiset {1^a, 2^2} is
 homotopy equivalent to a wedge of |ν(a,2)| spheres of dimension a − 1.** The poset is Π_(a+2)/(S_a × S_2), written
 V_(a,2) here; its order complex is Δ_λ for λ = (a,2) in Krstic's notation. As a by-product, the lower intervals
@@ -26,16 +26,22 @@ negative. The proof uses closure operators, beat points and cone attachments, an
 `proofs/results_2026-12-12d.md` §1, taken from `reviews/ANS-150-claude-strip-homotopy-type.md` §A. It uses ANS-133 §A
 (Δ(S̄) ≃ Δ(V̄) by the Quillen fibre lemma, refereed in ANS-136) in its form for lower intervals: each coatom interval
 (0̂, C_i) with C_i = {(i,1),(a−i,1)} may be computed in the support subposet S_(a,2), where it has an explicit model.
-The proof is not peer-reviewed. It was refereed internally by a separate Claude instance
-(`reviews/ANS-152-claude-referee-ANS-150.md`, ACCEPT; its three editorial points are applied), and no human has
-checked it. To our knowledge, within the literature search recorded in ANS-152 Part A, no earlier proof has been
+The proof was refereed internally by two independent models (Claude instance: ACCEPT; Codex: MINOR, repairs
+applied). It is not peer-reviewed, and no human has checked it.
+The two reports are `reviews/ANS-152-claude-referee-ANS-150.md` (a separate Claude instance; its three editorial
+points are applied) and `reviews/ANS-159-codex-referee-theorem-A.md` (OpenAI Codex, a different model; its local
+repairs are applied and listed as errata in `proofs/results_2026-12-12d.md` §5). To our knowledge, within the literature search recorded in ANS-152 Part A, no earlier proof has been
 published. That search covered OpenAlex (the works citing Babson–Hersh, and text searches from 2024 on), the Zenodo
 record of Krstic's preprint, the arXiv API, GitHub, the issues and pull requests of lefttosolve2/open-math-agents,
 and the older literature named there (mostly abstracts). It did not reach Google Scholar, the full texts of Hultman
 and Kozlov, or the wording of Arone–Brantner Cor. 8.27, which concerns the topological orbit space, not the orbit
 poset. The question for b = 2 and b = 3 was also proposed as a problem in lefttosolve2/open-math-agents (pull request
 261566). For λ = (a,3) the question remains open. ANS-150 §B reduces it to three lemmas on lower intervals and a
-boundary map; the reduction is proved and refereed in ANS-152, but the lemmas are not proved. Not proved, and not
+boundary map; the reduction is proved and refereed in ANS-152. Of the three lemmas, Lemma 1 is now proved
+(computer-assisted proof; refereed internally by two independent models; not peer-reviewed; ANS-154, refereed in ANS-156 and ANS-160; the repair of its induction was written by
+the Claude referee and checked by the author). Its programs are in `compute/b3_lemma1/`, and what must be trusted
+(the prover code and the model of the lower intervals) is listed in `proofs/results_2026-12-12e.md` §1.3. Lemmas 2 and 3 are open;
+Lemma 2 is certified only in finitely many cases (computer-assisted, unrefereed). Not proved, and not
 independently refereed: the wedge for a ≤ 8 is computer-assisted, and for a = 9, 10 it is numerical (ANS-151);
 a local "triangular cover" proof of Lemma 3 fails over ℤ at a = 9 because of torsion in the pieces
 (`proofs/results_2026-12-12d.md` §3).
@@ -173,8 +179,9 @@ rescaling identities, and block-sum topology are not proved by this Lean file.
   the preprint (within what ANS-145 read): Δ(S̄) ≃ Δ(V̄), V̄_(a,1) ≃ S^(a−2) as a statement, and the growth of
   β_d, β_(d−1).
   Its final Question (§4), whether Δ_λ is a wedge of spheres of dimension n−3 for all λ = (a,2) and (a,3), is
-  answered for λ = (a,2) by Theorem A (`proofs/results_2026-12-12d.md`; refereed internally by a separate Claude instance, not
-  peer-reviewed); λ = (a,3) remains open.
+  answered for λ = (a,2) by Theorem A (`proofs/results_2026-12-12d.md`; refereed internally by two independent models,
+  not peer-reviewed); λ = (a,3) remains open (of the three lemmas of the reduction, Lemma 1 is now proved,
+  computer-assisted; `proofs/results_2026-12-12e.md`).
 - G. M. Ziegler, "On the poset of partitions of an integer", J. Combin. Theory Ser. A 42 (1986), 215–222: the
   poset of partitions of n under refinement is not Cohen–Macaulay for n ≥ 19, and its Möbius function does not
   alternate in sign in general. (We have not read the paper itself, only its abstract as reported and citations of
@@ -200,8 +207,10 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Source support: adding an absent block z∈{(2,0),(1,1),(0,2)} negates the lower weight w, two copies give 0, a pure block of size ≥3 gives 0; only mixed cores of size ≥3 remain | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorems 1–2, (5); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
 | Signed core generating function (1+x+y)/((1+x)(1+y)(1−xy)); fibre sums 1_(a=b)−(−1)^(a+b)min(a,b); exact formula for ν(a,b) by multi-block cores; ν(a,1)=(−1)^a | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` (6)–(10); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found); a signed identity, not an absolute bound |
 | Two height-one blocks: w({(i,1),(i,1)})=F_(i−1), w({(i,1),(j,1)})=(−1)^(i+j)F_(i+1) for i<j; b=2 strip Σν(a,2)x^a=(−1+x²+x³)/((1+x)(1−x²−x⁴)), rate √φ (blind re-derivation of the known p^a q² bottom formulas; Krstic's Conjecture 4, a closed form for (a,2) stated without proof, follows from this series for all a, `proofs/results_2026-12-12b.md` §3) | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorem 3, (16)–(18); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
-| **Theorem A:** for every a≥2, Δ(V̄_(a,2)) ≃ a wedge of \|ν(a,2)\| spheres S^(a−1); V̄_(a,2) ≃ ⋁_i Σ L(i,a−i) over the coatoms C_i={(i,1),(a−i,1)}, L(i,j) ≃ ⋁_(F_i) S^(i+j−2) (i<j), L(i,i) ≃ ⋁_(F_(i−2)) S^(2i−2) (F_0=F_1=1); reproves Krstic's Conjecture 4 with sign; answers Krstic's final Question for λ=(a,2) (to our knowledge, within the search of ANS-152 Part A) | `proofs/results_2026-12-12d.md` §§0–1; `reviews/ANS-150-claude-strip-homotopy-type.md` §A; referee `reviews/ANS-152-claude-referee-ANS-150.md` Part B | paper proof (Claude; refereed by Claude, separate instance (ANS-152): ACCEPT, three editorial points applied); not peer-reviewed; numerically confirmed for a≤12 (referee, in V) and a≤15 (integral Morse matching, unpublished data) |
-| b=3: Δ(V̄_(a,3)) is a wedge of \|ν(a,3)\| spheres S^a if three lemmas hold (top-degree homology of the lower intervals below {(p,1),(q,1),(r,1)} and {(a−l,2),(l,1)}, and surjectivity over ℤ of a boundary map between them); exact sequence of the triple (V̄, A∪B3, A); the lemmas are **not proved** (Krstic's question for λ=(a,3) open) | `proofs/results_2026-12-12d.md` §3; `reviews/ANS-150-claude-strip-homotopy-type.md` §B; referee `reviews/ANS-152-claude-referee-ANS-150.md` Parts C–E | reduction: paper proof (Claude; refereed by Claude, separate instance (ANS-152): ACCEPT); lemmas: **not proved**; wedge for a≤8 computer-assisted, a=9, 10 numerical (ANS-151), neither independently refereed; a local triangular-cover proof of Lemma 3 fails over ℤ at a=9 (torsion in the pieces) |
+| **Theorem A:** for every a≥2, Δ(V̄_(a,2)) ≃ a wedge of \|ν(a,2)\| spheres S^(a−1); V̄_(a,2) ≃ ⋁_i Σ L(i,a−i) over the coatoms C_i={(i,1),(a−i,1)}, L(i,j) ≃ ⋁_(F_i) S^(i+j−2) (i<j), L(i,i) ≃ ⋁_(F_(i−2)) S^(2i−2) (F_0=F_1=1); reproves Krstic's Conjecture 4 with sign; answers Krstic's final Question for λ=(a,2) (to our knowledge, within the search of ANS-152 Part A) | `proofs/results_2026-12-12d.md` §§0–1; `reviews/ANS-150-claude-strip-homotopy-type.md` §A; referees `reviews/ANS-152-claude-referee-ANS-150.md` Part B, `reviews/ANS-159-codex-referee-theorem-A.md` | paper proof (Claude); refereed internally by two independent models (Claude instance: ACCEPT; Codex: MINOR, repairs applied); not peer-reviewed; no human has checked it (ANS-152 three editorial points, ANS-159 repairs listed as errata in `proofs/results_2026-12-12d.md` §5); numerically confirmed for a≤12 (referee, in V) and a≤15 (integral Morse matching, unpublished data) |
+| b=3: Δ(V̄_(a,3)) is a wedge of \|ν(a,3)\| spheres S^a if three lemmas hold (top-degree homology of the lower intervals below {(p,1),(q,1),(r,1)} and {(a−l,2),(l,1)}, and surjectivity over ℤ of a boundary map between them); exact sequence of the triple (V̄, A∪B3, A); Lemma 1 is proved (computer-assisted), Lemmas 2 and 3 are **not proved** (Krstic's question for λ=(a,3) open) | `proofs/results_2026-12-12d.md` §3; `reviews/ANS-150-claude-strip-homotopy-type.md` §B; referee `reviews/ANS-152-claude-referee-ANS-150.md` Parts C–E | reduction: paper proof (Claude; refereed by Claude, separate instance (ANS-152): ACCEPT); Lemma 1: computer-assisted proof; refereed internally by two independent models; not peer-reviewed (row below); Lemmas 2 and 3: **not proved**; wedge for a≤8 computer-assisted, a=9, 10 numerical (ANS-151), neither independently refereed; a local triangular-cover proof of Lemma 3 fails over ℤ at a=9 (torsion in the pieces) |
+| b=3, Lemma 1: for every a and every z={(p,1),(q,1),(r,1)}, H̃(L(z)) of the lower interval (0̂,z) is free and concentrated in degree a−2; by hand, L(p,q,r) ≃ Σ L(p,q,r−1) for r≥q+2; for all a, a homology-level prover (four sound rules) plus an induction over κ4 types with an all-D base check for 14≤a≤32 (76146 pairs, three independent programs); direct run a≤120 | `proofs/results_2026-12-12e.md` §1; `reviews/ANS-154-claude-b3-lemmas.md` §§1–4; referees `reviews/ANS-156-claude-referee-ANS-154.md`, `reviews/ANS-160-codex-referee-b3-lemma1.md`; programs `compute/b3_lemma1/` | computer-assisted proof; refereed internally by two independent models; not peer-reviewed (Claude instance: ACCEPT; Codex: §3 MINOR, corrections in `proofs/results_2026-12-12e.md` §1.0, prover and induction ACCEPT); the repair of the induction was written by the Claude referee and checked by the author; trust: `l3tc.py` and the model of the lower intervals (proved by hand, checked against S for a≤7) |
+| b=3, Lemma 2 (partial): H̃(L(y_l)) for y_l={(a−l,2),(l,1)} concentrated in degree a−1, certified for a≤7 and for 153 of 273 instances with a≤22; exact obstruction: links with H̃ one below the top (e.g. L(2,3,3)∖{(2,2,3),(1,3,3)}); Lemmas 2 and 3 both come down to surjectivity over ℤ between top homologies | `proofs/results_2026-12-12e.md` §2; `reviews/ANS-154-claude-b3-lemmas.md` §5 | **not proved** in general; l=0, l=a proved (ANS-150 §B.2); certified cases computer-assisted, unrefereed (programs not included) |
 | Exact core recurrence w(P)=−Σ_(Q≺P) c(P,Q)w(Q) over mixed cores, with c∈{−2,−1,0,1} | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorem 4; referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found); implementation identities (22)–(23) checked only by agreement of programs; GAP (ANS-122): the one-block check by (8) at ANS-120 line 541 is automatic and tests nothing, the values themselves are correct |
 | Orbit-space Euler characteristic E(a,b) has an explicit Lie-character formula; ν−E is an alternating sum of chain-lifting surpluses; E(5,2)=3≠4=ν(5,2) | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` (25)–(26) | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
 | ν(k,k) for k≤20 (ν(20,20)=65,196,773,447,548), near-diagonal values, antidiagonal maxima (complete for a+b≤36), rows b≤16; the finite observation \|ν(a,b)\|≤2^(a+b) fails from a+b=27 (\|ν(13,14)\|=150,098,316>2^27; ν(15,15)>2^30); hence A≥\|ν(20,20)\|^(1/40)=2.2149… | `proofs/results_2026-12-11b.md` §3; `proofs/results_2026-12-11a.md` §2; `reviews/ANS-122-claude-nu-data.md`; `reviews/ANS-120-codex-source-recurrence.md` §8; `data/nu_diagonal.csv`, `data/nu_antidiagonal_max.csv`, `data/nu_rows_summary.csv`, `data/nu_table.csv` | numerical, exact; k≤15 by ANS-120 and an independent implementation (ANS-122); all points of 17×17, including ν(16,16) and ν(17,17), also by a second program of different lineage (ANS-122 addendum §B); k=18–20 by one algorithm only |
@@ -501,9 +510,11 @@ Each with its concrete counterexample in `negative_results.md`:
   by the top Betti numbers of the coatom lower intervals, but the product bound for those fails (ANS-135, not
   refereed); the coatom induction breaks at the last step (ANS-139, not refereed); r(c) counts levelled forests
   (ANS-142, not refereed). See `proofs/results_2026-12-12b.md`.
-  Krstic's question for λ = (a,3) is open: ANS-150 §B reduces it to three lemmas (the reduction is refereed ACCEPT
-  in ANS-152), which are not proved; a ≤ 8 is computer-assisted and a = 9, 10 numerical (not independently
-  refereed). The case λ = (a,2) is answered by Theorem A
+  Krstic's question for λ = (a,3) remains open: ANS-150 §B reduces it to three lemmas (the reduction is refereed
+  ACCEPT in ANS-152); of the three lemmas, Lemma 1 is now proved (computer-assisted; ANS-154, refereed in ANS-156
+  and ANS-160; `proofs/results_2026-12-12e.md`), Lemmas 2 and 3 are open. Lemma 2 is certified only in finitely many cases, and
+  both remaining lemmas come down to surjectivity over ℤ between top homologies of lower intervals. The wedge is
+  known for a ≤ 10 by computation (a ≤ 8 computer-assisted and a = 9, 10 numerical; not independently refereed). The case λ = (a,2) is answered by Theorem A
   (`proofs/results_2026-12-12d.md`; refereed internally, not peer-reviewed).
   Extending the Theorem-1 involution to repeated mixed blocks and the complementation formula are impossible
   (ANS-128, not refereed); see `proofs/results_2026-12-11c.md`. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
@@ -549,6 +560,8 @@ Each with its concrete counterexample in `negative_results.md`:
   `cert_4_4_torsion.json` and `cert_5_4_rational.json` (ANS-137, not refereed) are the integral certificates for
   (4,4) and (5,4) (later, independent confirmations of Krstic 2026 Theorem 1(a),(b)), checked by `compute/multiset_partition_homology.py`; SHA-256 sums are in `data/README.md`.
 - `compute/`: the programs behind each table and claim; `compute/README.md` has a one-line usage note per program.
+  `compute/b3_lemma1/` holds the programs of the computer-assisted proof of Lemma 1 for b = 3 (author's and Claude
+  referee's), with its own README on how to run them.
 - `reviews/`: reports by OpenAI Codex, the earlier referee report by Claude, and separate Codex
   referee reports ANS-082, ANS-084, ANS-087, ANS-089, and ANS-090. ANS-091 is refereed by Codex, separate run (ANS-095); ANS-093 is refereed by Codex, separate run (ANS-097).
   The published copies preserve original line numbers. Statement inventories and review qualifications
@@ -592,7 +605,11 @@ Each with its concrete counterexample in `negative_results.md`:
   editorial notes. The data report ANS-151 cited there was incomplete and is not included. The status labels of
   ANS-150 for b = 3 are corrected per ANS-152 Part E (mathematics unchanged), and its internal status notes
   §§B.5–B.6 are replaced by a short "open; work in progress" paragraph.
-  `proofs/results_2026-12-12d.md` is the latest inventory; it contains the full proof of Theorem A.
+  ANS-159 (OpenAI Codex) is an independent referee report on Theorem A (MINOR; its repairs are applied in
+  `proofs/results_2026-12-12d.md` §1 and listed there in §5). ANS-154 (b = 3: Lemma 1 for all a; Lemma 2 partial) is
+  by Claude; ANS-156 (a separate Claude instance) and ANS-160 (OpenAI Codex) are its referee reports. None of these
+  reports is itself refereed; all copies carry editorial notes.
+  `proofs/results_2026-12-12e.md` is the latest inventory; `proofs/results_2026-12-12d.md` contains the full proof of Theorem A.
   The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
 
@@ -620,7 +637,10 @@ section of ANS-127, except that ANS-147 and ANS-148 (Claude; themselves not refe
 ANS-139 (ACCEPT; the Betti numbers of its counterexamples not reproduced), ANS-130 §3 and the proofs of ANS-142 (ACCEPT;
 an omission in the ANS-142 table). ANS-147 also re-verifies ANS-128, by the same author, so not independently.
 ANS-150 (Claude; Theorem A and the b = 3 reduction) was refereed by a separate Claude instance in ANS-152 (ACCEPT;
-ANS-152 itself not refereed); the b = 3 numerics of ANS-150 were not re-checked there. Conjecture G of ANS-132 was found false for upper intervals (ANS-139); the earlier statements
+ANS-152 itself not refereed); the b = 3 numerics of ANS-150 were not re-checked there. ANS-150 §A was also
+refereed by OpenAI Codex in ANS-159 (MINOR; repairs applied). ANS-154 (Claude) was refereed by a separate Claude
+instance in ANS-156 (ACCEPT for §§3–4; the repair of the induction in §4.3 was written by that referee and checked
+by the author; §5 not refereed) and by OpenAI Codex in ANS-160 (§3 MINOR, the rest ACCEPT). Conjecture G of ANS-132 was found false for upper intervals (ANS-139); the earlier statements
 are kept and marked as corrected. No novelty is claimed, except for Theorem A, and only within the literature
 search recorded in ANS-152 Part A (`proofs/results_2026-12-12d.md` §0). Babson–Hersh Question 1.1 was answered first by
 A. Krstic (Zenodo, 2026); the certificates here confirm that answer. The

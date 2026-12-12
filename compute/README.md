@@ -74,3 +74,9 @@ Small Python experiments behind individual claims (run from `fc/`; they import `
   certificates confirm Theorem 1(a),(b) of Krstic 2026 (Zenodo, DOI 10.5281/zenodo.24662811), which answered
   Babson–Hersh Question 1.1 first (`proofs/results_2026-12-12a.md` §1). The (5,4)
   run takes about 11 s and 1 GB.
+
+## b3_lemma1/
+
+Programs of the computer-assisted proof of Lemma 1 for b = 3 (`proofs/results_2026-12-12e.md` §1): the model
+`model3.py`, the prover `l3tc.py`, the direct run `l3tc_run.py N`, the author's base check `l3allD.py`, and the
+Claude referee's independent programs in `referee/`. Usage: `compute/b3_lemma1/README.md`.
