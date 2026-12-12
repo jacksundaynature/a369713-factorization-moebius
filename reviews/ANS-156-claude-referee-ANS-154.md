@@ -339,6 +339,19 @@ to it independently.
 and concentrated in degree a−2): **PROVED for all a, computer-assisted. ACCEPT.** This applies to ANS-154
 sha256 479179fa…5433.
 
+**ANS-151 fixes (sha256 ae2fc78fe835700b102fc7e703451282eaded5454093897a226a1be3eafd547c; 244 lines).**
+All six points of Part 2 are fixed:
+- the a = 10 z-list: 32 + 15 = 47;
+- one label paragraph;
+- F_p wording;
+- (4,2)(6,1);
+- the shelling gap;
+- the summary separates F_2 from F_p and states 47 = 45 + 2.
+The added integral check is consistent: 8 − 5 = 3 and 117 − 5 = 112 equal the F_p ranks, so non-CM over Q and Z is
+computer-assisted. **ANS-151: ACCEPT.**
+
+ANS-156 is frozen with this paragraph; any later remark goes to a new file.
+
 ---
 
-*Editorial note (added on publication; not part of the report; the listed lines were neutralized: working folders, process names, resource settings, and two leftover shell lines (200–201) that were blanked).* Source version sha256 f35504a192c7f3923edfeb9679a189a9e854726e7e94176db033569fa8782171. This report is by Claude, a separate instance from the author of ANS-154, and is **not refereed** itself; it is not a peer review. Its Part 1 (iii) found the first version of ANS-154 §4.3 MAJOR and gave the repair (type lemma and all-D base check); the frozen ANS-154 adopts it, and Parts 3–4 ACCEPT §§3–4 for that version. Its Part 2 referees a version of the data report ANS-151 (MINOR, six points); the corrected ANS-151 (sha256 ae2fc78fe835700b102fc7e703451282eaded5454093897a226a1be3eafd547c) is in `reviews/ANS-151-claude-strip-data.md`, and the six points are addressed there. The programs myprover.py, typecheck.py and theirs_allD.py are in `compute/b3_lemma1/referee/`; cmp.py, direct.py and memogap.py and the output files are not part of this repository.
+*Editorial note (added on publication; not part of the report; lines 1, 3, 4, 6, 9, 13, 106, 162, 179, 194, 200, 201, 204, 261, 263, 273, 294, 325 and 329 were neutralized: working folders, process names, resource settings, and two leftover shell lines (200–201) that were blanked).* Source version sha256 f13b6e1494754d7a76326c123afdf2dbc71af647a3df2ba79e5e3d9c6e9b0c71 (353 lines), the frozen version; lines 341–353 were added when it was frozen and are reproduced unchanged. This report is by Claude, a separate instance from the author of ANS-154, and is **not refereed** itself; it is not a peer review. Its Part 1 (iii) found the first version of ANS-154 §4.3 MAJOR and gave the repair (type lemma and all-D base check); the frozen ANS-154 adopts it, and Parts 3–4 ACCEPT §§3–4 for that version. Its Part 2 referees an earlier version of the data report ANS-151 (MINOR, six points). Its last paragraph (lines 341–353) confirms that all six points are fixed in the version with sha256 ae2fc78fe835700b102fc7e703451282eaded5454093897a226a1be3eafd547c, which is the one published as `reviews/ANS-151-claude-strip-data.md`, checks the added integral (9,2) computation, and gives **ANS-151: ACCEPT**. The programs myprover.py, typecheck.py and theirs_allD.py are in `compute/b3_lemma1/referee/`; cmp.py, direct.py and memogap.py and the output files are not part of this repository.
