@@ -1,5 +1,7 @@
 ANS-150 — Homotopy type of V̄_{a,2} and V̄_{a,3} (Krstic's final question)
 
+*Editorial note: status labels corrected per the referee's Part E (ANS-152); mathematics unchanged. Further notes at the end.*
+
 Written 2026-12-12 (JST from `date`; started about 11:00).
 No Lean. Every run was made one process at a time, within fixed resource limits.
 
@@ -32,9 +34,9 @@ today, so lower intervals may be computed in S. ν(a,b) = μ_V(0̂,1̂) = χ̃(�
   If all three hold for all a, then V̄_{a,3} ≃ ⋁ S^a with |ν(a,3)| spheres.
   - Lemmas 1 and 2 are checked over Z for a ≤ 9.
   - Lemma 3 is checked over Z for a ≤ 8, through an integral triangular cover.
-  - Hence **V̄_{a,3} ≃ ⋁_{|ν(a,3)|} S^a is PROVED, computer-assisted, for a ≤ 8, and for a = 9 using in addition ANS-151.** For a = 9 the homology is
+  - Hence **V̄_{a,3} ≃ ⋁_{|ν(a,3)|} S^a: a ≤ 8 computer-assisted (not independently refereed); a = 9, 10 numerical (ANS-151).** For a = 9 the homology is
     integrally concentrated by ANS-151 (H_9 = Z^42, H_8 = 0), and Lemmas 1 and 2 hold integrally (§B.3). So
-    the wedge V̄_{9,3} ≃ ⋁_{42} S^9 is also computer-assisted. For a = 10, ANS-151 gives H_10 = Z^60 and
+    the wedge V̄_{9,3} ≃ ⋁_{42} S^9 is numerical. For a = 10, ANS-151 gives H_10 = Z^60 and
     H_9 = 0. I did not check Lemmas 1 and 2 at a = 10, so π_1 there is not checked by me.
   - Lemma 1 is the three-block analogue of the b = 2 argument. Lemmas 2 and 3 are the real obstacle (§B.4).
   - Some cases are PROVED for all a (§B.2): the l = 0 and l = a pieces, and the first step of the cover.
@@ -277,8 +279,8 @@ Scripts: `b3data.py`, `b3check.py`, `diag3.py`, `tri3s.py`, `tri3q.py`, `flag3.p
   (for {4,3,2}).
 - **The whole of V̄_{a,3} for a ≤ 9.** Concentration in degree a is known from the ANS-127 table, computed by other
   code: (7,3) H7 = 20, (8,3) H8 = 29, (9,3) H9 = 42, over Q, F_2 and F_3. With the exact sequence, this shows ∂ is
-  onto over Q for a ≤ 9. S_{a,3} also has a recursive atom ordering for a ≤ 7, so V̄_{a,3} ≃ ⋁S^a is PROVED by
-  computer for a ≤ 7.
+  onto over Q for a ≤ 9. S_{a,3} also has a recursive atom ordering for a ≤ 7, so V̄_{a,3} ≃ ⋁S^a holds, computer-assisted
+  and not independently refereed, for a ≤ 7.
 - **Torsion inside the pieces.** L(y) ∖ B3 is not torsion-free. Examples: H_2 = Z/2 for y = {(2,2),(2,1)} at a = 4;
   H_4 = Z/3 for y = {(4,2),(2,1)} at a = 6; H_5 = Z/6 for y = {(5,2),(2,1)} at a = 7; H_6 = Z ⊕ Z/2 ⊕ Z/4 for
   y = {(6,2),(2,1)} at a = 8. So ∂ is not onto "y by y". Lemma 3 needs the y's to work together.
@@ -321,61 +323,15 @@ Scripts: `b3data.py`, `b3check.py`, `diag3.py`, `tri3s.py`, `tri3q.py`, `flag3.p
 - Superseded attempts: `fib*.py` (Björner–Wachs–Welker fibre maps; these fail, but fib2 suggested the closure of
   A.1), `split*.py` (naive coatom splitting; L* is not acyclic), `mij.py`, `order.py`.
 
-### B.5 Exactly what is missing for b = 3 (status 2026-12-12, afternoon)
-What remains for b = 3 is the following list, and nothing else. Each item is NOT PROVED.
-
-1. **Homotopy type (or only top-degree concentration of homology) of L(p,q,r) = (0̂, {(p,1),(q,1),(r,1)}) with
-   1 ≤ p ≤ q ≤ r** (Lemma 1). The case p = 0 is Theorem A (§B.2).
-   - The flag lemma of A.3 applies verbatim (`flag3.py`): L ∖ W is contractible, and W is an upper set. In the
-     generic case W is the box {x_d : d ∈ {0,1}^3 ∖ 0}, with x_d ≤ x_{d'} iff d ≥ d'.
-   - The beat-point recursion of A.4 then needs the homotopy types of L minus a face of the box. For b = 2 the two
-     single-coordinate faces already behave differently (B.4), so this requires a full case analysis over the
-     coincidences p = q, q = r, gaps of 1, and the (1,1) restriction. I did not finish it.
-   - Numerical: concentrated for a ≤ 9. The Betti numbers obey the pattern of A.4, β(L(p,q,r)) = β(L(p,q,r−1))
-     for r ≥ q+2 (all such cases with a ≤ 9), consistent with L(p,q,r) ≃ Σ L(p,q,r−1).
-2. **Homotopy type (or concentration) of L(y_l) for 1 ≤ l ≤ a−1** (Lemma 2). The cases l = 0 and l = a are proved
-   (§B.2). Here W is larger and irregular (`flag3.py` output), and the lower intervals are not products: β of
-   L({(5,2),(2,1)}) is 7, while the product formula gives 4.
-3. **Surjectivity of ∂ over Z** (Lemma 3). Over Q it holds for a ≤ 9 through a cover of fixed shape. Over Z it holds
-   for a ≤ 8 by my own check, and for a = 9, 10 by ANS-151 (integral Smith form, NUMERICAL). The local
-   triangular form fails integrally at a = 9 because of torsion in the pieces L(y) ∖ G.
-
-If items 1 and 2 are proved, then V̄_{a,3} has homology only in degrees a and a−1, with H̃_{a−1} = coker ∂
-(§B.1, PROVED implication).
-
-### B.6 Lemma 1: partial progress (afternoon of 2026-12-12)
-- **Model.** The abstract model `model3.py` describes L(p,q,r) for all a. Its elements are (sorted triple t, flag f),
-  with at most one part equal to 1. The order is: some permutation gives t ≤ u componentwise, and if f = 1, g = 0
-  that permutation gives one block a gain of ≥ 2. It agrees with S_{a,3} for a ≤ 7.
-
-- **Generic step: L(p,q,r) ≃ Σ L(p,q,r−1) for r ≥ q+2.**
-  - Let c = (p,q,r−1), flagless. By (F1) it suffices that A := L ∖ {c} is contractible.
-  - The first part is PROVED, given the product form of W (machine-checked for a ≤ 10). W = W'' × {deficit 0 or 1 in the r-block}, because r ≥ q+2 makes the r-block
-    distinguishable near the top. In A, remove the elements (s, r−1) of W in order of increasing deficit:
-    - each has up-set {(s, r)} ∪ {(s', r) : s' > s} ∪ {(s', r−1) : s' > s};
-    - once the higher ones are gone, that up-set has the minimum (s, r), so (F2) applies.
-    - Hence A ≃ K := (L ∖ W) ∪ U, where U = {w ∈ W : the largest part of w is r} ≅ the b = 2 set W for (p,q).
-  - **Missing: K is contractible.** This is NUMERICAL: K and L ∖ {c} are acyclic, and W has the product form, for
-    every (p,q,r) with r ≥ q+2 and a ≤ 10 (`l3K.py`, 0 failures).
-  - Unwinding K by the A.4 trick needs L minus faces of the box, for smaller triples. So the induction hypothesis
-    has to be a statement about "L(t) minus a face", with the face chosen depending on which coordinates are
-    separated by ≥ 2. I have not closed this induction.
-
-- **After the generic step, Lemma 1 reduces to r ∈ {q, q+1}.** Betti numbers (`l3explore.py`, a ≤ 9):
-  - β(L(p,q,q+1)) for (1,2,3), (1,3,4), (2,3,4): 2, 3, 8.
-  - β(L(p,q,q)) for (1,2,2), (2,2,2), (1,3,3), (2,3,3), (3,3,3), (1,4,4): 1, 1, 1, 3, 1, 2.
-  - There is no single-coatom splitting in these cases: L ∖ c is never acyclic for c of the form (p,q,q) or
-    (p,q−1,q+1), etc. So they need the wedge-over-W argument of A.4 Claims 3–4, with a 3-dimensional W.
-- Status of Lemma 1 for all a: **NOT PROVED.** It is reduced to (i) the contractibility of K above and (ii) the two
-  boundary families r = q and r = q+1.
-- **Face-removal table.** `l3M_9.txt` gives, for every triple with a ≤ 9 and every coordinate set T, the total Betti
-  number of M(t,T) = L(t) minus the box elements whose deficit is supported in T ("C" means acyclic).
-  - M(t,{1,2,3}) = L ∖ W is always acyclic.
-  - Otherwise the answer depends on the gap pattern (r − q, q − p ∈ {0, 1, ≥ 2}) and on whether p = 1 (the (1,1)
-    restriction). For example, M(t,{3}) is acyclic whenever r ≥ q+2. The only other case with a ≤ 9 is the degenerate (2,2,2).
-  - An induction for Lemma 1 has to carry this whole table as its hypothesis. That is the remaining piece of work:
-    finite case bookkeeping in the style of A.4, with no new idea visibly needed.
+### B.5–B.6 Open; work in progress (not results)
+The original §§B.5–B.6 were internal status notes and are replaced here by this summary. Nothing in it is proved.
+- Lemmas 1–3 of §B.1 remain open for general a. So the case λ = (a,3) of Krstic's question remains open.
+- Lemma 1: an abstract model of the intervals L(p,q,r) was checked against S_{a,3} for a ≤ 7. A generic step
+  L(p,q,r) ≃ Σ L(p,q,r−1) for r ≥ q+2 is reduced to the contractibility of one subposet. That reduction is
+  conditional on the product form of W, which is verified only for a ≤ 10, and the contractibility itself is only
+  numerical (a ≤ 10). The boundary families r = q and r = q+1 are not treated.
+- Lemma 2 for 1 ≤ l ≤ a−1 and Lemma 3 over Z: no argument yet; see §B.3 for the numerical evidence.
 
 ---
 
-*Editorial note (added on publication; not part of the report; lines 1–377 unchanged except lines 3–5, 24, 278 and 314, which were neutralized: a working folder, task numbers and resource settings).* §A (Theorem A, b = 2) was refereed ACCEPT by a separate Claude instance in ANS-152, with three editorial points; the version of the proof with those points applied is `proofs/results_2026-12-12d.md` §1. §B.1 (the reduction of b = 3 to Lemmas 1–3) and §B.2 were refereed ACCEPT in ANS-152 Parts C–E; its editorial point D-1 (the sign of ν(a,3) before Lemma 3 is proved) is applied in the report itself. Lemmas 1–3 are **not proved** for general a. The final verdicts (ANS-152 Part E, for this version) are ACCEPT for §A, §B.1 and §B.2. Following ANS-152 points E-1 and E-2, the statements labelled "PROVED, computer-assisted" or "PROVED by computer" for b = 3 (Summary, lines 35–37; §B.3: recursive atom orderings, integral triangular covers, the a = 9 search) should be read as NUMERICAL: they were **not** re-checked by the referee, and a = 9, 10 rest on ANS-151. Following point E-3, the "PROVED" in §B.6 is conditional on the product form of W, verified only for a ≤ 10; §B.6 was not refereed. ANS-151, cited here, is a data report that was incomplete at publication time and is not part of this repository; its numbers quoted here are numerical and not refereed. No novelty is claimed beyond `proofs/results_2026-12-12d.md` §0. The programs named here are not part of this repository. No human has checked this report.
+*Editorial note (added on publication; not part of the report).* Source version: sha256 ba40cff1c14ad355221dfef8b59e3debfd8a2b1515c7a229ba4ccb9e33e11696 (377 lines), the version refereed in ANS-152 Part E. Lines 1–323 are kept except: the one-line label note inserted after line 1, lines 3–5, 24, 278 and 314 (neutralized: a working folder, task numbers and resource settings), and lines 35, 37, 280 and 281 (status labels corrected per ANS-152 points E-1 and E-2; mathematics unchanged). Lines 324–377 (§§B.5–B.6, internal status notes) are replaced by the short "open; work in progress" summary above; per point E-3, the generic step of §B.6 is conditional on the product form of W, verified only for a ≤ 10. Referee status (ANS-152, by a separate Claude instance, itself not refereed; final verdicts in Part E): §A (Theorem A) ACCEPT, with three editorial points applied in `proofs/results_2026-12-12d.md` §1; §B.1 (the reduction of b = 3 to Lemmas 1–3) and §B.2 ACCEPT. Lemmas 1–3 are **not proved**. The computer-assisted results for b = 3 (recursive atom orderings for a ≤ 7, integral triangular covers for a ≤ 8, the a = 9 search) are **not independently refereed**: the referee's own checks were mod p, for a ≤ 7, and agree with all values but certify neither. ANS-151, cited here, is a data report that was incomplete at publication time and is not part of this repository; its numbers are numerical and not refereed. No novelty is claimed beyond `proofs/results_2026-12-12d.md` §0. The programs named here are not part of this repository. No human has checked this report.

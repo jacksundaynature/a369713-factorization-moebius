@@ -35,8 +35,10 @@ and the older literature named there (mostly abstracts). It did not reach Google
 and Kozlov, or the wording of Arone–Brantner Cor. 8.27, which concerns the topological orbit space, not the orbit
 poset. The question for b = 2 and b = 3 was also proposed as a problem in lefttosolve2/open-math-agents (pull request
 261566). For λ = (a,3) the question remains open. ANS-150 §B reduces it to three lemmas on lower intervals and a
-boundary map; the reduction is proved and refereed in ANS-152, but the lemmas are not proved. The numerical
-evidence covers a ≤ 10 (`proofs/results_2026-12-12d.md` §3).
+boundary map; the reduction is proved and refereed in ANS-152, but the lemmas are not proved. Not proved, and not
+independently refereed: the wedge for a ≤ 8 is computer-assisted, and for a = 9, 10 it is numerical (ANS-151);
+a local "triangular cover" proof of Lemma 3 fails over ℤ at a = 9 because of torsion in the pieces
+(`proofs/results_2026-12-12d.md` §3).
 
 **Update (2026-12-11): the sign clause of Mirzavaziri–Yaqubi Conjecture 8 (arXiv:2611.18194) is false, and
 the counterexample is now confirmed by five independent computations.** For distinct primes p,q and
@@ -199,7 +201,7 @@ exact data in the stated range. Notation (𝒩, ≤*, μ_𝒩, the A-trick) is f
 | Signed core generating function (1+x+y)/((1+x)(1+y)(1−xy)); fibre sums 1_(a=b)−(−1)^(a+b)min(a,b); exact formula for ν(a,b) by multi-block cores; ν(a,1)=(−1)^a | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` (6)–(10); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found); a signed identity, not an absolute bound |
 | Two height-one blocks: w({(i,1),(i,1)})=F_(i−1), w({(i,1),(j,1)})=(−1)^(i+j)F_(i+1) for i<j; b=2 strip Σν(a,2)x^a=(−1+x²+x³)/((1+x)(1−x²−x⁴)), rate √φ (blind re-derivation of the known p^a q² bottom formulas; Krstic's Conjecture 4, a closed form for (a,2) stated without proof, follows from this series for all a, `proofs/results_2026-12-12b.md` §3) | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorem 3, (16)–(18); referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
 | **Theorem A:** for every a≥2, Δ(V̄_(a,2)) ≃ a wedge of \|ν(a,2)\| spheres S^(a−1); V̄_(a,2) ≃ ⋁_i Σ L(i,a−i) over the coatoms C_i={(i,1),(a−i,1)}, L(i,j) ≃ ⋁_(F_i) S^(i+j−2) (i<j), L(i,i) ≃ ⋁_(F_(i−2)) S^(2i−2) (F_0=F_1=1); reproves Krstic's Conjecture 4 with sign; answers Krstic's final Question for λ=(a,2) (to our knowledge, within the search of ANS-152 Part A) | `proofs/results_2026-12-12d.md` §§0–1; `reviews/ANS-150-claude-strip-homotopy-type.md` §A; referee `reviews/ANS-152-claude-referee-ANS-150.md` Part B | paper proof (Claude; refereed by Claude, separate instance (ANS-152): ACCEPT, three editorial points applied); not peer-reviewed; numerically confirmed for a≤12 (referee, in V) and a≤15 (integral Morse matching, unpublished data) |
-| b=3: Δ(V̄_(a,3)) is a wedge of \|ν(a,3)\| spheres S^a if three lemmas hold (top-degree homology of the lower intervals below {(p,1),(q,1),(r,1)} and {(a−l,2),(l,1)}, and surjectivity over ℤ of a boundary map between them); exact sequence of the triple (V̄, A∪B3, A); the lemmas are **not proved** (Krstic's question for λ=(a,3) open) | `proofs/results_2026-12-12d.md` §3; `reviews/ANS-150-claude-strip-homotopy-type.md` §B; referee `reviews/ANS-152-claude-referee-ANS-150.md` Parts C–E | reduction: paper proof (Claude; refereed by Claude, separate instance (ANS-152): ACCEPT); lemmas: numerical for a≤9 (ANS-150), wedge numerical for a≤10 (computer-assisted, not refereed) |
+| b=3: Δ(V̄_(a,3)) is a wedge of \|ν(a,3)\| spheres S^a if three lemmas hold (top-degree homology of the lower intervals below {(p,1),(q,1),(r,1)} and {(a−l,2),(l,1)}, and surjectivity over ℤ of a boundary map between them); exact sequence of the triple (V̄, A∪B3, A); the lemmas are **not proved** (Krstic's question for λ=(a,3) open) | `proofs/results_2026-12-12d.md` §3; `reviews/ANS-150-claude-strip-homotopy-type.md` §B; referee `reviews/ANS-152-claude-referee-ANS-150.md` Parts C–E | reduction: paper proof (Claude; refereed by Claude, separate instance (ANS-152): ACCEPT); lemmas: **not proved**; wedge for a≤8 computer-assisted, a=9, 10 numerical (ANS-151), neither independently refereed; a local triangular-cover proof of Lemma 3 fails over ℤ at a=9 (torsion in the pieces) |
 | Exact core recurrence w(P)=−Σ_(Q≺P) c(P,Q)w(Q) over mixed cores, with c∈{−2,−1,0,1} | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` Theorem 4; referee `reviews/ANS-123-claude-referee-of-ANS-120.md` | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found); implementation identities (22)–(23) checked only by agreement of programs; GAP (ANS-122): the one-block check by (8) at ANS-120 line 541 is automatic and tests nothing, the values themselves are correct |
 | Orbit-space Euler characteristic E(a,b) has an explicit Lie-character formula; ν−E is an alternating sum of chain-lifting surpluses; E(5,2)=3≠4=ν(5,2) | `proofs/results_2026-12-11a.md` §1; `reviews/ANS-120-codex-source-recurrence.md` (25)–(26) | paper proof (Codex, blind; refereed by Claude, separate instance (ANS-123): no error found) |
 | ν(k,k) for k≤20 (ν(20,20)=65,196,773,447,548), near-diagonal values, antidiagonal maxima (complete for a+b≤36), rows b≤16; the finite observation \|ν(a,b)\|≤2^(a+b) fails from a+b=27 (\|ν(13,14)\|=150,098,316>2^27; ν(15,15)>2^30); hence A≥\|ν(20,20)\|^(1/40)=2.2149… | `proofs/results_2026-12-11b.md` §3; `proofs/results_2026-12-11a.md` §2; `reviews/ANS-122-claude-nu-data.md`; `reviews/ANS-120-codex-source-recurrence.md` §8; `data/nu_diagonal.csv`, `data/nu_antidiagonal_max.csv`, `data/nu_rows_summary.csv`, `data/nu_table.csv` | numerical, exact; k≤15 by ANS-120 and an independent implementation (ANS-122); all points of 17×17, including ν(16,16) and ν(17,17), also by a second program of different lineage (ANS-122 addendum §B); k=18–20 by one algorithm only |
@@ -500,7 +502,8 @@ Each with its concrete counterexample in `negative_results.md`:
   refereed); the coatom induction breaks at the last step (ANS-139, not refereed); r(c) counts levelled forests
   (ANS-142, not refereed). See `proofs/results_2026-12-12b.md`.
   Krstic's question for λ = (a,3) is open: ANS-150 §B reduces it to three lemmas (the reduction is refereed ACCEPT
-  in ANS-152), which are not proved; the numerical evidence covers a ≤ 10. The case λ = (a,2) is answered by Theorem A
+  in ANS-152), which are not proved; a ≤ 8 is computer-assisted and a = 9, 10 numerical (not independently
+  refereed). The case λ = (a,2) is answered by Theorem A
   (`proofs/results_2026-12-12d.md`; refereed internally, not peer-reviewed).
   Extending the Theorem-1 involution to repeated mixed blocks and the complementation formula are impossible
   (ANS-128, not refereed); see `proofs/results_2026-12-11c.md`. ANS-116, refereed in ANS-117, proves nonshellability for a,b≥5
@@ -586,7 +589,9 @@ Each with its concrete counterexample in `negative_results.md`:
   the editorial notes of ANS-142 and ANS-145 were updated.
   ANS-150 (Theorem A for λ = (a,2); reduction of λ = (a,3) to three lemmas) is by Claude; ANS-152 is its referee
   report by a separate Claude instance (ACCEPT for both parts; ANS-152 itself not refereed). Both copies carry
-  editorial notes. The data report ANS-151 cited there was incomplete and is not included.
+  editorial notes. The data report ANS-151 cited there was incomplete and is not included. The status labels of
+  ANS-150 for b = 3 are corrected per ANS-152 Part E (mathematics unchanged), and its internal status notes
+  §§B.5–B.6 are replaced by a short "open; work in progress" paragraph.
   `proofs/results_2026-12-12d.md` is the latest inventory; it contains the full proof of Theorem A.
   The earlier inventory retains the two corrections to ANS-077.
 - `compute/referee/`: the referee's independent check programs and their outputs.
