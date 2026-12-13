@@ -1,0 +1,8 @@
+table entries beyond N: 1
+table range a = 3 .. 400 | F_3 series agrees with table: True
+falling chains = (-1)^a nu(a,3) for a = 1..32: True
+(-1)^a nu(a,3) > 0 for 1 <= a < 400 : True []
+ratio |nu(a+1)/nu(a)| at a = 399: 1.502496763646421  (cube-root rate 1.475807428...) a=0 value 0
+a 100 |nu|^(1/a) = 1.476334  ratio over 3 steps ^(1/3) = 1.475807428
+a 200 |nu|^(1/a) = 1.475943  ratio over 3 steps ^(1/3) = 1.475807428
+a 399 |nu|^(1/a) = 1.475942  ratio over 3 steps ^(1/3) = 1.475807428

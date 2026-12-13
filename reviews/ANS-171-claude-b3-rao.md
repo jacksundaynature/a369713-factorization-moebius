@@ -1,4 +1,4 @@
-> **Editorial note (2026-12-13, revised).** Working note of a Claude session (REQ-171), published as written; this version replaces the earlier one and adds §7 (all a). Referee reports by OpenAI Codex: ANS-174 (a ≤ 30 re-verified with an independent program; augmentation correction to §2.4(4), now incorporated), ANS-175 (all a: NOT ESTABLISHED, gaps listed), ANS-176 (independent re-implementation, all table entries agree, one universal gap left), ANS-181 (that gap closed by an independent exact symbolic computation; verdict PROVED, computer-assisted, under stated trust assumptions; Lemma T is to be read with the repairs in ANS-176 §4). No human has checked the author's work or this report; no novelty is claimed and no systematic literature search was made. File links inside the report point to the working folders of the session; the programs are in `scripts/rao-all-a/` (author) and `scripts/rao-all-a-referee/` (referee), the type table in `data/rao_types/`.
+> **Editorial note (2026-12-13, revised).** Working note of a Claude session (REQ-171), published as written; this version replaces the earlier one and adds §7 (all a). Referee reports by OpenAI Codex: ANS-174 (a ≤ 30 re-verified with an independent program; augmentation correction to §2.4(4), now incorporated), ANS-175 (all a: NOT ESTABLISHED, gaps listed), ANS-176 (independent re-implementation, all table entries agree, one universal gap left), ANS-181 (that gap closed by an independent exact symbolic computation; verdict PROVED, computer-assisted, under stated trust assumptions; the repairs to Lemma T from ANS-176 §4 are now incorporated in §7.4; §8 lists the consequences for all a and separates what was already known by other routes). No human has checked the author's work or this report; no novelty is claimed and no systematic literature search was made. File links inside the report point to the working folders of the session; the programs are in `scripts/rao-all-a/` (author) and `scripts/rao-all-a-referee/` (referee), the type table in `data/rao_types/`.
 
 # REQ-171 — the open step of the b = 3 case: a fresh look
 
@@ -17,21 +17,18 @@ Status labels used below:
 2. **Main finding (§2): S_{a,3} is CL-shellable (it has a recursive atom ordering, RAO) for every a ≤ 30. COMPUTER-ASSISTED.** The RAO was found by a short backtracking search for every 1 ≤ a ≤ 30. Its certificate was then re-verified, for **every a ≤ 30**, by a second program that uses an independent implementation of the order (brute-force grouping of multiset blocks). A third check: the number of falling chains of the induced CL-labelling equals |ν(a,3)| for every a ≤ 30 (1, 2, 3, 5, 8, …, 122193 at a = 30), and the number of falling chains from 0̂ to *every* element x equals the top Betti number of (0̂,x) computed independently (all x, a ≤ 14).
 3. **Consequences (§2.4, PROVED from 2 by standard theory).** For every a ≤ 30: V̄_{a,3} ≃ ⋁_{|ν(a,3)|} S^a; every Q_{k,l} with k + l ≤ 30 and every L(p,q,r) with p + q + r ≤ 30 is a wedge of top-dimensional spheres; hence Lemma 2, Lemma 3 (∂ onto over ℤ) and A_x ↠ ker B_x hold for all these parameters. For the last statement, the flag complex must keep its augmentation at the endpoints where the flag-complement is empty; see the correction in §2.4(4), taken from the independent referee report ANS-174. This covers the a = 14 frontier of ANS-166 ((8,6), (9,5), (10,4), (11,3), (12,2) and V̄_{14,3}).
 4. **Why this is a "reason", not just more data.** CL-shellability is a uniform structural property, inherited by every interval, and it produces integral bases (falling chains) in which every residue map is, on the relevant rows, a signed coordinate projection (§2.5, PROVED). This is the kind of triangular structure the earlier rounds looked for in non-adapted bases (the a = 13 failure of the "single-triangle minor" conjecture concerns those bases; in falling-chain bases unit rows exist for structural reasons, although I did not recompute the a = 13 matrix in them).
-5. **All a (§7): CLAIMED with a computer-assisted proof. The referee verdict (ANS-175) is NOT ESTABLISHED; no counterexample was found.**
-   - **The claim.** A finite-type certificate is proposed to give an RAO of S_{a,3} for every a ≥ 1.
-   - **What the referee confirmed.**
-     - Lemma M; Lemma U, with wording fixes; the box Lemma B, with its quantifier fixed; the oracle soundness Lemma S; the lifting Theorem 7.2, which is conditional; and the root step (T4).
-     - Every one of the 142,664 table entries, under an independent checker.
-     - Sampled concrete checks up to a = 120.
-   - **What the referee found missing.**
-     - (1) Lemma O: the universal bridge between the code and the mathematical signatures.
-     - (2) Lemma T: an insufficient written justification, and the same bridge for transitions.
-     - (3) Two textual errors: the direction of the cover in Corollary U′, and the quantifier in Lemma B.
-   - **What I did after ANS-175.**
-     - The textual errors are corrected (§7.2, §7.3).
-     - Lemma T now has a paper proof by cases (§7.4).
-     - A second, separately written implementation of the symbolic step reproduces all 12,450 stored signatures and all 39,642 stored transitions exactly, with no undecided comparison (§7.4a).
-   - **Status.** Still COMPUTER-ASSISTED, by one author, and not re-refereed. Whether gaps (1) and (2) are now closed is for the referee. The reruns at level (5, 7), with a larger box, the end-to-end checks for a ≤ 32 and the mutation tests are in §7.7.
+5. **All a (§7): S_{a,3} admits an RAO, hence is CL-shellable, for every a ≥ 1. Referee verdict ANS-181: PROVED (computer-assisted).**
+   - **History.**
+     - ANS-175 found the argument NOT ESTABLISHED and named two gaps: the universal bridge for Lemma O and for Lemma T.
+     - ANS-176 re-implemented the local computation from the specification of §7.8 alone. Every table entry matched, and Lemma T became complete with four repairs, which are now incorporated in §7.4.
+     - ANS-181 closed the remaining universal invariance of p3 and p4 with Codex's own symbolic execution. It used exact Fourier–Motzkin elimination and separately checked nonnegative-combination certificates for every comparison, and covered all 6,354 unbounded non-near-top coarse types. The 5,764 types with a unique realization were settled by ANS-176's concrete check.
+   - **Trust assumptions, as stated in ANS-181:**
+     - the paper lemmas M, U, B and corrected T, the execution argument, the lifting Theorem 7.2, and the standard implication RAO ⇒ CL-shellable;
+     - the correctness of Codex's independent implementations (REQ-176, REQ-181) and of its certificate checker;
+     - faithful execution of Python's exact arithmetic.
+
+     My own programs (`gen.py`, `sym.py`, `indep.py`) are **not** needed as trusted components.
+   - **Status.** No human has checked any of this. No novelty is claimed.
 
 Side observations (§3): the dual poset (S_{8,3})* has **no** recursive coatom ordering (two independent implementations), so "peeling coatoms from the top" cannot be organized lexicographically for the global interval, while "building from the atoms" works; minimal common upper bounds of two atoms can lie far above them (distance 8 at a = 14), which matters for any hand proof.
 
@@ -200,13 +197,19 @@ Also useful: an independent re-implementation of `verify_cert.py` from the defin
 All runs used `nice -n 15`, single-threaded, under 2 GB of memory. The certificates `rao_cert_*.json` (33 MB in total) can be regenerated by `rao_export.py`.
 
 
-## 7. All a: a finite-type certificate (COMPUTER-ASSISTED PROOF, unrefereed)
+## 7. All a: a finite-type certificate (COMPUTER-ASSISTED PROOF; ANS-181: PROVED)
 
 ### 7.0 Statement and map of the proof
 
-**Status after ANS-175.** The referee verdict for all a is **NOT ESTABLISHED** (no counterexample). The gaps named there are Lemma O's and Lemma T's universal bridge, plus two textual errors. The textual errors are corrected below. Lemma T now has a paper proof by cases. A second implementation addresses the bridge (§7.4a). The claim below remains COMPUTER-ASSISTED and has not been re-refereed.
+**Status (ANS-181).** **PROVED (computer-assisted)** by the referee, under the trust assumptions listed in ANS-181 (see §0, item 5). The route to this verdict:
+- ANS-175: NOT ESTABLISHED, with two universal gaps named;
+- the text fixes and the Lemma T rewrite of §7.2–§7.4, and the second implementation of §7.4a;
+- ANS-176: an independent re-implementation from §7.8, with every table entry matching and Lemma T completed by four repairs, incorporated in §7.4;
+- ANS-181: Codex's independent universal symbolic execution, with certificate replay, for p3 and p4 on all 6,354 unbounded coarse types.
 
-**Theorem 7.1 (claimed; COMPUTER-ASSISTED, unrefereed in its present form).** *For every a ≥ 1, the bounded poset S_{a,3} = [0̂, U(a)] admits a recursive atom ordering (§2.1). Hence S_{a,3}, and every interval of it, is CL-shellable.*
+The verdict does not rely on my programs as trusted components. No human has checked this.
+
+**Theorem 7.1 (COMPUTER-ASSISTED; referee verdict PROVED in ANS-181).** *For every a ≥ 1, the bounded poset S_{a,3} = [0̂, U(a)] admits a recursive atom ordering (§2.1). Hence S_{a,3}, and every interval of it, is CL-shellable.*
 
 The consequences in §2.4 follow for every a, by the same derivations. For item 4 this means the augmented version of §2.4(4). Those derivations are under independent review.
 
@@ -500,7 +503,7 @@ So the comparison is not vacuous. One deliberate change had no effect on that sl
 - for each atom a_j, the coarse type τ'_j of a_j as a state of its own, with its slots re-canonicalized;
 - the map translating covers of a_j, from x-relative descriptors to a_j's own descriptors.
 
-**Proof of Lemma T on paper (rewritten after ANS-175; by cases).** Write D'_d = C_d + 2 = 6 and D'_s = C_s + 2 = 8 for the fine constants. ρ determines exactly every parent form whose value lies strictly between −6 and 6 (d-forms) or between −8 and 8 (s-forms), and otherwise its sign and the fact that it is beyond.
+**Proof of Lemma T on paper (rewritten after ANS-175; by cases; with the four repairs of ANS-176 §4 incorporated, each re-checked by me).** Write D'_d = C_d + 2 = 6 and D'_s = C_s + 2 = 8 for the fine constants. ρ determines exactly every parent form whose value lies strictly between −6 and 6 (d-forms) or between −8 and 8 (s-forms), and otherwise its sign and the fact that it is beyond.
 
 *Step 1 (τ).* trunc_C ∘ trunc_{C+2} = trunc_C, so τ is read off ρ.
 
@@ -508,7 +511,7 @@ So the comparison is not vacuous. One deliberate change had no effect on that sl
 - (a) Weight: w(z) ≤ a ⇔ (extra reds of z) + 2(f_z − f_x) ≤ s. The left side is an integer in [−2, 4], so this compares s with a constant ≤ 4, which is decided because trunc(s, 8) is exact below 8.
 - (b) Support: a blue-1 block is a single slot plus e ≤ 3 extra reds, and "value = 1" compares r_i with a constant ≤ 1. A blue-3 block has value 0 iff all of its slots are 0 and e = 0. Both are decided by the r-forms at level 6.
 - (c) Duplicates: two such elements are equal iff the flags agree and the blocks can be matched with equal blue counts and equal values.
-  - For x of shape D, the blue count of a block equals the number of its slots. Two blocks with the same blue count have slot sets T and T' of equal size, so their values differ by r(T∖T') − r(T'∖T) + (e − e'). This is 0 if T = T', and otherwise ±(r_p − r_q) + c with |c| ≤ 3, because two distinct 2-subsets or 1-subsets of three slots differ in one slot each. These are difference forms, decided at level 6.
+  - For x of shape D, the blue count of a block equals the number of its slots. Two blocks with the same blue count have slot sets T and T' of equal size, so their values differ by r(T∖T') − r(T'∖T) + (e − e'). This is the known constant e − e' if T = T'. (The first version said "0", which omits the increments; repair 1 of ANS-176.) Otherwise it is ±(r_p − r_q) + (e − e') with |e − e'| ≤ 3, because two distinct 2-subsets or 1-subsets of three slots differ in one slot each. These are difference forms, decided at level 6.
   - For x of shape J or U, equal blue counts force equal slot sets, so only the constants e are compared.
 
 *Step 3 (the child type τ'_j).* The child is a_j, one move above x.
@@ -520,18 +523,27 @@ So the comparison is not vacuous. One deliberate change had no effect on that sl
     - for F, e_q − e_p = 0 and δ = 2;
   - s' = s − δ, with δ ≤ 2.
 
-  If the sorting swaps two slots, the moved slot overtook a slot at distance ≤ 1 (or ≤ 2 with a tie). Then the child difference between these two slots is an exact constant in {0, 1, 2}. The child forms involving the third slot are again parent forms (h, g or g+h) plus a constant c with |c| ≤ 2. The difference−slack form of the swapped pair is then K − s with K ≤ 2:
-  - R overtaking a slot at distance 0 gives difference 1 and s' = s − 1, hence 2 − s;
-  - A overtaking a slot at distance 0 or 1 gives difference ≤ 2 and s' = s.
+  If the sorting changes the parent order, argue **pair by pair**. This is repair 2 of ANS-176. The first version treated a single swap, but one raised slot can overtake both others: D(2,2,3)+ under A_0 becomes D(2,3,4), with parent-slot order (1,2,0). Write ε_i for the added reds.
 
-  Such a form is decided: s is exact below 8, and s ≥ 8 gives K − s ≤ −6.
+  Take any two child slots coming from parent slots p before q, with old gap d = r_q − r_p ≥ 0.
+  - *Order kept.* The child gap is d + (ε_q − ε_p), an old difference form plus a constant with |c| ≤ 2. The gap-minus-slack is the old gap-minus-slack form plus (ε_q − ε_p) + δ, again with |c| ≤ 2, as in the list above.
+  - *Order reversed.* Then ε_p > ε_q, so d ≤ 2 is known exactly, and the new gap is the exact number K = ε_p − ε_q − d ≥ 0. Its gap-minus-slack is K − s' = K + δ − s, and K + δ ≤ 2 for every move:
+    - for R, K ≤ 1 and δ = 1;
+    - for A, K ≤ 2 and δ = 0;
+    - for F, there is no reversal.
+
+    Such a form is decided: s is exact below 8, and s ≥ 8 gives K + δ − s ≤ −6.
+
+  This covers a slot overtaking one or both others, and ties. Every child form is a pair form or an r-form r_i + ε_i, so all of them are covered.
 
   In all cases trunc_C of a child form is determined by trunc_{C+2} of a parent form, or is an exact number.
-- **M on D (child of shape J).** The pair block is r_p + r_q and the lone block is r_m, with s' = s. trunc_{C_d}(r_p + r_q) is C_d if either summand has truncation C_d, and is the exact sum otherwise.
+- **M on D (child of shape J).** The pair block is r_p + r_q and the lone block is r_m, with s' = s. trunc_{C_d}(r_p + r_q) is C_d if either summand has truncation C_d. Otherwise both summands are known exactly, and the value is min(C_d, r_p + r_q). (The first version said "the exact sum", which is wrong when, for example, 3 + 3 > C_d = 4; repair 3 of ANS-176.)
 - **M on J (child of shape U).** The single block is r_0 + r_1, which is the same argument.
 - The child flag is read off the move.
 
-*Step 4 (the translation).* The child's own atoms are the kept moves of the child's base relative element. Their values are, in parent variables, slot values plus constants ≤ 2 or merged sums. The decisions needed are of the kinds (a)–(c) of Step 2, now in parent variables, and they are decided for the same reasons. In particular the child's equal-blue blocks again differ by difference forms plus small constants, or by constants alone. The translation matches each x-relative cover of a_j with the unique child-own atom of the same concrete element. Equality of two elements at most two moves above x is decided by Step 2(c). Uniqueness holds because both lists are duplicate-free and describe the same set: the covers of a_j (Lemma M). ∎
+*Step 4 (the translation).* The child's own atoms are the kept moves of the child's base relative element. In parent variables, they are relative elements within two moves of x, so they carry at most **3** added reds on a block, for example A_i followed by R_i. (The first version said "constants ≤ 2"; repair 4 of ANS-176. Step 2 already allows 3.) Their values are slot values plus such constants, or merged sums. The decisions needed are of the kinds (a)–(c) of Step 2, now in parent variables, and they are decided for the same reasons. In particular the child's equal-blue blocks again differ by difference forms plus small constants, or by constants alone. The translation matches each x-relative cover of a_j with the unique child-own atom of the same concrete element. Equality of two elements at most two moves above x is decided by Step 2(c). Uniqueness holds because both lists are duplicate-free and describe the same set: the covers of a_j (Lemma M). ∎
+
+**Remark (from ANS-176, checked).** Steps 2(a)–(c) need only offsets ≤ 3 for differences and thresholds ≤ 4 for s. These are already decided at the coarse level (4, 6). Hence p1 and p2 are invariants of the coarse type by this paper argument alone. Only p3 and p4 needed the symbolic verification; ANS-181 supplies an independent verification of those.
 
 The case analysis above is the paper proof. The same statement is also established mechanically, twice:
 - `phaseC.py` (code of `gen.py`/`sym.py`);
@@ -743,3 +755,53 @@ This subsection fixes every convention that is needed to read or re-check the ce
 | `roleswap_table.py`, `roleswap_bound.py`, `test_determinacy.py` | far upper bounds (table of §7.2); early determinacy tests |
 | `indep.py`, `indep_run.py`, `indep_run.log`, `test_indep.py`, `test_indep.log`, `indep_mut.py`, `indep_mut.log` | the second implementation (§7.4a), its brute-force tests, the full reproduction, and the sensitivity check |
 | `NOTES_s7_old.txt` | the earlier, shorter draft of §7 (superseded) |
+| `row3_check.py`, `row3_check.log` | §8.3: ANS-119 (16) against the table and the falling-chain counts; sign and growth |
+
+## 8. Consequences of Theorem 7.1 for all a, and what was already known about ν(a,3)
+
+This section separates three things: what the project had already established about the row ν(·,3) before §7, what Theorem 7.1 adds on top of it, and what is only numerical. I checked the "already known" items against the public README and the ANS-119 report of the project (commit 502aee1). I made no literature search beyond that. Nothing here is claimed as new.
+
+### 8.1 Already in the project before §7 (not consequences of the RAO)
+
+- **Closed form (generating function).** ANS-119 (16) gives F_3(x) = Σ_a ν(a,3) x^a in closed form:
+
+  F_3(x) = (−x − x² − x⁴ − 2x⁵ + x⁶ + 6x⁷ + 4x⁸ − 3x¹⁰ − 2x¹¹) / ((1+x)³ (1−x³) (1 + 3x³ − x⁶ − x⁹)).
+
+  This is a paper proof by Codex, refereed by Codex (ANS-167: ACCEPT). It follows from source symmetry, the boundary identity ν(3,a) = m(3,a) and the third-row formula of ANS-093/ANS-102. The table `data/nu_table.csv` (b = 3, a = 3..400) has the source column "b=3 rational GF".
+- **Growth rate.** lim |ν(a,3)|^{1/a} = ρ_3^{−1/3} = 1.475807428…, where ρ_3 is the smallest positive root of 1 − 3z − z² + z³ (README; results_2026-12-12g §5). This is the denominator factor 1 + 3x³ − x⁶ − x⁹ with z = −x³. The README's general bound "rate < 3 for every fixed row" covers this row too.
+- So a closed formula, a rational generating function and the exact growth rate for ν(a,3) **do not follow from the RAO and are not needed from it**. They were already proved in the project by a different route, the source recurrence.
+
+### 8.2 What Theorem 7.1 adds (PROVED given Theorem 7.1 and the inputs listed in §2.4; computer-assisted through Theorem 7.1)
+
+These are the statements of §2.4, items 1–4, now for **every** a ≥ 1 instead of a ≤ 30. They rely on the Björner–Wachs theory (§2.1), the refereed support-model equivalence and, for item 4, the ANS-162 §6 set-up with the ANS-174 augmentation correction.
+
+1. **Homotopy type.** V̄_{a,3} ≃ ⋁_{|ν(a,3)|} S^a for every a. This answers Krstic's question for λ = (a,3) affirmatively, under the trust assumptions of ANS-181.
+2. **All lower intervals.** Every closed interval of S_{a,3} is CL-shellable. In particular:
+   - every Q_{k,l} is a wedge of top-dimensional spheres for **all** k, l, including the region 2 ≤ l < k that the README lists as open;
+   - every L(p,q,r) is a wedge of top-dimensional spheres. This is Lemma 1, already proved for all a by two other methods; this is a third, independent route.
+3. **Lemma 2 and Lemma 3** hold for all a. Lemma 3 says that ∂ is onto over ℤ; the project had this only for a ≤ 13 by exact computation, and for a ≤ 30 by §2.
+4. **A_x ↠ ker B_x** with the augmentation retained where C = ∅, for every a.
+5. **Sign rule for the whole row.** Since S_{a,3} has length a + 2 and is CL-shellable, μ(0̂, 1̂) = (−1)^{a+2} · (number of falling chains). Hence
+
+   (−1)^a ν(a,3) = #{falling chains of S_{a,3}} ≥ 0 for every a ≥ 1.
+
+   - So the third row alternates in sign weakly, for all a, with a combinatorial meaning for |ν(a,3)|: the falling maximal chains of the RAO labelling.
+   - The equality "falling chains = (−1)^a ν(a,3)" was checked by direct count for a = 1..32 (`tcert_verify_*.log`).
+   - I did not find a statement of this sign rule for b = 3 in the README. The README's sign statements concern the Mirzavaziri–Yaqubi conjecture, which fails at (7,6). In principle the rule could also be read off F_3 by an analysis of the coefficients, but I have not done that, and I do not know whether it was done elsewhere.
+   - **Strict** positivity (−1)^a ν(a,3) > 0 is **not** a consequence of the RAO: a CL-shellable poset may have no falling chain. It is NUMERICAL only, for 1 ≤ a ≤ 399 (§8.3).
+6. **Free integral homology with an explicit basis.** H̃_a(V̄_{a,3}; ℤ) is free of rank |ν(a,3)| for every a. It has a basis indexed by the falling chains, via the standard CL-shelling basis, and this is what makes the residue maps of §2.5 triangular.
+
+### 8.3 Numerical cross-checks (NUMERICAL; `row3_check.py`, `row3_check.log`)
+
+- The power series of F_3 (ANS-119 (16)), expanded to a = 399, agrees with every b = 3 entry of `data/nu_table.csv` for a = 3..399.
+- The falling-chain counts of the certificate equal (−1)^a times the series coefficient for a = 1..32.
+- (−1)^a ν(a,3) > 0 for all 1 ≤ a ≤ 399. The series gives ν(0,3) = 0, which is outside the range of Theorem 7.1.
+- Growth:
+  - |ν(a,3)|^{1/a} = 1.476334 at a = 100 and 1.475942 at a = 399;
+  - the three-step ratio |ν(a,3)/ν(a−3,3)|^{1/3} equals 1.475807428 to nine digits already at a = 100, which is the known rate;
+  - the one-step ratio oscillates with period 3; for example it is 1.5025 at a = 399. This is consistent with the denominator being a polynomial in x³ apart from the (1+x)³ factor.
+
+### 8.4 What I could **not** obtain
+
+- No new closed formula or generating function comes out of the falling-chain description. I did not find a transfer-matrix enumeration of falling chains that would reprove (16) independently. The type table has cycles among abstract types, so a naive count over types is not a finite automaton in a.
+- A bijective proof that the falling chains are counted by the coefficients of (16) would be a natural next step. I have not attempted it.
