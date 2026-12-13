@@ -48,7 +48,7 @@ induction was written by the Claude referee and checked by the author); its prog
 The two proofs are independent and agree. Lemmas 2 and 3 are open. Lemma 2 is proved by hand for l = 1 and for
 l ≥ a − l (ANS-162, OpenAI Codex; refereed by Codex in a separate session, ANS-167, ACCEPT; the regime l ≥ a − l
 relative to unrefereed inputs of an earlier Codex round), and for a − l ≤ 7 computer-assisted (ANS-166, unrefereed);
-the boundary map is onto over ℤ for a ≤ 13 (exact computation, unrefereed); see `proofs/results_2026-12-12g.md`. Not proved, and not
+the boundary map is onto over ℤ for a ≤ 13 (exact computation, unrefereed); see `proofs/results_2026-12-12g.md`. For 1 ≤ a ≤ 30 the support poset S_{a,3} has a recursive atom ordering (computer-assisted: explicit certificates found by a Claude session, ANS-171, and re-verified with an independently written program by OpenAI Codex, ANS-174; no human check, no literature search for this statement); by Björner–Wachs this gives Lemma 2, Lemma 3 over ℤ and the wedge V̄_{a,3} ≃ ⋁_{|ν(a,3)|} S^a for a ≤ 30 (ANS-174 confirms these, with one augmentation correction to ANS-171 §2.4(4)). For general a nothing is proved. Not proved, and not
 independently refereed: the wedge for a ≤ 10 is computer-assisted (exact; not independently re-run) (ANS-150; ANS-151);
 a local "triangular cover" proof of Lemma 3 fails over ℤ at a = 9 because of torsion in the pieces
 (`proofs/results_2026-12-12d.md` §3).
@@ -527,7 +527,7 @@ Each with its concrete counterexample in `negative_results.md`:
   both remaining lemmas come down to surjectivity over ℤ between top homologies of lower intervals. The wedge is
   Progress (`proofs/results_2026-12-12g.md`): Lemma 2 holds for l = 1 and for l ≥ a − l by hand (refereed by Codex in a separate
   session, the second regime relative to unrefereed inputs of an earlier round), and for a − l ≤ 7 computer-assisted
-  (unrefereed); the boundary map is onto over ℤ for a ≤ 13 (exact computation, unrefereed). λ = (a,3) remains open.
+  (unrefereed); the boundary map is onto over ℤ for a ≤ 13 (exact computation, unrefereed). For a ≤ 30, S_{a,3} is CL-shellable by explicit certificates (ANS-171; independently re-verified in ANS-174), which gives the wedge for a ≤ 30. λ = (a,3) remains open for general a.
   known for a ≤ 10 by computation (computer-assisted (exact; not independently re-run); ANS-150, ANS-151; not independently refereed). The case λ = (a,2) is answered by Theorem A
   (`proofs/results_2026-12-12d.md`; refereed internally, not peer-reviewed).
   Extending the Theorem-1 involution to repeated mixed blocks and the complementation formula are impossible
@@ -630,7 +630,7 @@ Each with its concrete counterexample in `negative_results.md`:
   separate session) referees ANS-162 §§1–3 and the completed ANS-119; ANS-165 (Claude) is a data report on Lemma 2;
   ANS-155 is published in its extended version. ANS-170 (Claude, a separate session of the same model family as the
   project lead) referees ANS-158: ACCEPT WITH REPAIRS, three expository gaps closed in the report, no error found; its
-  check scripts are in `scripts/referee158/`. ANS-162 §§4–8, ANS-166, ANS-167, ANS-170 and ANS-165 are not refereed; all
+  check scripts are in `scripts/referee158/`. ANS-171 (Claude) is the working note on recursive atom orderings of S_{a,3} for a ≤ 30, with programs in `scripts/rao/` and certificates in `data/rao_certificates/`; ANS-174 (OpenAI Codex) is its independent check (`scripts/rao-referee/`). ANS-162 §§4–8, ANS-166, ANS-167, ANS-170 and ANS-165 are not refereed; all
   copies carry editorial notes. `reviews/ANS-119-codex-rows.md` is the completed ANS-119; the unfinished draft stays as
   `reviews/ANS-119-codex-rows-draft.md`.
   `proofs/results_2026-12-12g.md` is the latest inventory; `proofs/results_2026-12-12f.md` contains the proof of Lemma 1 by hand,

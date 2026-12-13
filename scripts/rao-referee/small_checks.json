@@ -1,0 +1,214 @@
+{
+  "small_checks": [
+    {
+      "a": 1,
+      "full_V_elements": 7,
+      "support_elements": 6,
+      "ordered_pair_comparisons": 36,
+      "rooted_state_target_intervals": 13,
+      "enumerated_chain_segments": 20,
+      "explicit_label_falling": 1,
+      "result": "PASS"
+    },
+    {
+      "a": 2,
+      "full_V_elements": 16,
+      "support_elements": 13,
+      "ordered_pair_comparisons": 169,
+      "rooted_state_target_intervals": 55,
+      "enumerated_chain_segments": 128,
+      "explicit_label_falling": 2,
+      "result": "PASS"
+    },
+    {
+      "a": 3,
+      "full_V_elements": 31,
+      "support_elements": 24,
+      "ordered_pair_comparisons": 576,
+      "rooted_state_target_intervals": 195,
+      "enumerated_chain_segments": 794,
+      "explicit_label_falling": 3,
+      "result": "PASS"
+    },
+    {
+      "a": 4,
+      "full_V_elements": 57,
+      "support_elements": 38,
+      "ordered_pair_comparisons": 1444,
+      "rooted_state_target_intervals": 499,
+      "enumerated_chain_segments": 3749,
+      "explicit_label_falling": 5,
+      "result": "PASS"
+    },
+    {
+      "a": 5,
+      "full_V_elements": 97,
+      "support_elements": 56,
+      "ordered_pair_comparisons": 3136,
+      "rooted_state_target_intervals": 1108,
+      "enumerated_chain_segments": 16632,
+      "explicit_label_falling": 8,
+      "result": "PASS"
+    }
+  ],
+  "endpoint_checks": [
+    {
+      "top": [
+        [
+          1,
+          3
+        ]
+      ],
+      "open_interval": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "unaugmented_F_dimensions": [
+        2,
+        2,
+        0
+      ],
+      "A": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "unaugmented_middle_quotient": "Z",
+      "repaired_B": [
+        [
+          1,
+          1
+        ]
+      ],
+      "repaired_middle_quotient": "0"
+    },
+    {
+      "top": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "open_interval": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "unaugmented_F_dimensions": [
+        2,
+        2,
+        0
+      ],
+      "A": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "unaugmented_middle_quotient": "Z",
+      "repaired_B": [
+        [
+          1,
+          1
+        ]
+      ],
+      "repaired_middle_quotient": "0"
+    }
+  ]
+}
