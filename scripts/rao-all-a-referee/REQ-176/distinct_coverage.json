@@ -1,0 +1,16 @@
+{
+  "4_6": {
+    "distinct_rooted_state_evaluations": 221546,
+    "distinct_child_link_checks": 1725897,
+    "small_rooted_state_evaluations": 142664,
+    "far_rooted_state_evaluations": 78882,
+    "small_child_links": 1110126
+  },
+  "6_8": {
+    "distinct_rooted_state_evaluations": 704318,
+    "distinct_child_link_checks": 5529833,
+    "small_rooted_state_evaluations": 491036,
+    "far_rooted_state_evaluations": 213282,
+    "small_child_links": 3849918
+  }
+}

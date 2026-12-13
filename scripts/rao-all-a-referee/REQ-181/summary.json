@@ -1,0 +1,73 @@
+{
+  "counts": {
+    "comparisons": 432406531,
+    "constant_queries": 419617,
+    "fm_calls": 379579,
+    "nonconstant_queries": 585231,
+    "cache_hits": 431401683,
+    "proved": 6354,
+    "certified_unique_queries": 1004848,
+    "verified_refutations": 1018730
+  },
+  "batches": [
+    {
+      "start": 0,
+      "stop": 1600,
+      "types": 1600,
+      "queries": 203617,
+      "refutations": 207047,
+      "symbolic_seconds": 134.433146083,
+      "certificate_seconds": 22.588462292,
+      "replay_seconds": 2.727284291,
+      "maxrss_bytes": 1093058560
+    },
+    {
+      "start": 1600,
+      "stop": 3200,
+      "types": 1600,
+      "queries": 217108,
+      "refutations": 219992,
+      "symbolic_seconds": 143.21058762500002,
+      "certificate_seconds": 24.836176541999997,
+      "replay_seconds": 2.926556667,
+      "maxrss_bytes": 1092894720
+    },
+    {
+      "start": 3200,
+      "stop": 4800,
+      "types": 1600,
+      "queries": 296856,
+      "refutations": 301044,
+      "symbolic_seconds": 609.633867042,
+      "certificate_seconds": 33.117341875,
+      "replay_seconds": 3.949963459,
+      "maxrss_bytes": 1097334784
+    },
+    {
+      "start": 4800,
+      "stop": 6354,
+      "types": 1554,
+      "queries": 287267,
+      "refutations": 290647,
+      "symbolic_seconds": 586.573468292,
+      "certificate_seconds": 32.6495995,
+      "replay_seconds": 3.776724583,
+      "maxrss_bytes": 1096892416
+    }
+  ],
+  "inventory": {
+    "all_types": 12450,
+    "near_top": 332,
+    "unique": 5964,
+    "unique_near": 200,
+    "non_near_top": 12118,
+    "unique_non_near": 5764,
+    "unbounded": 6486,
+    "unbounded_non_near": 6354,
+    "unbounded_near": 132
+  },
+  "input_files_changed_during_run": [],
+  "max_batch_seconds": 609.633867042,
+  "symbolic_total_seconds": 1473.851069042,
+  "peak_process_rss_bytes": 1097334784
+}

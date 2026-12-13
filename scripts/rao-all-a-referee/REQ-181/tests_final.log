@@ -1,0 +1,12 @@
+test_all_small_states (test_exact.Tests) ... SMALL STATES 187 TYPES 183
+ok
+test_certificate_mutations (test_exact.Tests) ... ok
+test_fm_against_vertices (test_exact.Tests) ... ok
+test_no_numeric_escape (test_exact.Tests) ... ok
+test_saturation_is_not_equality (test_exact.Tests) ... ok
+test_unbounded_and_fractional_domains (test_exact.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.373s
+
+OK

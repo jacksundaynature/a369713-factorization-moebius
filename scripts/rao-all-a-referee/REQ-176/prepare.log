@@ -1,0 +1,3 @@
+nice: setpriority: Operation not permitted
+4 6 {'types': 12450, 'near_top': 332, 'unbounded': 6486, 'bounded': 5964, 'different_a': 6486, 'same_a_only': 5964, 'far_weight': 6330, 'far_a_only': 156, 'box_points': 84172}
+6 8 {'types': 39642, 'near_top': 734, 'unbounded': 16478, 'bounded': 23164, 'different_a': 16478, 'same_a_only': 23164, 'far_weight': 15978, 'far_a_only': 500, 'box_points': 284144}

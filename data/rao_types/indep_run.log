@@ -1,0 +1,14 @@
+sig 0 1250 checked 1250 undecided 0 differ from stored 0 18 s
+sig 1250 2500 checked 1250 undecided 0 differ from stored 0 29 s
+sig 2500 3750 checked 1250 undecided 0 differ from stored 0 28 s
+sig 3750 5000 checked 1250 undecided 0 differ from stored 0 27 s
+sig 5000 6250 checked 1250 undecided 0 differ from stored 0 27 s
+sig 6250 7500 checked 1250 undecided 0 differ from stored 0 115 s
+sig 7500 8750 checked 1250 undecided 0 differ from stored 0 141 s
+sig 8750 10000 checked 1250 undecided 0 differ from stored 0 135 s
+sig 10000 11250 checked 1250 undecided 0 differ from stored 0 132 s
+sig 11250 12500 checked 1200 undecided 0 differ from stored 0 134 s
+tr 0 10000 checked 10000 undecided 0 differ from stored 0 9 s
+tr 10000 20000 checked 10000 undecided 0 differ from stored 0 9 s
+tr 20000 30000 checked 10000 undecided 0 differ from stored 0 11 s
+tr 30000 40000 checked 9642 undecided 0 differ from stored 0 11 s

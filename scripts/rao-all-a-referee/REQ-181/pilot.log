@@ -1,0 +1,2 @@
+25 proved {'comparisons': 4648, 'constant_queries': 358, 'fm_calls': 189, 'nonconstant_queries': 214, 'cache_hits': 4076, 'proved': 25} 0.84
+{"start": 0, "stop": 25, "inventory_size": 6354, "totals": {"comparisons": 4648, "constant_queries": 358, "fm_calls": 189, "nonconstant_queries": 214, "cache_hits": 4076, "proved": 25}, "seconds": 0.8392257500000001, "maxrss_bytes": 1088913408}

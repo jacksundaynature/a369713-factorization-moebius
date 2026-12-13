@@ -1,0 +1,12 @@
+test_absorption_reorders_across_both_other_slots (test_local_math.LocalTests) ... ok
+test_absorption_then_red_addition_has_offset_three (test_local_math.LocalTests) ... ok
+test_bottom_moves_and_support (test_local_math.LocalTests) ... ok
+test_flag_absorption (test_local_math.LocalTests) ... ok
+test_merge_child_type_truncates_known_sum (test_local_math.LocalTests) ... ok
+test_role_swap_candidate (test_local_math.LocalTests) ... ok
+test_small_posets (test_local_math.LocalTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.058s
+
+OK

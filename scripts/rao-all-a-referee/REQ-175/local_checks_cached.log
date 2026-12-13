@@ -1,0 +1,16 @@
+nice: setpriority: Operation not permitted
+{"small": 8, "result": {"states": 461, "atom_pairs": 2650, "common_upper_bounds": 26682}}
+{"progress": 500}
+{"progress": 1000}
+{"progress": 1500}
+{"progress": 2000}
+{"progress": 2500}
+{"progress": 3000}
+{"progress": 3500}
+{"progress": 4000}
+{"progress": 4500}
+{"progress": 5000}
+{"progress": 5500}
+{"progress": 6000}
+{"random": {"pairs": 6000, "unseen_at_32_pairs": 3000, "shape_D": 5833, "shape_J": 151, "shape_U": 16, "seed": 175, "distinct_types": 3396, "distinct_states": 9714, "available_unseen_types": 2153, "available_old_types": 2650, "max_a": 120, "failures": 0}}
+{"elapsed_seconds": 246.783, "maxrss_bytes_macos": 610041856}

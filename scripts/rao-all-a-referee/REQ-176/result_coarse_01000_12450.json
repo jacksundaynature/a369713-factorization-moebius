@@ -1,0 +1,40 @@
+{
+  "level": "coarse",
+  "start": 1000,
+  "stop": 12450,
+  "counts": {
+    "realizations": 22900,
+    "entry_realizations": 275322,
+    "child_links": 2162534,
+    "ordered_pair_checks": 7621610,
+    "candidate_downset_checks": 80918514,
+    "types": 11450,
+    "unbounded_types": 6137,
+    "bounded_types": 5313,
+    "distinct_realizations": 17587,
+    "different_a_types": 6137,
+    "near_top_child_links": 80636
+  },
+  "ranges": {
+    "small_a": [
+      2,
+      68
+    ],
+    "small_weight": [
+      2,
+      50
+    ],
+    "other_a": [
+      2,
+      1198
+    ],
+    "other_weight": [
+      2,
+      410
+    ]
+  },
+  "mismatch_count": 0,
+  "mismatches": [],
+  "seconds": 378.803282583,
+  "maxrss_bytes": 2104770560
+}

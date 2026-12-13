@@ -1,0 +1,57 @@
+{
+  "4_6": {
+    "counts": {
+      "types": 12450,
+      "types_over_table": 12118,
+      "unique_types": 5964,
+      "unique_types_over_table": 5764,
+      "unique_entries": 63782,
+      "fixed_weight_unbounded_slack_types": 156,
+      "fixed_weight_unbounded_slack_types_over_table": 156,
+      "fixed_weight_unbounded_slack_entries": 1007,
+      "far_weight_types": 6330,
+      "far_weight_types_over_table": 6198,
+      "far_weight_entries": 77875
+    },
+    "ranges": {
+      "unique_a": [
+        0,
+        56
+      ],
+      "unique_weight": [
+        0,
+        41
+      ],
+      "fixed_weight": [
+        0,
+        20
+      ]
+    }
+  },
+  "6_8": {
+    "counts": {
+      "types": 39642,
+      "types_over_table": 38908,
+      "unique_types": 23164,
+      "unique_types_over_table": 22656,
+      "fixed_weight_unbounded_slack_types": 500,
+      "fixed_weight_unbounded_slack_types_over_table": 500,
+      "far_weight_types": 15978,
+      "far_weight_types_over_table": 15752
+    },
+    "ranges": {
+      "unique_a": [
+        0,
+        80
+      ],
+      "unique_weight": [
+        0,
+        60
+      ],
+      "fixed_weight": [
+        0,
+        32
+      ]
+    }
+  }
+}

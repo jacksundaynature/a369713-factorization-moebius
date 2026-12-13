@@ -1,0 +1,4 @@
+T0 ok: coarse types 12450 fine types 39642
+T1-T3 ok: entries 142664 child links checked 1322401
+T4 ok: roots for a = 1..18 (the bottom type is constant for a >= 6)
+CERTIFICATE VERIFIED

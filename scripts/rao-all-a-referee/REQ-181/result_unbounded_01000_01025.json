@@ -1,0 +1,717 @@
+{
+  "start": 1000,
+  "stop": 1025,
+  "inventory_size": 6354,
+  "totals": {
+    "comparisons": 631261,
+    "fm_calls": 1587,
+    "nonconstant_queries": 2724,
+    "cache_hits": 627836,
+    "constant_queries": 701,
+    "proved": 25
+  },
+  "results": [
+    {
+      "index": 1000,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          -3,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 25797,
+        "fm_calls": 58,
+        "nonconstant_queries": 108,
+        "cache_hits": 25660,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1001,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          -2,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 25450,
+        "fm_calls": 56,
+        "nonconstant_queries": 108,
+        "cache_hits": 25313,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1002,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          -1,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 25128,
+        "fm_calls": 51,
+        "nonconstant_queries": 108,
+        "cache_hits": 24991,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1003,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          0,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24934,
+        "fm_calls": 52,
+        "nonconstant_queries": 108,
+        "cache_hits": 24797,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1004,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          1,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 48,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1005,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          2,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 52,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1006,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          3,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 54,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1007,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          4,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 60,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1008,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          5,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 61,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1009,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          1,
+          6,
+          6
+        ]
+      ],
+      "dimension": 2,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 92,
+        "nonconstant_queries": 114,
+        "cache_hits": 24699,
+        "constant_queries": 23
+      }
+    },
+    {
+      "index": 1010,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          -6,
+          6
+        ]
+      ],
+      "dimension": 2,
+      "status": "proved",
+      "stats": {
+        "comparisons": 26152,
+        "fm_calls": 94,
+        "nonconstant_queries": 114,
+        "cache_hits": 26015,
+        "constant_queries": 23
+      }
+    },
+    {
+      "index": 1011,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          -5,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 26152,
+        "fm_calls": 72,
+        "nonconstant_queries": 108,
+        "cache_hits": 26015,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1012,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          -4,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 26003,
+        "fm_calls": 66,
+        "nonconstant_queries": 108,
+        "cache_hits": 25866,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1013,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          -3,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 25797,
+        "fm_calls": 63,
+        "nonconstant_queries": 108,
+        "cache_hits": 25660,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1014,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          -2,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 25450,
+        "fm_calls": 58,
+        "nonconstant_queries": 108,
+        "cache_hits": 25313,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1015,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          -1,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 25128,
+        "fm_calls": 58,
+        "nonconstant_queries": 108,
+        "cache_hits": 24991,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1016,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          0,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24934,
+        "fm_calls": 53,
+        "nonconstant_queries": 108,
+        "cache_hits": 24797,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1017,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          1,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 54,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1018,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          2,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 50,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1019,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          3,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 54,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1020,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          4,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 56,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1021,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          5,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 62,
+        "nonconstant_queries": 108,
+        "cache_hits": 24699,
+        "constant_queries": 29
+      }
+    },
+    {
+      "index": 1022,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          2,
+          6,
+          6
+        ]
+      ],
+      "dimension": 2,
+      "status": "proved",
+      "stats": {
+        "comparisons": 24836,
+        "fm_calls": 94,
+        "nonconstant_queries": 114,
+        "cache_hits": 24699,
+        "constant_queries": 23
+      }
+    },
+    {
+      "index": 1023,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          3,
+          -6,
+          6
+        ]
+      ],
+      "dimension": 2,
+      "status": "proved",
+      "stats": {
+        "comparisons": 26152,
+        "fm_calls": 96,
+        "nonconstant_queries": 114,
+        "cache_hits": 26015,
+        "constant_queries": 23
+      }
+    },
+    {
+      "index": 1024,
+      "type": [
+        3,
+        0,
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          3,
+          -5,
+          6
+        ]
+      ],
+      "dimension": 1,
+      "status": "proved",
+      "stats": {
+        "comparisons": 26152,
+        "fm_calls": 73,
+        "nonconstant_queries": 108,
+        "cache_hits": 26015,
+        "constant_queries": 29
+      }
+    }
+  ],
+  "seconds": 3.013473542,
+  "maxrss_bytes": 1090895872
+}

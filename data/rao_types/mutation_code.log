@@ -1,0 +1,8 @@
+== oracle_exact (sym vs concrete)
+Cd 4 Cs 6 agree 149 disagree 138 undetermined 0
+== leq_noflag (truth a=7)
+a 7 elements 106 atom pairs 1382 errors 240
+== cand_noabsorb (truth a=7)
+a 7 elements 106 atom pairs 1382 errors 1233
+== none (truth a=7)
+a 7 elements 106 atom pairs 1382 errors 0

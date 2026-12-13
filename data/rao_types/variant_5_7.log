@@ -1,0 +1,31 @@
+Cd 5 Cs 7 types 23164 Counter({(3, 0): 11254, (3, 1): 11254, (2, 0): 288, (2, 1): 288, (1, 0): 40, (1, 1): 40})
+Cd 7 Cs 9 types 63660 Counter({(3, 0): 31120, (3, 1): 31120, (2, 0): 640, (2, 1): 640, (1, 0): 70, (1, 1): 70})
+types 0 2500 done 2500 undetermined 0 time 33 s
+types 2500 5000 done 2500 undetermined 0 time 47 s
+types 5000 7500 done 2500 undetermined 0 time 47 s
+types 7500 10000 done 2500 undetermined 0 time 56 s
+types 10000 12500 done 2500 undetermined 0 time 77 s
+types 12500 15000 done 2500 undetermined 0 time 202 s
+types 15000 17500 done 2500 undetermined 0 time 209 s
+types 17500 20000 done 2500 undetermined 0 time 200 s
+types 20000 22500 done 2500 undetermined 0 time 188 s
+types 22500 25000 done 664 undetermined 0 time 55 s
+fine types 0 10000 done 10000 undetermined 0 time 4 s
+fine types 10000 20000 done 10000 undetermined 0 time 4 s
+fine types 20000 30000 done 10000 undetermined 0 time 6 s
+fine types 30000 40000 done 10000 undetermined 0 time 9 s
+fine types 40000 50000 done 10000 undetermined 0 time 8 s
+fine types 50000 60000 done 10000 undetermined 0 time 8 s
+fine types 60000 70000 done 3660 undetermined 0 time 3 s
+round 17 roots ok True entries 274479 bad 12641 broken 0 open 0 154 s
+saved 274479 entries
+type enumeration box multiplier 1
+T0 ok: coarse types 23164 fine types 63660
+T1-T3 ok: entries 274479 child links checked 2490998
+T4 ok: roots for a = 1..21 (the bottom type is constant for a >= 7)
+CERTIFICATE VERIFIED
+a 1 certificate OK: states 6 steps 8 falling chains 1
+a 5 certificate OK: states 151 steps 516 falling chains 8
+a 10 certificate OK: states 925 steps 4231 falling chains 60
+a 15 certificate OK: states 3142 steps 17184 falling chains 380
+a 20 certificate OK: states 7258 steps 43250 falling chains 2492

@@ -1,0 +1,12 @@
+== drop_atom
+AssertionError: T1 permutation
+== F_not_first
+AssertionError: T1 F first
+== delete50
+AssertionError: T3 closure
+== delete_root
+AssertionError: T4 root a=6
+== shuffle300
+AssertionError: T2 axiom (ii)
+== reverse_one
+CERTIFICATE VERIFIED

@@ -1,0 +1,8 @@
+RUN /Library/Developer/CommandLineTools/usr/bin/python3 audit.py fine --start 0 --stop 10000
+EXIT 0 0 10000
+RUN /Library/Developer/CommandLineTools/usr/bin/python3 audit.py fine --start 10000 --stop 20000
+EXIT 0 10000 20000
+RUN /Library/Developer/CommandLineTools/usr/bin/python3 audit.py fine --start 20000 --stop 30000
+EXIT 0 20000 30000
+RUN /Library/Developer/CommandLineTools/usr/bin/python3 audit.py fine --start 30000 --stop 39642
+EXIT 0 30000 39642

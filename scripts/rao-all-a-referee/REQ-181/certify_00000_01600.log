@@ -1,0 +1,17 @@
+{'types': 100, 'queries': 3164, 'refutations': 3190} 0.12
+{'types': 200, 'queries': 12793, 'refutations': 13121} 1.01
+{'types': 300, 'queries': 26427, 'refutations': 27104} 2.44
+{'types': 400, 'queries': 39871, 'refutations': 40758} 3.84
+{'types': 500, 'queries': 53571, 'refutations': 54658} 5.34
+{'types': 600, 'queries': 67271, 'refutations': 68558} 6.85
+{'types': 700, 'queries': 80889, 'refutations': 82501} 8.34
+{'types': 800, 'queries': 94341, 'refutations': 96270} 9.87
+{'types': 900, 'queries': 108041, 'refutations': 110170} 11.45
+{'types': 1000, 'queries': 121741, 'refutations': 124070} 13.13
+{'types': 1100, 'queries': 135443, 'refutations': 138019} 14.74
+{'types': 1200, 'queries': 149064, 'refutations': 151897} 16.23
+{'types': 1300, 'queries': 162502, 'refutations': 165504} 17.76
+{'types': 1400, 'queries': 176202, 'refutations': 179304} 19.36
+{'types': 1500, 'queries': 189902, 'refutations': 193104} 21.03
+{'types': 1600, 'queries': 203617, 'refutations': 207047} 22.59
+{'types': 1600, 'queries': 203617, 'refutations': 207047, 'seconds': 22.588462292, 'maxrss_bytes': 18006016}

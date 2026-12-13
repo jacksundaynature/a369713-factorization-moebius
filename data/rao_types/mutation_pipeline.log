@@ -1,0 +1,46 @@
+types 0 2500 done 2500 undetermined 0 time 26 s
+types 2500 5000 done 2500 undetermined 0 time 30 s
+types 5000 7500 done 2500 undetermined 0 time 52 s
+types 7500 10000 done 2500 undetermined 0 time 81 s
+types 10000 12500 done 2450 undetermined 0 time 79 s
+fine types 0 20000 done 20000 undetermined 0 time 7 s
+fine types 20000 40000 done 19642 undetermined 0 time 10 s
+saved 94264 entries
+CERTIFICATE VERIFIED
+a 1 certificate OK: states 6 steps 8 falling chains 1
+a 2 certificate OK: states 17 steps 33 falling chains 2
+a 3 certificate OK: states 46 steps 120 falling chains 3
+a 4 certificate OK: states 89 steps 274 falling chains 5
+a 5 certificate OK: states 151 steps 516 falling chains 8
+a 6 certificate OK: states 235 steps 866 falling chains 13
+a 7 certificate OK: states 342 steps 1348 falling chains 20
+AssertionError: axiom (ii)
+AssertionError: axiom (ii)
+AssertionError: axiom (ii)
+AssertionError: axiom (ii)
+AssertionError: axiom (ii)
+AssertionError: axiom (ii)
+AssertionError: axiom (ii)
+AssertionError: axiom (ii)
+AssertionError: axiom (ii)
+== E2E of the table with one reversed order (mut_reverse_one.pkl)
+a 1 certificate OK: states 6 steps 8 falling chains 1
+a 2 certificate OK: states 17 steps 33 falling chains 2
+a 3 certificate OK: states 46 steps 120 falling chains 3
+a 4 certificate OK: states 89 steps 274 falling chains 5
+a 5 certificate OK: states 151 steps 516 falling chains 8
+a 6 certificate OK: states 235 steps 866 falling chains 13
+a 7 certificate OK: states 342 steps 1348 falling chains 20
+a 8 certificate OK: states 488 steps 2010 falling chains 29
+a 9 certificate OK: states 676 steps 2945 falling chains 42
+a 10 certificate OK: states 925 steps 4231 falling chains 60
+a 11 certificate OK: states 1251 steps 6033 falling chains 85
+a 12 certificate OK: states 1627 steps 8172 falling chains 125
+a 13 certificate OK: states 2034 steps 10511 falling chains 181
+a 14 certificate OK: states 2552 steps 13593 falling chains 258
+a 15 certificate OK: states 3142 steps 17184 falling chains 380
+a 16 certificate OK: states 3761 steps 20963 falling chains 552
+a 17 certificate OK: states 4511 steps 25656 falling chains 792
+a 18 certificate OK: states 5362 steps 31071 falling chains 1179
+a 19 certificate OK: states 6218 steps 36506 falling chains 1727
+a 20 certificate OK: states 7258 steps 43250 falling chains 2492
