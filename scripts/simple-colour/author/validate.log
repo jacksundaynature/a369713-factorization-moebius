@@ -1,0 +1,5 @@
+RP2 {1: (0, (2,))}
+sphere2 {2: (1, ())}
+Independent labelled partition / bin packing checks: 18 shapes, 83584 ordered pairs
+Direct full integral homology agrees: 18 shapes
+raw stats {'distinct_complexes': 20, 'max_faces': 9012, 'total_faces': 23428}

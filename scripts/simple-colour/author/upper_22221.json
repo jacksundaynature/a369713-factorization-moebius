@@ -1,0 +1,8 @@
+{
+  "upper_intervals": 3273,
+  "map_vertices": 169099,
+  "monotone_cover_checks": 646216,
+  "nodes": 3274,
+  "full_sphere_count": 2520,
+  "maxrss_bytes": 25378816
+}

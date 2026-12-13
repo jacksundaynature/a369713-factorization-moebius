@@ -1,0 +1,33 @@
+{"interval_case": "shape(2, 1)", "eligible": 0, "checked": 0}
+{"interval_case": "shape(1, 1, 1)", "eligible": 0, "checked": 0}
+{"interval_case": "shape(3, 1)", "eligible": 2, "checked": 2}
+{"interval_case": "shape(2, 1, 1)", "eligible": 4, "checked": 4}
+{"interval_case": "shape(1, 1, 1, 1)", "eligible": 6, "checked": 6}
+{"interval_case": "shape(4, 1)", "eligible": 10, "checked": 10}
+{"interval_case": "shape(3, 1, 1)", "eligible": 27, "checked": 27}
+{"interval_case": "shape(2, 2, 1)", "eligible": 35, "checked": 35}
+{"interval_case": "shape(2, 1, 1, 1)", "eligible": 57, "checked": 57}
+{"interval_case": "shape(1, 1, 1, 1, 1)", "eligible": 92, "checked": 92}
+{"interval_case": "shape(5, 1)", "eligible": 36, "checked": 15}
+{"interval_case": "shape(4, 1, 1)", "eligible": 107, "checked": 15}
+{"interval_case": "shape(3, 2, 1)", "eligible": 171, "checked": 15}
+{"interval_case": "shape(3, 1, 1, 1)", "eligible": 281, "checked": 15}
+{"interval_case": "shape(2, 2, 1, 1)", "eligible": 370, "checked": 15}
+{"interval_case": "shape(2, 1, 1, 1, 1)", "eligible": 612, "checked": 15}
+{"interval_case": "shape(1, 1, 1, 1, 1, 1)", "eligible": 1015, "checked": 15}
+{"interval_case": "collision0", "eligible": 5, "checked": 5}
+{"interval_case": "collision1", "eligible": 51, "checked": 51}
+{"interval_case": "collision2", "eligible": 51, "checked": 51}
+{"interval_case": "collision3", "eligible": 51, "checked": 51}
+{"interval_case": "collision4", "eligible": 83, "checked": 83}
+{"interval_case": "collision5", "eligible": 83, "checked": 83}
+{"interval_case": "collision6", "eligible": 80, "checked": 80}
+{"interval_case": "collision7", "eligible": 241, "checked": 15}
+{"interval_case": "collision8", "eligible": 317, "checked": 15}
+{"interval_case": "collision9", "eligible": 319, "checked": 15}
+{"interval_case": "collision10", "eligible": 486, "checked": 15}
+{"interval_case": "collision11", "eligible": 541, "checked": 15}
+{"interval_case": "collision12", "eligible": 493, "checked": 15}
+{"interval_case": "collision13", "eligible": 241, "checked": 15}
+{"interval_case": "collision14", "eligible": 319, "checked": 15}
+{"intervals_checked": 862}

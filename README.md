@@ -89,6 +89,22 @@ agree: (4,4) H̃_4 = ℤ/2, H̃_5 = ℤ^8; (5,4) H̃_5 = ℤ, H̃_6 = ℤ^14; (7
 The homology values also appear in ANS-110 and ANS-127. See `proofs/results_2026-12-12a.md` §1 and
 `reviews/ANS-143-claude-literature-check.md` (not refereed).
 
+**Update (2026-12-13): shapes with a colour of multiplicity 1 (AI proof, AI-refereed, no human check).** If some
+λ_i = 1 and n ≥ 3, then Δ(V̄_λ) ≃ a wedge of (n−1)!/Π_(j≠i) λ_j! spheres of dimension n−3 (the number is the
+Mirzavaziri–Yaqubi value of |μ|). Proof (`reviews/ANS-183-codex-simple-colour-topology.md`, OpenAI Codex): detach
+the simple element x from its block; this closure-type map contracts everything except the atoms that merge x with
+another element, so Δ ≃ ⋁_b ΣΔ(a_b, 1̂), and the upper intervals are again pointed coarsening posets; an explicit
+acyclic matching has as critical cells the chains that merge the remaining elements one at a time into the block of
+x. Every upper interval (π, 1̂) is also a wedge of top spheres. The stronger forms fail: V̄_(4,4,1) ≃ ⋁^70 S^6 is not
+Cohen–Macaulay (the coatom a⁴b⁴|x has link Δ(V̄_(4,4)), which has 2-torsion), so there is no CL- or EL-shelling.
+Referee report by a separate Codex run with independent programs: `reviews/ANS-184-codex-referee-simple-colour.md`
+(ESTABLISHED; plain integral homology for all such shapes with n ≤ 7 and for coarsening posets with additive
+coincidences). The statement agrees with all 117 shapes with a part 1 in Krstic's data file, where it is recorded as
+a numerical observation. Status: **no human has checked either report; no novelty is claimed.** The statement was
+not found in Babson–Hersh (hooks only), Hersh–Kleinberg, Mirzavaziri–Yaqubi, Krstic, Kozlov, Hultman or Donau, in a
+non-exhaustive search; Donau (arXiv:1204.2693, Cor. 5.4) proves the analogous wedge for the quotient *space*
+Δ(Π̄_n)/G with G ≤ S_1×S_(n−1), which is a different complex from the order complex of the quotient poset.
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude

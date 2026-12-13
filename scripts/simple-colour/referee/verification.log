@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "posets_grouping_crosscheck": 57,
+    "shapes_cases": 30,
+    "detachment_comparisons": 110784,
+    "matching_cases": 33,
+    "matching_faces": 50867,
+    "collisions_cases": 27,
+    "intervals": 862,
+    "collision_distinct_cardinalities": 20,
+    "random_smith_comparisons": 300
+  },
+  "interval_rank_counts": {
+    "2": 682,
+    "3": 165,
+    "4": 15
+  },
+  "sha256": {
+    "check.py": "db63aa50ad688987e1b7f969a3a1242fc2a3f39259422e74f1ba938b1971f6f2",
+    "suspended_check.py": "2ff99bd26c79690483dc2f8e5a205bcba5a58cd262fe42dc4c4248dd4e00d6a6",
+    "verify.py": "46b8fb9b60570488057f057617f15b63d58e11e1221de3a67fcd3dd7a5355789"
+  }
+}

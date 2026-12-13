@@ -1,0 +1,55 @@
+{
+  "shape": [
+    4,
+    4
+  ],
+  "elements": 109,
+  "f": [
+    107,
+    1593,
+    8015,
+    17426,
+    16986,
+    6096
+  ],
+  "H": {
+    "4": {
+      "free": 0,
+      "torsion": [
+        2
+      ]
+    },
+    "5": {
+      "free": 8,
+      "torsion": []
+    }
+  },
+  "smith": [
+    {
+      "rank": 1,
+      "nonunits": []
+    },
+    {
+      "rank": 106,
+      "nonunits": []
+    },
+    {
+      "rank": 1487,
+      "nonunits": []
+    },
+    {
+      "rank": 6528,
+      "nonunits": []
+    },
+    {
+      "rank": 10898,
+      "nonunits": []
+    },
+    {
+      "rank": 6088,
+      "nonunits": [
+        2
+      ]
+    }
+  ]
+}

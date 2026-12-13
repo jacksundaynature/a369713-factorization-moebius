@@ -1,0 +1,2 @@
+start 3274 deferred 3193
+{"shape": [2, 2, 2, 2, 1], "nodes": 3274, "intervals": 182344, "methods": {"rank_one": 22933, "rank_two": 55001, "direct_integral": 16255, "pointed_recurrence": 88155}, "ranks": {"1": 22933, "2": 55001, "3": 59907, "4": 33185, "5": 9752, "6": 1472, "7": 93, "8": 1}, "full_homology": {"6": [2520, []]}, "seconds": 22.363144542, "maxrss_bytes": 206995456, "raw_stats": {"distinct_complexes": 695, "max_faces": 80660, "total_faces": 1820440}} bad_count 1

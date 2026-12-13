@@ -1,0 +1,2 @@
+{"shape": [4, 4, 1], "nodes": 424, "intervals": 14290, "methods": {"rank_one": 2227, "rank_two": 4296, "direct_integral": 1379, "pointed_recurrence": 6388}, "ranks": {"1": 2227, "2": 4296, "3": 4187, "4": 2424, "5": 907, "6": 219, "7": 29, "8": 1}, "full_homology": {"6": [70, []]}, "seconds": 1.652} bad_count 2
+RAW_STATS {'distinct_complexes': 299, 'max_faces': 50224, 'total_faces': 181800}
