@@ -123,6 +123,12 @@ the order complex of the quotient poset differ in general (first at μ = (3); di
 quotient space; a "double detachment" long exact sequence computing Δ(V̄_(μ,2)) from upper intervals with fewer
 blocks (|μ| ≥ 2). Status: **no human has checked these reports; no novelty is claimed.**
 
+A further attempt at the negative half of K′ (`reviews/ANS-188-codex-kprime-monotonicity.md`, Codex, **not
+refereed**) did not prove propagation. It reports that the containment-minimal non-clean shapes are exactly (4,4),
+(4,2,2), (2,2,2,2), that (a,2,2) is non-clean for 4 ≤ a ≤ 538 (Möbius sign against cycle counts), and that this
+Euler-sign method cannot settle the row (a,2,2): the sign obstruction disappears at a = 539 and for a ≥ 554. K′ is
+consistent with exact homology for n ≤ 11. The negative half of K′ remains open.
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude
