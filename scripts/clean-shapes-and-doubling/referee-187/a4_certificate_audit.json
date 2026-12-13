@@ -1,0 +1,21 @@
+{
+  "chambers": 256,
+  "terms": 304,
+  "sample_comparisons": 1296,
+  "baseline_plus_degree_max": 40,
+  "common_denominator_degree": 72,
+  "cleared_numerator_degree_bound": 105,
+  "gap_state_counts": [
+    1,
+    2,
+    5,
+    14
+  ],
+  "gap_determinants": {
+    "1": "1 - z",
+    "2": "-z**2 - z + 1",
+    "3": "(z + 1)*(z**3 - z**2 - 3*z + 1)",
+    "4": "(z + 1)*(z**7 - 2*z**6 - 8*z**5 + 17*z**4 + 7*z**3 - 16*z**2 - 5*z + 1)"
+  },
+  "common_denominator": "(y - 1)**4*(y + 1)*(y**4 + 1)**2*(y**2 - y + 1)*(y**4 + y**2 - 1)**2*(y**9 - y**6 - 3*y**3 + 1)*(y**12 - y**8 - 3*y**4 + 1)*(y**28 - 2*y**24 - 8*y**20 + 17*y**16 + 7*y**12 - 16*y**8 - 5*y**4 + 1)"
+}

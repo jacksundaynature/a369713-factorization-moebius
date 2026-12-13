@@ -105,6 +105,24 @@ not found in Babson–Hersh (hooks only), Hersh–Kleinberg, Mirzavaziri–Yaqub
 non-exhaustive search; Donau (arXiv:1204.2693, Cor. 5.4) proves the analogous wedge for the quotient *space*
 Δ(Π̄_n)/G with G ≤ S_1×S_(n−1), which is a different complex from the order complex of the quotient poset.
 
+**Update (2026-12-13, continued): which shapes are wedges of top spheres; double colours (AI proofs, AI-refereed,
+no human check, partial).** Call λ clean if Δ(V̄_λ) has integral homology only in the top dimension. Reports
+`reviews/ANS-185-…`, `reviews/ANS-186-…` (OpenAI Codex), referee `reviews/ANS-187-…` (separate Codex run; all claims
+ESTABLISHED, two with small corrections of hypotheses). (i) Conjecture K′ (open): among shapes with at least two
+parts, all ≥ 2, the clean ones are exactly (a,2), (a,3) and the three-part shapes ≤ (3,3,3). Verified for n ≤ 10 by
+exact integral homology of all 41 shapes with all parts ≥ 2 (no disagreement with Krstic's data). (ii) (2,2,2),
+(3,2,2), (3,3,2), (3,3,3) are wedges of 16, 31, 72, 190 top spheres (computer-assisted, including simple
+connectivity). (iii) Every (a,4), a ≥ 4, is non-clean, with non-top rational homology for a ≥ 5: exact homology for
+small a, cycle certificates at a = 17, 18, and for a ≥ 19 the sign (−1)^a ν(a,4) > 0, which uses the
+computer-assisted fourth-row identity of this repository. (iv) The minimal obstructions (4,4), (4,2,2), (2,2,2,2)
+occur as links in every larger shape, so none of those is Cohen–Macaulay; whether global non-cleanness propagates
+(under raising a multiplicity ≥ 2, or appending a colour of multiplicity 2) is the open step. (v) V_(μ,2) is the
+quotient poset of V_(μ,1,1) by the swap of the two simple colours, but the quotient space of the order complex and
+the order complex of the quotient poset differ in general (first at μ = (3); different rational Betti numbers at
+μ = (5)); explicit action of the swap on the critical-chain basis and its character; a transfer statement for the
+quotient space; a "double detachment" long exact sequence computing Δ(V̄_(μ,2)) from upper intervals with fewer
+blocks (|μ| ≥ 2). Status: **no human has checked these reports; no novelty is claimed.**
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude

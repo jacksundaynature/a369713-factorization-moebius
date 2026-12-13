@@ -1,0 +1,15 @@
+84 degree 0 matrix 1 x 295 units 1
+MAXRSS 11517952
+degree_elapsed 0 0.005442374999999999
+84 degree 1 matrix 295 x 13408 units 294
+MAXRSS 13008896
+degree_elapsed 1 0.011305125
+84 degree 2 matrix 13408 x 215619 units 13114
+MAXRSS 53821440
+degree_elapsed 2 0.08461275
+84 degree 3 matrix 215619 x 1669730 units 202505
+MAXRSS 473481216
+degree_elapsed 3 0.565200708
+84 degree 4 matrix 1669730 x 7198890 units 1467225
+MAXRSS 2829959168
+degree_elapsed 4 3.895761709

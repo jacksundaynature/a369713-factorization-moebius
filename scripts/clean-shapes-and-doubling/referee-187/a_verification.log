@@ -1,0 +1,9 @@
+{"shape": [2, 2, 2], "packing_pairs": 1556, "moebius": -16, "seconds": 0.009938833, "passed": true}
+{"shape": [3, 2, 2], "packing_pairs": 6953, "moebius": 31, "seconds": 0.04201983299999999, "passed": true}
+{"shape": [3, 3, 2], "packing_pairs": 34156, "moebius": -72, "seconds": 0.19965129199999998, "passed": true}
+{"shape": [3, 3, 3], "packing_pairs": 181755, "moebius": 190, "seconds": 1.038684958, "passed": true}
+{"shape": [4, 4], "packing_pairs": 4660, "moebius": -8, "seconds": 0.030422249999999984, "passed": true}
+{"shape": [5, 4], "packing_pairs": 14274, "moebius": 13, "seconds": 0.09531962500000013, "passed": true}
+{"shape": [6, 4], "packing_pairs": 42332, "moebius": -22, "seconds": 0.29244975000000006, "passed": true}
+{"shape": [7, 4], "packing_pairs": 112045, "moebius": 37, "seconds": 0.8096911250000001, "passed": true}
+{"shape": [8, 4], "packing_pairs": 287225, "moebius": -60, "seconds": 2.136082625, "passed": true}

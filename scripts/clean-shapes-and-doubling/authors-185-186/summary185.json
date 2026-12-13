@@ -1,0 +1,56 @@
+{
+  "n_le_10_shapes": 41,
+  "n_le_10_at_least_two_colours": 32,
+  "full_homologies": 52,
+  "prime_comparisons": 306,
+  "reference_disagreements": 0,
+  "computed_shapes_absent_from_reference": [
+    [
+      17,
+      4
+    ]
+  ],
+  "coatom_deletions": 15,
+  "additional_rational_obstruction_18_4": {
+    "top_betti_lower_bound": 110,
+    "mu": -72,
+    "minor_determinant_mod_1000003": 4356
+  },
+  "fundamental_group_certificates": 4,
+  "independent_order_tests": 224420,
+  "direct_boundary_comparisons": 4,
+  "direct_augmented_faces": 1312197,
+  "max_full_run_seconds": 602.0293786249999,
+  "max_direct_run_seconds": 16.385320083,
+  "max_recorded_rss_bytes": 1488977920,
+  "hashes": {
+    "homology185.py": "b575e3a710a307db1c19cfbc959212f70d48a4072c542c85df9512b75ac81978",
+    "validate185.py": "6098a6a4b6aefd407fbd6f2ec8948ed3e9749808a348f27651c7e3b99f3bdb0e",
+    "replay_pi1_185.py": "37046b713a63e12742edbfcab2f440d15f6ba331c5c047e6f667d67866027725",
+    "deletion185.py": "27b576c1691e2ec875d66b37e28732be07ec2978f2827d9e2d5de975b6528f27",
+    "row4_sign185.py": "55094ce0bd09ebca0675941c716f7dfa623454f255ff663c357c95fbc58651e1",
+    "verify_row4_sign185.py": "b28657db4ff1768d9d1265d31b0c4c1d1b392b99e07ade1eb1c1d257b56f4fde",
+    "summarize185.py": "665a76f7d02bdf8b8d12b66b77636e915e85422d6900ee4e8b3edf829d6e20c9",
+    "all_n10_verified185.json": "d3623173535ae25d9957d1efc2093ca9c30d7d87ef14f9a8dfd8a523b37e1761",
+    "row4_185.jsonl": "4db14e7dbe6176fc073723c7586cc6edbf9f2ab940dc92f57255c223131cd0a7",
+    "row4_large185.jsonl": "f93d0cf6093d1cee29b715b2716f0bffff734bbd7cc7ae3e6ec4521918b28a50",
+    "direct_recheck185.jsonl": "695e52d69ba72175234b53907417b01f16cc91fc3631ad2d1e4779b69cdf59f4",
+    "validation185.json": "30958126fe91580ce04081f9bce721e20d96d6ba4b1f30c6c085b37e42c8cf6a",
+    "pi1_replay185.json": "263ca92e817e84b3c26a95a331dbfb0490b63efc40e916020b534ff602b371fe",
+    "pi1_summary185.json": "70845e70a900b603d7b57fe47e681a70302a7b87ae6e44515a78c46b77eb79fb",
+    "deletion185.json": "9971ff19978a6c318387b82008521137a5cd01a70be1b119c80c1fffb34eeb2d",
+    "new_colour_deletions185.json": "69807655ab82a6aa691a873c1ac730d7c94f640ef0b6db9e8537789adb2007d1",
+    "row4_sign_certificate185.json": "ae8e1791671fb25872387d2795daf1c7a0bdd22f43c8875b7d6d6d69f5b8429a",
+    "top_cycles185.py": "acfe8c59d7d82ffc2ee083756711677ca9e83ab3998222751734fd974e0fbeac",
+    "verify_top_cycles185.py": "a408cad53ffbddeb95e4ca0e02112a104587cba45554ea6a2f0fadfb061ad9a5",
+    "top_cycles_4_4_185.json": "684a4b32b2f8196d9aabc0ce809967542d6cb9d3a8b125c343741d063960b57a",
+    "top_cycles_18_4_185.json": "9650dcc43929d18999ada302c19311874bdd880b0cfd06640244348729dd95b7",
+    "top_cycles_verified185.json": "83c4aeef9eee06c249c731b028628bab11c8f7a9c0a1bd0531d324d46a21c79c",
+    "alternate_order185.json": "686e862c0d90772afe25abbdd1183789abfff78c7469ae0595bc008e45e44047",
+    "pi1_2_2_2.json": "f99bba40b4c48449523fa2b087191f265024a2ea9f348d2d4eed62a60e8c266b",
+    "pi1_3_2_2.json": "0aa26520cdd61b560760c953e8215f695655f495ef3971654b2954c92e714c11",
+    "pi1_3_3_2.json": "3d92a6d4a7c7b81b0b29daa6c910b99fb1302c37e5bedaaa9f360aadb879927c",
+    "pi1_3_3_3.json": "31e9f105d459c19b1269f84ec6620b319cc314eb21038205fec8639dfdd3ff98"
+  },
+  "reference_sha256": "79589d9464d9fca8af3c420b4487bf717f60aa36c850407694aba85e3a17001d"
+}

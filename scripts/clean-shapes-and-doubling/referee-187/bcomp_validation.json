@@ -1,0 +1,154 @@
+{
+  "matrix_files_rechecked": 19,
+  "ordinary_cases": 16,
+  "general_double_W_cases": 3,
+  "endpoints": 2,
+  "d2_checked_cells": 1483714,
+  "pointed_additive_cases": [
+    {
+      "label": "abc",
+      "W": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "poset_size": 14,
+      "homology": {
+        "1": {
+          "free": 6,
+          "torsion": []
+        }
+      },
+      "d2_checked_cells": 17
+    },
+    {
+      "label": "aabc",
+      "W": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "poset_size": 32,
+      "homology": {
+        "2": {
+          "free": 12,
+          "torsion": []
+        }
+      },
+      "d2_checked_cells": 211
+    },
+    {
+      "label": "aabbc",
+      "W": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "poset_size": 76,
+      "homology": {
+        "3": {
+          "free": 30,
+          "torsion": []
+        }
+      },
+      "d2_checked_cells": 2621
+    }
+  ],
+  "largest_rss_bytes": 1497284608,
+  "max_case_seconds": 20.261,
+  "sha256": {
+    "bcomp_count.py": "50d3067c247e9f8104b0ccdbd115e2ad38c140e242156440d3b8b6381217cdec",
+    "bcomp_exact.py": "ad096c2ed849c070c8edf3ef5d4f813295ffb6730b4b4a5c4d7c7ad79e1b384f",
+    "bcomp_map_1_1_1_2_2.json": "997ee209e7fff47432f1e39aca198d519e8c2f647b3fe09ba38bb9dce7ee6dcb",
+    "bcomp_map_1_1_2_1.json": "47efd4f7e0eb80a0b6fb1001767312c919f2c15f869e024cca0252ac5a674816",
+    "bcomp_map_2_1_1_2_3.json": "7bcdd1522ef2afa9caef141540fcc7cd5ad2956a4bfa825635c94eda5c0b8ad3",
+    "bcomp_map_2_1_2_2.json": "c47c217099fa285d06a2c0899cd41913f6ee38d436f2204ac5b8e1d4c94e3005",
+    "bcomp_map_2_2_1.json": "5ac19066cc98b5b863f3cd6ec96184b2e09843ab6955dd003859fcd135fa22f8",
+    "bcomp_map_2_2_2_2_5.json": "778e0a190808284f19c193604adea120095f0f4b42a28171c85144b43a5e38af",
+    "bcomp_map_2_2_2_3.json": "2a13d6a6c36cf6028b14ba127ea687928610b36792db2529eb7d741cb7c57fdf",
+    "bcomp_map_3_1_2_3.json": "c2345b8945ca3b04164f4d613f783f8ab5331232e45dd8e5cb9af8ce4ebc7bc9",
+    "bcomp_map_3_2_2.json": "b7236da962720f6ec05d9b746c0dba776344f502b6fcde3070e22f1a8f28d171",
+    "bcomp_map_3_2_2_4.json": "4c3f6548be1d4572994d0810d446e1a912e4ca094d7e139ae629563d0058b4aa",
+    "bcomp_map_4_1_2_4.json": "65cfc09cacfa7ddf6f95236a8c54609cdc35349e0f34eaf90c991818ff7af084",
+    "bcomp_map_4_2_2_5.json": "34057fa213dfa08da376ac04258f0b7689f5de44fe48abd752d7abc3f2acda7f",
+    "bcomp_map_4_2_3.json": "961331693e61aa7521ca3a1ae51dfa01c106724ce9d87053efbb6f1772b0ee3b",
+    "bcomp_map_5_2_4.json": "89062ba563ca93b3865d930a302d33e7af4533b79110339a8b2822cf1ad305a6",
+    "bcomp_map_6_2_5.json": "002e72e2d05faed209eb6907c901e0e7e91e5eab8dfd0d5d96708f6160e8bf5f",
+    "bcomp_map_7_2_6.json": "bc8ce5154edf5f13e95130b51e9747469d9ba07b74b001e655ecccfc1e6c0874",
+    "bcomp_map_aabbc_4.json": "a1d36366aa738a7f25df7eb00c2472a146d382d93606c047443064a757fda2a1",
+    "bcomp_map_aabc_3.json": "cf5d06be1b53ca783a07658d38dd7ae48ddef5083df98ddf7759b6fd8cdd51ff",
+    "bcomp_map_abc_2.json": "872f9fece05bcf78bce2b8899cc32e355ae6902fe579f5a2600348b4c137576d",
+    "bcomp_projection_check.py": "e99b5b60a41641d36670c155b246f62e1917f25b70494c1a1ba9b47c17498cb5",
+    "bcomp_projection_validation.json": "8b5b5d02b7c0ef8b8ef91f3cff88bdcd77b159e869f9d8e28c339a50fdfc7ad4",
+    "bcomp_report.md": "95e42bed71887e807a125e9d32901752f3f66e65e97734d13b50e7e31318c731",
+    "bcomp_run.py": "a36f0c911918360ae481825f16aa47d985b7c974ac478492b1210a0f9b20184d",
+    "bcomp_validate.py": "3c541f2b57882156528532da7e74f21a2db3f549e0488b26b8877ea4b180d3b6",
+    "bcomp_verified_results.jsonl": "757365f7b36ca8a77cabbeb434ad0d800e92d6c7b27121bcaf63f9aa3b53aea0"
+  }
+}

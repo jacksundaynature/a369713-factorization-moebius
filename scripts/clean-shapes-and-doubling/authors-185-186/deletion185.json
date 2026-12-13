@@ -1,0 +1,336 @@
+[
+  {
+    "shape": [
+      5,
+      4
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      4,
+      4
+    ],
+    "coatom": 178,
+    "homology": {
+      "5": {
+        "rank": 1,
+        "torsion": []
+      },
+      "6": {
+        "rank": 6,
+        "torsion": []
+      }
+    },
+    "seconds": 0.12520308400000002
+  },
+  {
+    "shape": [
+      6,
+      4
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      5,
+      4
+    ],
+    "coatom": 309,
+    "homology": {
+      "6": {
+        "rank": 1,
+        "torsion": []
+      },
+      "7": {
+        "rank": 10,
+        "torsion": []
+      }
+    },
+    "seconds": 0.04114962500000002
+  },
+  {
+    "shape": [
+      5,
+      5
+    ],
+    "removed_coordinate": 1,
+    "mu": [
+      5,
+      4
+    ],
+    "coatom": 321,
+    "homology": {
+      "6": {
+        "rank": 6,
+        "torsion": []
+      },
+      "7": {
+        "rank": 11,
+        "torsion": []
+      }
+    },
+    "seconds": 0.04948529099999999
+  },
+  {
+    "shape": [
+      5,
+      2,
+      2
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      4,
+      2,
+      2
+    ],
+    "coatom": 465,
+    "homology": {
+      "5": {
+        "rank": 7,
+        "torsion": []
+      },
+      "6": {
+        "rank": 33,
+        "torsion": []
+      }
+    },
+    "seconds": 0.09932470800000001
+  },
+  {
+    "shape": [
+      4,
+      3,
+      2
+    ],
+    "removed_coordinate": 1,
+    "mu": [
+      4,
+      2,
+      2
+    ],
+    "coatom": 578,
+    "homology": {
+      "4": {
+        "rank": 0,
+        "torsion": [
+          2
+        ]
+      },
+      "5": {
+        "rank": 1,
+        "torsion": []
+      },
+      "6": {
+        "rank": 91,
+        "torsion": []
+      }
+    },
+    "seconds": 0.17898041599999998
+  },
+  {
+    "shape": [
+      3,
+      2,
+      2,
+      2
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "coatom": 1640,
+    "homology": {
+      "4": {
+        "rank": 0,
+        "torsion": [
+          2,
+          2
+        ]
+      },
+      "5": {
+        "rank": 9,
+        "torsion": []
+      },
+      "6": {
+        "rank": 528,
+        "torsion": []
+      }
+    },
+    "seconds": 1.0886053750000002
+  },
+  {
+    "shape": [
+      4,
+      2,
+      2,
+      2
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      3,
+      2,
+      2,
+      2
+    ],
+    "coatom": 3508,
+    "homology": {
+      "5": {
+        "rank": 0,
+        "torsion": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "6": {
+        "rank": 7,
+        "torsion": []
+      },
+      "7": {
+        "rank": 1056,
+        "torsion": []
+      }
+    },
+    "seconds": 4.8755334580000005
+  },
+  {
+    "shape": [
+      3,
+      3,
+      2,
+      2
+    ],
+    "removed_coordinate": 1,
+    "mu": [
+      3,
+      2,
+      2,
+      2
+    ],
+    "coatom": 4006,
+    "homology": {
+      "5": {
+        "rank": 1,
+        "torsion": []
+      },
+      "6": {
+        "rank": 21,
+        "torsion": []
+      },
+      "7": {
+        "rank": 1680,
+        "torsion": []
+      }
+    },
+    "seconds": 6.867413166999999
+  },
+  {
+    "shape": [
+      7,
+      4
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      6,
+      4
+    ],
+    "coatom": 506,
+    "homology": {
+      "7": {
+        "rank": 1,
+        "torsion": [
+          2
+        ]
+      },
+      "8": {
+        "rank": 16,
+        "torsion": []
+      }
+    },
+    "seconds": 0.09431812500000092
+  },
+  {
+    "shape": [
+      8,
+      4
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      7,
+      4
+    ],
+    "coatom": 812,
+    "homology": {
+      "8": {
+        "rank": 1,
+        "torsion": [
+          2,
+          2
+        ]
+      },
+      "9": {
+        "rank": 24,
+        "torsion": []
+      }
+    },
+    "seconds": 0.2091017500000003
+  },
+  {
+    "shape": [
+      9,
+      4
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      8,
+      4
+    ],
+    "coatom": 1258,
+    "homology": {
+      "9": {
+        "rank": 6,
+        "torsion": [
+          2
+        ]
+      },
+      "10": {
+        "rank": 37,
+        "torsion": []
+      }
+    },
+    "seconds": 0.45163500000000134
+  },
+  {
+    "shape": [
+      10,
+      4
+    ],
+    "removed_coordinate": 0,
+    "mu": [
+      9,
+      4
+    ],
+    "coatom": 1917,
+    "homology": {
+      "10": {
+        "rank": 12,
+        "torsion": [
+          2,
+          2
+        ]
+      },
+      "11": {
+        "rank": 55,
+        "torsion": []
+      }
+    },
+    "seconds": 0.9692552499999998
+  }
+]

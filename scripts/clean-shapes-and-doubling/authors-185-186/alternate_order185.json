@@ -1,0 +1,70 @@
+[
+  {
+    "shape": [
+      2,
+      2,
+      2
+    ],
+    "homology": {
+      "3": {
+        "rank": 16,
+        "torsion": []
+      }
+    },
+    "peak_generators": [
+      116,
+      6
+    ]
+  },
+  {
+    "shape": [
+      3,
+      2,
+      2
+    ],
+    "homology": {
+      "4": {
+        "rank": 31,
+        "torsion": []
+      }
+    },
+    "peak_generators": [
+      287,
+      16
+    ]
+  },
+  {
+    "shape": [
+      3,
+      3,
+      2
+    ],
+    "homology": {
+      "5": {
+        "rank": 72,
+        "torsion": []
+      }
+    },
+    "peak_generators": [
+      813,
+      31
+    ]
+  },
+  {
+    "shape": [
+      3,
+      3,
+      3
+    ],
+    "homology": {
+      "6": {
+        "rank": 190,
+        "torsion": []
+      }
+    },
+    "peak_generators": [
+      2506,
+      72
+    ]
+  }
+]

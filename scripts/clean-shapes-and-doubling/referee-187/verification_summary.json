@@ -1,0 +1,194 @@
+{
+  "A_homologies": [
+    {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "homology": {
+        "3": {
+          "rank": 16,
+          "torsion": []
+        }
+      },
+      "full_plain_check": true
+    },
+    {
+      "shape": [
+        3,
+        2,
+        2
+      ],
+      "homology": {
+        "4": {
+          "rank": 31,
+          "torsion": []
+        }
+      },
+      "full_plain_check": true
+    },
+    {
+      "shape": [
+        3,
+        3,
+        2
+      ],
+      "homology": {
+        "5": {
+          "rank": 72,
+          "torsion": []
+        }
+      },
+      "full_plain_check": true
+    },
+    {
+      "shape": [
+        3,
+        3,
+        3
+      ],
+      "homology": {
+        "6": {
+          "rank": 190,
+          "torsion": []
+        }
+      },
+      "full_plain_check": true
+    },
+    {
+      "shape": [
+        4,
+        4
+      ],
+      "homology": {
+        "5": {
+          "rank": 8,
+          "torsion": []
+        },
+        "4": {
+          "rank": 0,
+          "torsion": [
+            2
+          ]
+        }
+      },
+      "full_plain_check": true
+    },
+    {
+      "shape": [
+        5,
+        4
+      ],
+      "homology": {
+        "6": {
+          "rank": 14,
+          "torsion": []
+        },
+        "5": {
+          "rank": 1,
+          "torsion": []
+        }
+      },
+      "full_plain_check": true
+    },
+    {
+      "shape": [
+        6,
+        4
+      ],
+      "homology": {
+        "7": {
+          "rank": 24,
+          "torsion": []
+        },
+        "6": {
+          "rank": 2,
+          "torsion": []
+        }
+      },
+      "full_plain_check": true
+    },
+    {
+      "shape": [
+        7,
+        4
+      ],
+      "homology": {
+        "8": {
+          "rank": 40,
+          "torsion": []
+        },
+        "7": {
+          "rank": 3,
+          "torsion": []
+        }
+      },
+      "full_plain_check": true
+    },
+    {
+      "shape": [
+        8,
+        4
+      ],
+      "homology": {
+        "9": {
+          "rank": 64,
+          "torsion": []
+        },
+        "8": {
+          "rank": 4,
+          "torsion": [
+            2,
+            2
+          ]
+        }
+      },
+      "full_plain_check": false
+    }
+  ],
+  "A_order_comparisons": 684956,
+  "B_cases": 19,
+  "a18": {
+    "status": "PASS",
+    "rank_lower": 110,
+    "det_mod": 321953,
+    "method": "explicit associative-word expansion"
+  },
+  "limits": [
+    "Full plain-boundary computation at (8,4) not completed; exact filtered integer homology completed.",
+    "Plain (7,4) exploratory run reported maxRSS 9794437120 bytes, exceeding requested 6GB.",
+    "Extra homology a=12 stopped during slow Smith reduction; completed extension only a=9,10,11."
+  ],
+  "sha256": {
+    "a4_certificate_recheck.log": "43985a86d4a0f23886cdc2597b446c1ad0d6cbe91e33c46845dce102bae82699",
+    "a4_cycles_recheck.log": "1a57e49393c06cededf97fe564a7e7465a54380ebbb06718b8fe6d5a98246c43",
+    "a4_exact_recheck.log": "c16b515cea0b9fdf0822cefbfe167d5c4dbaab8495c165c885cc49319f7f057e",
+    "a_direct_matrices.py": "0b5e9edd8a175bca86b10c40159751a23555bc1e2234c678f3d8f438baa86b64",
+    "a_homology.py": "95db6a7fe52d10ecd344b708bf0eea79199c7fac6c467e0c843fb5a0995ef921",
+    "a_homology_filtered_104.json": "468b863cd4cd66a2980d126f2eebc24c7875d5a9f22f383b396e588021be8cd6",
+    "a_homology_filtered_114.json": "394955a74d28b58c1ab68e47ebedbdc8f9d9f7a10e19bb6a69d7c527f6086a56",
+    "a_homology_filtered_222.json": "e36fed5dca47ec112c143c58ad94cab2ac6681e08020e22cf1796aea8552a3c8",
+    "a_homology_filtered_322.json": "148ebd92fba4f1d23825811dc50f4a2f3ea6df4341ef4d1dedbe3b7cb9cf1db5",
+    "a_homology_filtered_332.json": "cc4499f34b8d62e69b2c22055fbabab64ccf8d132c5e40478dc351f6100c7e13",
+    "a_homology_filtered_333.json": "35ca1f99b30b622168af20c9419c1d84d491c4aae16513382ed275b67593bc6c",
+    "a_homology_filtered_44.json": "da18332497053b2eeb6475ea595a06066ad129fd91f6e034f7499cc3a0a55670",
+    "a_homology_filtered_54.json": "055f8d25373c2cbdc880bd8946aefdb971c1afea9be31627d2f2e0c09424c7b2",
+    "a_homology_filtered_64.json": "e0a08ffc2150d723c32df0e9b45e853d5546730787d45abb690058a11d9d0acf",
+    "a_homology_filtered_74.json": "bb9c49ee58114874efebb927b6dd46a0124123451a6897b8e3a58867d69ec4a7",
+    "a_homology_filtered_84.json": "7448144e536407472f019e4fb93f1eee5108f73b001d1287e70c27a73ace0387",
+    "a_homology_filtered_94.json": "b5cd8b902707b262bd7a990e21a611f33d8f49d88dbd050497bcf395b564d34f",
+    "a_plain_222.json": "6202886d3ea8983bc2305f09900e248b77a53ebdab6a593fde74cdeea3bc67bd",
+    "a_plain_322.json": "b44eaf6a5b52c70414ca6a80a79c78933510f30896b11be3ae70765e7c8ce30d",
+    "a_plain_332.json": "6312045d95e62b62aa3923e73c519d99edc019134689272b325269ca6248223f",
+    "a_plain_333.json": "bd4eb091d78d8cd376f84830fcc79d84a7667bcbad05810d39010afc88a3f47e",
+    "a_plain_44.json": "e0750385e7d9055d2086b17cb968b7d8e8c7368bd29cc275f6c49feb4af6198d",
+    "a_plain_54.json": "a80fdbec3195bcba7a7ac8df2e70c3b156ca5bbdfb1fac1016d0fe5e77d95e5a",
+    "a_plain_64.json": "97a744f919f74b64bf42d80096e45fc3da0ab1b3728f57ea29e3c6f45a8e3ce4",
+    "a_plain_74.json": "f04c1d1e167f3ad5f3768bac63dd811c7517e983b421a19bd7eec392870a0e7a",
+    "a_posets.py": "511e53af0ca16086e6a2b60b44ef9796af160ac23fbd2a8d6eb08965a57b0bd4",
+    "a_verify.py": "fe1db9e9f1c1007779978789d9d338e14b09c8a72dfe974334c3982946b84e99",
+    "bcomp_projection_validation.json": "8b5b5d02b7c0ef8b8ef91f3cff88bdcd77b159e869f9d8e28c339a50fdfc7ad4",
+    "bcomp_verified_results.jsonl": "757365f7b36ca8a77cabbeb434ad0d800e92d6c7b27121bcaf63f9aa3b53aea0"
+  }
+}

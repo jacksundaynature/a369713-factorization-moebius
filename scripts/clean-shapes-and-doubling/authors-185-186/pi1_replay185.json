@@ -1,0 +1,50 @@
+[
+  {
+    "shape": [
+      2,
+      2,
+      2
+    ],
+    "poset_size": 66,
+    "packing_order_tests": 1556,
+    "verified_triangle_relations": 334,
+    "all_generators_trivial": true,
+    "seconds": 0.009828334000000001
+  },
+  {
+    "shape": [
+      3,
+      2,
+      2
+    ],
+    "poset_size": 137,
+    "packing_order_tests": 6953,
+    "verified_triangle_relations": 1288,
+    "all_generators_trivial": true,
+    "seconds": 0.051704416
+  },
+  {
+    "shape": [
+      3,
+      3,
+      2
+    ],
+    "poset_size": 300,
+    "packing_order_tests": 34156,
+    "verified_triangle_relations": 4955,
+    "all_generators_trivial": true,
+    "seconds": 0.344898292
+  },
+  {
+    "shape": [
+      3,
+      3,
+      3
+    ],
+    "poset_size": 686,
+    "packing_order_tests": 181755,
+    "verified_triangle_relations": 19322,
+    "all_generators_trivial": true,
+    "seconds": 2.5975959580000003
+  }
+]

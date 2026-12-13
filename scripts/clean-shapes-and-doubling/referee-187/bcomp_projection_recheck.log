@@ -1,0 +1,19 @@
+{"shape": [2, 2], "projected_B_boundaries_zero": 10, "connecting_chain_equations": 3}
+{"shape": [3, 2], "projected_B_boundaries_zero": 58, "connecting_chain_equations": 18}
+{"shape": [4, 2], "projected_B_boundaries_zero": 374, "connecting_chain_equations": 109}
+{"shape": [5, 2], "projected_B_boundaries_zero": 2533, "connecting_chain_equations": 681}
+{"shape": [6, 2], "projected_B_boundaries_zero": 18974, "connecting_chain_equations": 4773}
+{"shape": [7, 2], "projected_B_boundaries_zero": 150391, "connecting_chain_equations": 35348}
+{"shape": [1, 1, 2], "projected_B_boundaries_zero": 12, "connecting_chain_equations": 6}
+{"shape": [2, 1, 2], "projected_B_boundaries_zero": 112, "connecting_chain_equations": 49}
+{"shape": [3, 1, 2], "projected_B_boundaries_zero": 979, "connecting_chain_equations": 364}
+{"shape": [4, 1, 2], "projected_B_boundaries_zero": 8807, "connecting_chain_equations": 2837}
+{"shape": [2, 2, 2], "projected_B_boundaries_zero": 1307, "connecting_chain_equations": 502}
+{"shape": [3, 2, 2], "projected_B_boundaries_zero": 14825, "connecting_chain_equations": 4953}
+{"shape": [4, 2, 2], "projected_B_boundaries_zero": 170220, "connecting_chain_equations": 50879}
+{"shape": [2, 2, 2, 2], "projected_B_boundaries_zero": 726319, "connecting_chain_equations": 241977}
+{"shape": [1, 1, 1, 2], "projected_B_boundaries_zero": 169, "connecting_chain_equations": 93}
+{"shape": [2, 1, 1, 2], "projected_B_boundaries_zero": 2135, "connecting_chain_equations": 941}
+{"shape": "abc", "projected_B_boundaries_zero": 155, "connecting_chain_equations": 93}
+{"shape": "aabc", "projected_B_boundaries_zero": 1901, "connecting_chain_equations": 898}
+{"shape": "aabbc", "projected_B_boundaries_zero": 29947, "connecting_chain_equations": 12003}

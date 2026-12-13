@@ -1,0 +1,1 @@
+{"homology": {"4": {"rank": 31, "torsion": []}}, "residual_matrices": {"4": {"rows": 0, "cols": 31, "smith_nonzero": []}}, "constructed": 1771, "filtered_remaining": 231, "pivots": {"1": 115, "2": 261, "3": 298, "4": 195, "0": 1}, "mode": "filtered", "shape": [3, 2, 2], "seconds": 0.005828540999999993}

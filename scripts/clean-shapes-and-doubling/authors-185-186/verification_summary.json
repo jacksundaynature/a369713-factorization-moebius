@@ -1,0 +1,30 @@
+{
+  "integral_three_object_cases": 15,
+  "direct_source_cycle_cases": 8,
+  "cycle_checks": 182,
+  "raw_orbit_or_poset_cases": 22,
+  "independent_order_pairs": 116666,
+  "prime_comparisons_with_supplied_data": 90,
+  "certified_rational_map_ranks": 11,
+  "detachment_cases": 10,
+  "files": {
+    "doubling.py": "254183ebe31a0809386a0d61c7486f8fbbb873bb406b634684a00601aadd053d",
+    "run_small.py": "36d6f1dc9ff5b9c9061a842644e28240954dadc257f5dad6b4564366d923a468",
+    "small.jsonl": "6efb807114abaec78c28887849e508263f3a08acf37fe6996b6239caa9e5dce9",
+    "four_two.json": "3227f5198a2d133557d23bdd3597aa610a816bb23410a7afeb462b15325433c4",
+    "triple.json": "0c720aedc4946cd569d56efd14a8d97cca57f6f24e13e0f2b07d38dea49408c6",
+    "extras.py": "3177e3cf2d449114761115a0d8c82038ff6327d0e1cd8eb754a4becc3c577944",
+    "extras.json": "1ce15cb92cbcbde25bb48b939272f78f2203075a6eb42cf5d87db4e7b14898ec",
+    "detachment.py": "78af00b74dee36845ce945a29a5d27872d26e72fbb83d807244250a0c94f1b15",
+    "detachment.jsonl": "ca0421ccf2bd0a4a76237437232d9a1f49b2a07e82e32d78ec814a17fa1d79b8",
+    "refine_detachment.py": "76d42d46d826e90dea2f8e52d33265d70e9c4442f9b3ea3dc6c541ec5e935063",
+    "refined_detachment.jsonl": "8f96bbb1fd2eccee1af1653ec28f28ead7cca9a042330e544f4e08cefbb9fe45",
+    "comparison_rank.py": "83732bd89878614b2dbe9de06a086f2b19897b820f708f7dd51b6faea15c0a90",
+    "comparison_rank.jsonl": "efe0ded1e9d30e87558a7846aa35eb826631afff0c32e4ffc77c7961945b2111",
+    "validate.py": "c87cc2092d54a1580ce19ab80a98c1162bf11963de96ccff150bbb2dc5548a5f",
+    "validation.json": "24c3e6af3fc454a4d4122ce30c65697731d185dbe0843fc5e7549c36dd5c88b1",
+    "check_cycles.py": "e00684b30f7f3d42bf06d5862bc3cb2448cb53a4a11ce539e3ff675638849922",
+    "cycle_checks.json": "a9970f290084c6c0c0eb080a8d046d39c89c4f109748b5ad17670eb4922bb2c6",
+    "verify_results.py": "fb21ce5d65a3161449321e418035fddb35ca6707c337c3481441874c46724390"
+  }
+}

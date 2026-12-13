@@ -1,0 +1,11 @@
+{"mu": [1], "rank_mod_prime": 1, "prime": 1000003, "rational_upper_bound": 1, "words_processed": 2}
+{"mu": [2], "rank_mod_prime": 1, "prime": 1000003, "rational_upper_bound": 1, "words_processed": 3}
+{"mu": [3], "rank_mod_prime": 2, "prime": 1000003, "rational_upper_bound": 2, "words_processed": 4}
+{"mu": [4], "rank_mod_prime": 3, "prime": 1000003, "rational_upper_bound": 3, "words_processed": 5}
+{"mu": [5], "rank_mod_prime": 3, "prime": 1000003, "rational_upper_bound": 3, "words_processed": 6}
+{"mu": [6], "rank_mod_prime": 3, "prime": 1000003, "rational_upper_bound": 3, "words_processed": 7}
+{"mu": [2, 1], "rank_mod_prime": 6, "prime": 1000003, "rational_upper_bound": 6, "words_processed": 12}
+{"mu": [2, 2], "rank_mod_prime": 16, "prime": 1000003, "rational_upper_bound": 16, "words_processed": 30}
+{"mu": [3, 2], "rank_mod_prime": 30, "prime": 1000003, "rational_upper_bound": 30, "words_processed": 60}
+{"mu": [4, 2], "rank_mod_prime": 51, "prime": 1000003, "rational_upper_bound": 51, "words_processed": 105}
+{"mu": [2, 2, 2], "rank_mod_prime": 312, "prime": 1000003, "rational_upper_bound": 312, "words_processed": 630}

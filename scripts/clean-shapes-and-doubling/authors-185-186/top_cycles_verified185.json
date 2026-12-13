@@ -1,0 +1,24 @@
+[
+  {
+    "shape": [
+      4,
+      4
+    ],
+    "rank_lower_bound": 8,
+    "prime": 1000003,
+    "minor_determinant": 2,
+    "all_matrix_entries_replayed": true,
+    "brute_permutation_checks": 50400
+  },
+  {
+    "shape": [
+      18,
+      4
+    ],
+    "rank_lower_bound": 110,
+    "prime": 1000003,
+    "minor_determinant": 4356,
+    "all_matrix_entries_replayed": true,
+    "brute_permutation_checks": 0
+  }
+]

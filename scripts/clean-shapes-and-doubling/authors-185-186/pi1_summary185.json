@@ -1,0 +1,54 @@
+[
+  {
+    "shape": [
+      2,
+      2,
+      2
+    ],
+    "core": 58,
+    "edges": 391,
+    "triangles": 768,
+    "tree": 57,
+    "triangle_steps": 334,
+    "remaining": 0
+  },
+  {
+    "shape": [
+      3,
+      2,
+      2
+    ],
+    "core": 116,
+    "edges": 1403,
+    "triangles": 5113,
+    "tree": 115,
+    "triangle_steps": 1288,
+    "remaining": 0
+  },
+  {
+    "shape": [
+      3,
+      3,
+      2
+    ],
+    "core": 245,
+    "edges": 5199,
+    "triangles": 31722,
+    "tree": 244,
+    "triangle_steps": 4955,
+    "remaining": 0
+  },
+  {
+    "shape": [
+      3,
+      3,
+      3
+    ],
+    "core": 541,
+    "edges": 19862,
+    "triangles": 192265,
+    "tree": 540,
+    "triangle_steps": 19322,
+    "remaining": 0
+  }
+]
