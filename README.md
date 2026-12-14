@@ -194,6 +194,11 @@ rank-three interval types; the only disconnected rank-three proper part is two d
 rank-three intervals are connected iff λ contains none of (19), (9,2), (5,5), (5,2,2), (3,2,2,2); the
 characteristic polynomial splits over Z only for (n), (1^n), (2,1), (2,2). The count 1,421 was reproduced by an independently generated catalogue.
 
+> **Paper 1 (2026-12-14): [Cohen–Macaulay and shellable posets of multiset partitions: a complete classification](papers/cm-classification/paper.md).**
+> A self-contained write-up of the classification results of 2026-12-14, with certificates and a verifier
+> ([how to read and reproduce it](papers/cm-classification/README.md)). Produced entirely by AI systems, refereed
+> only by another run of the same model family; **no human has verified it, and novelty is not established**.
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude

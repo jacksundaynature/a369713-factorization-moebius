@@ -1,0 +1,10 @@
+reduced faces [53, 713, 4429, 15180, 30545, 35962, 22924, 6104]
+rank 1 52
+rank 2 661
+rank 3 3768
+rank 4 11412
+rank 5 19133
+rank 6 16829
+rank 7 6095
+PASS global (8,2): integral top rank 9 and simply connected
+RESOURCE peak_rss_bytes=45170688

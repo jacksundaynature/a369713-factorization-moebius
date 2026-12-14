@@ -1,0 +1,11 @@
+{
+  "source_checks": "PASS",
+  "display_blocks": 46,
+  "inline_math_spans": 956,
+  "inline_spans_with_underscores": 225,
+  "numbered_displays": 40,
+  "raw_table_math_bars": 0,
+  "literal_math_stars": 0,
+  "visual_preview": "BLOCKED",
+  "reason": "The local rendering-tool invocation required approval, but the approval policy is never. That line was stopped; no visual MathJax or hosted GitHub preview is claimed."
+}

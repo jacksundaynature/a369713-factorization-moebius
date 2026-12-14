@@ -1,0 +1,598 @@
+Current sequential replay; elapsed times in seconds.
+Resident-memory watchdog: 3 GiB; peaks logged for every child.
+No operating-system hard memory ceiling is claimed.
+No Lean run. Archival libraries run through the integral checker.
+
+COMMAND: python3 -B verify/../check_definitions.py
+{
+  "4_4": {
+    "elements": 43,
+    "f": [
+      41,
+      307,
+      841,
+      953,
+      379
+    ],
+    "euler": 0
+  },
+  "4_2_2": {
+    "elements": 64,
+    "f": [
+      62,
+      578,
+      1827,
+      2301,
+      995
+    ],
+    "euler": 4
+  },
+  "2_2_2_2": {
+    "elements": 117,
+    "f": [
+      115,
+      1325,
+      4682,
+      6312,
+      2856
+    ],
+    "euler": 15
+  },
+  "8_2": {
+    "elements": 57,
+    "f": [
+      55,
+      513,
+      1645,
+      2112,
+      932
+    ],
+    "euler": 6
+  },
+  "15": {
+    "elements": 77,
+    "f": [
+      75,
+      924,
+      3522,
+      5056,
+      2406
+    ],
+    "euler": 22
+  },
+  "9_2": {
+    "elements": 14,
+    "f": [
+      12,
+      12
+    ],
+    "euler": -1
+  },
+  "false_upper": {
+    "elements": 14
+  },
+  "counts": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      4,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    [
+      5,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    [
+      6,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    [
+      7,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    [
+      8,
+      22,
+      19,
+      22,
+      19,
+      19
+    ],
+    [
+      9,
+      30,
+      23,
+      26,
+      23,
+      22
+    ],
+    [
+      10,
+      42,
+      25,
+      30,
+      25,
+      24
+    ]
+  ]
+}
+RESOURCE peak_rss_bytes=17940480
+RESULT: PASS; exit=0; seconds=0.064
+
+COMMAND: python3 -B verify/../check_global82.py
+reduced faces [53, 713, 4429, 15180, 30545, 35962, 22924, 6104]
+rank 1 52
+rank 2 661
+rank 3 3768
+rank 4 11412
+rank 5 19133
+rank 6 16829
+rank 7 6095
+PASS global (8,2): integral top rank 9 and simply connected
+RESOURCE peak_rss_bytes=45170688
+RESULT: PASS; exit=0; seconds=1.162
+
+COMMAND: python3 -B verify/verify.py
+PASS P1 0.059s [{"shape": [4, 4], "complete_reduced_integral_homology": {"3": [0, [2]]}}, {"shape": [4, 2, 2], "complete_reduced_integral_homology": {"3": [0, [2, 2]], "4": [4, []]}}, {"shape": [2, 2, 2, 2], "complete_reduced_integral_homology": {"3": [0, [2, 2, 2, 2, 2, 2]], "4": [15, []]}}, {"shape": [8, 2], "complete_reduced_integral_homology": {"3": [0, [2]], "4": [6, []]}}, {"shape": [15], "complete_reduced_integral_homology": {"3": [1, []], "4": [23, []]}}]
+PASS P2 10.600s [{"elements": 135, "recursive_records": 596}, {"elements": 257, "recursive_records": 814}, {"facets": 482598, "faces": 4994304, "restriction_sizes": [1, 677, 21766, 131602, 214767, 101594, 12001, 190]}]
+PASS P3 127.462s {"negative": [{"shape": [15], "complete_reduced_integral_homology": {"3": [1, []], "4": [23, []]}}, {"shape": [9, 2], "complete_reduced_integral_homology": {"0": [1, []], "1": [2, []]}}, {"shape": [5, 4], "complete_reduced_integral_homology": {"5": [1, []], "6": [14, []]}}, {"shape": [5, 2, 2], "complete_reduced_integral_homology": {"5": [6, []], "6": [84, []]}}, {"shape": [4, 3, 2], "complete_reduced_integral_homology": {"5": [1, []], "6": [143, []]}}, {"shape": [3, 2, 2, 2], "complete_reduced_integral_homology": {"5": [9, []], "6": [840, []]}}], "positive": [[[8, 3], 19377, 2976], [[4, 4], 1808, 237], [[4, 2, 2], 5946, 453]]}
+PASS P4 0.028s [{"elements": 135, "recursive_records": 596}, {"elements": 257, "recursive_records": 814}, {"elements": 300, "recursive_records": 697}]
+PASS P5 6.168s {"shapes": 30, "ordered_comparisons": 4659265}
+RESOURCE peak_rss_bytes=2622898176
+RESULT: PASS; exit=0; seconds=144.351
+
+COMMAND: python3 -B verify/check_recursive.py
+PASS archival_rao_11.json {'status': 'yes', 'records': 102, 'elements': 56}
+PASS archival_rao_11_dual.json {'status': 'yes', 'records': 121, 'elements': 56}
+PASS archival_rao_12.json {'status': 'yes', 'records': 208, 'elements': 77}
+PASS archival_rao_12_dual.json {'status': 'yes', 'records': 191, 'elements': 77}
+PASS archival_rao_13.json {'status': 'yes', 'records': 379, 'elements': 101}
+PASS archival_rao_13_1_dual.json {'status': 'yes', 'records': 2500, 'elements': 373}
+PASS archival_rao_13_dual.json {'status': 'yes', 'records': 308, 'elements': 101}
+PASS archival_rao_14_dual.json {'status': 'no', 'states': 87, 'prefixes': 377, 'interval_elements': 135}
+PASS archival_rao_3_3_2_1_dual.json {'status': 'yes', 'records': 6594, 'elements': 1311}
+PASS archival_rao_3_3_2_dual.json {'status': 'yes', 'records': 989, 'elements': 300}
+PASS archival_rao_3_3_3.json {'status': 'no', 'states': 550, 'prefixes': 8898, 'interval_elements': 686}
+PASS archival_rao_3_3_3_dual_obstruction.json {'status': 'no', 'states': 118, 'prefixes': 1221, 'interval_elements': 274}
+PASS archival_rao_7_3_1_dual.json {'status': 'yes', 'records': 7992, 'elements': 1097}
+PASS archival_rao_7_3_dual.json {'status': 'yes', 'records': 1055, 'elements': 257}
+RESOURCE peak_rss_bytes=36405248
+RESULT: PASS; exit=0; seconds=10.668
+
+COMMAND: python3 -B verify/check_definitions.py
+{
+  "4_4": {
+    "elements": 43,
+    "f": [
+      41,
+      307,
+      841,
+      953,
+      379
+    ],
+    "euler": 0
+  },
+  "4_2_2": {
+    "elements": 64,
+    "f": [
+      62,
+      578,
+      1827,
+      2301,
+      995
+    ],
+    "euler": 4
+  },
+  "2_2_2_2": {
+    "elements": 117,
+    "f": [
+      115,
+      1325,
+      4682,
+      6312,
+      2856
+    ],
+    "euler": 15
+  },
+  "8_2": {
+    "elements": 57,
+    "f": [
+      55,
+      513,
+      1645,
+      2112,
+      932
+    ],
+    "euler": 6
+  },
+  "15": {
+    "elements": 77,
+    "f": [
+      75,
+      924,
+      3522,
+      5056,
+      2406
+    ],
+    "euler": 22
+  },
+  "9_2": {
+    "elements": 14,
+    "f": [
+      12,
+      12
+    ],
+    "euler": -1
+  },
+  "false_upper": {
+    "elements": 14
+  },
+  "hook_4_1": [
+    {
+      "element": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "mu": 1
+    },
+    {
+      "element": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "mu": -1
+    },
+    {
+      "element": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mu": -1
+    },
+    {
+      "element": [
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "mu": 0
+    },
+    {
+      "element": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "mu": 0
+    },
+    {
+      "element": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mu": 1
+    },
+    {
+      "element": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mu": 1
+    },
+    {
+      "element": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "mu": 0
+    },
+    {
+      "element": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mu": -1
+    },
+    {
+      "element": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "mu": 0
+    },
+    {
+      "element": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "mu": -1
+    },
+    {
+      "element": [
+        [
+          4,
+          1
+        ]
+      ],
+      "mu": 1
+    }
+  ],
+  "counts": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      4,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    [
+      5,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    [
+      6,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    [
+      7,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    [
+      8,
+      22,
+      19,
+      22,
+      19,
+      19
+    ],
+    [
+      9,
+      30,
+      23,
+      26,
+      23,
+      22
+    ],
+    [
+      10,
+      42,
+      25,
+      30,
+      25,
+      24
+    ]
+  ]
+}
+PASS definitions: raw faces, examples, hook incidence, and 138 shapes
+RESOURCE peak_rss_bytes=18300928
+RESULT: PASS; exit=0; seconds=0.066
+
+COMMAND: python3 -B verify/check_global82.py
+reduced faces [53, 713, 4429, 15180, 30545, 35962, 22924, 6104]
+rank 1 52
+rank 2 661
+rank 3 3768
+rank 4 11412
+rank 5 19133
+rank 6 16829
+rank 7 6095
+PASS global (8,2): integral top rank 9 and simply connected
+RESOURCE peak_rss_bytes=45219840
+RESULT: PASS; exit=0; seconds=1.174
+
+COMMAND: python3 -B verify/check_integral_maxima.py
+progress (4, 4) 0 108
+progress (4, 4) 100 1801
+PASS integral maxima {'shape': (4, 4), 'elements': 109, 'intervals': 1808, 'torsion_intervals': 2, 'seconds': 0.356121417}
+progress (4, 2, 2) 0 268
+progress (4, 2, 2) 100 4780
+progress (4, 2, 2) 200 5751
+PASS integral maxima {'shape': (4, 2, 2), 'elements': 269, 'intervals': 5946, 'torsion_intervals': 2, 'seconds': 1.5991192920000001}
+progress (8, 3) 0 400
+progress (8, 3) 100 13465
+progress (8, 3) 200 17343
+progress (8, 3) 300 18908
+progress (8, 3) 400 19377
+PASS integral maxima {'shape': (8, 3), 'elements': 401, 'intervals': 19377, 'torsion_intervals': 2, 'seconds': 84.50123875}
+RESOURCE peak_rss_bytes=242548736
+RESULT: PASS; exit=0; seconds=86.498
+
+COMMAND: python3 -B verify/audit_manuscript.py
+PASS manuscript audit {"abstract_words": 167, "manuscript_words": 15154, "sections": 12, "numbered_equations": 40, "shape_rows": 138, "certificate_files": 36, "manifest_entries": 45, "missing_required_files": [], "rendering_source_checks": {"source_checks": "PASS", "display_blocks": 46, "inline_math_spans": 956, "inline_spans_with_underscores": 225, "numbered_displays": 40, "raw_table_math_bars": 0, "literal_math_stars": 0, "visual_preview": "BLOCKED", "reason": "The local rendering-tool invocation required approval, but the approval policy is never. That line was stopped; no visual MathJax or hosted GitHub preview is claimed."}, "privacy_files_scanned": 71, "privacy_hits": [], "scope": "Editorial consistency and artifact audit; not a proof check"}
+RESOURCE peak_rss_bytes=56082432
+RESULT: PASS; exit=0; seconds=1.126
+
+Consolidated verification summary
+Checker | Status | Exit | Seconds
+legacy definitions | PASS | 0 | 0.064
+legacy global | PASS | 0 | 1.162
+core | PASS | 0 | 144.351
+recursive | PASS | 0 | 10.668
+definitions | PASS | 0 | 0.066
+global | PASS | 0 | 1.174
+integral | PASS | 0 | 86.498
+editorial | PASS | 0 | 1.126
+OVERALL PASS; total seconds=245.111

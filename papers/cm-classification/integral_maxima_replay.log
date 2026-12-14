@@ -1,0 +1,14 @@
+progress (4, 4) 0 108
+progress (4, 4) 100 1801
+PASS integral maxima {'shape': (4, 4), 'elements': 109, 'intervals': 1808, 'torsion_intervals': 2, 'seconds': 0.356121417}
+progress (4, 2, 2) 0 268
+progress (4, 2, 2) 100 4780
+progress (4, 2, 2) 200 5751
+PASS integral maxima {'shape': (4, 2, 2), 'elements': 269, 'intervals': 5946, 'torsion_intervals': 2, 'seconds': 1.5991192920000001}
+progress (8, 3) 0 400
+progress (8, 3) 100 13465
+progress (8, 3) 200 17343
+progress (8, 3) 300 18908
+progress (8, 3) 400 19377
+PASS integral maxima {'shape': (8, 3), 'elements': 401, 'intervals': 19377, 'torsion_intervals': 2, 'seconds': 84.50123875}
+RESOURCE peak_rss_bytes=242548736

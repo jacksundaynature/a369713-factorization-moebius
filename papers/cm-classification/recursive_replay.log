@@ -1,0 +1,15 @@
+PASS archival_rao_11.json {'status': 'yes', 'records': 102, 'elements': 56}
+PASS archival_rao_11_dual.json {'status': 'yes', 'records': 121, 'elements': 56}
+PASS archival_rao_12.json {'status': 'yes', 'records': 208, 'elements': 77}
+PASS archival_rao_12_dual.json {'status': 'yes', 'records': 191, 'elements': 77}
+PASS archival_rao_13.json {'status': 'yes', 'records': 379, 'elements': 101}
+PASS archival_rao_13_1_dual.json {'status': 'yes', 'records': 2500, 'elements': 373}
+PASS archival_rao_13_dual.json {'status': 'yes', 'records': 308, 'elements': 101}
+PASS archival_rao_14_dual.json {'status': 'no', 'states': 87, 'prefixes': 377, 'interval_elements': 135}
+PASS archival_rao_3_3_2_1_dual.json {'status': 'yes', 'records': 6594, 'elements': 1311}
+PASS archival_rao_3_3_2_dual.json {'status': 'yes', 'records': 989, 'elements': 300}
+PASS archival_rao_3_3_3.json {'status': 'no', 'states': 550, 'prefixes': 8898, 'interval_elements': 686}
+PASS archival_rao_3_3_3_dual_obstruction.json {'status': 'no', 'states': 118, 'prefixes': 1221, 'interval_elements': 274}
+PASS archival_rao_7_3_1_dual.json {'status': 'yes', 'records': 7992, 'elements': 1097}
+PASS archival_rao_7_3_dual.json {'status': 'yes', 'records': 1055, 'elements': 257}
+RESOURCE peak_rss_bytes=36405248

@@ -1,0 +1,272 @@
+[
+  {
+    "shape": [],
+    "elements": 1,
+    "pairs": 1,
+    "mu": 1
+  },
+  {
+    "shape": [
+      2
+    ],
+    "elements": 2,
+    "pairs": 3,
+    "mu": -1
+  },
+  {
+    "shape": [
+      3
+    ],
+    "elements": 3,
+    "pairs": 6,
+    "mu": 0
+  },
+  {
+    "shape": [
+      2,
+      2
+    ],
+    "elements": 9,
+    "pairs": 31,
+    "mu": -1
+  },
+  {
+    "shape": [
+      4
+    ],
+    "elements": 5,
+    "pairs": 14,
+    "mu": 0
+  },
+  {
+    "shape": [
+      3,
+      2
+    ],
+    "elements": 16,
+    "pairs": 82,
+    "mu": 2
+  },
+  {
+    "shape": [
+      5
+    ],
+    "elements": 7,
+    "pairs": 26,
+    "mu": 0
+  },
+  {
+    "shape": [
+      2,
+      2,
+      2
+    ],
+    "elements": 66,
+    "pairs": 625,
+    "mu": -16
+  },
+  {
+    "shape": [
+      3,
+      3
+    ],
+    "elements": 31,
+    "pairs": 244,
+    "mu": -3
+  },
+  {
+    "shape": [
+      4,
+      2
+    ],
+    "elements": 29,
+    "pairs": 216,
+    "mu": -3
+  },
+  {
+    "shape": [
+      6
+    ],
+    "elements": 11,
+    "pairs": 55,
+    "mu": 0
+  },
+  {
+    "shape": [
+      3,
+      2,
+      2
+    ],
+    "elements": 137,
+    "pairs": 2068,
+    "mu": 31
+  },
+  {
+    "shape": [
+      4,
+      3
+    ],
+    "elements": 57,
+    "pairs": 665,
+    "mu": 5
+  },
+  {
+    "shape": [
+      5,
+      2
+    ],
+    "elements": 47,
+    "pairs": 505,
+    "mu": 4
+  },
+  {
+    "shape": [
+      7
+    ],
+    "elements": 15,
+    "pairs": 99,
+    "mu": 0
+  },
+  {
+    "shape": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "elements": 712,
+    "pairs": 21028,
+    "mu": -312
+  },
+  {
+    "shape": [
+      3,
+      3,
+      2
+    ],
+    "elements": 300,
+    "pairs": 7369,
+    "mu": -72
+  },
+  {
+    "shape": [
+      4,
+      2,
+      2
+    ],
+    "elements": 269,
+    "pairs": 6215,
+    "mu": -52
+  },
+  {
+    "shape": [
+      4,
+      4
+    ],
+    "elements": 109,
+    "pairs": 1917,
+    "mu": -8
+  },
+  {
+    "shape": [
+      5,
+      3
+    ],
+    "elements": 97,
+    "pairs": 1673,
+    "mu": -8
+  },
+  {
+    "shape": [
+      6,
+      2
+    ],
+    "elements": 77,
+    "pairs": 1164,
+    "mu": -5
+  },
+  {
+    "shape": [
+      8
+    ],
+    "elements": 22,
+    "pairs": 192,
+    "mu": 0
+  },
+  {
+    "shape": [
+      3,
+      2,
+      2,
+      2
+    ],
+    "elements": 1668,
+    "pairs": 82192,
+    "mu": 831
+  },
+  {
+    "shape": [
+      3,
+      3,
+      3
+    ],
+    "elements": 686,
+    "pairs": 27904,
+    "mu": 190
+  },
+  {
+    "shape": [
+      4,
+      3,
+      2
+    ],
+    "elements": 606,
+    "pairs": 23209,
+    "mu": 142
+  },
+  {
+    "shape": [
+      5,
+      2,
+      2
+    ],
+    "elements": 484,
+    "pairs": 16956,
+    "mu": 78
+  },
+  {
+    "shape": [
+      5,
+      4
+    ],
+    "elements": 189,
+    "pairs": 4984,
+    "mu": 13
+  },
+  {
+    "shape": [
+      6,
+      3
+    ],
+    "elements": 162,
+    "pairs": 3998,
+    "mu": 13
+  },
+  {
+    "shape": [
+      7,
+      2
+    ],
+    "elements": 118,
+    "pairs": 2502,
+    "mu": 7
+  },
+  {
+    "shape": [
+      9
+    ],
+    "elements": 30,
+    "pairs": 340,
+    "mu": 0
+  }
+]

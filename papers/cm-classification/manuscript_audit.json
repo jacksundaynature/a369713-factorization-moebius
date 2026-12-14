@@ -1,0 +1,24 @@
+{
+  "abstract_words": 167,
+  "manuscript_words": 15154,
+  "sections": 12,
+  "numbered_equations": 40,
+  "shape_rows": 138,
+  "certificate_files": 36,
+  "manifest_entries": 45,
+  "missing_required_files": [],
+  "rendering_source_checks": {
+    "source_checks": "PASS",
+    "display_blocks": 46,
+    "inline_math_spans": 956,
+    "inline_spans_with_underscores": 225,
+    "numbered_displays": 40,
+    "raw_table_math_bars": 0,
+    "literal_math_stars": 0,
+    "visual_preview": "BLOCKED",
+    "reason": "The local rendering-tool invocation required approval, but the approval policy is never. That line was stopped; no visual MathJax or hosted GitHub preview is claimed."
+  },
+  "privacy_files_scanned": 71,
+  "privacy_hits": [],
+  "scope": "Editorial consistency and artifact audit; not a proof check"
+}

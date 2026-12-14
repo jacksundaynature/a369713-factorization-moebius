@@ -1,0 +1,1808 @@
+{"u": 0, "v": 1, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 2, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 3, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 4, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 0, "v": 5, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 0, "v": 6, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 7, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 8, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 9, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 10, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 0, "v": 11, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 12, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 0, "v": 13, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 0, "v": 14, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 15, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 16, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 17, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 18, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 19, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 20, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 21, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 22, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 23, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 24, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 25, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 26, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 27, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 28, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 29, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 30, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 31, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 32, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 33, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 34, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 0, "v": 35, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 36, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 37, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 0, "v": 38, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 39, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 40, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 41, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 42, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 43, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 44, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 45, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 46, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 47, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 0, "v": 48, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 49, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 50, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 51, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 52, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 53, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 54, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 55, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 56, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 57, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 58, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 59, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 60, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 61, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 62, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 63, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 64, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 65, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 66, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 0, "v": 67, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 0, "v": 68, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 69, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 70, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 0, "v": 71, "dimension": 3, "homology": {"3": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 0, "v": 72, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 73, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 74, "dimension": 3, "homology": {"3": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 0, "v": 75, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 76, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 77, "dimension": 3, "homology": {"3": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 0, "v": 78, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 79, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 80, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 81, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 82, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 83, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 84, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 85, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 86, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 87, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 0, "v": 88, "dimension": 3, "homology": {"3": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 0, "v": 89, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 90, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 91, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 92, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 0, "v": 93, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 94, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 95, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 0, "v": 96, "dimension": 4, "homology": {"4": {"free": 5, "torsion": []}}, "mu": 5}
+{"u": 0, "v": 97, "dimension": 4, "homology": {"4": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 0, "v": 98, "dimension": 4, "homology": {}, "mu": 0}
+{"u": 0, "v": 99, "dimension": 4, "homology": {}, "mu": 0}
+{"u": 0, "v": 100, "dimension": 4, "homology": {"4": {"free": 5, "torsion": []}}, "mu": 5}
+{"u": 0, "v": 101, "dimension": 4, "homology": {"4": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 0, "v": 102, "dimension": 4, "homology": {"4": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 0, "v": 103, "dimension": 4, "homology": {"4": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 0, "v": 104, "dimension": 4, "homology": {}, "mu": 0}
+{"u": 0, "v": 105, "dimension": 4, "homology": {"4": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 0, "v": 106, "dimension": 4, "homology": {"4": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 0, "v": 107, "dimension": 4, "homology": {"3": {"free": 0, "torsion": [2]}}, "mu": 0}
+{"u": 0, "v": 108, "dimension": 5, "homology": {"4": {"free": 0, "torsion": [2]}, "5": {"free": 8, "torsion": []}}, "mu": -8}
+{"u": 1, "v": 4, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 5, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 6, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 7, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 8, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 14, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 15, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 1, "v": 16, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 17, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 1, "v": 18, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 19, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 20, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 21, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 22, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 23, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 1, "v": 24, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 25, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 26, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 1, "v": 30, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 1, "v": 35, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 1, "v": 36, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 37, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 1, "v": 38, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 1, "v": 39, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 40, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 1, "v": 41, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 42, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 1, "v": 43, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 44, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 1, "v": 45, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 46, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 47, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 48, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 49, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 50, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 51, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 52, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 53, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 54, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 55, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 56, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 57, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 58, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 59, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 60, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 61, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 1, "v": 67, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 1, "v": 68, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 1, "v": 69, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 1, "v": 70, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 1, "v": 71, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 1, "v": 72, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 1, "v": 73, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 74, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 1, "v": 75, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 1, "v": 76, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 1, "v": 77, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 1, "v": 78, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 1, "v": 79, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 80, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 1, "v": 81, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 82, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 1, "v": 83, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 1, "v": 84, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 1, "v": 85, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 1, "v": 86, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 1, "v": 87, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 88, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 89, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 90, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 91, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 92, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 1, "v": 93, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 94, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 95, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 1, "v": 96, "dimension": 3, "homology": {"3": {"free": 10, "torsion": []}}, "mu": -10}
+{"u": 1, "v": 97, "dimension": 3, "homology": {"3": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 1, "v": 98, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 1, "v": 99, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 1, "v": 100, "dimension": 3, "homology": {"3": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 1, "v": 101, "dimension": 3, "homology": {"3": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 1, "v": 102, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 1, "v": 103, "dimension": 3, "homology": {"3": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 1, "v": 104, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 105, "dimension": 3, "homology": {"3": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 1, "v": 106, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 1, "v": 107, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 1, "v": 108, "dimension": 4, "homology": {"4": {"free": 15, "torsion": []}}, "mu": 15}
+{"u": 2, "v": 6, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 7, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 9, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 10, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 11, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 15, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 16, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 2, "v": 17, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 20, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 2, "v": 21, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 2, "v": 22, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 23, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 24, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 25, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 27, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 28, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 2, "v": 29, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 2, "v": 31, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 32, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 33, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 2, "v": 35, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 37, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 2, "v": 38, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 39, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 2, "v": 40, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 41, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 42, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 43, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 2, "v": 44, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 47, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 2, "v": 48, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 2, "v": 49, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 50, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 51, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 52, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 55, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 56, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 57, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 58, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 59, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 2, "v": 60, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 2, "v": 62, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 63, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 64, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 65, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 2, "v": 66, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 2, "v": 67, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 2, "v": 68, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 70, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 2, "v": 71, "dimension": 2, "homology": {"2": {"free": 5, "torsion": []}}, "mu": 5}
+{"u": 2, "v": 72, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 2, "v": 73, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 2, "v": 74, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 2, "v": 75, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 2, "v": 77, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 2, "v": 78, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 2, "v": 79, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 2, "v": 80, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 2, "v": 81, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 82, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 2, "v": 83, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 2, "v": 84, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 2, "v": 87, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 2, "v": 88, "dimension": 2, "homology": {"2": {"free": 5, "torsion": []}}, "mu": 5}
+{"u": 2, "v": 89, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 2, "v": 90, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 2, "v": 91, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 92, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 93, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 2, "v": 94, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 2, "v": 95, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 2, "v": 96, "dimension": 3, "homology": {"3": {"free": 10, "torsion": []}}, "mu": -10}
+{"u": 2, "v": 97, "dimension": 3, "homology": {"3": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 2, "v": 98, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 2, "v": 100, "dimension": 3, "homology": {"3": {"free": 10, "torsion": []}}, "mu": -10}
+{"u": 2, "v": 101, "dimension": 3, "homology": {"3": {"free": 9, "torsion": []}}, "mu": -9}
+{"u": 2, "v": 102, "dimension": 3, "homology": {"3": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 2, "v": 103, "dimension": 3, "homology": {"3": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 104, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 2, "v": 105, "dimension": 3, "homology": {"3": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 2, "v": 106, "dimension": 3, "homology": {"3": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 2, "v": 107, "dimension": 3, "homology": {"3": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 2, "v": 108, "dimension": 4, "homology": {"4": {"free": 20, "torsion": []}}, "mu": 20}
+{"u": 3, "v": 8, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 9, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 11, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 12, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 13, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 18, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 3, "v": 19, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 3, "v": 20, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 22, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 24, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 25, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 26, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 27, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 3, "v": 28, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 30, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 31, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 3, "v": 32, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 3, "v": 33, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 34, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 36, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 37, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 39, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 40, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 42, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 43, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 44, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 45, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 46, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 47, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 3, "v": 48, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 49, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 50, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 3, "v": 52, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 53, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 54, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 55, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 3, "v": 56, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 57, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 3, "v": 58, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 59, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 60, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 61, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 62, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 3, "v": 63, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 3, "v": 64, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 65, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 3, "v": 67, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 68, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 69, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 3, "v": 70, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 3, "v": 71, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 72, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 73, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 3, "v": 74, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 3, "v": 75, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 76, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 3, "v": 77, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 3, "v": 78, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 79, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 3, "v": 80, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 3, "v": 81, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 82, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 83, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 3, "v": 84, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 85, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 3, "v": 86, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 3, "v": 87, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 3, "v": 88, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 3, "v": 89, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 3, "v": 90, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 3, "v": 91, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 3, "v": 92, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 3, "v": 93, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 94, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 3, "v": 95, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 3, "v": 96, "dimension": 3, "homology": {"3": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 3, "v": 97, "dimension": 3, "homology": {"3": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 3, "v": 98, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 99, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 3, "v": 100, "dimension": 3, "homology": {"3": {"free": 10, "torsion": []}}, "mu": -10}
+{"u": 3, "v": 101, "dimension": 3, "homology": {"3": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 3, "v": 102, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 3, "v": 103, "dimension": 3, "homology": {"3": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 3, "v": 104, "dimension": 3, "homology": {}, "mu": 0}
+{"u": 3, "v": 105, "dimension": 3, "homology": {"3": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 3, "v": 106, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 3, "v": 107, "dimension": 3, "homology": {"3": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 3, "v": 108, "dimension": 4, "homology": {"4": {"free": 15, "torsion": []}}, "mu": 15}
+{"u": 4, "v": 14, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 15, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 16, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 18, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 35, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 4, "v": 36, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 37, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 38, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 39, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 42, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 43, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 45, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 4, "v": 53, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 4, "v": 67, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 4, "v": 68, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 4, "v": 69, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 4, "v": 70, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 71, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 72, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 73, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 76, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 4, "v": 77, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 78, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 79, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 4, "v": 82, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 4, "v": 83, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 4, "v": 85, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 4, "v": 96, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 4, "v": 97, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 4, "v": 98, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 4, "v": 99, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 4, "v": 100, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 101, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 102, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 103, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 104, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 4, "v": 108, "dimension": 3, "homology": {"3": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 5, "v": 14, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 5, "v": 17, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 5, "v": 19, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 5, "v": 35, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 5, "v": 36, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 5, "v": 40, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 5, "v": 41, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 5, "v": 44, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 5, "v": 46, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 5, "v": 54, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 5, "v": 67, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 5, "v": 68, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 5, "v": 69, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 5, "v": 74, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 5, "v": 75, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 5, "v": 76, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 5, "v": 80, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 5, "v": 81, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 5, "v": 84, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 5, "v": 86, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 5, "v": 96, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 5, "v": 97, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 5, "v": 98, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 5, "v": 99, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 5, "v": 105, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 5, "v": 106, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 5, "v": 107, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 5, "v": 108, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 6, "v": 15, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 17, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 20, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 21, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 24, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 35, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 37, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 6, "v": 38, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 40, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 41, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 42, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 44, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 47, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 48, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 49, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 51, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 6, "v": 55, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 56, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 59, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 6, "v": 67, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 6, "v": 68, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 70, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 6, "v": 71, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 6, "v": 72, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 74, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 75, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 6, "v": 77, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 6, "v": 78, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 80, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 81, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 82, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 6, "v": 84, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 6, "v": 87, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 88, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 89, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 90, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 92, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 6, "v": 93, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 6, "v": 96, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 6, "v": 97, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 6, "v": 98, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 6, "v": 100, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 6, "v": 101, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 6, "v": 102, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 6, "v": 103, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 105, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 106, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 6, "v": 107, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 6, "v": 108, "dimension": 3, "homology": {"3": {"free": 10, "torsion": []}}, "mu": -10}
+{"u": 7, "v": 15, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 16, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 17, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 21, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 22, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 23, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 25, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 35, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 7, "v": 37, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 7, "v": 38, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 7, "v": 39, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 40, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 7, "v": 41, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 42, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 43, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 44, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 48, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 49, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 50, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 51, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 52, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 7, "v": 56, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 57, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 58, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 60, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 7, "v": 67, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 7, "v": 68, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 7, "v": 70, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 7, "v": 71, "dimension": 1, "homology": {"1": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 7, "v": 72, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 7, "v": 73, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 74, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 7, "v": 75, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 7, "v": 77, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 7, "v": 78, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 7, "v": 79, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 80, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 7, "v": 81, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 82, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 7, "v": 83, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 7, "v": 84, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 7, "v": 88, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 89, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 90, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 91, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 92, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 93, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 7, "v": 94, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 7, "v": 95, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 7, "v": 96, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 7, "v": 97, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 7, "v": 98, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 7, "v": 100, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 7, "v": 101, "dimension": 2, "homology": {"2": {"free": 7, "torsion": []}}, "mu": 7}
+{"u": 7, "v": 102, "dimension": 2, "homology": {"2": {"free": 5, "torsion": []}}, "mu": 5}
+{"u": 7, "v": 103, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 7, "v": 104, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 7, "v": 105, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 7, "v": 106, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 7, "v": 107, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 7, "v": 108, "dimension": 3, "homology": {"3": {"free": 20, "torsion": []}}, "mu": -20}
+{"u": 8, "v": 18, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 19, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 20, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 22, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 24, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 25, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 26, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 30, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 36, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 37, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 39, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 40, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 42, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 43, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 44, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 45, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 46, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 47, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 48, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 49, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 50, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 52, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 53, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 54, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 55, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 56, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 57, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 58, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 8, "v": 59, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 60, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 61, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 67, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 8, "v": 68, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 8, "v": 69, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 70, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 8, "v": 71, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 72, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 73, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 74, "dimension": 1, "homology": {"1": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 8, "v": 75, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 76, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 77, "dimension": 1, "homology": {"1": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 8, "v": 78, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 79, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 80, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 8, "v": 81, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 82, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 83, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 84, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 85, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 86, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 87, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 8, "v": 88, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 89, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 90, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 91, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 8, "v": 92, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 8, "v": 93, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 94, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 8, "v": 95, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 8, "v": 96, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 8, "v": 97, "dimension": 2, "homology": {"2": {"free": 9, "torsion": []}}, "mu": 9}
+{"u": 8, "v": 98, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 8, "v": 99, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 8, "v": 100, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 8, "v": 101, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 8, "v": 102, "dimension": 2, "homology": {"2": {"free": 5, "torsion": []}}, "mu": 5}
+{"u": 8, "v": 103, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 8, "v": 104, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 8, "v": 105, "dimension": 2, "homology": {"2": {"free": 9, "torsion": []}}, "mu": 9}
+{"u": 8, "v": 106, "dimension": 2, "homology": {"2": {"free": 5, "torsion": []}}, "mu": 5}
+{"u": 8, "v": 107, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 8, "v": 108, "dimension": 3, "homology": {"3": {"free": 30, "torsion": []}}, "mu": -30}
+{"u": 9, "v": 20, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 22, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 27, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 28, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 31, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 37, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 39, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 9, "v": 40, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 47, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 9, "v": 48, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 49, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 50, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 52, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 55, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 57, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 62, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 63, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 64, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 65, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 9, "v": 67, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 70, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 9, "v": 71, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 72, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 73, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 9, "v": 74, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 9, "v": 75, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 77, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 79, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 9, "v": 80, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 87, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 9, "v": 88, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 9, "v": 89, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 9, "v": 90, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 91, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 92, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 9, "v": 93, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 94, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 95, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 9, "v": 96, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 9, "v": 97, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 100, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 9, "v": 101, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 9, "v": 102, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 9, "v": 103, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 104, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 9, "v": 105, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 9, "v": 106, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 9, "v": 107, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 9, "v": 108, "dimension": 3, "homology": {"3": {"free": 10, "torsion": []}}, "mu": -10}
+{"u": 10, "v": 20, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 21, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 23, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 28, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 29, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 32, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 37, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 38, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 40, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 41, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 10, "v": 47, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 48, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 10, "v": 49, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 51, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 10, "v": 52, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 55, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 56, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 58, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 63, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 64, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 10, "v": 65, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 10, "v": 66, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 10, "v": 67, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 70, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 10, "v": 71, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 10, "v": 72, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 74, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 75, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 10, "v": 77, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 78, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 80, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 81, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 10, "v": 87, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 88, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 10, "v": 89, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 10, "v": 90, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 92, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 10, "v": 93, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 10, "v": 94, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 10, "v": 95, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 10, "v": 96, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 10, "v": 97, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 100, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 10, "v": 101, "dimension": 2, "homology": {"2": {"free": 9, "torsion": []}}, "mu": 9}
+{"u": 10, "v": 102, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 10, "v": 103, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 105, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 10, "v": 106, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 10, "v": 107, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 10, "v": 108, "dimension": 3, "homology": {"3": {"free": 16, "torsion": []}}, "mu": -16}
+{"u": 11, "v": 24, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 25, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 27, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 28, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 31, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 32, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 33, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 42, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 43, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 11, "v": 44, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 47, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 11, "v": 48, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 49, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 50, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 52, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 55, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 11, "v": 56, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 11, "v": 57, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 58, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 59, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 60, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 62, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 11, "v": 63, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 11, "v": 64, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 65, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 68, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 70, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 11, "v": 71, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 72, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 73, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 11, "v": 74, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 11, "v": 75, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 77, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 11, "v": 78, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 11, "v": 79, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 11, "v": 80, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 11, "v": 81, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 82, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 83, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 11, "v": 84, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 87, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 11, "v": 88, "dimension": 1, "homology": {"1": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 11, "v": 89, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 11, "v": 90, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 11, "v": 91, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 11, "v": 92, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 93, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 11, "v": 94, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 11, "v": 95, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 11, "v": 96, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 11, "v": 97, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 11, "v": 98, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 11, "v": 100, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 11, "v": 101, "dimension": 2, "homology": {"2": {"free": 7, "torsion": []}}, "mu": 7}
+{"u": 11, "v": 102, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 11, "v": 103, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 11, "v": 104, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 11, "v": 105, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 11, "v": 106, "dimension": 2, "homology": {"2": {"free": 5, "torsion": []}}, "mu": 5}
+{"u": 11, "v": 107, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 11, "v": 108, "dimension": 3, "homology": {"3": {"free": 20, "torsion": []}}, "mu": -20}
+{"u": 12, "v": 26, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 27, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 33, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 34, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 45, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 12, "v": 46, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 12, "v": 47, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 50, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 59, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 60, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 61, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 62, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 12, "v": 63, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 69, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 12, "v": 70, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 73, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 12, "v": 74, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 82, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 83, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 12, "v": 84, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 85, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 12, "v": 86, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 12, "v": 87, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 12, "v": 88, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 90, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 91, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 12, "v": 94, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 12, "v": 96, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 98, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 99, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 12, "v": 100, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 12, "v": 101, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 103, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 104, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 12, "v": 105, "dimension": 2, "homology": {"2": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 12, "v": 106, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 12, "v": 108, "dimension": 3, "homology": {"3": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 13, "v": 30, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 13, "v": 31, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 13, "v": 34, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 13, "v": 53, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 13, "v": 54, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 13, "v": 55, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 13, "v": 57, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 13, "v": 61, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 13, "v": 62, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 13, "v": 64, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 13, "v": 76, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 13, "v": 77, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 13, "v": 79, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 13, "v": 80, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 13, "v": 85, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 13, "v": 86, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 13, "v": 87, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 13, "v": 89, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 13, "v": 91, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 13, "v": 95, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 13, "v": 97, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 13, "v": 99, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 13, "v": 100, "dimension": 2, "homology": {"2": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 13, "v": 102, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 13, "v": 104, "dimension": 2, "homology": {}, "mu": 0}
+{"u": 13, "v": 105, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 13, "v": 107, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 13, "v": 108, "dimension": 3, "homology": {"3": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 14, "v": 35, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 14, "v": 36, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 14, "v": 67, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 14, "v": 68, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 14, "v": 69, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 14, "v": 76, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 14, "v": 96, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 14, "v": 97, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 14, "v": 98, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 14, "v": 99, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 14, "v": 108, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 15, "v": 35, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 15, "v": 37, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 15, "v": 38, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 15, "v": 42, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 15, "v": 67, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 15, "v": 68, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 15, "v": 70, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 15, "v": 71, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 15, "v": 72, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 15, "v": 77, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 15, "v": 78, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 15, "v": 82, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 15, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 15, "v": 97, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 15, "v": 98, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 15, "v": 100, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 15, "v": 101, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 15, "v": 102, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 15, "v": 103, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 15, "v": 108, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 16, "v": 35, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 16, "v": 38, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 16, "v": 39, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 16, "v": 43, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 16, "v": 67, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 16, "v": 68, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 16, "v": 71, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 16, "v": 72, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 16, "v": 73, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 16, "v": 78, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 16, "v": 79, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 16, "v": 83, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 16, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 16, "v": 97, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 16, "v": 98, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 16, "v": 101, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 16, "v": 102, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 16, "v": 103, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 16, "v": 104, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 16, "v": 108, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 17, "v": 35, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 17, "v": 40, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 17, "v": 41, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 17, "v": 44, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 17, "v": 67, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 17, "v": 68, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 17, "v": 74, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 17, "v": 75, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 17, "v": 80, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 17, "v": 81, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 17, "v": 84, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 17, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 17, "v": 97, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 17, "v": 98, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 17, "v": 105, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 17, "v": 106, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 17, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 17, "v": 108, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 18, "v": 36, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 18, "v": 37, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 18, "v": 39, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 18, "v": 42, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 18, "v": 43, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 18, "v": 45, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 18, "v": 53, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 18, "v": 67, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 18, "v": 68, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 18, "v": 69, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 18, "v": 70, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 18, "v": 71, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 18, "v": 72, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 18, "v": 73, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 18, "v": 76, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 18, "v": 77, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 18, "v": 78, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 18, "v": 79, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 18, "v": 82, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 18, "v": 83, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 18, "v": 85, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 18, "v": 96, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 18, "v": 97, "dimension": 1, "homology": {"1": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 18, "v": 98, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 18, "v": 99, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 18, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 18, "v": 101, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 18, "v": 102, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 18, "v": 103, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 18, "v": 104, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 18, "v": 108, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 19, "v": 36, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 19, "v": 40, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 19, "v": 44, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 19, "v": 46, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 19, "v": 54, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 19, "v": 67, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 19, "v": 68, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 19, "v": 69, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 19, "v": 74, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 19, "v": 75, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 19, "v": 76, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 19, "v": 80, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 19, "v": 81, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 19, "v": 84, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 19, "v": 86, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 19, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 19, "v": 97, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 19, "v": 98, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 19, "v": 99, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 19, "v": 105, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 19, "v": 106, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 19, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 19, "v": 108, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 20, "v": 37, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 40, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 47, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 48, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 55, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 67, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 70, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 20, "v": 71, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 74, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 75, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 77, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 80, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 87, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 88, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 89, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 20, "v": 92, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 20, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 20, "v": 97, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 20, "v": 101, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 20, "v": 102, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 105, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 106, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 20, "v": 108, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 21, "v": 37, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 21, "v": 38, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 21, "v": 41, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 21, "v": 48, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 21, "v": 49, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 21, "v": 51, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 21, "v": 56, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 21, "v": 67, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 21, "v": 70, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 21, "v": 71, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 21, "v": 72, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 21, "v": 75, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 21, "v": 77, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 21, "v": 78, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 21, "v": 81, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 21, "v": 88, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 21, "v": 89, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 21, "v": 90, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 21, "v": 92, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 21, "v": 93, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 21, "v": 96, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 21, "v": 97, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 21, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 21, "v": 101, "dimension": 1, "homology": {"1": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 21, "v": 102, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 21, "v": 103, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 21, "v": 106, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 21, "v": 107, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 21, "v": 108, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 22, "v": 37, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 39, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 40, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 49, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 50, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 52, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 57, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 67, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 22, "v": 70, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 22, "v": 71, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 72, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 22, "v": 73, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 74, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 22, "v": 75, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 77, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 79, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 80, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 89, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 90, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 91, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 93, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 94, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 95, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 22, "v": 96, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 22, "v": 97, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 22, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 22, "v": 101, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 22, "v": 102, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 22, "v": 103, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 22, "v": 104, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 105, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 22, "v": 106, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 22, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 22, "v": 108, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 23, "v": 38, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 40, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 51, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 52, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 58, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 67, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 71, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 23, "v": 72, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 74, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 75, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 78, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 80, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 92, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 93, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 94, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 23, "v": 95, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 23, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 23, "v": 97, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 101, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 23, "v": 102, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 23, "v": 103, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 105, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 106, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 23, "v": 108, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 24, "v": 42, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 44, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 47, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 49, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 55, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 56, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 59, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 68, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 70, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 24, "v": 72, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 74, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 75, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 77, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 24, "v": 78, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 80, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 81, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 82, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 84, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 87, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 24, "v": 88, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 89, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 90, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 24, "v": 93, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 24, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 24, "v": 97, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 24, "v": 98, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 100, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 24, "v": 101, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 24, "v": 102, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 24, "v": 103, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 24, "v": 105, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 24, "v": 106, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 24, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 24, "v": 108, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 25, "v": 42, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 43, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 44, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 48, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 50, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 52, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 56, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 57, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 58, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 60, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 25, "v": 68, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 25, "v": 70, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 25, "v": 71, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 25, "v": 72, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 73, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 74, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 25, "v": 75, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 77, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 25, "v": 78, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 25, "v": 79, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 80, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 25, "v": 81, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 82, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 83, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 84, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 88, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 25, "v": 89, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 90, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 91, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 25, "v": 92, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 93, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 94, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 25, "v": 95, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 25, "v": 96, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 25, "v": 97, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 25, "v": 98, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 25, "v": 100, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 25, "v": 101, "dimension": 1, "homology": {"1": {"free": 8, "torsion": []}}, "mu": -8}
+{"u": 25, "v": 102, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 25, "v": 103, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 25, "v": 104, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 25, "v": 105, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 25, "v": 106, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 25, "v": 107, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 25, "v": 108, "dimension": 2, "homology": {"2": {"free": 24, "torsion": []}}, "mu": 24}
+{"u": 26, "v": 45, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 26, "v": 46, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 26, "v": 47, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 26, "v": 50, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 26, "v": 59, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 26, "v": 60, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 26, "v": 61, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 26, "v": 69, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 26, "v": 70, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 26, "v": 73, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 26, "v": 74, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 26, "v": 82, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 26, "v": 83, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 26, "v": 84, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 26, "v": 85, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 26, "v": 86, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 26, "v": 87, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 26, "v": 88, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 26, "v": 90, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 26, "v": 91, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 26, "v": 94, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 26, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 26, "v": 98, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 26, "v": 99, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 26, "v": 100, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 26, "v": 101, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 26, "v": 103, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 26, "v": 104, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 26, "v": 105, "dimension": 1, "homology": {"1": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 26, "v": 106, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 26, "v": 108, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 27, "v": 47, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 27, "v": 50, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 27, "v": 62, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 27, "v": 63, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 27, "v": 70, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 27, "v": 73, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 27, "v": 74, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 27, "v": 87, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 27, "v": 88, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 27, "v": 90, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 27, "v": 91, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 27, "v": 94, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 27, "v": 96, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 27, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 27, "v": 101, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 27, "v": 103, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 27, "v": 104, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 27, "v": 105, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 27, "v": 106, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 27, "v": 108, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 28, "v": 47, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 28, "v": 48, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 28, "v": 49, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 28, "v": 52, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 28, "v": 63, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 28, "v": 64, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 28, "v": 65, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 28, "v": 70, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 28, "v": 71, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 28, "v": 72, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 28, "v": 74, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 28, "v": 75, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 28, "v": 87, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 28, "v": 88, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 28, "v": 89, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 28, "v": 90, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 28, "v": 92, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 28, "v": 93, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 28, "v": 94, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 28, "v": 95, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 28, "v": 96, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 28, "v": 100, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 28, "v": 101, "dimension": 1, "homology": {"1": {"free": 5, "torsion": []}}, "mu": -5}
+{"u": 28, "v": 102, "dimension": 1, "homology": {"1": {"free": 4, "torsion": []}}, "mu": -4}
+{"u": 28, "v": 103, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 28, "v": 105, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 28, "v": 106, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 28, "v": 107, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 28, "v": 108, "dimension": 2, "homology": {"2": {"free": 12, "torsion": []}}, "mu": 12}
+{"u": 29, "v": 48, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 29, "v": 51, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 29, "v": 65, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 29, "v": 66, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 29, "v": 70, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 29, "v": 71, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 29, "v": 75, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 29, "v": 88, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 29, "v": 89, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 29, "v": 92, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 29, "v": 93, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 29, "v": 96, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 29, "v": 100, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 29, "v": 101, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 29, "v": 102, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 29, "v": 106, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 29, "v": 107, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 29, "v": 108, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 30, "v": 53, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 30, "v": 54, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 30, "v": 55, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 30, "v": 57, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 30, "v": 61, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 30, "v": 76, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 30, "v": 77, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 30, "v": 79, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 30, "v": 80, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 30, "v": 85, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 30, "v": 86, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 30, "v": 87, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 30, "v": 89, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 30, "v": 91, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 30, "v": 95, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 30, "v": 97, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 30, "v": 99, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 30, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 30, "v": 102, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 30, "v": 104, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 30, "v": 105, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 30, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 30, "v": 108, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 31, "v": 55, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 31, "v": 57, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 31, "v": 62, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 31, "v": 64, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 31, "v": 77, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 31, "v": 79, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 31, "v": 80, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 31, "v": 87, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 31, "v": 89, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 31, "v": 91, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 31, "v": 95, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 31, "v": 97, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 31, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 31, "v": 102, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 31, "v": 104, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 31, "v": 105, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 31, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 31, "v": 108, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 32, "v": 55, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 56, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 58, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 63, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 65, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 77, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 78, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 80, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 81, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 32, "v": 87, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 88, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 32, "v": 89, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 90, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 92, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 93, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 94, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 32, "v": 97, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 32, "v": 101, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 32, "v": 102, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 103, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 105, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 106, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 32, "v": 107, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 32, "v": 108, "dimension": 2, "homology": {"2": {"free": 6, "torsion": []}}, "mu": 6}
+{"u": 33, "v": 59, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 33, "v": 60, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 33, "v": 62, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 33, "v": 63, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 33, "v": 82, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 33, "v": 83, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 33, "v": 84, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 33, "v": 87, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 33, "v": 88, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 33, "v": 90, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 33, "v": 91, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 33, "v": 94, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 33, "v": 98, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 33, "v": 100, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 33, "v": 101, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 33, "v": 103, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 33, "v": 104, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 33, "v": 105, "dimension": 1, "homology": {"1": {"free": 2, "torsion": []}}, "mu": -2}
+{"u": 33, "v": 106, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 33, "v": 108, "dimension": 2, "homology": {"2": {"free": 4, "torsion": []}}, "mu": 4}
+{"u": 34, "v": 61, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 34, "v": 62, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 34, "v": 85, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 34, "v": 86, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 34, "v": 87, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 34, "v": 91, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 34, "v": 99, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 34, "v": 100, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 34, "v": 104, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 34, "v": 105, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 34, "v": 108, "dimension": 2, "homology": {"2": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 35, "v": 67, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 35, "v": 68, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 35, "v": 96, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 35, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 35, "v": 98, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 35, "v": 108, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 36, "v": 67, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 36, "v": 68, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 36, "v": 69, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 36, "v": 76, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 36, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 36, "v": 97, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 36, "v": 98, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 36, "v": 99, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 36, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 37, "v": 67, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 37, "v": 70, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 37, "v": 71, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 37, "v": 77, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 37, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 37, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 37, "v": 100, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 37, "v": 101, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 37, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 37, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 38, "v": 67, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 38, "v": 71, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 38, "v": 72, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 38, "v": 78, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 38, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 38, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 38, "v": 101, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 38, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 38, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 38, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 39, "v": 67, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 39, "v": 72, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 39, "v": 73, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 39, "v": 79, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 39, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 39, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 39, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 39, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 39, "v": 104, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 39, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 40, "v": 67, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 40, "v": 74, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 40, "v": 75, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 40, "v": 80, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 40, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 40, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 40, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 40, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 40, "v": 107, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 40, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 41, "v": 67, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 41, "v": 75, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 41, "v": 81, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 41, "v": 96, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 41, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 41, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 41, "v": 107, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 41, "v": 108, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 42, "v": 68, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 42, "v": 70, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 42, "v": 72, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 42, "v": 77, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 42, "v": 78, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 42, "v": 82, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 42, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 42, "v": 97, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 42, "v": 98, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 42, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 42, "v": 101, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 42, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 42, "v": 103, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 42, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 43, "v": 68, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 43, "v": 71, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 43, "v": 73, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 43, "v": 78, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 43, "v": 79, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 43, "v": 83, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 43, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 43, "v": 97, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 43, "v": 98, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 43, "v": 101, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 43, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 43, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 43, "v": 104, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 43, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 44, "v": 68, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 44, "v": 74, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 44, "v": 75, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 44, "v": 80, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 44, "v": 81, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 44, "v": 84, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 44, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 44, "v": 97, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 44, "v": 98, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 44, "v": 105, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 44, "v": 106, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 44, "v": 107, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 44, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 45, "v": 69, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 45, "v": 70, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 45, "v": 73, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 45, "v": 82, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 45, "v": 83, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 45, "v": 85, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 45, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 45, "v": 98, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 45, "v": 99, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 45, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 45, "v": 101, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 45, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 45, "v": 104, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 45, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 46, "v": 69, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 46, "v": 74, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 46, "v": 84, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 46, "v": 86, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 46, "v": 96, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 46, "v": 98, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 46, "v": 99, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 46, "v": 105, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 46, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 46, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 47, "v": 70, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 47, "v": 74, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 47, "v": 87, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 47, "v": 88, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 47, "v": 96, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 47, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 47, "v": 101, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 47, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 47, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 47, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 48, "v": 70, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 48, "v": 71, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 48, "v": 75, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 48, "v": 88, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 48, "v": 89, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 48, "v": 92, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 48, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 48, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 48, "v": 101, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 48, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 48, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 48, "v": 107, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 48, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 49, "v": 70, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 49, "v": 72, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 49, "v": 75, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 49, "v": 89, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 49, "v": 90, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 49, "v": 93, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 49, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 49, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 49, "v": 101, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 49, "v": 102, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 49, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 49, "v": 106, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 49, "v": 107, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 49, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 50, "v": 70, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 50, "v": 73, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 50, "v": 74, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 50, "v": 90, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 50, "v": 91, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 50, "v": 94, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 50, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 50, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 50, "v": 101, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 50, "v": 103, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 50, "v": 104, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 50, "v": 105, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 50, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 50, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 51, "v": 71, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 51, "v": 75, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 51, "v": 92, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 51, "v": 93, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 51, "v": 96, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 51, "v": 101, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 51, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 51, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 51, "v": 107, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 51, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 52, "v": 71, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 52, "v": 72, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 52, "v": 74, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 52, "v": 93, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 52, "v": 94, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 52, "v": 95, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 52, "v": 96, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 52, "v": 101, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 52, "v": 102, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 52, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 52, "v": 105, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 52, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 52, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 53, "v": 76, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 53, "v": 77, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 53, "v": 79, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 53, "v": 85, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 53, "v": 97, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 53, "v": 99, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 53, "v": 100, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 53, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 53, "v": 104, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 53, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 54, "v": 76, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 54, "v": 80, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 54, "v": 86, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 54, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 54, "v": 99, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 54, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 54, "v": 107, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 54, "v": 108, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 55, "v": 77, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 55, "v": 80, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 55, "v": 87, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 55, "v": 89, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 55, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 55, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 55, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 55, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 55, "v": 107, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 55, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 56, "v": 77, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 56, "v": 78, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 56, "v": 81, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 56, "v": 88, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 56, "v": 90, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 56, "v": 93, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 56, "v": 97, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 56, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 56, "v": 101, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 56, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 56, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 56, "v": 106, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 56, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 57, "v": 77, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 57, "v": 79, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 57, "v": 80, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 57, "v": 89, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 57, "v": 91, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 57, "v": 95, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 57, "v": 97, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 57, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 57, "v": 102, "dimension": 0, "homology": {"0": {"free": 3, "torsion": []}}, "mu": 3}
+{"u": 57, "v": 104, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 57, "v": 105, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 57, "v": 107, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 57, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 58, "v": 78, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 58, "v": 80, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 58, "v": 92, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 58, "v": 94, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 58, "v": 97, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 58, "v": 101, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 58, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 58, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 58, "v": 107, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 58, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 59, "v": 82, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 59, "v": 84, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 59, "v": 87, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 59, "v": 90, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 59, "v": 98, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 59, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 59, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 59, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 59, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 59, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 60, "v": 82, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 60, "v": 83, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 60, "v": 84, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 60, "v": 88, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 60, "v": 91, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 60, "v": 94, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 60, "v": 98, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 60, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 60, "v": 101, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 60, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 60, "v": 104, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 60, "v": 105, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 60, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 60, "v": 108, "dimension": 1, "homology": {"1": {"free": 6, "torsion": []}}, "mu": -6}
+{"u": 61, "v": 85, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 61, "v": 86, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 61, "v": 87, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 61, "v": 91, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 61, "v": 99, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 61, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 61, "v": 104, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 61, "v": 105, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 61, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 62, "v": 87, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 62, "v": 91, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 62, "v": 100, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 62, "v": 104, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 62, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 62, "v": 108, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 63, "v": 87, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 63, "v": 88, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 63, "v": 90, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 63, "v": 94, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 63, "v": 100, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 63, "v": 101, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 63, "v": 103, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 63, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 63, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 63, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 64, "v": 87, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 64, "v": 89, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 64, "v": 95, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 64, "v": 100, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 64, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 64, "v": 105, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 64, "v": 107, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 64, "v": 108, "dimension": 1, "homology": {"1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 65, "v": 88, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 65, "v": 89, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 65, "v": 92, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 65, "v": 93, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 65, "v": 100, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 65, "v": 101, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 65, "v": 102, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 65, "v": 106, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 65, "v": 107, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 65, "v": 108, "dimension": 1, "homology": {"1": {"free": 3, "torsion": []}}, "mu": -3}
+{"u": 66, "v": 92, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 66, "v": 101, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 66, "v": 107, "dimension": 0, "homology": {}, "mu": 0}
+{"u": 66, "v": 108, "dimension": 1, "homology": {}, "mu": 0}
+{"u": 67, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 67, "v": 97, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 67, "v": 108, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 68, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 68, "v": 97, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 68, "v": 98, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 68, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 69, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 69, "v": 98, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 69, "v": 99, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 69, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 70, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 70, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 70, "v": 101, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 70, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 71, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 71, "v": 101, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 71, "v": 102, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 71, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 72, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 72, "v": 102, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 72, "v": 103, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 72, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 73, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 73, "v": 103, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 73, "v": 104, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 73, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 74, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 74, "v": 105, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 74, "v": 106, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 74, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 75, "v": 96, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 75, "v": 106, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 75, "v": 107, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 75, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 76, "v": 97, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 76, "v": 99, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 76, "v": 108, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 77, "v": 97, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 77, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 77, "v": 102, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 77, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 78, "v": 97, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 78, "v": 101, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 78, "v": 103, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 78, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 79, "v": 97, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 79, "v": 102, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 79, "v": 104, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 79, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 80, "v": 97, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 80, "v": 105, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 80, "v": 107, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 80, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 81, "v": 97, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 81, "v": 106, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 81, "v": 108, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 82, "v": 98, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 82, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 82, "v": 103, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 82, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 83, "v": 98, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 83, "v": 101, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 83, "v": 104, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 83, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 84, "v": 98, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 84, "v": 105, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 84, "v": 106, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 84, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 85, "v": 99, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 85, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 85, "v": 104, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 85, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 86, "v": 99, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 86, "v": 105, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 86, "v": 108, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 87, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 87, "v": 105, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 87, "v": 108, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 88, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 88, "v": 101, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 88, "v": 106, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 88, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 89, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 89, "v": 102, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 89, "v": 107, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 89, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 90, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 90, "v": 103, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 90, "v": 106, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 90, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 91, "v": 100, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 91, "v": 104, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 91, "v": 105, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 91, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 92, "v": 101, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 92, "v": 107, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 92, "v": 108, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 93, "v": 101, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 93, "v": 102, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 93, "v": 106, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 93, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 94, "v": 101, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 94, "v": 103, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 94, "v": 105, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 94, "v": 108, "dimension": 0, "homology": {"0": {"free": 2, "torsion": []}}, "mu": 2}
+{"u": 95, "v": 102, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 95, "v": 105, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 95, "v": 108, "dimension": 0, "homology": {"0": {"free": 1, "torsion": []}}, "mu": 1}
+{"u": 96, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 97, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 98, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 99, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 100, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 101, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 102, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 103, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 104, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 105, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 106, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
+{"u": 107, "v": 108, "dimension": -1, "homology": {"-1": {"free": 1, "torsion": []}}, "mu": -1}
