@@ -140,6 +140,38 @@ so a top cycle in the kernel has zero critical coordinates after transfer. Conse
 settle K′. Status: **no human has checked these reports; no novelty is claimed** (not found in the sources
 searched).
 
+**Update (2026-12-14, continued): Cohen–Macaulay classification.** `reviews/ANS-190-codex-cohen-macaulay-classification.md`
+(Codex; referee report `reviews/ANS-193-codex-referee-190.md`, a separate Codex run with independent programs, all
+mathematical claims ESTABLISHED) proves, with finite computer-assisted inputs:
+
+> V_λ is Cohen–Macaulay over Z ⟺ over F_2 ⟺ homotopy Cohen–Macaulay ⟺ after deleting the parts equal to 1, λ is
+> contained coordinatewise in one of (14), (7,3), (3,3,3). The containment-minimal non-CM shapes are
+> (15), (8,2), (4,4), (4,2,2), (2,2,2,2).
+
+Ingredients: (i) if μ ≤ λ coordinatewise then V_μ is a lower interval of V_λ; (ii) adding or deleting a part equal
+to 1 does not change Cohen–Macaulayness (a detachment argument on arbitrary intervals); (iii) exact integral
+homology of all 41,196 strict intervals of V_(14), V_(7,3), V_(3,3,3), with simple-connectivity certificates;
+(iv) five explicit rank-6 obstruction intervals. For one colour (integer partitions under refinement) this gives:
+CM exactly for n ≤ 14; the interval from 1|1|1|2|2|2|3|3 to 7|8 in n = 15 has H̃_3 = Z below its top dimension 4.
+The literature inspected (Ziegler 1986 as quoted by Hibi 1987, Babson–Hersh, Hersh–Kleinberg) gives non-CM for
+n ≥ 19 and CM/shellability for n ≤ 10, and was not found to state the exact threshold; Ziegler's full text could
+not be retrieved, so this bibliographic point is open. Note that a whole proper part can be a wedge of top spheres
+while the poset is not CM ((8,2), (4,4,1)).
+
+Over Q and over fields of odd characteristic the classification is different:
+`reviews/ANS-194-codex-rational-cm-all-twos.md` (Codex, **not yet refereed**) claims that every interval of every
+V_(2^m,1^k) has homology concentrated in top degree over Z[1/2], and hence that the shapes CM over Q are exactly
+those containing none of (15), (9,2), (5,4), (5,2,2), (4,3,2), (3,2,2,2). The parts of this not depending on the
+all-twos theorem (the six obstructions, and the positive list up to (2^5)) are in ANS-190 §5.
+
+**Rank numbers (not refereed).** `reviews/ANS-191-codex-rank-numbers-unimodality.md` studies W_k(λ), the number of
+multiset partitions of λ into k blocks (factorizations into k factors). Exact computation: unimodal in k for all
+215,307 shapes with n ≤ 40 (conjecture; for one colour this is the classical question about p(n,k)); log-concavity
+fails for (a), a ≥ 4, and (a,b), a,b ≥ 4 (proved, via a closed formula for W_{n−1}² − W_{n−2}W_n), and for no other
+shape computed; (2,1^j) is log-concave for all j (proved); all shapes with n ≤ 10 are Sperner. Scripts:
+`scripts/cohen-macaulay/`, `scripts/rank-numbers/`. Status of everything in this update: **AI-generated; no human
+has checked it; no novelty is claimed** beyond "not found in the sources searched".
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude
