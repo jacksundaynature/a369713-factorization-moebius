@@ -240,6 +240,13 @@ the remaining uniformity problem is as the maximum exponent grows across this cl
 integer has finite exponents. The case n=1 is already covered. Fixed-row results, regional estimates,
 rescaling identities, and block-sum topology are not proved by this Lean file.
 
+**Added 2026-12-14: `lean/FactorizationOrder.lean`** (855 lines, Codex; recompiled once by Claude, exit code 0, standard
+axioms only). Machine-checked: covers in the factorization order are exactly merges of two factors, and the order is
+graded; for d ∣ n the factorization poset of d is order-isomorphic to an explicit lower interval of that of n
+(Lemma 1 of ANS-190); the global upper diamond condition; the simple-prime counting recurrence
+W_k(qN) = Σ_{d∣N} W_{k−1}(d); the factorization poset of p^5 is not a lattice. Headers verbatim in `lean/README.md`.
+The Cohen–Macaulay, shellability and Möbius-sign classifications themselves are **not** formalized.
+
 ## Prior work
 
 - M. Mirzavaziri and D. Yaqubi, arXiv:2611.18194 (v1, 13 Nov 2026). They determine μ when n has a simple prime

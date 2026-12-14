@@ -556,3 +556,51 @@ theorem fixed_walk_mass_count_bound (y : Multiset ℕ) (h : ℕ) (x : ℝ) (hx :
 
 For every natural multiset y, h≥0 and real x>1, the number of fixed walks of mass increment h is at most x^d C(x)^h, where d counts distinct starting values. This is the combinatorial core, without terminal truncation or R-weights.
 
+
+
+## `FactorizationOrder.lean` (added 2026-12-14)
+
+**PROVED (Lean).** A separate self-contained 855-line file written by OpenAI Codex (report:
+`reviews/ANS-204-codex-lean-order-structure.md`) and recompiled once by Claude on 2026-12-14 with
+`lake env lean FactorizationOrder.lean` in the same pinned project: exit code 0, no errors or warnings, and all 17
+`#print axioms` lines show exactly `[propext, Classical.choice, Quot.sound]`. As a sanity check, a copy with a false
+theorem appended fails to compile. The file contains no `sorry`, `admit`, added `axiom` or `native_decide`. The
+official definitions `factorizations`, `Refines`, `FollowsMoebius` are copied verbatim (text-compared with
+`A369713.lean`); supporting declarations copied from `A369713.lean` keep their names. No human has read the file.
+
+Main declarations (headers verbatim):
+
+```lean
+theorem factorization_covBy_iff_elementaryMerge {n : ℕ} (x y : Factorization n) :
+    x ⋖ y ↔ ElementaryMerge x.val y.val
+theorem factorization_covBy_card {n : ℕ} {x y : Factorization n} (h : x ⋖ y) :
+    y.val.card + 1 = x.val.card
+theorem factorization_covBy_rank {n : ℕ} {x y : Factorization n} (h : x ⋖ y) :
+    factorizationRank y = factorizationRank x + 1
+noncomputable def containmentOrderIso {d n : ℕ} (hd : d ∣ n) (hn : 0 < n) :
+    Factorization d ≃o Set.Iic (containmentTop hd hn)
+theorem containmentOrderIso_apply {d n : ℕ} (hd : d ∣ n) (hn : 0 < n)
+    (x : Factorization d) :
+    (containmentOrderIso hd hn x).val.val = x.val + containmentPrimes d n
+theorem containmentTop_val {d n : ℕ} (hd : d ∣ n) (hn : 0 < n) :
+    (containmentTop hd hn).val = (if d = 1 then 0 else {d}) + containmentPrimes d n
+theorem factorization_upper_diamond {n : ℕ} {z x y : Factorization n}
+    (hzx : z ⋖ x) (hzy : z ⋖ y) (hxy : x ≠ y) :
+    ∃ w : Factorization n, x ⋖ w ∧ y ⋖ w
+theorem simple_prime_factorizationCount {q N k : ℕ} (hq : q.Prime)
+    (hqn : ¬ q ∣ N) (hN : 0 < N) (hk : 1 ≤ k) :
+    factorizationCount (q * N) k = ∑ d ∈ N.divisors, factorizationCount d (k - 1)
+theorem factorization_prime_pow_five_no_join {p : ℕ} (hp : p.Prime) :
+    ∃ x y : Factorization (p ^ 5), ¬ ∃ w, IsLUB ({x, y} : Set (Factorization (p ^ 5))) w
+theorem rank_two_middle_bound {n : ℕ} (x y : Factorization n)
+    (hr : y.val.card + 2 = x.val.card) :
+    (intervalMiddles x y).card ≤ x.val.card.choose 2
+```
+
+Meaning: covering relations are exactly merges of two factor occurrences, and the order is graded by
+Ω(n) − (number of factors); for d ∣ n the factorization poset of d is order-isomorphic to the lower interval of the
+factorization poset of n below `{d}` plus the prime factors of n/d (Lemma 1 of `reviews/ANS-190-…`, the heredity
+statement behind the Cohen–Macaulay, shellability and sign-alternation classifications); the global upper diamond
+condition; the counting recurrence for a simple prime; the factorization poset of p^5 is not a lattice. Not
+formalized: the bound "at most 6 middle elements" for all rank-two intervals (only the binomial bound, which gives
+6 when the lower endpoint has at most 4 factors), and none of the topological results.
