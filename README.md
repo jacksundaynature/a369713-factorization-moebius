@@ -1,5 +1,10 @@
 # Möbius numbers of factorization posets (OEIS A369713): partial results, data, negative results
 
+> **Paper 1 (2026-12-14): [Cohen–Macaulay and shellable posets of multiset partitions: a complete classification](papers/cm-classification/paper.md).**
+> A self-contained write-up of the classification results of 2026-12-14, with certificates and a verifier
+> ([how to read and reproduce it](papers/cm-classification/README.md)). Produced entirely by AI systems, refereed
+> only by another run of the same model family; **no human has verified it, and novelty is not established**.
+
 For n > 1, order the factorizations of n (multisets of integers > 1 with product n) by refinement, with the
 one-factor factorization {n} on top, and let μ_n(x) := μ(x, {n}) be the Möbius function. OEIS A369713 lists
 a(n) = Σ_x |μ_n(x)|. The open question (as posed in the Left to Solve statement `oeis-a369713`) is whether
@@ -193,11 +198,6 @@ contained in (7), (4,2), (2,2,2); there are exactly six rank-two interval types 
 rank-three interval types; the only disconnected rank-three proper part is two disjoint hexagons, and all
 rank-three intervals are connected iff λ contains none of (19), (9,2), (5,5), (5,2,2), (3,2,2,2); the
 characteristic polynomial splits over Z only for (n), (1^n), (2,1), (2,2). The count 1,421 was reproduced by an independently generated catalogue.
-
-> **Paper 1 (2026-12-14): [Cohen–Macaulay and shellable posets of multiset partitions: a complete classification](papers/cm-classification/paper.md).**
-> A self-contained write-up of the classification results of 2026-12-14, with certificates and a verifier
-> ([how to read and reproduce it](papers/cm-classification/README.md)). Produced entirely by AI systems, refereed
-> only by another run of the same model family; **no human has verified it, and novelty is not established**.
 
 ## Machine-checked (Lean)
 
