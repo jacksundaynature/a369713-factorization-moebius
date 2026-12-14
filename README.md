@@ -129,6 +129,17 @@ refereed**) did not prove propagation. It reports that the containment-minimal n
 Euler-sign method cannot settle the row (a,2,2): the sign obstruction disappears at a = 539 and for a ≥ 554. K′ is
 consistent with exact homology for n ≤ 11. The negative half of K′ remains open.
 
+**Update (2026-12-14): the comparison map is injective on top homology.** With X = Δ(V̄_(μ,1,1)), Y = X/C_2 and
+Z = Δ(V̄_(μ,2)) as above, the natural map φ: Y → Z induces an injection on top homology, integrally and for every
+μ (`reviews/ANS-189-codex-phi-injective.md`, Codex; referee report `reviews/ANS-192-codex-referee-189.md`, a
+separate Codex run, all claims ESTABLISHED; scripts in `scripts/phi-injective/`). This was stated as a conjecture
+in ANS-186 §5.3. The proof: the images of the critical chains have only the obvious lifts (a chain and its swap),
+so a top cycle in the kernel has zero critical coordinates after transfer. Consequences: the top Betti number of
+Δ(V̄_(μ,2)) is at least N_+ = (N + t)/2, where N = (|μ|+1)!/∏μ_i! and t is the character value of the swap; for
+μ = (a) the defect h_a = |ν(a,2)| − N_+ has generating function z^5(1+z)/((1−z)(1−z^4)(1−z^2−z^4)). It does not
+settle K′. Status: **no human has checked these reports; no novelty is claimed** (not found in the sources
+searched).
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude
