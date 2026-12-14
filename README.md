@@ -178,11 +178,11 @@ the shape contains none of (20), (12,2), (5,5), (8,2,2), (7,3,2), (6,3,3), (3,3,
 classification is reduced to finitely many infinite families and is not complete. In particular (A) is strictly
 weaker than rational Cohen–Macaulayness. Remaining gap: the eight obstructions are the complete list for (A) iff (7,2^m), (6,4,2^m), (5,4,3,2^m), (4,4,4,2^m) satisfy (A) for all m (checked only for small m).
 
-**Rank numbers (not refereed).** `reviews/ANS-191-codex-rank-numbers-unimodality.md` studies W_k(λ), the number of
+**Rank numbers.** `reviews/ANS-191-codex-rank-numbers-unimodality.md` (Codex; audited and extended by a separate Codex run, `reviews/ANS-201-codex-rank-numbers-logconcave.md`: the audited claims ESTABLISHED, all 28,628 shapes with n ≤ 30 recomputed; the new claims of ANS-201 itself are not refereed) studies W_k(λ), the number of
 multiset partitions of λ into k blocks (factorizations into k factors). Exact computation: unimodal in k for all
 215,307 shapes with n ≤ 40 (conjecture; for one colour this is the classical question about p(n,k)); log-concavity
 fails for (a), a ≥ 4, and (a,b), a,b ≥ 4 (proved, via a closed formula for W_{n−1}² − W_{n−2}W_n), and for no other
-shape computed; (2,1^j) is log-concave for all j (proved); all shapes with n ≤ 10 are Sperner. Scripts:
+shape computed; (2,1^j) is log-concave for all j (proved); all shapes with n ≤ 10 are Sperner (n ≤ 8 recomputed in the audit). ANS-201 adds: (3,1^j) and (4,1^j) are log-concave for all j ≥ 1; W_2² ≥ W_1W_3 for every shape; a Burnside-type formula for (2^m,1^j); the general conjectures (unimodal always; log-concave except (a), a ≥ 4, and (a,b), a,b ≥ 4) remain open. Scripts:
 `scripts/cohen-macaulay/`, `scripts/rank-numbers/`. Status of everything in this update: **AI-generated; no human
 has checked it; no novelty is claimed** beyond "not found in the sources searched".
 
