@@ -186,6 +186,14 @@ shape computed; (2,1^j) is log-concave for all j (proved); all shapes with n ≤
 `scripts/cohen-macaulay/`, `scripts/rank-numbers/`. Status of everything in this update: **AI-generated; no human
 has checked it; no novelty is claimed** beyond "not found in the sources searched".
 
+**Order structure (not yet refereed).** `reviews/ANS-202-codex-lattice-properties.md` (Codex) claims exact
+classifications: V_λ is a lattice iff λ is (1^n), (2), (3), (4), (2,1) or (2,2); every V_λ satisfies the global upper
+diamond condition, while upper semimodularity in every interval holds exactly for (a,1^j), a ≤ 3, and shapes
+contained in (7), (4,2), (2,2,2); there are exactly six rank-two interval types (1 to 6 middle elements) and 1,421
+rank-three interval types; the only disconnected rank-three proper part is two disjoint hexagons, and all
+rank-three intervals are connected iff λ contains none of (19), (9,2), (5,5), (5,2,2), (3,2,2,2); the
+characteristic polynomial splits over Z only for (n), (1^n), (2,1), (2,2). A referee run is in progress.
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude
