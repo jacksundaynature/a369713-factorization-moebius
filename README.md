@@ -159,10 +159,24 @@ not be retrieved, so this bibliographic point is open. Note that a whole proper 
 while the poset is not CM ((8,2), (4,4,1)).
 
 Over Q and over fields of odd characteristic the classification is different:
-`reviews/ANS-194-codex-rational-cm-all-twos.md` (Codex, **not yet refereed**) claims that every interval of every
+`reviews/ANS-194-codex-rational-cm-all-twos.md` (Codex; referee report `reviews/ANS-195-codex-referee-194.md`, a separate Codex run: claims ESTABLISHED, with one range correction — formula (18) needs m ≥ 2 — and with the optional all-interval m = 5 audit and the m = 6 torsion multiplicities not independently reproduced) proves that every interval of every
 V_(2^m,1^k) has homology concentrated in top degree over Z[1/2], and hence that the shapes CM over Q are exactly
 those containing none of (15), (9,2), (5,4), (5,2,2), (4,3,2), (3,2,2,2). The parts of this not depending on the
 all-twos theorem (the six obstructions, and the positive list up to (2^5)) are in ANS-190 §5.
+
+**Shellability (not yet refereed).** `reviews/ANS-196-codex-shellability.md` (Codex) claims: V_λ is shellable ⟺ it
+is CM over Z (same list); V_λ is CL-shellable ⟺ the core is contained in (14), (7,3) or (3,3,2), so (3,3,3,1^k) is
+shellable (explicit shellings of V_(3,3,3) with 482,598 facets) but neither CL- nor dual-CL-shellable; adding a
+part equal to 1 preserves recursive atom orderings and ordinary shellability; integer partitions under refinement
+are CL-shellable for n = 11, …, 14 (dual CL for n ≤ 13 but not n = 14). A referee run is in progress.
+
+**Sign alternation of the Möbius function (not yet refereed).** `reviews/ANS-197-codex-moebius-sign-alternation.md`
+(Codex) studies (A) (−1)^{rank} μ(u,v) ≥ 0 on all intervals, (B) the same on lower intervals [0̂,v], (C) on upper
+intervals [u,1̂]. Claims: parts equal to 1 do not affect (A) or (B) and force (C) strictly; for one colour, (A)
+holds exactly for n ≤ 19, (B) for all n, (C) exactly for n ≤ 21; for at most four repeated colours, (A) holds iff
+the shape contains none of (20), (12,2), (5,5), (8,2,2), (7,3,2), (6,3,3), (3,3,3,3), (5,4,4,2); the unrestricted
+classification is reduced to finitely many infinite families and is not complete. In particular (A) is strictly
+weaker than rational Cohen–Macaulayness. A referee run is in progress.
 
 **Rank numbers (not refereed).** `reviews/ANS-191-codex-rank-numbers-unimodality.md` studies W_k(λ), the number of
 multiset partitions of λ into k blocks (factorizations into k factors). Exact computation: unimodal in k for all
