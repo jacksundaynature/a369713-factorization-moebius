@@ -679,3 +679,76 @@ isomorphism preserves the two-variable Möbius function, and the official one-va
 a simple prime factor the official Möbius function is nonzero with strictly alternating sign; a counting formula
 for q·p^a. Not formalized: the two-variable atom-sum recurrence for a simple prime (hence not yet the theorem that
 adding a simple prime preserves sign alternation on all intervals), and none of the topological results.
+
+
+## `FactorizationOrder3.lean` (added 2026-12-14)
+
+**PROVED (Lean).** 4,150 lines, written by OpenAI Codex (report: `reviews/ANS-206-codex-lean-order-structure-3.md`);
+its first 2,968 lines are identical to those of `FactorizationOrder2.lean`, so it supersedes both earlier files.
+Recompiled once by Claude on 2026-12-14 with `lake env lean FactorizationOrder3.lean` in the same pinned project:
+exit code 0, no errors, and all 86 `#print axioms` outputs list only `propext`, `Classical.choice`, `Quot.sound`.
+No `sorry`, `admit`, added `axiom` or `native_decide`. No human has read the file.
+
+Main new declarations (headers verbatim, as given in the report):
+
+```lean
+def HasAllJoins (n : ℕ) : Prop :=
+  ∀ x y : Factorization n, ∃ z, IsLUB ({x, y} : Set (Factorization n)) z
+def HasAllMeets (n : ℕ) : Prop :=
+  ∀ x y : Factorization n, ∃ z, IsGLB ({x, y} : Set (Factorization n)) z
+def LatticeNumber (n : ℕ) : Prop :=
+  Squarefree n ∨
+  (∃ p, p.Prime ∧ (n = p ^ 2 ∨ n = p ^ 3 ∨ n = p ^ 4)) ∨
+  (∃ p q, p.Prime ∧ q.Prime ∧ p ≠ q ∧ (n = p ^ 2 * q ∨ n = p ^ 2 * q ^ 2))
+theorem hasAllJoins_iff_latticeNumber {n : ℕ} (hn : 0 < n) :
+    HasAllJoins n ↔ LatticeNumber n
+theorem hasAllMeets_iff_latticeNumber {n : ℕ} (hn : 0 < n) :
+    HasAllMeets n ↔ LatticeNumber n
+theorem no_forbidden_iff_latticeNumber {n : ℕ} (hn : 0 < n) :
+    ¬ HasForbiddenDivisor n ↔ LatticeNumber n
+theorem intervalMoebius_simple_prime_recurrence {q N : ℕ} (hq : q.Prime)
+    (hqn : ¬ q ∣ N) {u v : Factorization (q * N)} (huv : u < v)
+    (hmark : qFactor q u ≠ qFactor q v) :
+    intervalMoebius u v = -∑ a ∈ markedCovers q u v, intervalMoebius a v
+theorem intervalMoebius_delete_qFactor {q N : ℕ} (hq : q.Prime) (hqn : ¬ q ∣ N)
+    (x y : Factorization (q * N)) (h : qFactor q x = qFactor q y) :
+    intervalMoebius x y = intervalMoebius
+      (deleteFactor x (qFactor q x) (qFactor_mem_dvd hq x).1)
+      (deleteFactor y (qFactor q x) (by rw [h]; exact (qFactor_mem_dvd hq y).1))
+def IntervalAlternating (n : ℕ) : Prop :=
+  ∀ x y : Factorization n, x ≤ y →
+    0 ≤ (-1 : ℤ) ^ (x.val.card - y.val.card) * intervalMoebius x y
+theorem intervalAlternating_of_dvd {d n : ℕ} (hd : d ∣ n) (hn : 0 < n)
+    (H : IntervalAlternating n) : IntervalAlternating d
+theorem intervalAlternating_simple_prime_iff {q N : ℕ} (hq : q.Prime)
+    (hqn : ¬ q ∣ N) (hN : 0 < N) : IntervalAlternating (q * N) ↔ IntervalAlternating N
+instance factorizationOrderBot (n : ℕ) [Fact (0 < n)] : OrderBot (Factorization n) where
+  bot := factorizationBottom Fact.out
+  bot_le := factorizationBottom_le Fact.out
+def BottomAlternating (n : ℕ) : Prop :=
+  ∀ x y : Factorization n, (∀ p ∈ x.val, p.Prime) →
+    0 ≤ (-1 : ℤ) ^ (x.val.card - y.val.card) * intervalMoebius x y
+theorem bottomAlternating_iff {n : ℕ} [Fact (0 < n)] :
+    BottomAlternating n ↔ ∀ y : Factorization n,
+      0 ≤ (-1 : ℤ) ^ ((⊥ : Factorization n).val.card - y.val.card) * intervalMoebius ⊥ y
+theorem bottomAlternating_simple_prime_iff {q N : ℕ} (hq : q.Prime)
+    (hqn : ¬ q ∣ N) (hN : 0 < N) : BottomAlternating (q * N) ↔ BottomAlternating N
+theorem intervalMoebius_rank_two {n : ℕ} (x y : Factorization n) (hxy : x ≤ y)
+    (hr : y.val.card + 2 = x.val.card) :
+    intervalMoebius x y = ((intervalMiddles x y).card : ℤ) - 1
+theorem six_middle_interval_moebius :
+    sixMiddleLower ≤ sixMiddleUpper ∧
+    sixMiddleLower.val.card - sixMiddleUpper.val.card = 2 ∧
+    intervalMoebius sixMiddleLower sixMiddleUpper = 5
+```
+
+Meaning: (V1) the factorization poset of n > 0 has all binary joins — equivalently all binary meets — exactly when
+n is squarefree, or p², p³, p⁴, or p²q, p²q² for distinct primes; equivalently n is divisible by none of p⁵, p³q,
+p²qr. This is the lattice classification of `reviews/ANS-202-…` in number language. (V2) For a prime q ∤ N, the
+two-variable Möbius function of the factorization poset of qN satisfies the simple-prime recurrence: if the factor
+containing q changes between u and v, μ(u,v) is minus the sum of μ(a,v) over the covers a of u obtained by merging
+that factor with another one; if it does not change, it can be deleted. (V3) Sign alternation of μ on all intervals
+is inherited by divisors and is unaffected by multiplying by a simple prime: this is statement (1) of
+`reviews/ANS-197-…`. (V4) The same for lower intervals (from the bottom element, the prime factorization). Not
+formalized: any topological statement (Cohen–Macaulayness, shellability), and the finite classifications of sign
+alternation.
