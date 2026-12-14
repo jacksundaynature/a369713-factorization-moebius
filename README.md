@@ -245,7 +245,7 @@ axioms only). Machine-checked: covers in the factorization order are exactly mer
 graded; for d ∣ n the factorization poset of d is order-isomorphic to an explicit lower interval of that of n
 (Lemma 1 of ANS-190); the global upper diamond condition; the simple-prime counting recurrence
 W_k(qN) = Σ_{d∣N} W_{k−1}(d); the factorization poset of p^5 is not a lattice. Headers verbatim in `lean/README.md`.
-The Cohen–Macaulay, shellability and Möbius-sign classifications themselves are **not** formalized.
+A second round, `lean/FactorizationOrder2.lean` (2,969 lines, same provenance and checks; it extends the first file) adds: rank-two intervals have between 1 and 6 middle elements (6 occurs); squarefree n gives the set-partition lattice; the lattice classification (p^k for k ≤ 4, p²q, p²q² are lattices; divisibility by p^5, p³q or p²qr excludes all joins); the containment isomorphism preserves the interval Möbius function and the official function is μ(x, ⊤); strict sign alternation of the official function when n has a simple prime factor. The Cohen–Macaulay, shellability and Möbius-sign classifications themselves are **not** formalized.
 
 ## Prior work
 

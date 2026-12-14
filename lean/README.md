@@ -604,3 +604,78 @@ statement behind the Cohen–Macaulay, shellability and sign-alternation classif
 condition; the counting recurrence for a simple prime; the factorization poset of p^5 is not a lattice. Not
 formalized: the bound "at most 6 middle elements" for all rank-two intervals (only the binomial bound, which gives
 6 when the lower endpoint has at most 4 factors), and none of the topological results.
+
+
+## `FactorizationOrder2.lean` (added 2026-12-14)
+
+**PROVED (Lean).** 2,969 lines, written by OpenAI Codex (report: `reviews/ANS-205-codex-lean-order-structure-2.md`);
+its first 854 lines are identical to the first 854 lines of `FactorizationOrder.lean` (only the closing `end` line
+was moved), so it supersedes that file. Recompiled once by Claude on 2026-12-14 with
+`lake env lean FactorizationOrder2.lean` in the same pinned project: exit code 0, no errors, a few linter warnings
+(unused simp arguments, `simpa`/`simp`), and all 54 `#print axioms` lines list only `propext`, `Classical.choice`,
+`Quot.sound` (four of them print the second as `choice` because of an `open Classical`). No `sorry`, `admit`, added
+`axiom` or `native_decide`; `decide` is used only for small closed multiset facts. No human has read the file.
+
+Main new declarations (headers verbatim):
+
+```lean
+theorem rank_two_interval_bounds {n : ℕ} (x y : Factorization n)
+    (hxy : x ≤ y) (hr : y.val.card + 2 = x.val.card) :
+    1 ≤ (intervalMiddles x y).card ∧ (intervalMiddles x y).card ≤ 6
+theorem six_middle_example :
+    sixMiddleLower ≤ sixMiddleUpper ∧
+    sixMiddleUpper.val.card + 2 = sixMiddleLower.val.card ∧
+    (intervalMiddles sixMiddleLower sixMiddleUpper).card = 6
+noncomputable def squarefreeFactorizationOrderIso {n : ℕ} (hn : Squarefree n) :
+    Factorization n ≃o Setoid ↥n.primeFactors
+theorem squarefree_factorization_lattice {n : ℕ} (hn : Squarefree n)
+    (x y : Factorization n) :
+    (∃ z, IsLUB ({x, y} : Set (Factorization n)) z) ∧
+    (∃ z, IsGLB ({x, y} : Set (Factorization n)) z)
+theorem prime_power_small_lattice {p k : ℕ} (hp : p.Prime) (hk : k ≤ 4)
+    (x y : Factorization (p ^ k)) :
+    (∃ z, IsLUB ({x, y} : Set (Factorization (p ^ k))) z) ∧
+    (∃ z, IsGLB ({x, y} : Set (Factorization (p ^ k))) z)
+theorem prime_square_prime_lattice {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (x y : Factorization (p ^ 2 * q)) :
+    (∃ z, IsLUB ({x, y} : Set (Factorization (p ^ 2 * q))) z) ∧
+    (∃ z, IsGLB ({x, y} : Set (Factorization (p ^ 2 * q))) z)
+theorem prime_square_prime_square_lattice {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (x y : Factorization (p ^ 2 * q ^ 2)) :
+    (∃ z, IsLUB ({x, y} : Set (Factorization (p ^ 2 * q ^ 2))) z) ∧
+    (∃ z, IsGLB ({x, y} : Set (Factorization (p ^ 2 * q ^ 2))) z)
+theorem factorization_joins_of_dvd {d n : ℕ} (hd : d ∣ n) (hn : 0 < n)
+    (H : ∀ x y : Factorization n, ∃ z, IsLUB ({x, y} : Set (Factorization n)) z) :
+    ∀ x y : Factorization d, ∃ z, IsLUB ({x, y} : Set (Factorization d)) z
+theorem forbidden_divisor_no_all_joins {n : ℕ} (hn : 0 < n)
+    (H : (∃ p, p.Prime ∧ p ^ 5 ∣ n) ∨
+      (∃ p q, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ^ 3 * q ∣ n) ∨
+      (∃ p q r, p.Prime ∧ q.Prime ∧ r.Prime ∧ p ≠ q ∧ p ≠ r ∧ q ≠ r ∧
+        p ^ 2 * q * r ∣ n)) :
+    ¬ ∀ x y : Factorization n, ∃ z, IsLUB ({x, y} : Set (Factorization n)) z
+theorem containmentOrderIso_moebius {d n : ℕ} (hd : d ∣ n) (hn : 0 < n)
+    (x y : Factorization d) :
+    intervalMoebius x y =
+      intervalMoebius (containmentOrderIso hd hn x).val (containmentOrderIso hd hn y).val
+theorem followsMoebius_eq_intervalMoebius {n : ℕ} [Fact (0 < n)]
+    {mu : Multiset ℕ → ℤ} (hm : FollowsMoebius n mu) (x : Factorization n) :
+    mu x.val = intervalMoebius x ⊤
+theorem follows_simple_prime_strict_sign {q N : ℕ} (hq : q.Prime) (hN : 0 < N)
+    (hqn : ¬ q ∣ N) {mu : Multiset ℕ → ℤ} (hm : FollowsMoebius (q * N) mu)
+    {x : Multiset ℕ} (hx : x ∈ factorizations (q * N)) :
+    0 < (-1 : ℤ) ^ (x.card - 1) * mu x
+theorem simple_prime_power_factorizationCount {p q a k : ℕ}
+    (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (hk : 1 ≤ k) :
+    factorizationCount (q * p ^ a) k =
+      ∑ s ∈ Finset.range (a + 1), integerPartitionCount s (k - 1)
+```
+
+Meaning: every rank-two interval of a factorization poset has between 1 and 6 intermediate elements, and 6 occurs
+(in 2^18); for squarefree n the factorization poset is order-isomorphic to the lattice of equivalence relations
+(set partitions) on the prime factors; the factorization posets of p^k (k ≤ 4), p²q and p²q² have all binary joins
+and meets, while any n divisible by p^5, p³q or p²qr (distinct primes) fails to have all joins — together with the
+squarefree case this is the lattice classification of `reviews/ANS-202-…` in number language; the containment
+isomorphism preserves the two-variable Möbius function, and the official one-variable function is μ(x, ⊤); for n with
+a simple prime factor the official Möbius function is nonzero with strictly alternating sign; a counting formula
+for q·p^a. Not formalized: the two-variable atom-sum recurrence for a simple prime (hence not yet the theorem that
+adding a simple prime preserves sign alternation on all intervals), and none of the topological results.
