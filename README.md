@@ -199,6 +199,8 @@ rank-three interval types; the only disconnected rank-three proper part is two d
 rank-three intervals are connected iff λ contains none of (19), (9,2), (5,5), (5,2,2), (3,2,2,2); the
 characteristic polynomial splits over Z only for (n), (1^n), (2,1), (2,2). The count 1,421 was reproduced by an independently generated catalogue.
 
+**Second-round audit of the two extension reports (2026-12-15).** `reviews/ANS-212-codex-referee-200-201.md` (a separate Codex run, independent programs): every proved theorem of `ANS-200` (sign alternation with at most five repeated colours or repeated-core mass at most 14; the unrestricted classification remains open) and of `ANS-201` ((3,1^j), (4,1^j) log-concave; W_2² ≥ W_1W_3) is judged CORRECT and all feasible finite claims were recomputed. One correction: the kernel-preservation conjecture of `ANS-201` is false as literally stated (inequality-only log-concavity; a counterexample with internal zeros is in the audit) and must be read with interval support; it remains a conjecture. AI-refereed only; no human verification.
+
 ## Machine-checked (Lean)
 
 `lean/A369713.lean` is the 5,067-line file written by OpenAI Codex and recompiled by Claude
