@@ -5,7 +5,7 @@ Read [paper.md](paper.md). It is GitHub-flavoured Markdown with MathJax; inline 
 ## Status: read this first
 
 - **Everything here was produced by AI systems. No human has verified any proof or computation.**
-- **Nothing has been checked in Lean** or any other proof assistant.
+- **Part of the paper was later machine-checked in Lean** (paper Section 12, added afterwards; refereed once by an AI of the same model family, which read the Lean sources without compiling them): Propositions 2.3 and 4.2, Lemma 3.1, Theorem 4.1, Theorem 2.4 in convolution form, five of the certified kernels ((2), (3), (4), (5), (2,2)), $W_1W_3\le W_2^2$, Theorem 6.2 and Theorem 7.1. Everything else, in particular all other certified kernels, Theorems 6.3 and 6.4, Theorem 8.1 beyond its statements at $k=n-1$, and Proposition 2.2, is **not** in Lean.
 - The results come from seven internal reports: research reports by OpenAI Codex (ANS-191, ANS-201) and Anthropic Claude (ANS-218, ANS-222), and referee reports by Codex (ANS-212, a separate run) and Claude (ANS-220, ANS-224, same model family as the Claude author). Every source result was refereed once by an AI. The referees found no false theorem; they did find one false conjecture (ANS-212), an unsound implementation of a bound and an unproved negative claim (ANS-224), and these corrections are carried into the paper (Section 15 of the paper, `inconsistencies.md`).
 - The consolidated manuscript and the verifier were written by Anthropic Claude. **The manuscript was refereed once (ANS-227), by Anthropic Claude, the same model family as the author: MINOR REVISION, no statement found wrong.** This is version 2. Theorem 8.1(b), new in this manuscript, was checked only by that referee.
 
@@ -77,12 +77,34 @@ The changes of version 2 were re-reviewed once by an AI (Anthropic Claude, the s
 
 The coordinator also ran the full verifier (`python3 verify/run_all.py --full`) on this exact folder on 2026-12-15: 10 of 10 checks PASS, 1,171 seconds, peak memory 124,747,776 bytes (output in `verification_summary_full.txt`).
 
-**Lean (added after the paper was written).** `../../lean/RankNumbers.lean` now machine-checks the definitions and a few basic statements used here (Stirling and partition cases, Proposition 2.3, a Dirichlet-convolution form of Theorem 2.4, the failure at p^4, and W_1W_3 ≤ W_2²). The paper's text still says that nothing is formalized; none of its log-concavity theorems is.
+## Lean (added after the paper was written)
 
-`../../lean/RankNumbers2.lean` (same day) further machine-checks Lemma 3.1 (log-concavity part; the interval-support part with the band condition as a hypothesis) and the cases β = (2), (3), (4) of the certified preservation, i.e. log-concavity of (2,1^j), (3,1^j) and (4,1^j), j ≥ 1. Everything else in the paper remains unformalized.
+Two Lean 4 files of this repository machine-check part of the paper: `../../lean/RankNumbers4.lean` (3,835 lines; it contains `RankNumbers.lean`, `RankNumbers2.lean` and `RankNumbers3.lean` unchanged as its first lines) and `../../lean/RankNumbersMany.lean` (844 lines, self-contained). Both were written by an AI system (Anthropic Claude) and recompiled once by the coordinator on 2026-12-15 (exit code 0, only the standard axioms `propext`, `Classical.choice`, `Quot.sound`). No human has read them. Their statements are reproduced verbatim in `../../lean/README.md`.
 
-`../../lean/RankNumbers3.lean` (same day) adds the positivity part of Lemma 2.5, Theorem 4.1 (by a different, direct proof) with its KP consequences, interval support, and the kernel (2,2). Not in Lean: Proposition 4.2, the degree statement of Lemma 2.5, all other kernels, Sections on the ends of the row and on many colours.
+- **In Lean:**
+  - Proposition 2.3.
+  - Theorem 2.4, with the kernel in Dirichlet-convolution form. The binomial form is proved only for prime powers and for $p^2q^2$.
+  - The positivity part of Lemma 2.5.
+  - Lemma 3.1, for $\mathbb N$-valued sequences.
+  - Theorem 4.1, by a different, direct proof, with its $\mathrm{KP}$ consequences.
+  - Proposition 4.2.
+  - Log-concavity of the Stirling rows.
+  - The kernels (2), (3), (4), (5) and (2,2), with their row corollaries.
+  - $W_1W_3\le W_2^2$.
+  - Lemma 6.3a, Theorem 6.2 and the exact exception list at $k=n-1$; the $W_{n-2}$ formula by a different proof; the hypotheses (paper Section 12) also cover $n=2$.
+  - Theorem 7.1 (`manyColours`), by direct counting without Proposition 2.2.
+  - The failure at $p^4$.
+- **Not in Lean:**
+  - Propositions 2.1, 2.2 and 3.2.
+  - The degree part, and part 3 as stated, of Lemma 2.5.
+  - All other certified kernels (mass at most 22, and $(a)$ for $6\le a\le120$).
+  - Theorems 6.3 and 6.4 and Corollary 6.5.
+  - Strictness in Theorem 6.1.
+  - Theorem 8.1, beyond the failures at $k=n-1$.
+  - The bounds (6.3)–(6.5), and unimodality in Corollary 5.2.
+  - Section 10.
+  - All conjectures.
 
-`../../lean/RankNumbers4.lean` (same day) adds Proposition 4.2, Theorem 6.2 with the exact exception list at the top end (by a different proof of the W_{n−2} formula), and the kernel (5). Theorem 7.1 is transcribed there as a definition only, without proof. While formalizing, no statement of the paper was found to be false or ambiguous; this covers only the statements listed in `../../lean/README.md`.
+The full correspondence table, with the declaration names, the exact scope of each, and how each differs from the paper, is Section 12 of the paper. While formalizing, no statement of the paper was found to be false or ambiguous, within the formalized scope. Section 12 was refereed once by an AI of the same model family, which read the Lean sources without compiling them (ANS-232).
 
-`../../lean/RankNumbersMany.lean` (same day, later) proves Theorem 7.1 in Lean (`manyColours`), by a direct counting argument in place of (6.3); this supersedes the sentence above that it is transcribed without proof.
+Section 12 (Lean) was added on 2026-12-15 (ANS-231) and refereed once (ANS-232); the coordinator applied the 15 replacements of ANS-232 and updated the review-status sentences. The fast verifier was run by the author on the revised text before those replacements (10/10 PASS, 349.8 s); the replacements touch prose only.
