@@ -1,0 +1,5 @@
+N=6 non-singleton coatoms 106: by D 58, by rank vector 44, UNRESOLVED [((5, 1), ((3, 1), (2, 0))), ((4, 2), ((2, 2), (2, 0))), ((4, 2), ((3, 1), (1, 1))), ((3, 3), ((2, 2), (1, 1)))]  (0s)
+N=7 non-singleton coatoms 273: by D 257, by rank vector 14, UNRESOLVED [((7,), ((4,), (3,))), ((7,), ((5,), (2,)))]  (1s)
+N=8 non-singleton coatoms 705: by D 695, by rank vector 9, UNRESOLVED [((8,), ((5,), (3,)))]  (4s)
+N=9 non-singleton coatoms 1652: by D 1645, by rank vector 6, UNRESOLVED [((9,), ((5,), (4,)))]  (21s)
+N=10 non-singleton coatoms 3866: by D 3862, by rank vector 3, UNRESOLVED [((10,), ((7,), (3,)))]  (117s)

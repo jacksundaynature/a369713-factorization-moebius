@@ -1,0 +1,26 @@
+6 (6,) |V|=11 |Aut|=1 |G image|=1 OK 0.0s
+6 (5, 1) |V|=19 |Aut|=1 |G image|=1 OK 0.0s
+6 (4, 2) |V|=29 |Aut|=1 |G image|=1 OK 0.0s
+6 (4, 1, 1) |V|=38 |Aut|=2 |G image|=2 OK 0.0s
+6 (3, 3) |V|=31 |Aut|=2 |G image|=2 OK 0.0s
+6 (3, 2, 1) |V|=52 |Aut|=1 |G image|=1 OK 0.0s
+6 (3, 1, 1, 1) |V|=74 |Aut|=6 |G image|=6 OK 0.0s
+6 (2, 2, 2) |V|=66 |Aut|=6 |G image|=6 OK 0.0s
+6 (2, 2, 1, 1) |V|=92 |Aut|=4 |G image|=4 OK 0.0s
+6 (2, 1, 1, 1, 1) |V|=135 |Aut|=24 |G image|=24 OK 0.0s
+6 (1, 1, 1, 1, 1, 1) |V|=203 |Aut|=720 |G image|=720 OK 0.4s
+7 (7,) |V|=15 |Aut|=1 |G image|=1 OK 0.0s
+7 (6, 1) |V|=30 |Aut|=1 |G image|=1 OK 0.0s
+7 (5, 2) |V|=47 |Aut|=1 |G image|=1 OK 0.0s
+7 (5, 1, 1) |V|=64 |Aut|=2 |G image|=2 OK 0.0s
+7 (4, 3) |V|=57 |Aut|=1 |G image|=1 OK 0.0s
+7 (4, 2, 1) |V|=98 |Aut|=1 |G image|=1 OK 0.0s
+7 (4, 1, 1, 1) |V|=141 |Aut|=6 |G image|=6 OK 0.0s
+7 (3, 3, 1) |V|=109 |Aut|=2 |G image|=2 OK 0.0s
+7 (3, 2, 2) |V|=137 |Aut|=2 |G image|=2 OK 0.0s
+7 (3, 2, 1, 1) |V|=198 |Aut|=2 |G image|=2 OK 0.0s
+7 (3, 1, 1, 1, 1) |V|=296 |Aut|=24 |G image|=24 OK 0.1s
+7 (2, 2, 2, 1) |V|=249 |Aut|=6 |G image|=6 OK 0.0s
+7 (2, 2, 1, 1, 1) |V|=371 |Aut|=12 |G image|=12 OK 0.1s
+7 (2, 1, 1, 1, 1, 1) |V|=566 |Aut|=120 |G image|=120 OK 0.4s
+7 (1, 1, 1, 1, 1, 1, 1) |V|=877 |Aut|=5040 |G image|=5040 OK 9.5s
