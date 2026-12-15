@@ -56,3 +56,5 @@ Python 3, standard library only, exact arithmetic. Recorded run (one laptop, Pyt
 Nothing here was submitted anywhere. The coordinator commits and publishes after review.
 
 **Review status (2026-12-16 06:21 JST).** Two AI referee reports: `../../reviews/ANS-249-claude-referee-paper4.md` (same model family as the author; 9 replacements applied) and `../../reviews/ANS-250-codex-referee-paper4.md` (a different AI system; 4 edits applied). Neither found an error in the proofs of the main theorems. The coordinator ran `verify/run_all.py` once before the replacements: OVERALL PASS, 7 checks, about 162 s, peak about 205 MB; the replacements changed text only. No human has checked this paper.
+
+**Lean (2026-12-16 07:40 JST).** `../../lean/Automorphisms.lean` proves Lemma 3.1(a)–(c), Lemma 3.2 and Corollary 3.3 of the paper, and the non-trivial automorphism of the factorization poset of 16 (one of the exceptions of Theorem 1.1(b)), in Lean 4 with Mathlib, standard axioms only. The reduction theorem, the counting arguments, the finite computations and the main theorems are not formalized.

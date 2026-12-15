@@ -2259,3 +2259,74 @@ theorem detachment_lemma42 {q N : ℕ} (hq : q.Prime) (hqn : ¬ q ∣ N)
       ∀ x, u ≤ x → x ≤ z → intervalDetachment hq hqn u x ≤ intervalDetachment hq hqn u z := ...
 ```
 
+## `Automorphisms.lean` (2026-12-16): structural lemmas of paper 4
+
+Self-contained (1,081 lines). It copies 43 declarations from `FactorizationHall.lean` (the author's `checkcopy` reported all of them verbatim; this is a copy of selected declarations, not a common prefix) and adds the structural lemmas of `papers/automorphisms/paper.md`, Section 3. "Colour" is a prime factor and "singleton block" is a prime factor of the factorization. Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` within `[propext, Classical.choice, Quot.sound]`, about 5 s and 3.0 GB.
+
+- Lemma 3.1(a): `le_singletonCoatom_iff`; Lemma 3.1(b): `lowerIntervalIso` (with `addPrime_le_iff`, `range_addPrime`, `addPrime_card`); Lemma 3.1(c): `lemma31c`.
+- Lemma 3.2: `lemma32`. Same statement as in the paper, different proof (it splits a smallest factor, by value, into a prime and its cofactor).
+- Corollary 3.3: `cor33_aut` (an automorphism fixing every factorization that has a prime factor is the identity), using `orderIso_card` (order isomorphisms preserve the number of factors, via coheight).
+- A small exception of Theorem 1.1(b): `aut16`, `aut16_ne_refl` (the factorization poset of 16 has an automorphism exchanging {2,8} and {4,4}).
+
+Not formalized: the reduction theorem, the one-colour inequality, the invariant D, the finite computations, and the main theorems of paper 4.
+
+```lean
+def singletonCoatom {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p) :
+    Factorization n := ...
+
+theorem le_singletonCoatom_iff {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (x : Factorization n) : x ≤ singletonCoatom hp hpn h1 ↔ p ∈ x.val := ...
+
+def addPrime {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (σ : Factorization (n / p)) :
+    Factorization n := ...
+
+theorem addPrime_card {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (σ : Factorization (n / p)) :
+    (addPrime hp hpn σ).val.card = σ.val.card + 1 := ...
+
+theorem addPrime_le_iff {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (σ τ : Factorization (n / p)) :
+    addPrime hp hpn σ ≤ addPrime hp hpn τ ↔ σ ≤ τ := ...
+
+theorem range_addPrime {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p) :
+    Set.range (addPrime hp hpn) = Set.Iic (singletonCoatom hp hpn h1) := ...
+
+def lowerIntervalIso {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p) :
+    Factorization (n / p) ≃o Set.Iic (singletonCoatom hp hpn h1) := ...
+
+theorem lemma32 {n : ℕ} {π π' : Factorization n}
+    (hF : ∀ a ∈ π.val, ¬ a.Prime) (hF' : ∀ a ∈ π'.val, ¬ a.Prime)
+    (hcard : π.val.card = π'.val.card)
+    (hL : ∀ σ : Factorization n, (∃ q ∈ σ.val, q.Prime) → (σ ≤ π ↔ σ ≤ π')) :
+    π = π' := ...
+
+theorem cor33 {n : ℕ} (ψ : Factorization n ≃o Factorization n)
+    (hrank : ∀ π, (ψ π).val.card = π.val.card)
+    (hW : ∀ σ : Factorization n, (∃ q ∈ σ.val, q.Prime) → ψ σ = σ) : ∀ π, ψ π = π := ...
+
+noncomputable def swapOrderIso {α : Type*} [PartialOrder α] (a b : α)
+    (hab : ¬ a ≤ b) (hba : ¬ b ≤ a)
+    (hlow : ∀ z, z ≠ a → z ≠ b → (z ≤ a ↔ z ≤ b))
+    (hup : ∀ z, z ≠ a → z ≠ b → (a ≤ z ↔ b ≤ z)) : α ≃o α := ...
+
+def u16 : Factorization 16 := facOfList [2, 8] (by norm_num) (by decide)
+
+def v16 : Factorization 16 := facOfList [4, 4] (by norm_num) (by decide)
+
+theorem aut16 : ∃ ψ : Factorization 16 ≃o Factorization 16,
+    ψ u16 = v16 ∧ ψ v16 = u16 ∧ ∀ z, z ≠ u16 → z ≠ v16 → ψ z = z := ...
+
+theorem aut16_ne_refl : ∃ ψ : Factorization 16 ≃o Factorization 16, ψ ≠ OrderIso.refl _ := ...
+
+theorem coheight_eq_card_sub_one {n : ℕ} : ∀ k, ∀ x : Factorization n, x.val.card = k →
+    Order.coheight x = ((k - 1 : ℕ) : ℕ∞) := ...
+
+theorem orderIso_card {n : ℕ} (ψ : Factorization n ≃o Factorization n) (x : Factorization n) :
+    (ψ x).val.card = x.val.card := ...
+
+theorem cor33_aut {n : ℕ} (ψ : Factorization n ≃o Factorization n)
+    (hW : ∀ σ : Factorization n, (∃ q ∈ σ.val, q.Prime) → ψ σ = σ) : ψ = OrderIso.refl _ := ...
+
+theorem lemma31c {n p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hpn : p ∣ n) (hqn : q ∣ n) (h1q : 1 < n / q)
+    (hqn' : q ∣ n / p) (h1' : 1 < n / p / q) (σ : Factorization (n / p)) :
+    addPrime hp hpn σ ≤ singletonCoatom hq hqn h1q ↔ σ ≤ singletonCoatom hq hqn' h1' := ...
+```
