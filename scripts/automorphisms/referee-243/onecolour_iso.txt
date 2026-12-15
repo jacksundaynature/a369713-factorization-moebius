@@ -1,0 +1,8 @@
+(4, 2) size 3 iso to V_(n-1)? True | control [0,(n-1,1)] iso? True
+(5, 2) size 5 iso to V_(n-1)? True | control [0,(n-1,1)] iso? True
+(7, 2) size 11 iso to V_(n-1)? False | control [0,(n-1,1)] iso? True
+(7, 3) size 11 iso to V_(n-1)? False | control [0,(n-1,1)] iso? True
+(8, 3) size 15 iso to V_(n-1)? False | control [0,(n-1,1)] iso? True
+(9, 4) size 22 iso to V_(n-1)? False | control [0,(n-1,1)] iso? True
+(10, 3) size 30 iso to V_(n-1)? False | control [0,(n-1,1)] iso? True
+(12, 5) size 56 iso to V_(n-1)? False | control [0,(n-1,1)] iso? True

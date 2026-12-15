@@ -1,0 +1,67 @@
+(1,) |V|=1 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(2,) |V|=2 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(1, 1) |V|=2 |Aut|=1 |G|=2 |G image|=1 t=0.0s  <-- EXCEPTION
+(3,) |V|=3 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(2, 1) |V|=4 |Aut|=2 |G|=1 |G image|=1 t=0.0s  <-- EXCEPTION
+(1, 1, 1) |V|=5 |Aut|=6 |G|=6 |G image|=6 t=0.0s
+(4,) |V|=5 |Aut|=2 |G|=1 |G image|=1 t=0.0s  <-- EXCEPTION
+(3, 1) |V|=7 |Aut|=2 |G|=1 |G image|=1 t=0.0s  <-- EXCEPTION
+(2, 2) |V|=9 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(2, 1, 1) |V|=11 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(1, 1, 1, 1) |V|=15 |Aut|=24 |G|=24 |G image|=24 t=0.0s
+(5,) |V|=7 |Aut|=4 |G|=1 |G image|=1 t=0.0s  <-- EXCEPTION
+(4, 1) |V|=12 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(3, 2) |V|=16 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(3, 1, 1) |V|=21 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(2, 2, 1) |V|=26 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(2, 1, 1, 1) |V|=36 |Aut|=6 |G|=6 |G image|=6 t=0.0s
+(1, 1, 1, 1, 1) |V|=52 |Aut|=120 |G|=120 |G image|=120 t=0.0s
+(6,) |V|=11 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(5, 1) |V|=19 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(4, 2) |V|=29 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(4, 1, 1) |V|=38 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(3, 3) |V|=31 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(3, 2, 1) |V|=52 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(3, 1, 1, 1) |V|=74 |Aut|=6 |G|=6 |G image|=6 t=0.0s
+(2, 2, 2) |V|=66 |Aut|=6 |G|=6 |G image|=6 t=0.0s
+(2, 2, 1, 1) |V|=92 |Aut|=4 |G|=4 |G image|=4 t=0.0s
+(2, 1, 1, 1, 1) |V|=135 |Aut|=24 |G|=24 |G image|=24 t=0.0s
+(1, 1, 1, 1, 1, 1) |V|=203 |Aut|=720 |G|=720 |G image|=720 t=0.3s
+(7,) |V|=15 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(6, 1) |V|=30 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(5, 2) |V|=47 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(5, 1, 1) |V|=64 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(4, 3) |V|=57 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(4, 2, 1) |V|=98 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(4, 1, 1, 1) |V|=141 |Aut|=6 |G|=6 |G image|=6 t=0.0s
+(3, 3, 1) |V|=109 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(3, 2, 2) |V|=137 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(3, 2, 1, 1) |V|=198 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(3, 1, 1, 1, 1) |V|=296 |Aut|=24 |G|=24 |G image|=24 t=0.1s
+(2, 2, 2, 1) |V|=249 |Aut|=6 |G|=6 |G image|=6 t=0.0s
+(2, 2, 1, 1, 1) |V|=371 |Aut|=12 |G|=12 |G image|=12 t=0.1s
+(2, 1, 1, 1, 1, 1) |V|=566 |Aut|=120 |G|=120 |G image|=120 t=0.3s
+(1, 1, 1, 1, 1, 1, 1) |V|=877 |Aut|=5040 |G|=5040 |G image|=5040 t=7.3s
+(8,) |V|=22 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(7, 1) |V|=45 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(6, 2) |V|=77 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(6, 1, 1) |V|=105 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(5, 3) |V|=97 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(5, 2, 1) |V|=171 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(5, 1, 1, 1) |V|=250 |Aut|=6 |G|=6 |G image|=6 t=0.0s
+(4, 4) |V|=109 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(4, 3, 1) |V|=212 |Aut|=1 |G|=1 |G image|=1 t=0.0s
+(4, 2, 2) |V|=269 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(4, 2, 1, 1) |V|=392 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(4, 1, 1, 1, 1) |V|=592 |Aut|=24 |G|=24 |G image|=24 t=0.2s
+(3, 3, 2) |V|=300 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(3, 3, 1, 1) |V|=444 |Aut|=4 |G|=4 |G image|=4 t=0.0s
+(3, 2, 2, 1) |V|=560 |Aut|=2 |G|=2 |G image|=2 t=0.0s
+(3, 2, 1, 1, 1) |V|=850 |Aut|=6 |G|=6 |G image|=6 t=0.1s
+(3, 1, 1, 1, 1, 1) |V|=1315 |Aut|=120 |G|=120 |G image|=120 t=1.0s
+(2, 2, 2, 2) |V|=712 |Aut|=24 |G|=24 |G image|=24 t=0.2s
+(2, 2, 2, 1, 1) |V|=1075 |Aut|=12 |G|=12 |G image|=12 t=0.2s
+(2, 2, 1, 1, 1, 1) |V|=1663 |Aut|=48 |G|=48 |G image|=48 t=0.8s
+(2, 1, 1, 1, 1, 1, 1) |V|=2610 |Aut|=720 |G|=720 |G image|=720 t=5.8s
+(1, 1, 1, 1, 1, 1, 1, 1) |V|=4140 |Aut|=40320 |G|=40320 |G image|=40320 t=284.6s
+done
