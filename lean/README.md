@@ -2087,3 +2087,104 @@ theorem boolean3_mu : mu ℤ (∅ : Finset (Fin 3)) Finset.univ = -1 := ...
 theorem fin4_mu : mu ℤ (0 : Fin 4) 3 = 0 := ...
 ```
 
+## `FactorizationHall.lean` (added 2026-12-15): Hall's theorem for the factorization orders
+
+A separate self-contained file (1,818 lines; it repeats verbatim 83 declarations of `FactorizationOrder5.lean`, 33 of `CMObstructions.lean` and 21 of `HallTheorem.lean`). Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, all 12 `#print axioms` list only `propext`, `Classical.choice`, `Quot.sound`. About 20 seconds, about 4.3 GB. No human has read it. Nothing is claimed as new.
+
+Contents: the Möbius function of the earlier files equals Mathlib's (`intervalMoebius_eq_mu`); hence for x < y it is the reduced Euler characteristic of the order complex of the open interval, defined as the alternating count of chains (`intervalMoebius_eq_reducedEulerChar`); `IntervalAlternating n` is equivalent to: every open interval has reduced Euler characteristic of weak sign (−1)^rank (`intervalAlternating_iff_reducedEulerChar`); for the (9,2) interval of Paper 1 (Proposition 5.7) the chain counts are 12 vertices, 12 edges and nothing longer, so the reduced Euler characteristic is −1, the value in the paper's table (`intervalMoebius_92`); the rank-5 interval in 2^5·3^4·5^4·7^2 has reduced Euler characteristic +1, of the wrong sign (`reducedEulerChar_5442`).
+
+**Not formalized:** homology, and therefore every statement that an interval is or is not Cohen–Macaulay or shellable; an Euler characteristic of the wrong sign is the combinatorial shadow of such a statement, not the statement. The same reformulation for the 2^20 and (5,5) witnesses was left out because it would bring the file close to 6 GB.
+
+Statements added in this file (verbatim, generated from the file; proofs omitted):
+
+```lean
+Round 15: new declarations of FactorizationHall.lean (after the copied parts), statements verbatim (proofs omitted).
+
+noncomputable instance factorizationFintype (n : ℕ) : Fintype (Factorization n) :=
+  inferInstanceAs (Fintype {x // x ∈ factorizations n})
+
+/-- Classical decidability of equality and order on `Factorization n` (used by `Finset.Ioo` and
+by `IncidenceAlgebra.mu`). -/
+noncomputable instance factorizationDecEqClassical (n : ℕ) : DecidableEq (Factorization n) :=
+  Classical.decEq _
+
+noncomputable instance factorizationDecLEClassical (n : ℕ) : DecidableLE (Factorization n) :=
+  fun _ _ => Classical.propDecidable _
+
+noncomputable instance factorizationDecLTClassical (n : ℕ) : DecidableLT (Factorization n) :=
+  fun _ _ => Classical.propDecidable _
+
+noncomputable instance factorizationLocallyFiniteOrder (n : ℕ) :
+    LocallyFiniteOrder (Factorization n) :=
+  Fintype.toLocallyFiniteOrder
+
+/-- `intervalMoebius` is Mathlib's Möbius function of the incidence algebra. Both satisfy the
+upper recurrence (`IncidenceAlgebra.mu_eq_neg_sum_Ioc_of_ne`). -/
+theorem intervalMoebius_eq_mu {n : ℕ} (x y : Factorization n) :
+    intervalMoebius x y = IncidenceAlgebra.mu ℤ x y := ...
+
+/-- Hall's theorem for the factorization poset: for `x < y`, `intervalMoebius x y` is the
+reduced Euler characteristic of the order complex of the open interval `(x, y)` (the
+alternating count of chains). -/
+theorem intervalMoebius_eq_reducedEulerChar {n : ℕ} {x y : Factorization n} (hxy : x < y) :
+    intervalMoebius x y = HallTheorem.reducedEulerChar ℤ x y := ...
+
+/-- Hall's theorem for the factorization poset, in terms of the numbers `c_i(x, y)` of chains
+`x = z_0 < ⋯ < z_i = y`. -/
+theorem intervalMoebius_eq_hall {n : ℕ} {x y : Factorization n} (hxy : x < y) :
+    intervalMoebius x y = ∑ i ∈ Finset.Icc 1 ((Finset.Ioo x y).card + 1),
+      (-1 : ℤ) ^ i * (HallTheorem.numChains x y i : ℤ) := ...
+
+/-- The endpoints of (30) as elements of the factorization poset of `N92`. -/
+def U92 : Factorization N92 := Subtype.mk (p := fun x => x ∈ factorizations N92) u92 u92_mem.1
+def V92 : Factorization N92 :=
+  Subtype.mk (p := fun x => x ∈ factorizations N92) v92 u92_mem.2.1
+
+/-- The underlying multiset, as an embedding. -/
+def valEmb (n : ℕ) : Factorization n ↪ Multiset ℕ := ⟨fun x => x.val, fun _ _ h => Subtype.ext h⟩
+
+theorem Ioo_U92_V92_map :
+    (Finset.Ioo U92 V92).map (valEmb N92) = openInterval92 := ...
+
+theorem card_Ioo_U92_V92 : (Finset.Ioo U92 V92).card = 12 := ...
+
+/-- Pairwise comparability under refinement. -/
+def RefChain (s : Finset (Multiset ℕ)) : Prop := ∀ a ∈ s, ∀ b ∈ s, a ≠ b → Refines a b ∨ Refines b a
+
+noncomputable instance : DecidablePred RefChain := fun _ => Classical.propDecidable _
+
+/-- The chains of the open interval `(U92, V92)` with `k` elements correspond to the
+`k`-element subsets of `openInterval92` that are chains under refinement. -/
+theorem chainCount_U92_V92 (k : ℕ) :
+    HallTheorem.chainCount U92 V92 k =
+      ((openInterval92.powersetCard k).filter RefChain).card := ...
+
+/-- In the open interval (30): 12 vertices, 12 edges, and no chain with three or more
+elements (the order complex is a graph). -/
+theorem chainCount_92 :
+    HallTheorem.chainCount U92 V92 1 = 12 ∧ HallTheorem.chainCount U92 V92 2 = 12 ∧
+      ∀ k, 3 ≤ k → HallTheorem.chainCount U92 V92 k = 0 := ...
+
+/-- The interval (30): its reduced Euler characteristic is `-1 + 12 - 12 = -1`, which is
+therefore the value of the Möbius function (paper 1, Proposition 5.7, row `(9,2)`). -/
+theorem intervalMoebius_92 :
+    HallTheorem.reducedEulerChar ℤ U92 V92 = -1 ∧ intervalMoebius U92 V92 = -1 := ...
+
+/-- `IntervalAlternating n` (weak sign alternation of `intervalMoebius` with the factor-count
+rank) says exactly that the reduced Euler characteristic of the order complex of every open
+interval `(x, y)` has the weak sign `(-1)^(rank)`. -/
+theorem intervalAlternating_iff_reducedEulerChar (n : ℕ) :
+    IntervalAlternating n ↔ ∀ x y : Factorization n, x < y →
+      0 ≤ (-1 : ℤ) ^ (x.val.card - y.val.card) * HallTheorem.reducedEulerChar ℤ x y := ...
+
+/-- The rank-five interval of `alternation_failure_5442` (`N = 2^5 3^4 5^4 7^2`): the order
+complex of its open interval has reduced Euler characteristic `1`, whose sign contradicts
+`(-1)^5`. -/
+theorem reducedEulerChar_5442 :
+    alternationLower < alternationUpper ∧
+      alternationLower.val.card - alternationUpper.val.card = 5 ∧
+      HallTheorem.reducedEulerChar ℤ alternationLower alternationUpper = 1 ∧
+      (-1 : ℤ) ^ (alternationLower.val.card - alternationUpper.val.card) *
+        HallTheorem.reducedEulerChar ℤ alternationLower alternationUpper < 0 := ...
+```
+
