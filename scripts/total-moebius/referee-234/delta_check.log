@@ -1,0 +1,13 @@
+m=1 D=0 sum_all_delta=0 sum_connected_delta=0
+  nonzero delta, |C|>=2: connected 0, disconnected 0; -sum_connected(|C|>=2) = 0
+m=2 D=1 sum_all_delta=0 sum_connected_delta=0
+  nonzero delta, |C|>=2: connected 1, disconnected 0; -sum_connected(|C|>=2) = 1
+    (2, (1, 2)) count 1 values [Fraction(-1, 1)] sum -1
+m=3 D=-9 sum_all_delta=0 sum_connected_delta=0
+  nonzero delta, |C|>=2: connected 5, disconnected 0; -sum_connected(|C|>=2) = -9
+    (2, (1, 2)) count 4 values [Fraction(1, 1), Fraction(7, 1)] sum 10
+    (3, (1, 1, 1)) count 1 values [Fraction(-1, 1)] sum -1
+m=4 D=72 sum_all_delta=0 sum_connected_delta=0
+  nonzero delta, |C|>=2: connected 17, disconnected 12; -sum_connected(|C|>=2) = 72
+    (2, (1, 2)) count 11 values [Fraction(-48, 1), Fraction(-6, 1), Fraction(-2, 1)] sum -84
+    (3, (1, 1, 1)) count 6 values [Fraction(2, 1)] sum 12

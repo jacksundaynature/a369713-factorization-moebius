@@ -1,0 +1,96 @@
+2 (2,) -1 -1 OK 2  0.0 0.0
+2 (1, 1) -1 -1 OK 2 simple-formula-ok 0.0 0.0
+3 (3,) 0 0 OK 3  0.0 0.0
+3 (2, 1) 1 1 OK 4 simple-formula-ok 0.0 0.0
+3 (1, 1, 1) 2 2 OK 5 simple-formula-ok 0.0 0.0
+4 (4,) 0 0 OK 5  0.0 0.0
+4 (3, 1) -1 -1 OK 7 simple-formula-ok 0.0 0.0
+4 (2, 2) -1 -1 OK 9  0.0 0.0
+4 (2, 1, 1) -3 -3 OK 11 simple-formula-ok 0.0 0.0
+4 (1, 1, 1, 1) -6 -6 OK 15 simple-formula-ok 0.0 0.0
+5 (5,) 0 0 OK 7  0.0 0.0
+5 (4, 1) 1 1 OK 12 simple-formula-ok 0.0 0.0
+5 (3, 2) 2 2 OK 16  0.0 0.0
+5 (3, 1, 1) 4 4 OK 21 simple-formula-ok 0.0 0.0
+5 (2, 2, 1) 6 6 OK 26 simple-formula-ok 0.0 0.0
+5 (2, 1, 1, 1) 12 12 OK 36 simple-formula-ok 0.0 0.0
+5 (1, 1, 1, 1, 1) 24 24 OK 52 simple-formula-ok 0.0 0.0
+6 (6,) 0 0 OK 11  0.0 0.0
+6 (5, 1) -1 -1 OK 19 simple-formula-ok 0.0 0.0
+6 (4, 2) -3 -3 OK 29  0.0 0.0
+6 (4, 1, 1) -5 -5 OK 38 simple-formula-ok 0.0 0.0
+6 (3, 3) -3 -3 OK 31  0.0 0.0
+6 (3, 2, 1) -10 -10 OK 52 simple-formula-ok 0.0 0.0
+6 (3, 1, 1, 1) -20 -20 OK 74 simple-formula-ok 0.0 0.0
+6 (2, 2, 2) -16 -16 OK 66  0.0 0.0
+6 (2, 2, 1, 1) -30 -30 OK 92 simple-formula-ok 0.0 0.0
+6 (2, 1, 1, 1, 1) -60 -60 OK 135 simple-formula-ok 0.0 0.0
+6 (1, 1, 1, 1, 1, 1) -120 -120 OK 203 simple-formula-ok 0.0 0.0
+7 (7,) 0 0 OK 15  0.0 0.0
+7 (6, 1) 1 1 OK 30 simple-formula-ok 0.0 0.0
+7 (5, 2) 4 4 OK 47  0.0 0.0
+7 (5, 1, 1) 6 6 OK 64 simple-formula-ok 0.0 0.0
+7 (4, 3) 5 5 OK 57  0.0 0.0
+7 (4, 2, 1) 15 15 OK 98 simple-formula-ok 0.0 0.0
+7 (4, 1, 1, 1) 30 30 OK 141 simple-formula-ok 0.0 0.0
+7 (3, 3, 1) 20 20 OK 109 simple-formula-ok 0.0 0.0
+7 (3, 2, 2) 31 31 OK 137  0.0 0.0
+7 (3, 2, 1, 1) 60 60 OK 198 simple-formula-ok 0.0 0.0
+7 (3, 1, 1, 1, 1) 120 120 OK 296 simple-formula-ok 0.0 0.0
+7 (2, 2, 2, 1) 90 90 OK 249 simple-formula-ok 0.0 0.0
+7 (2, 2, 1, 1, 1) 180 180 OK 371 simple-formula-ok 0.0 0.0
+7 (2, 1, 1, 1, 1, 1) 360 360 OK 566 simple-formula-ok 0.0 0.0
+7 (1, 1, 1, 1, 1, 1, 1) 720 720 OK 877 simple-formula-ok 0.0 0.0
+8 (8,) 0 0 OK 22  0.0 0.0
+8 (7, 1) -1 -1 OK 45 simple-formula-ok 0.0 0.0
+8 (6, 2) -5 -5 OK 77  0.0 0.0
+8 (6, 1, 1) -7 -7 OK 105 simple-formula-ok 0.0 0.0
+8 (5, 3) -8 -8 OK 97  0.0 0.0
+8 (5, 2, 1) -21 -21 OK 171 simple-formula-ok 0.0 0.0
+8 (5, 1, 1, 1) -42 -42 OK 250 simple-formula-ok 0.0 0.0
+8 (4, 4) -8 -8 OK 109  0.0 0.0
+8 (4, 3, 1) -35 -35 OK 212 simple-formula-ok 0.0 0.0
+8 (4, 2, 2) -52 -52 OK 269  0.0 0.0
+8 (4, 2, 1, 1) -105 -105 OK 392 simple-formula-ok 0.0 0.0
+8 (4, 1, 1, 1, 1) -210 -210 OK 592 simple-formula-ok 0.0 0.0
+8 (3, 3, 2) -72 -72 OK 300  0.0 0.0
+8 (3, 3, 1, 1) -140 -140 OK 444 simple-formula-ok 0.0 0.0
+8 (3, 2, 2, 1) -210 -210 OK 560 simple-formula-ok 0.0 0.0
+8 (3, 2, 1, 1, 1) -420 -420 OK 850 simple-formula-ok 0.0 0.0
+8 (3, 1, 1, 1, 1, 1) -840 -840 OK 1315 simple-formula-ok 0.0 0.0
+8 (2, 2, 2, 2) -312 -312 OK 712  0.0 0.0
+8 (2, 2, 2, 1, 1) -630 -630 OK 1075 simple-formula-ok 0.0 0.0
+8 (2, 2, 1, 1, 1, 1) -1260 -1260 OK 1663 simple-formula-ok 0.0 0.1
+8 (2, 1, 1, 1, 1, 1, 1) -2520 -2520 OK 2610 simple-formula-ok 0.1 0.1
+8 (1, 1, 1, 1, 1, 1, 1, 1) -5040 -5040 OK 4140 simple-formula-ok 0.1 0.2
+9 (9,) 0 0 OK 30  0.0 0.0
+9 (8, 1) 1 1 OK 67 simple-formula-ok 0.0 0.0
+9 (7, 2) 7 7 OK 118  0.0 0.0
+9 (7, 1, 1) 8 8 OK 165 simple-formula-ok 0.0 0.0
+9 (6, 3) 13 13 OK 162  0.0 0.0
+9 (6, 2, 1) 28 28 OK 289 simple-formula-ok 0.0 0.0
+9 (6, 1, 1, 1) 56 56 OK 426 simple-formula-ok 0.0 0.0
+9 (5, 4) 13 13 OK 189  0.0 0.0
+9 (5, 3, 1) 56 56 OK 382 simple-formula-ok 0.0 0.0
+9 (5, 2, 2) 78 78 OK 484  0.0 0.0
+9 (5, 2, 1, 1) 168 168 OK 719 simple-formula-ok 0.0 0.0
+9 (5, 1, 1, 1, 1) 336 336 OK 1098 simple-formula-ok 0.0 0.0
+9 (4, 4, 1) 70 70 OK 424 simple-formula-ok 0.0 0.0
+9 (4, 3, 2) 142 142 OK 606  0.0 0.0
+9 (4, 3, 1, 1) 280 280 OK 907 simple-formula-ok 0.0 0.0
+9 (4, 2, 2, 1) 420 420 OK 1150 simple-formula-ok 0.0 0.0
+9 (4, 2, 1, 1, 1) 840 840 OK 1763 simple-formula-ok 0.0 0.1
+9 (4, 1, 1, 1, 1, 1) 1680 1680 OK 2752 simple-formula-ok 0.1 0.1
+9 (3, 3, 3) 190 190 OK 686  0.0 0.0
+9 (3, 3, 2, 1) 560 560 OK 1311 simple-formula-ok 0.0 0.0
+9 (3, 3, 1, 1, 1) 1120 1120 OK 2022 simple-formula-ok 0.1 0.1
+9 (3, 2, 2, 2) 831 831 OK 1668  0.0 0.1
+9 (3, 2, 2, 1, 1) 1680 1680 OK 2569 simple-formula-ok 0.1 0.1
+9 (3, 2, 1, 1, 1, 1) 3360 3360 OK 4028 simple-formula-ok 0.1 0.2
+9 (3, 1, 1, 1, 1, 1, 1) 6720 6720 OK 6393 simple-formula-ok 0.3 0.3
+9 (2, 2, 2, 2, 1) 2520 2520 OK 3274 simple-formula-ok 0.1 0.1
+9 (2, 2, 2, 1, 1, 1) 5040 5040 OK 5133 simple-formula-ok 0.2 0.3
+9 (2, 2, 1, 1, 1, 1, 1) 10080 10080 OK 8155 simple-formula-ok 0.4 0.5
+9 (2, 1, 1, 1, 1, 1, 1, 1) 20160 20160 OK 13082 simple-formula-ok 0.8 0.9
+9 (1, 1, 1, 1, 1, 1, 1, 1, 1) 40320 40320 OK 21147 simple-formula-ok 1.7 1.8
+mismatches 0
