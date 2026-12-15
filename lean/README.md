@@ -2478,3 +2478,174 @@ theorem aut_pow_seven_eq_refl {p : ℕ} (hp : p.Prime)
 theorem one_colour_rigid {p n : ℕ} (hp : p.Prime) (hn : 6 ≤ n)
     (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n)) : ψ = OrderIso.refl _ := ...
 ```
+
+## `Automorphisms4.lean` (2026-12-16): many colours — the core unconditionally, and Theorem 1.1 of paper 4 for cube-free n
+
+Self-contained (4,222 lines); its first 2,336 lines are `Automorphisms3.lean` verbatim (checked with `cmp`). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` within `[propext, Classical.choice, Quot.sound]`, about 9 s and 3.3 GB.
+
+`AutFromPrimes n` says: every order automorphism of `Factorization n` is `primeMapIso f g …`, the automorphism induced by a multiplicative map permuting the prime factors of n and fixing n (so it permutes primes of equal exponent). This is the statement of Theorem 1.1(a) of paper 4 without the faithfulness clause.
+
+- `coreRigid_all`: for n > 0 not the fifth power of a prime, an automorphism that fixes every singleton coatom {q, n/q} is the identity. Unconditional: strong induction on n with a local argument comparing numbers of upper covers; the paper's induction hypothesis H1 is not used. (For q^5 the statement is false.)
+- `map_singletonCoatom_cubefree`: for cube-free n, every automorphism maps singleton coatoms to singleton coatoms (the paper's condition (C)). Proof by a different invariant from the paper's D: call two coatoms adjacent if they have a common lower cover, and a coatom universal if it is adjacent to every coatom; singleton coatoms are universal, and for cube-free n no other coatom is.
+- `autFromPrimes_sqfree`: `AutFromPrimes n` for squarefree n (the automorphism group of the partition lattice is the symmetric group — classical).
+- `autFromPrimes_cubefree`: `AutFromPrimes n` for cube-free n ≠ p²q. No hypothesis on the mass: this includes the small cube-free shapes, for which it agrees with the list of exceptions of the paper ((2,1) is excluded; (1,1) satisfies the statement because the colour swap acts trivially).
+- `autFromPrimes_prime_pow`: `AutFromPrimes (p^k)` for k ≥ 6 (from `one_colour_rigid`).
+- `autFromPrimes_of_C` (conditional): for n ≠ q^5, n ≠ p²q, if automorphisms preserve the set of singleton coatoms and all primes of exponent ≥ 3 in n have the same exponent, then `AutFromPrimes n`.
+
+Not formalized: condition (C) when some prime has exponent ≥ 3 (the adjacency invariant does not separate {p², n/p²} from the singleton coatoms there), and the distinction between different exponents ≥ 3. So Theorem 1.1 is machine-checked for squarefree n, cube-free n and prime powers, not in general; Theorem 1.2 (reconstruction of the shape) is not formalized.
+
+```lean
+def CoreRigid (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n,
+    (∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      ψ (singletonCoatom hq hqn h1) = singletonCoatom hq hqn h1) → ψ = OrderIso.refl _
+
+theorem fix_xq_or {n q : ℕ} (hq : q.Prime) (hqn : q * q ∣ n) (h2 : 2 ≤ n / (q * q))
+    (ψ : Factorization n ≃o Factorization n) (hq1 : q ∣ n) (h1 : 1 < n / q)
+    (hc : ψ (singletonCoatom hq hq1 h1) = singletonCoatom hq hq1 h1) :
+    ψ (xqF hq hqn h2) = xqF hq hqn h2 ∨
+      ∃ a, a * a = n / q ∧ (ψ (xqF hq hqn h2)).val = q ::ₘ a ::ₘ a ::ₘ 0 :=
+
+theorem fix_xq_bad {n q s a : ℕ} (hq : q.Prime) (hs : s.Prime) (hqs : q ≠ s) (hsn : s ∣ n)
+    (hqq : q * q ∣ n) (h2 : 2 ≤ n / (q * q)) (ha : a * a = n / q) (haq : a ≠ q)
+    (ψ : Factorization n ≃o Factorization n) (hq1 : q ∣ n) (h1 : 1 < n / q)
+    (hc : ψ (singletonCoatom hq hq1 h1) = singletonCoatom hq hq1 h1)
+    (hfs : ∀ x : Factorization n, s ∈ x.val → ψ x = x) :
+    ψ (xqF hq hqq h2) = xqF hq hqq h2 :=
+
+theorem coreRigid_prime_pow {q k : ℕ} (hq : q.Prime) (hk : k ≠ 5) : CoreRigid (q ^ k) :=
+
+theorem coreRigid_all :
+    ∀ n, 0 < n → (∀ q, q.Prime → n ≠ q ^ 5) → CoreRigid n :=
+
+def primeMap (f : ℕ → ℕ) (t : ℕ) : ℕ := t.factorization.prod (fun q e => f q ^ e)
+
+def primeMapIso {n m : ℕ} (f g : ℕ → ℕ) (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    (hgf : ∀ t, t ∣ m → primeMap f (primeMap g t) = t) (hn : primeMap f n = m) :
+    Factorization n ≃o Factorization m where
+  toFun x := ⟨x.val.map (primeMap f), primeMap_mem f g hfg hn x.property⟩
+  invFun y := ⟨y.val.map (primeMap g), primeMap_mem g f hgf
+    (by rw [← hn]; exact hfg n dvd_rfl) y.property⟩
+  left_inv x := Subtype.ext (primeMap_map_map f g hfg x.property)
+  right_inv y := Subtype.ext (primeMap_map_map g f hgf y.property)
+  map_rel_iff' := by
+    intro x y
+    have hx0 : ∀ t ∈ x.val, t ≠ 0 := fun t ht h0 => by
+      have := factorization_factors x.property t ht; omega
+    have hy0 : ∀ t ∈ x.val.map (primeMap f), t ≠ 0 := fun t ht h0 => by
+      have := factorization_factors (primeMap_mem f g hfg hn x.property) t ht; omega
+    constructor
+    · intro h
+      have h' : Refines (x.val.map (primeMap f)) (y.val.map (primeMap f)) := h
+      have h2 := refines_map_primeMap g hy0 h'
+      rwa [primeMap_map_map f g hfg x.property, primeMap_map_map f g hfg y.property] at h2
+    · intro h
+      exact refines_map_primeMap f hx0 h
+
+def AutFromPrimes (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n, ∃ (f g : ℕ → ℕ)
+    (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    (hgf : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn : primeMap f n = n),
+    ψ = primeMapIso f g hfg hgf hn
+
+theorem autFromPrimes_of_coreRigid {n : ℕ} (hcore : CoreRigid n)
+    (hcorr : ∀ ψ : Factorization n ≃o Factorization n, ∃ (f g : ℕ → ℕ)
+      (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+      (hgf : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn : primeMap f n = n),
+      ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+        ψ (singletonCoatom hq hqn h1) = primeMapIso f g hfg hgf hn (singletonCoatom hq hqn h1)) :
+    AutFromPrimes n :=
+
+def Adj {n : ℕ} (c c' : Factorization n) : Prop := ∃ x, Cov x c ∧ Cov x c'
+
+def UniversalCoatom {n : ℕ} (c : Factorization n) : Prop :=
+  c.val.card = 2 ∧ ∀ c' : Factorization n, c'.val.card = 2 → c' = c ∨ Adj c c'
+
+theorem universal_map {n : ℕ} (ψ : Factorization n ≃o Factorization n) {c : Factorization n}
+    (h : UniversalCoatom c) : UniversalCoatom (ψ c) :=
+
+theorem singletonCoatom_universal {n q : ℕ} (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q) :
+    UniversalCoatom (singletonCoatom hq hqn h1) :=
+
+theorem adj_part {n : ℕ} {c c' : Factorization n} (h : Adj c c') (hc : c.val.card = 2)
+    (hne : c' ≠ c) : ∃ y ∈ c'.val, ∃ P ∈ c.val, y ∣ P :=
+
+theorem not_universal_cubefree {n : ℕ} (hn : ∀ p, p.Prime → ¬ p * p * p ∣ n) (c : Factorization n) {a b : ℕ}
+    (hc : c.val = a ::ₘ b ::ₘ 0) (ha : ¬ a.Prime) (hb : ¬ b.Prime) : ¬ UniversalCoatom c :=
+
+theorem map_singletonCoatom_cubefree {n : ℕ} (hn : ∀ p, p.Prime → ¬ p * p * p ∣ n)
+    (ψ : Factorization n ≃o Factorization n) {q : ℕ} (hq : q.Prime) (hqn : q ∣ n)
+    (h1 : 1 < n / q) :
+    ∃ q', q'.Prime ∧ q' ∣ n ∧ (ψ (singletonCoatom hq hqn h1)).val = {q', n / q'} :=
+
+theorem eq_primeMapIso {n : ℕ} (hn : n ≠ 0) (hcore : CoreRigid n)
+    (ψ : Factorization n ≃o Factorization n) (f g : ℕ → ℕ)
+    (hf : ∀ q ∈ n.primeFactors, f q ∈ n.primeFactors)
+    (hg : ∀ q ∈ n.primeFactors, g q ∈ n.primeFactors)
+    (hgf : ∀ q ∈ n.primeFactors, g (f q) = q) (hfg : ∀ q ∈ n.primeFactors, f (g q) = q)
+    (hexp : ∀ q ∈ n.primeFactors, n.factorization (f q) = n.factorization q)
+    (hψ : ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      (ψ (singletonCoatom hq hqn h1)).val = {f q, n / f q}) :
+    ∃ (hfg' : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+      (hgf' : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn' : primeMap f n = n),
+      ψ = primeMapIso f g hfg' hgf' hn' :=
+
+def CoatomMapProp (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n, ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+    ∃ q', q'.Prime ∧ q' ∣ n ∧ n.factorization q' = n.factorization q ∧
+      (ψ (singletonCoatom hq hqn h1)).val = {q', n / q'}
+
+theorem autFromPrimes_of_coatomMap {n : ℕ} (hn : n ≠ 0) (hcore : CoreRigid n)
+    (hPE : CoatomMapProp n) : AutFromPrimes n :=
+
+theorem autFromPrimes_sqfree {n : ℕ} (hn : Squarefree n) : AutFromPrimes n :=
+
+theorem atom_out_unique {n p : ℕ} (hn : 0 < n) (hp : p.Prime) (hpp : p * p ∣ n)
+    {α β : Factorization n} (hα : Cov (factorizationBottom hn) α)
+    (hβ : Cov (factorizationBottom hn) β) (hpα : p ∉ α.val) (hpβ : p ∉ β.val) : α = β :=
+
+theorem two_atoms_out {n q r s : ℕ} (hn : 0 < n) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hqn : q ∣ n) (hrn : r ∣ n) (hsn : s ∣ n) (hqq : ¬ q * q ∣ n) (hqr : q ≠ r) (hqs : q ≠ s)
+    (hrs : r ≠ s) :
+    ∃ α β : Factorization n, Cov (factorizationBottom hn) α ∧ Cov (factorizationBottom hn) β ∧
+      q ∉ α.val ∧ q ∉ β.val ∧ α ≠ β :=
+
+theorem not_sq_of_map {n q p r s : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q)
+    (h1p : 1 < n / p)
+    (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p)
+    (hqq : ¬ q * q ∣ n) (hr : r.Prime) (hs : s.Prime) (hrn : r ∣ n) (hsn : s ∣ n)
+    (hqr : q ≠ r) (hqs : q ≠ s) (hrs : r ≠ s) : ¬ p * p ∣ n :=
+
+theorem autFromPrimes_cubefree {n : ℕ} (hn0 : n ≠ 0) (hcube : ∀ p, p.Prime → ¬ p * p * p ∣ n)
+    (hshape : ∀ p q, p.Prime → q.Prime → p ≠ q → n ≠ p * p * q) : AutFromPrimes n :=
+
+theorem autFromPrimes_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 6 ≤ k) :
+    AutFromPrimes (p ^ k) :=
+
+theorem no_atom_out {n p : ℕ} (hn : 0 < n) (hp : p.Prime) (hp3 : p * p * p ∣ n)
+    {α : Factorization n} (hα : Cov (factorizationBottom hn) α) : p ∈ α.val :=
+
+theorem cube_iff_of_map {n q p : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q)
+    (h1p : 1 < n / p)
+    (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p) :
+    q * q * q ∣ n ↔ p * p * p ∣ n :=
+
+theorem sq_iff_of_map {n q p : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hshape : ∀ p q, p.Prime → q.Prime → p ≠ q → n ≠ p * p * q)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q)
+    (h1p : 1 < n / p)
+    (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p)
+    (hq3 : ¬ q * q * q ∣ n) (hp3 : ¬ p * p * p ∣ n) : q * q ∣ n ↔ p * p ∣ n :=
+
+def SingletonCoatomsPreserved (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n, ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+    ∃ q', q'.Prime ∧ q' ∣ n ∧ (ψ (singletonCoatom hq hqn h1)).val = {q', n / q'}
+
+theorem autFromPrimes_of_C {n : ℕ} (hn0 : n ≠ 0) (h5 : ∀ q, q.Prime → n ≠ q ^ 5)
+    (hshape : ∀ p q, p.Prime → q.Prime → p ≠ q → n ≠ p * p * q)
+    (hbig : ∀ p q, p.Prime → q.Prime → p * p * p ∣ n → q * q * q ∣ n →
+      n.factorization p = n.factorization q)
+    (hC : SingletonCoatomsPreserved n) : AutFromPrimes n :=
+```

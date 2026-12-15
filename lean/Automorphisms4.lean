@@ -1,0 +1,4222 @@
+import Mathlib.Data.Finset.Sym
+import Mathlib.Data.Multiset.Powerset
+import Mathlib.Data.Nat.Factors
+import Mathlib.NumberTheory.Divisors
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Order.Bounds.Basic
+import Mathlib.Order.Cover
+import Mathlib.Tactic
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.Order.Preorder.Chain
+
+-- Declarations below, up to the section "Automorphisms paper", are copied verbatim from FactorizationHall.lean.
+
+namespace OMA.S_oeis_a369713
+
+def factorizations (n : ℕ) : Finset (Multiset ℕ) :=
+  (((Finset.range (n + 1)).biUnion fun k =>
+    ((Finset.Icc 2 n).sym k).image Sym.toMultiset).filter fun f => f.prod = n)
+
+def Refines (x y : Multiset ℕ) : Prop :=
+  ∃ blocks : Multiset (Multiset ℕ), blocks.sum = x ∧ blocks.map Multiset.prod = y
+
+theorem refines_refl (x : Multiset ℕ) : Refines x x := by
+  refine ⟨x.map (fun a => ({a} : Multiset ℕ)), ?_, ?_⟩
+  · exact Multiset.sum_map_singleton x
+  · simp
+
+theorem refines_singleton (x : Multiset ℕ) : Refines x {x.prod} := by
+  exact ⟨{x}, by simp, by simp⟩
+
+private theorem map_split {α β : Type*} (f : α → β) (s : Multiset α)
+    (u v : Multiset β) (h : s.map f = u + v) :
+    ∃ a b, s = a + b ∧ a.map f = u ∧ b.map f = v := by
+  classical
+  induction u using Multiset.induction_on generalizing s with
+  | empty => exact ⟨0, s, by simp, by simp, by simpa using h⟩
+  | cons c u ih =>
+    have hc : c ∈ s.map f := by rw [h]; simp
+    obtain ⟨a, ha, rfl⟩ := Multiset.mem_map.mp hc
+    obtain ⟨t, rfl⟩ := Multiset.exists_cons_of_mem ha
+    have ht : t.map f = u + v := by simpa using h
+    obtain ⟨a', b, rfl, ha', hb⟩ := ih t ht
+    exact ⟨a ::ₘ a', b, by simp, by simp [ha'], hb⟩
+
+private theorem prod_sum (s : Multiset (Multiset ℕ)) :
+    s.sum.prod = (s.map Multiset.prod).prod := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons a s ih => simp [ih]
+
+private theorem refines_group (c b : Multiset (Multiset ℕ))
+    (h : b.map Multiset.prod = c.sum) : Refines b.sum (c.map Multiset.prod) := by
+  induction c using Multiset.induction_on generalizing b with
+  | empty =>
+    have hb : b = 0 := by simpa using h
+    subst b
+    exact ⟨0, by simp, by simp⟩
+  | cons a c ih =>
+    obtain ⟨u, v, rfl, hu, hv⟩ := map_split Multiset.prod b a c.sum (by simpa using h)
+    obtain ⟨d, hd, he⟩ := ih v hv
+    refine ⟨u.sum ::ₘ d, ?_, ?_⟩
+    · simp [hd]
+    · simp [he, prod_sum, hu]
+
+theorem refines_trans {x y z : Multiset ℕ} (hxy : Refines x y)
+    (hyz : Refines y z) : Refines x z := by
+  obtain ⟨b, rfl, hb⟩ := hxy
+  obtain ⟨c, hc, rfl⟩ := hyz
+  exact refines_group c b (hb.trans hc.symm)
+
+theorem factorization_factors {n : ℕ} {x : Multiset ℕ}
+    (hx : x ∈ factorizations n) : ∀ a ∈ x, 2 ≤ a := by
+  obtain ⟨hx, hp⟩ := Finset.mem_filter.mp hx
+  obtain ⟨k, hk, hx⟩ := Finset.mem_biUnion.mp hx
+  obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp hx
+  intro a ha
+  exact (Finset.mem_Icc.mp (Finset.mem_sym_iff.mp hs a ha)).1
+
+private theorem blocks_card (b : Multiset (Multiset ℕ))
+    (hb : ∀ s ∈ b, s ≠ 0) :
+    b.card ≤ b.sum.card ∧ (b.card = b.sum.card → b.map Multiset.prod = b.sum) := by
+  induction b using Multiset.induction_on with
+  | empty => simp
+  | cons s b ih =>
+    have hs : s ≠ 0 := hb s (by simp)
+    have hsc : 0 < s.card := Multiset.card_pos.mpr hs
+    obtain ⟨hle, heq⟩ := ih (fun t ht => hb t (by simp [ht]))
+    constructor
+    · simp only [Multiset.card_cons, Multiset.sum_cons, Multiset.card_add]
+      omega
+    · intro he
+      have hsc1 : s.card = 1 := by
+        simp only [Multiset.card_cons, Multiset.sum_cons, Multiset.card_add] at he
+        omega
+      have hbc : b.card = b.sum.card := by
+        simp only [Multiset.card_cons, Multiset.sum_cons, Multiset.card_add] at he
+        omega
+      obtain ⟨a, rfl⟩ := Multiset.card_eq_one.mp hsc1
+      simp [heq hbc]
+
+theorem refines_card {n : ℕ} {x y : Multiset ℕ}
+    (hy : y ∈ factorizations n) (h : Refines x y) :
+    y.card ≤ x.card ∧ (y.card = x.card → x = y) := by
+  obtain ⟨b, rfl, rfl⟩ := h
+  have hb : ∀ s ∈ b, s ≠ 0 := by
+    intro s hs he
+    have hp := factorization_factors hy s.prod (Multiset.mem_map_of_mem _ hs)
+    simp [he] at hp
+  simpa using (blocks_card b hb).imp_right (fun h he => (h he).symm)
+
+theorem refines_card_lt {n : ℕ} {x y : Multiset ℕ}
+    (hy : y ∈ factorizations n) (hne : x ≠ y) (h : Refines x y) : y.card < x.card := by
+  obtain ⟨hle, he⟩ := refines_card hy h
+  exact lt_of_le_of_ne hle (fun h => hne (he h))
+
+theorem refines_antisymm {n : ℕ} {x y : Multiset ℕ}
+    (hx : x ∈ factorizations n) (hy : y ∈ factorizations n)
+    (hxy : Refines x y) (hyx : Refines y x) : x = y := by
+  obtain ⟨hle, he⟩ := refines_card hy hxy
+  exact he (Nat.le_antisymm hle (refines_card hx hyx).1)
+
+def top (n : ℕ) : Multiset ℕ := if n = 1 then 0 else {n}
+
+theorem factorization_prod {n : ℕ} {x : Multiset ℕ}
+    (hx : x ∈ factorizations n) : x.prod = n := (Finset.mem_filter.mp hx).2
+
+theorem factorization_one {x : Multiset ℕ} (hx : x ∈ factorizations 1) : x = 0 := by
+  apply Multiset.eq_zero_iff_forall_notMem.mpr
+  intro a ha
+  have hd : a ∣ 1 := by simpa [factorization_prod hx] using Multiset.dvd_prod ha
+  have ha1 : a = 1 := Nat.dvd_one.mp hd
+  have ha2 := factorization_factors hx a ha
+  omega
+
+theorem refines_top {n : ℕ} {x : Multiset ℕ} (hx : x ∈ factorizations n) :
+    Refines x (top n) := by
+  by_cases hn : n = 1
+  · subst n
+    simpa [top, factorization_one hx] using refines_refl (0 : Multiset ℕ)
+  · simpa [top, hn, factorization_prod hx] using refines_singleton x
+
+theorem mem_factorizations_of {n : ℕ} {x : Multiset ℕ}
+    (hc : x.card ≤ n) (hf : ∀ a ∈ x, 2 ≤ a ∧ a ≤ n) (hp : x.prod = n) :
+    x ∈ factorizations n := by
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_biUnion.mpr ⟨x.card, Finset.mem_range.mpr (by omega), ?_⟩, hp⟩
+  apply Finset.mem_image.mpr
+  exact ⟨Sym.mk x rfl, Finset.mem_sym_iff.mpr (fun a ha => Finset.mem_Icc.mpr (hf a ha)), rfl⟩
+
+theorem top_mem {n : ℕ} (hn : 0 < n) : top n ∈ factorizations n := by
+  by_cases h : n = 1
+  · subst n
+    apply mem_factorizations_of
+    · simp [top]
+    · simp [top]
+    · simp [top]
+  · apply mem_factorizations_of
+    · simp [top, h]; omega
+    · intro a ha
+      have ha' : a = n := by simpa [top, h] using ha
+      subst a
+      omega
+    · simp [top, h]
+
+def Factorization (n : ℕ) := {x // x ∈ factorizations n}
+
+instance factorizationPartialOrder (n : ℕ) : PartialOrder (Factorization n) where
+  le x y := Refines x.val y.val
+  lt x y := Refines x.val y.val ∧ ¬ Refines y.val x.val
+  le_refl x := refines_refl x.val
+  le_trans _ _ _ := refines_trans
+  le_antisymm x y hxy hyx := Subtype.ext (refines_antisymm x.property y.property hxy hyx)
+
+open Classical in
+
+instance factorizationOrderTop (n : ℕ) [Fact (0 < n)] : OrderTop (Factorization n) where
+  top := ⟨top n, top_mem (Fact.out : 0 < n)⟩
+  le_top x := refines_top x.property
+
+private theorem good_prod_pos {x : Multiset ℕ} (hx : ∀ t ∈ x, 2 ≤ t) : 0 < x.prod :=
+  Multiset.prod_pos (fun t ht => lt_of_lt_of_le (by omega : 0 < 2) (hx t ht))
+
+private theorem good_card_le_prod {x : Multiset ℕ} (hx : ∀ t ∈ x, 2 ≤ t) : x.card ≤ x.prod := by
+  induction x using Multiset.induction_on with
+  | empty => simp
+  | cons t x ih =>
+    have ht : 2 ≤ t := hx t (by simp)
+    have hx' : ∀ a ∈ x, 2 ≤ a := fun a ha => hx a (by simp [ha])
+    have hi := ih hx'
+    have hp := good_prod_pos hx'
+    simp only [Multiset.card_cons, Multiset.prod_cons]
+    nlinarith
+
+theorem mem_factorizations_iff {n : ℕ} {x : Multiset ℕ} : x ∈ factorizations n ↔ x.prod = n ∧ ∀ t ∈ x, 2 ≤ t := by
+  constructor
+  · intro hx
+    exact ⟨factorization_prod hx, factorization_factors hx⟩
+  · rintro ⟨hp, hf⟩
+    apply mem_factorizations_of
+    · simpa [hp] using good_card_le_prod hf
+    · intro t ht
+      exact ⟨hf t ht, hp ▸ Nat.le_of_dvd (good_prod_pos hf) (Multiset.dvd_prod ht)⟩
+    · exact hp
+
+private theorem empty_or_cons (x : Multiset ℕ) : x = 0 ∨ ∃ t s, x = t ::ₘ s := by
+  induction x using Multiset.induction_on with
+  | empty => exact Or.inl rfl
+  | cons t s _ => exact Or.inr ⟨t, s, rfl⟩
+
+open Classical in
+noncomputable def pairMerges (x : Multiset ℕ) : Finset (Multiset ℕ) :=
+  ((x.powersetCard 2).map (fun s => ({s.prod} : Multiset ℕ) + (x - s))).toFinset
+
+private theorem pair_merge_properties {n : ℕ} {x z : Multiset ℕ}
+    (hx : x ∈ factorizations n) (hz : z ∈ pairMerges x) :
+    z ∈ factorizations n ∧ z.card + 1 = x.card ∧ Refines x z := by
+  classical
+  obtain ⟨s, hs, rfl⟩ := Multiset.mem_map.mp (Multiset.mem_toFinset.mp hz)
+  obtain ⟨hs, hc⟩ := Multiset.mem_powersetCard.mp hs
+  obtain ⟨a, b, rfl⟩ := Multiset.card_eq_two.mp hc
+  obtain ⟨t, rfl⟩ := exists_add_of_le hs
+  have ha : 2 ≤ a := factorization_factors hx a (by simp)
+  have hb : 2 ≤ b := factorization_factors hx b (by simp)
+  have ht : ∀ u ∈ t, 2 ≤ u := fun u hu => factorization_factors hx u (by simp [hu])
+  have hz_eq : ({({a, b} : Multiset ℕ).prod} : Multiset ℕ) + ({a, b} + t - {a, b}) = (a * b) ::ₘ t := by simp
+  rw [hz_eq]
+  refine ⟨?_, ?_, ?_⟩
+  · apply mem_factorizations_iff.mpr
+    constructor
+    · simpa [mul_assoc] using factorization_prod hx
+    · intro u hu
+      rcases Multiset.mem_cons.mp hu with rfl | hu
+      · nlinarith
+      · exact ht u hu
+  · simp
+  · refine ⟨({a, b} : Multiset ℕ) ::ₘ t.map (fun u => ({u} : Multiset ℕ)), ?_, ?_⟩
+    · simp only [Multiset.sum_cons, Multiset.sum_map_singleton]
+    · simp
+
+private theorem card_sum_eq_of_singletons (b : Multiset (Multiset ℕ))
+    (h : ∀ c ∈ b, c.card = 1) : b.sum.card = b.card := by
+  induction b using Multiset.induction_on with
+  | empty => simp
+  | cons c b ih =>
+    have hc := h c (by simp)
+    have hb := ih (fun d hd => h d (by simp [hd]))
+    simp [hc, hb, Nat.add_comm]
+
+private theorem strict_refines_pair {n : ℕ} {x y : Multiset ℕ}
+    (hy : y ∈ factorizations n) (hne : x ≠ y) (hxy : Refines x y) :
+    ∃ z ∈ pairMerges x, Refines z y := by
+  classical
+  obtain ⟨b, rfl, rfl⟩ := hxy
+  have hex : ∃ c ∈ b, 2 ≤ c.card := by
+    by_contra hh
+    push Not at hh
+    have hsingle : ∀ c ∈ b, c.card = 1 := by
+      intro c hc
+      have hlt := hh c hc
+      have hc0 : c ≠ 0 := by
+        intro he
+        have hp := factorization_factors hy c.prod (Multiset.mem_map_of_mem _ hc)
+        simp [he] at hp
+      have hpos := Multiset.card_pos.mpr hc0
+      omega
+    have he := (refines_card hy (show Refines b.sum (b.map Multiset.prod) from ⟨b, rfl, rfl⟩)).2
+    apply hne
+    apply he
+    simpa using (card_sum_eq_of_singletons b hsingle).symm
+  obtain ⟨c, hc, hc2⟩ := hex
+  obtain ⟨v, rfl⟩ := Multiset.exists_cons_of_mem hc
+  obtain rfl | ⟨a, w, rfl⟩ := empty_or_cons c
+  · simp at hc2
+  obtain rfl | ⟨d, w, rfl⟩ := empty_or_cons w
+  · simp at hc2
+  let z : Multiset ℕ := (a * d) ::ₘ (w + v.sum)
+  refine ⟨z, ?_, ?_⟩
+  · apply Multiset.mem_toFinset.mpr
+    apply Multiset.mem_map.mpr
+    refine ⟨({a, d} : Multiset ℕ), Multiset.mem_powersetCard.mpr ⟨?_, by simp⟩, ?_⟩
+    · simp only [Multiset.sum_cons, Multiset.insert_eq_cons, Multiset.cons_add]
+      exact Multiset.cons_le_cons _ (Multiset.cons_le_cons _ (Multiset.zero_le _))
+    · simp [z, Multiset.cons_add]
+  · refine ⟨((a * d) ::ₘ w) ::ₘ v, ?_, ?_⟩
+    · simp [z]
+    · simp [mul_assoc]
+
+theorem factorization_le_iff {n : ℕ} (x y : Factorization n) : x ≤ y ↔ Refines x.val y.val := Iff.rfl
+
+/-- Replacing exactly two factor occurrences by their product. -/
+def ElementaryMerge (x y : Multiset ℕ) : Prop :=
+  ∃ a b : ℕ, ∃ s : Multiset ℕ, x = a ::ₘ b ::ₘ s ∧ y = (a * b) ::ₘ s
+
+lemma mem_pairMerges_iff {x y : Multiset ℕ} :
+    y ∈ pairMerges x ↔ ElementaryMerge x y := by
+  classical
+  constructor
+  · intro h
+    obtain ⟨s, hs, rfl⟩ := Multiset.mem_map.mp (Multiset.mem_toFinset.mp h)
+    obtain ⟨hs, hc⟩ := Multiset.mem_powersetCard.mp hs
+    obtain ⟨a, b, rfl⟩ := Multiset.card_eq_two.mp hc
+    obtain ⟨t, rfl⟩ := exists_add_of_le hs
+    exact ⟨a, b, t, by simp, by simp⟩
+  · rintro ⟨a, b, s, rfl, rfl⟩
+    apply Multiset.mem_toFinset.mpr
+    apply Multiset.mem_map.mpr
+    refine ⟨{a, b}, Multiset.mem_powersetCard.mpr ⟨?_, by simp⟩, ?_⟩
+    · exact Multiset.cons_le_cons _ (Multiset.cons_le_cons _ (Multiset.zero_le _))
+    · simp
+
+lemma refines_add {x y u v : Multiset ℕ} (hxy : Refines x y) (huv : Refines u v) :
+    Refines (x + u) (y + v) := by
+  obtain ⟨b, rfl, rfl⟩ := hxy
+  obtain ⟨c, rfl, rfl⟩ := huv
+  exact ⟨b + c, by simp, by simp⟩
+
+attribute [local irreducible] factorizations
+
+open Classical
+
+open Classical
+
+open Classical
+
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+
+/-- The least factorization consists of all prime factors, with multiplicity. -/
+def factorizationBottom {n : ℕ} (hn : 0 < n) : Factorization n :=
+  ⟨(n.primeFactorsList : Multiset ℕ), mem_factorizations_iff.mpr
+    ⟨Nat.prod_primeFactorsList hn.ne', fun p hp => (Nat.prime_of_mem_primeFactorsList hp).two_le⟩⟩
+
+private lemma primeFactorsList_refines {s : Multiset ℕ} (hs : ∀ a ∈ s, 2 ≤ a) :
+    Refines (s.prod.primeFactorsList : Multiset ℕ) s := by
+  induction s using Multiset.induction_on with
+  | empty => simpa using refines_refl (0 : Multiset ℕ)
+  | cons a s ih =>
+    have ha : 2 ≤ a := hs a (by simp)
+    have hsg : ∀ b ∈ s, 2 ≤ b := fun b hb => hs b (by simp [hb])
+    have hp : ((a * s.prod).primeFactorsList : Multiset ℕ) =
+        (a.primeFactorsList : Multiset ℕ) + (s.prod.primeFactorsList : Multiset ℕ) := by
+      exact Quot.sound (Nat.perm_primeFactorsList_mul (by omega) (good_prod_pos hsg).ne')
+    have hsingle : Refines (a.primeFactorsList : Multiset ℕ) {a} := by
+      simpa [Nat.prod_primeFactorsList (by omega : a ≠ 0)] using
+        refines_singleton (a.primeFactorsList : Multiset ℕ)
+    simpa [Multiset.prod_cons, hp] using refines_add hsingle (ih hsg)
+
+lemma factorizationBottom_le {n : ℕ} (hn : 0 < n) (x : Factorization n) :
+    factorizationBottom hn ≤ x := by
+  have hh := primeFactorsList_refines (factorization_factors x.property)
+  rw [factorization_prod x.property] at hh
+  exact hh
+
+instance factorizationOrderBot (n : ℕ) [Fact (0 < n)] : OrderBot (Factorization n) where
+  bot := factorizationBottom Fact.out
+  bot_le := factorizationBottom_le Fact.out
+
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+
+/-- All coarsenings of a list of factors, as lists: the first factor either stays a factor by
+itself or is multiplied into one factor of a coarsening of the rest. -/
+def coarseL : List ℕ → List (List ℕ)
+  | [] => [[]]
+  | a :: l => (coarseL l).flatMap fun y => (a :: y) :: y.map fun b => (a * b) :: y.erase b
+
+theorem refines_of_mem_coarseL : ∀ (l y : List ℕ), y ∈ coarseL l →
+    Refines (l : Multiset ℕ) (y : Multiset ℕ)
+  | [], y, h => by
+    simp only [coarseL, List.mem_singleton] at h
+    subst h
+    exact ⟨0, by simp, by simp⟩
+  | a :: l, y, h => by
+    simp only [coarseL, List.mem_flatMap, List.mem_cons, List.mem_map] at h
+    obtain ⟨y', hy', h⟩ := h
+    obtain ⟨B, hBs, hBp⟩ := refines_of_mem_coarseL l y' hy'
+    rcases h with rfl | ⟨b, hb, rfl⟩
+    · refine ⟨{a} ::ₘ B, ?_, ?_⟩
+      · rw [Multiset.sum_cons, hBs, Multiset.singleton_add, Multiset.cons_coe]
+      · rw [Multiset.map_cons, hBp, Multiset.prod_singleton, Multiset.cons_coe]
+    · have hb' : b ∈ B.map Multiset.prod := by rw [hBp]; exact Multiset.mem_coe.mpr hb
+      obtain ⟨β, hβ, rfl⟩ := Multiset.mem_map.mp hb'
+      obtain ⟨B', rfl⟩ := Multiset.exists_cons_of_mem hβ
+      refine ⟨(a ::ₘ β) ::ₘ B', ?_, ?_⟩
+      · rw [Multiset.sum_cons, Multiset.cons_add, ← Multiset.sum_cons, hBs, Multiset.cons_coe]
+      · rw [← Multiset.cons_coe, ← Multiset.coe_erase, ← hBp]
+        simp only [Multiset.map_cons, Multiset.erase_cons_head, Multiset.prod_cons]
+
+private lemma two_le_prod_of_ne_zero {s : Multiset ℕ} (hs : s ≠ 0) (h2 : ∀ x ∈ s, 2 ≤ x) :
+    2 ≤ s.prod := by
+  obtain ⟨x, hx⟩ := Multiset.exists_mem_of_ne_zero hs
+  obtain ⟨t, rfl⟩ := Multiset.exists_cons_of_mem hx
+  have hx2 := h2 x (Multiset.mem_cons_self x t)
+  have ht : 0 < t.prod := Multiset.prod_pos (fun y hy => by
+    have := h2 y (Multiset.mem_cons_of_mem hy); omega)
+  rw [Multiset.prod_cons]
+  nlinarith
+
+/-- Completeness of `coarseL`: every coarsening without a factor `1` is listed. -/
+theorem exists_coarseL_of_refines : ∀ (l : List ℕ), (∀ x ∈ l, 2 ≤ x) → ∀ z : Multiset ℕ,
+    Refines (l : Multiset ℕ) z → 1 ∉ z → ∃ y ∈ coarseL l, (y : Multiset ℕ) = z
+  | [], _, z, ⟨B, hBs, hBp⟩, h1 => by
+    refine ⟨[], by simp [coarseL], ?_⟩
+    rcases Multiset.empty_or_exists_mem B with rfl | ⟨β, hβ⟩
+    · rw [← hBp]
+      rfl
+    · exfalso
+      have hle : β ≤ B.sum := Multiset.le_sum_of_mem hβ
+      rw [hBs] at hle
+      have hβ0 : β = 0 := Multiset.le_zero.mp hle
+      apply h1
+      rw [← hBp]
+      exact Multiset.mem_map.mpr ⟨β, hβ, by rw [hβ0]; rfl⟩
+  | a :: l, h2, z, ⟨B, hBs, hBp⟩, h1 => by
+    have ha : a ∈ B.sum := by rw [hBs]; simp
+    obtain ⟨β, hβB, haβ⟩ := Multiset.mem_join.mp ha
+    obtain ⟨R, rfl⟩ := Multiset.exists_cons_of_mem hβB
+    obtain ⟨β', rfl⟩ := Multiset.exists_cons_of_mem haβ
+    have hs : β' + R.sum = (l : Multiset ℕ) := by
+      rw [Multiset.sum_cons, Multiset.cons_add, ← Multiset.cons_coe] at hBs
+      exact (Multiset.cons_inj_right a).mp hBs
+    have h2l : ∀ x ∈ l, 2 ≤ x := fun x hx => h2 x (by simp [hx])
+    by_cases hβ' : β' = 0
+    · subst hβ'
+      have hz : z = a ::ₘ R.map Multiset.prod := by rw [← hBp]; simp
+      obtain ⟨y', hy', hy'z⟩ := exists_coarseL_of_refines l h2l (R.map Multiset.prod)
+        ⟨R, by simpa using hs, rfl⟩ (fun h => h1 (by rw [hz]; exact Multiset.mem_cons_of_mem h))
+      refine ⟨a :: y', ?_, ?_⟩
+      · simp only [coarseL, List.mem_flatMap, List.mem_cons]
+        exact ⟨y', hy', Or.inl rfl⟩
+      · rw [hz, ← Multiset.cons_coe, hy'z]
+    · have hβl : β' ≤ (l : Multiset ℕ) := hs ▸ Multiset.le_add_right β' R.sum
+      have hb2 : 2 ≤ β'.prod := two_le_prod_of_ne_zero hβ' (fun x hx =>
+        h2l x (Multiset.mem_coe.mp (Multiset.mem_of_le hβl hx)))
+      have hz : z = (a * β'.prod) ::ₘ R.map Multiset.prod := by rw [← hBp]; simp
+      obtain ⟨y', hy', hy'z⟩ := exists_coarseL_of_refines l h2l (β'.prod ::ₘ R.map Multiset.prod)
+        ⟨β' ::ₘ R, by rw [Multiset.sum_cons, hs], by rw [Multiset.map_cons]⟩ (by
+          intro h
+          rcases Multiset.mem_cons.mp h with h | h
+          · omega
+          · exact h1 (by rw [hz]; exact Multiset.mem_cons_of_mem h))
+      have hb : β'.prod ∈ y' := by
+        rw [← Multiset.mem_coe, hy'z]
+        exact Multiset.mem_cons_self _ _
+      refine ⟨(a * β'.prod) :: y'.erase β'.prod, ?_, ?_⟩
+      · simp only [coarseL, List.mem_flatMap, List.mem_cons, List.mem_map]
+        exact ⟨y', hy', Or.inr ⟨β'.prod, hb, rfl⟩⟩
+      · rw [hz, ← Multiset.cons_coe, ← Multiset.coe_erase, hy'z, Multiset.erase_cons_head]
+
+/-- Refinement between lists of factors (at least two each, no factor `1` on the right) is
+decided by `coarseL`. -/
+theorem refines_coe_iff (l m : List ℕ) (h2 : ∀ x ∈ l, 2 ≤ x) (h1 : 1 ∉ m) :
+    Refines (l : Multiset ℕ) (m : Multiset ℕ) ↔ ∃ y ∈ coarseL l, (y : Multiset ℕ) = m := by
+  constructor
+  · intro h
+    exact exists_coarseL_of_refines l h2 m h (by simpa using h1)
+  · rintro ⟨y, hy, he⟩
+    exact he ▸ refines_of_mem_coarseL l y hy
+
+end OMA.S_oeis_a369713
+
+namespace OMA.S_oeis_a369713
+
+/-! ## Automorphisms paper, Section 3: two structural lemmas
+
+Dictionary with the paper (`papers/automorphisms/paper.md`). The paper works with
+`V_λ`, the multiset partitions of a multiset of colours with multiplicities `λ`; here
+`Factorization n` is the poset of factorizations of `n` (the colours are the prime factors
+of `n`, `λ` is the prime signature of `n`, a block is a factor `> 1`, and the mass of a block
+is its number of prime factors). A *singleton block* `e_i` of the paper is a factor that is a
+prime `p`; the *singleton coatom* `c_i = {e_i, λ - e_i}` is the factorization `{p, n / p}`;
+the rank `N - b(π)` corresponds to `Ω(n) - card`, so "same rank" is "same number of factors". -/
+
+/-- A block whose product is a prime `p` and whose members are all `≥ 2` is `{p}`. -/
+theorem eq_singleton_of_prod_prime {B : Multiset ℕ} {p : ℕ} (hp : p.Prime)
+    (h2 : ∀ a ∈ B, 2 ≤ a) (hB : B.prod = p) : B = {p} := by
+  rcases empty_or_cons B with rfl | ⟨a, s, rfl⟩
+  · simp only [Multiset.prod_zero] at hB
+    exact absurd hB.symm hp.one_lt.ne'
+  · rw [Multiset.prod_cons] at hB
+    have ha : 2 ≤ a := h2 a (Multiset.mem_cons_self a s)
+    have hs1 : s.prod = 1 := by
+      rcases Nat.prime_mul_iff.mp (hB ▸ hp) with ⟨_, h⟩ | ⟨_, h⟩
+      · exact h
+      · omega
+    have hs0 : s = 0 := by
+      rcases empty_or_cons s with rfl | ⟨c, t, rfl⟩
+      · rfl
+      · exfalso
+        have hc : 2 ≤ c := h2 c (by simp)
+        rw [Multiset.prod_cons] at hs1
+        have := Nat.eq_one_of_mul_eq_one_right hs1
+        omega
+    subst hs0
+    simp only [Multiset.prod_zero, mul_one] at hB
+    simp [hB]
+
+/-- If `x` (all members `≥ 2`) refines `y` and the prime `p` is a member of `y`, then
+`{p}` is one of the groups: there is a block of the grouping equal to `{p}`, and `p ∈ x`. -/
+theorem prime_mem_of_refines {x y : Multiset ℕ} {p : ℕ} (hp : p.Prime)
+    (hx : ∀ a ∈ x, 2 ≤ a) (h : Refines x y) (hpy : p ∈ y) : p ∈ x := by
+  obtain ⟨b, rfl, rfl⟩ := h
+  obtain ⟨B, hB, hBp⟩ := Multiset.mem_map.mp hpy
+  have hB2 : ∀ a ∈ B, 2 ≤ a := fun a ha => hx a (Multiset.mem_join.mpr ⟨B, hB, ha⟩)
+  have hBe := eq_singleton_of_prod_prime hp hB2 hBp
+  subst hBe
+  exact Multiset.mem_join.mpr ⟨{p}, hB, Multiset.mem_singleton_self p⟩
+
+/-- Cancelling a common prime factor: `p :: s` refines `p :: t` iff `s` refines `t`
+(proof of Lemma 3.1(b) of the paper: the group of the added block `e_i` is a single block). -/
+theorem refines_cons_prime_iff {p : ℕ} (hp : p.Prime) {s t : Multiset ℕ}
+    (hs : ∀ a ∈ s, 2 ≤ a) : Refines (p ::ₘ s) (p ::ₘ t) ↔ Refines s t := by
+  constructor
+  · rintro ⟨b, hb, hm⟩
+    have hmem : p ∈ b.map Multiset.prod := by rw [hm]; exact Multiset.mem_cons_self p t
+    obtain ⟨B, hB, hBp⟩ := Multiset.mem_map.mp hmem
+    have hB2 : ∀ a ∈ B, 2 ≤ a := by
+      intro a ha
+      have hab : a ∈ b.sum := Multiset.mem_join.mpr ⟨B, hB, ha⟩
+      rw [hb] at hab
+      rcases Multiset.mem_cons.mp hab with rfl | h
+      · exact hp.two_le
+      · exact hs a h
+    have hBe := eq_singleton_of_prod_prime hp hB2 hBp
+    subst hBe
+    obtain ⟨b', rfl⟩ := Multiset.exists_cons_of_mem hB
+    refine ⟨b', ?_, ?_⟩
+    · rw [Multiset.sum_cons, Multiset.singleton_add] at hb
+      exact (Multiset.cons_inj_right p).mp hb
+    · rw [Multiset.map_cons, Multiset.prod_singleton] at hm
+      exact (Multiset.cons_inj_right p).mp hm
+  · rintro ⟨b, rfl, rfl⟩
+    refine ⟨{p} ::ₘ b, ?_, ?_⟩
+    · simp [Multiset.singleton_add]
+    · simp
+
+theorem prime_mul_div {n p : ℕ} (hpn : p ∣ n) : p * (n / p) = n := Nat.mul_div_cancel' hpn
+
+/-- The singleton coatom `c_p = {p, n / p}` (the paper's `c_i = {e_i, λ - e_i}`). -/
+def singletonCoatom {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p) :
+    Factorization n :=
+  ⟨{p, n / p}, mem_factorizations_iff.mpr ⟨by simp [prime_mul_div hpn], by
+    intro a ha
+    simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at ha
+    rcases ha with rfl | rfl
+    · exact hp.two_le
+    · omega⟩⟩
+
+/-- **Lemma 3.1(a)** of the paper. A factorization lies below the singleton coatom
+`{p, n / p}` if and only if it has the prime `p` as a factor (the paper: "has a block equal
+to `e_i`"). Hypotheses: `p` is a prime dividing `n` and `n / p > 1` (the paper's
+`N ≥ 2`, `λ_i ≥ 1`). -/
+theorem le_singletonCoatom_iff {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (x : Factorization n) : x ≤ singletonCoatom hp hpn h1 ↔ p ∈ x.val := by
+  have hx2 := factorization_factors x.property
+  constructor
+  · intro h
+    exact prime_mem_of_refines hp hx2 h (by simp [singletonCoatom])
+  · intro h
+    obtain ⟨s, hs⟩ := Multiset.exists_cons_of_mem h
+    have hprod : s.prod = n / p := by
+      have hx := factorization_prod x.property
+      rw [hs, Multiset.prod_cons] at hx
+      have hp0 : 0 < p := hp.pos
+      rw [← hx, Nat.mul_div_cancel_left _ hp0]
+    show Refines x.val {p, n / p}
+    rw [hs, Multiset.insert_eq_cons]
+    have hs2 : ∀ a ∈ s, 2 ≤ a := fun a ha => hx2 a (by rw [hs]; exact Multiset.mem_cons_of_mem ha)
+    refine (refines_cons_prime_iff hp hs2).mpr ?_
+    simpa [hprod] using refines_singleton s
+
+/-- The map `ι_p : σ ↦ σ ⊎ {p}` from factorizations of `n / p` to factorizations of `n`
+(the paper's `ι_i`). -/
+def addPrime {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (σ : Factorization (n / p)) :
+    Factorization n :=
+  ⟨p ::ₘ σ.val, mem_factorizations_iff.mpr ⟨by
+    rw [Multiset.prod_cons, factorization_prod σ.property, prime_mul_div hpn], by
+    intro a ha
+    rcases Multiset.mem_cons.mp ha with rfl | ha
+    · exact hp.two_le
+    · exact factorization_factors σ.property a ha⟩⟩
+
+theorem addPrime_val {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (σ : Factorization (n / p)) :
+    (addPrime hp hpn σ).val = p ::ₘ σ.val := rfl
+
+/-- `ι_p` preserves rank: it adds exactly one factor. -/
+theorem addPrime_card {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (σ : Factorization (n / p)) :
+    (addPrime hp hpn σ).val.card = σ.val.card + 1 := by
+  simp [addPrime_val]
+
+/-- **Lemma 3.1(b), first half.** `ι_p` is an order embedding:
+`σ ⊎ {p} ≤ τ ⊎ {p} ↔ σ ≤ τ`. -/
+theorem addPrime_le_iff {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (σ τ : Factorization (n / p)) :
+    addPrime hp hpn σ ≤ addPrime hp hpn τ ↔ σ ≤ τ :=
+  refines_cons_prime_iff hp (factorization_factors σ.property)
+
+/-- **Lemma 3.1(a)+(b), the image.** The image of `ι_p` is exactly the set of
+factorizations having `p` as a factor, i.e. the lower interval `[0̂, c_p]`. -/
+theorem range_addPrime {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p) :
+    Set.range (addPrime hp hpn) = Set.Iic (singletonCoatom hp hpn h1) := by
+  ext x
+  rw [Set.mem_Iic, le_singletonCoatom_iff]
+  constructor
+  · rintro ⟨σ, rfl⟩
+    exact Multiset.mem_cons_self p σ.val
+  · intro h
+    have hx2 := factorization_factors x.property
+    refine ⟨⟨x.val.erase p, mem_factorizations_iff.mpr ⟨?_, ?_⟩⟩, ?_⟩
+    · have hx : p * (x.val.erase p).prod = n := by
+        rw [← Multiset.prod_cons, Multiset.cons_erase h]; exact factorization_prod x.property
+      exact (Nat.mul_div_cancel_left _ hp.pos).symm.trans (congrArg (· / p) hx)
+    · intro a ha
+      exact hx2 a (Multiset.mem_of_mem_erase ha)
+    · exact Subtype.ext (Multiset.cons_erase h)
+
+/-- **Lemma 3.1(b) of the paper.** For a prime `p` dividing `n` with `n / p > 1`,
+`σ ↦ σ ⊎ {p}` is an order isomorphism from the factorizations of `n / p` onto the lower
+interval below the singleton coatom `{p, n / p}`; its inverse deletes one factor `p`.
+(The paper: `ι_i : V_{λ - e_i} → [0̂, c_i]` is an isomorphism; rank preservation is
+`addPrime_card`.) -/
+def lowerIntervalIso {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p) :
+    Factorization (n / p) ≃o Set.Iic (singletonCoatom hp hpn h1) where
+  toFun σ := ⟨addPrime hp hpn σ,
+    (le_singletonCoatom_iff hp hpn h1 _).mpr (Multiset.mem_cons_self p σ.val)⟩
+  invFun x := ⟨x.val.val.erase p, mem_factorizations_iff.mpr ⟨by
+      have h := (le_singletonCoatom_iff hp hpn h1 x.val).mp x.property
+      have hx : p * (x.val.val.erase p).prod = n := by
+        rw [← Multiset.prod_cons, Multiset.cons_erase h]; exact factorization_prod x.val.property
+      exact (Nat.mul_div_cancel_left _ hp.pos).symm.trans (congrArg (· / p) hx), by
+      intro a ha
+      exact factorization_factors x.val.property a (Multiset.mem_of_mem_erase ha)⟩⟩
+  left_inv σ := Subtype.ext (Multiset.erase_cons_head p σ.val)
+  right_inv x := Subtype.ext (Subtype.ext
+    (Multiset.cons_erase ((le_singletonCoatom_iff hp hpn h1 x.val).mp x.property)))
+  map_rel_iff' := by
+    intro σ τ
+    exact addPrime_le_iff hp hpn σ τ
+
+theorem lowerIntervalIso_apply {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (σ : Factorization (n / p)) :
+    ((lowerIntervalIso hp hpn h1 σ : Set.Iic (singletonCoatom hp hpn h1)) : Factorization n).val =
+      p ::ₘ σ.val := rfl
+
+/-! ### Lemma 3.2 -/
+
+/-- The key step of Lemma 3.2 (in the factorization language, with the smallest *factor*
+in place of the paper's smallest block *mass*; the argument splits off one prime instead of
+splitting a block into all its singletons). If `π, π'` have no prime factor, the same number
+of factors, every factorization with a prime factor below `π` is below `π'`, and
+`π ≠ π'`, then every factor of `π` is larger than some factor of `π'`. -/
+theorem lemma32_key {n : ℕ} {π π' : Factorization n}
+    (hF' : ∀ a ∈ π'.val, ¬ a.Prime)
+    (hF : ∀ a ∈ π.val, ¬ a.Prime)
+    (hcard : π.val.card = π'.val.card)
+    (hL : ∀ σ : Factorization n, (∃ q ∈ σ.val, q.Prime) → σ ≤ π → σ ≤ π')
+    (hne : π ≠ π') : ∀ B ∈ π.val, ∃ c ∈ π'.val, c < B := by
+  intro B hB
+  have hx2 := factorization_factors π.property
+  have hB2 : 2 ≤ B := hx2 B hB
+  obtain ⟨S, hS⟩ := Multiset.exists_cons_of_mem hB
+  have hS2 : ∀ a ∈ S, 2 ≤ a := fun a ha => hx2 a (by rw [hS]; exact Multiset.mem_cons_of_mem ha)
+  obtain ⟨p, hp, q, hBpq⟩ : ∃ p, p.Prime ∧ ∃ q, p * q = B :=
+    ⟨B.minFac, Nat.minFac_prime (by omega), B / B.minFac, Nat.mul_div_cancel' (Nat.minFac_dvd B)⟩
+  have hq2 : 2 ≤ q := by
+    have hq0 : q ≠ 0 := by intro h; rw [h, mul_zero] at hBpq; omega
+    have hq1 : q ≠ 1 := by intro h; rw [h, mul_one] at hBpq; exact hF B hB (hBpq ▸ hp)
+    omega
+  have hqB : q < B := by
+    rw [← hBpq]
+    have := hp.two_le
+    nlinarith
+  -- ρ = π with the factor B replaced by p, q
+  have hρmem : (p ::ₘ q ::ₘ S) ∈ factorizations n := by
+    apply mem_factorizations_iff.mpr
+    constructor
+    · have hx := factorization_prod π.property
+      rw [hS, Multiset.prod_cons] at hx
+      rw [Multiset.prod_cons, Multiset.prod_cons, ← mul_assoc, hBpq, hx]
+    · intro a ha
+      rcases Multiset.mem_cons.mp ha with rfl | ha
+      · exact hp.two_le
+      rcases Multiset.mem_cons.mp ha with rfl | ha
+      · exact hq2
+      · exact hS2 a ha
+  let ρ : Factorization n := ⟨p ::ₘ q ::ₘ S, hρmem⟩
+  have hρπ : ρ ≤ π := by
+    show Refines (p ::ₘ q ::ₘ S) π.val
+    rw [hS]
+    have h1 : Refines ({p, q} : Multiset ℕ) {B} := by
+      simpa [hBpq] using refines_singleton ({p, q} : Multiset ℕ)
+    have h2 := refines_add h1 (refines_refl S)
+    simpa using h2
+  have hρπ' : ρ ≤ π' := hL ρ ⟨p, Multiset.mem_cons_self _ _, hp⟩ hρπ
+  have hpπ' : p ∉ π'.val := fun h => hF' p h hp
+  have hne' : ρ.val ≠ π'.val := by
+    intro h
+    apply hpπ'
+    rw [← h]
+    exact Multiset.mem_cons_self _ _
+  obtain ⟨z, hz, hzπ'⟩ := strict_refines_pair π'.property hne' hρπ'
+  obtain ⟨a, b, s, hab0, rfl⟩ := mem_pairMerges_iff.mp hz
+  have hab : p ::ₘ q ::ₘ S = a ::ₘ b ::ₘ s := hab0
+  have hzc : ((a * b) ::ₘ s).card = π'.val.card := by
+    have h1 : (p ::ₘ q ::ₘ S).card = (a ::ₘ b ::ₘ s).card := by rw [hab]
+    simp only [Multiset.card_cons] at h1
+    rw [← hcard, hS]
+    simp only [Multiset.card_cons]
+    omega
+  have hzeq : (a * b) ::ₘ s = π'.val := (refines_card π'.property hzπ').2 hzc.symm
+  -- p is one of the two merged factors
+  have hp_ab : ∃ r, a ::ₘ b ::ₘ s = p ::ₘ r ::ₘ s ∧ a * b = p * r := by
+    have hpmem : p ∈ a ::ₘ b ::ₘ s := by
+      rw [← hab]; exact Multiset.mem_cons_self _ _
+    rcases Multiset.mem_cons.mp hpmem with h | h
+    · exact ⟨b, by rw [h], by rw [h]⟩
+    rcases Multiset.mem_cons.mp h with h | h
+    · exact ⟨a, by rw [h, Multiset.cons_swap], by rw [h, mul_comm]⟩
+    · exfalso
+      apply hpπ'
+      rw [← hzeq]
+      exact Multiset.mem_cons_of_mem h
+  obtain ⟨r, hr, hrm⟩ := hp_ab
+  have hqS : q ::ₘ S = r ::ₘ s := (Multiset.cons_inj_right p).mp (hab.trans hr)
+  by_cases hrq : r = q
+  · exfalso
+    subst hrq
+    have hSs : S = s := (Multiset.cons_inj_right _).mp hqS
+    apply hne
+    apply Subtype.ext
+    rw [← hzeq, hS, hrm, hBpq, hSs]
+  · refine ⟨q, ?_, hqB⟩
+    have hqmem : q ∈ r ::ₘ s := by rw [← hqS]; exact Multiset.mem_cons_self _ _
+    rcases Multiset.mem_cons.mp hqmem with h | h
+    · exact absurd h.symm hrq
+    · rw [← hzeq]; exact Multiset.mem_cons_of_mem h
+
+/-- **Lemma 3.2 (T) of the paper.** Two factorizations of `n` with no prime factor (the
+paper's `F`: no singleton block) and the same number of factors (the same rank), which have
+the same factorizations-with-a-prime-factor below them (the paper's `L(π) = L(π')`, `W` =
+factorizations having a prime factor), are equal. -/
+theorem lemma32 {n : ℕ} {π π' : Factorization n}
+    (hF : ∀ a ∈ π.val, ¬ a.Prime) (hF' : ∀ a ∈ π'.val, ¬ a.Prime)
+    (hcard : π.val.card = π'.val.card)
+    (hL : ∀ σ : Factorization n, (∃ q ∈ σ.val, q.Prime) → (σ ≤ π ↔ σ ≤ π')) :
+    π = π' := by
+  by_contra hne
+  have h1 := lemma32_key hF' hF hcard (fun σ hσ => (hL σ hσ).1) hne
+  have h2 := lemma32_key hF hF' hcard.symm (fun σ hσ => (hL σ hσ).2) (Ne.symm hne)
+  have hall : ∀ m : ℕ, m ∉ π.val ∧ m ∉ π'.val := by
+    intro m
+    induction m using Nat.strong_induction_on with
+    | _ m ih =>
+      constructor
+      · intro hm
+        obtain ⟨c, hc, hlt⟩ := h1 m hm
+        exact (ih c hlt).2 hc
+      · intro hm
+        obtain ⟨c, hc, hlt⟩ := h2 m hm
+        exact (ih c hlt).1 hc
+  have h0 : π.val = 0 := Multiset.eq_zero_iff_forall_notMem.mpr (fun m => (hall m).1)
+  have h0' : π'.val = 0 := Multiset.eq_zero_iff_forall_notMem.mpr (fun m => (hall m).2)
+  exact hne (Subtype.ext (h0.trans h0'.symm))
+
+/-- **Corollary 3.3 of the paper (rank-preserving form).** An automorphism of the
+factorization poset that preserves the number of factors (the rank) and fixes every
+factorization having a prime factor (the paper's `W`) is the identity. (The paper notes that
+an automorphism preserves rank; here that is taken as the hypothesis `hrank`.) -/
+theorem cor33 {n : ℕ} (ψ : Factorization n ≃o Factorization n)
+    (hrank : ∀ π, (ψ π).val.card = π.val.card)
+    (hW : ∀ σ : Factorization n, (∃ q ∈ σ.val, q.Prime) → ψ σ = σ) : ∀ π, ψ π = π := by
+  intro π
+  by_cases hπ : ∃ q ∈ π.val, q.Prime
+  · exact hW π hπ
+  by_cases hψπ : ∃ q ∈ (ψ π).val, q.Prime
+  · exact ψ.injective (hW (ψ π) hψπ)
+  simp only [not_exists, not_and] at hπ hψπ
+  refine lemma32 hψπ hπ (hrank π) ?_
+  intro σ hσ
+  have h := ψ.le_iff_le (x := σ) (y := π)
+  rw [hW σ hσ] at h
+  exact h
+
+/-! ### An exceptional automorphism: `n = 16`
+
+The paper's exceptional shape `λ = (4)`: in `V_(4)` (integer partitions of 4, i.e. the
+factorizations of `2^4 = 16`) the two coatoms `{2, 8}` and `{4, 4}` (the paper's `{1,3}` and
+`{2,2}`) can be exchanged by an automorphism. -/
+
+attribute [local irreducible] factorizations
+
+open Classical in
+/-- Exchanging two incomparable elements that have the same other elements below them and
+the same other elements above them is an order automorphism. -/
+noncomputable def swapOrderIso {α : Type*} [PartialOrder α] (a b : α)
+    (hab : ¬ a ≤ b) (hba : ¬ b ≤ a)
+    (hlow : ∀ z, z ≠ a → z ≠ b → (z ≤ a ↔ z ≤ b))
+    (hup : ∀ z, z ≠ a → z ≠ b → (a ≤ z ↔ b ≤ z)) : α ≃o α where
+  toEquiv := Equiv.swap a b
+  map_rel_iff' := by
+    intro x y
+    show Equiv.swap a b x ≤ Equiv.swap a b y ↔ x ≤ y
+    rcases eq_or_ne x a with hxa | hxa
+    · rw [hxa, Equiv.swap_apply_left]
+      rcases eq_or_ne y a with hya | hya
+      · rw [hya, Equiv.swap_apply_left]; exact iff_of_true le_rfl le_rfl
+      rcases eq_or_ne y b with hyb | hyb
+      · rw [hyb, Equiv.swap_apply_right]; exact iff_of_false hba hab
+      · rw [Equiv.swap_apply_of_ne_of_ne hya hyb]; exact (hup y hya hyb).symm
+    rcases eq_or_ne x b with hxb | hxb
+    · rw [hxb, Equiv.swap_apply_right]
+      rcases eq_or_ne y a with hya | hya
+      · rw [hya, Equiv.swap_apply_left]; exact iff_of_false hab hba
+      rcases eq_or_ne y b with hyb | hyb
+      · rw [hyb, Equiv.swap_apply_right]; exact iff_of_true le_rfl le_rfl
+      · rw [Equiv.swap_apply_of_ne_of_ne hya hyb]; exact hup y hya hyb
+    · rw [Equiv.swap_apply_of_ne_of_ne hxa hxb]
+      rcases eq_or_ne y a with hya | hya
+      · rw [hya, Equiv.swap_apply_left]; exact (hlow x hxa hxb).symm
+      rcases eq_or_ne y b with hyb | hyb
+      · rw [hyb, Equiv.swap_apply_right]; exact hlow x hxa hxb
+      · rw [Equiv.swap_apply_of_ne_of_ne hya hyb]
+
+theorem swapOrderIso_apply_left {α : Type*} [PartialOrder α] (a b : α)
+    (hab : ¬ a ≤ b) (hba : ¬ b ≤ a)
+    (hlow : ∀ z, z ≠ a → z ≠ b → (z ≤ a ↔ z ≤ b))
+    (hup : ∀ z, z ≠ a → z ≠ b → (a ≤ z ↔ b ≤ z)) :
+    swapOrderIso a b hab hba hlow hup a = b := by
+  classical
+  show Equiv.swap a b a = b
+  exact Equiv.swap_apply_left a b
+
+/-- The finite certificate for `n = 16`, checked by `decide` on the explicit list of all
+coarsenings of `[2, 2, 2, 2]`. -/
+theorem facts16 : ∀ y ∈ coarseL [2, 2, 2, 2],
+    (y : Multiset ℕ) ≠ (([2, 8] : List ℕ) : Multiset ℕ) →
+    (y : Multiset ℕ) ≠ (([4, 4] : List ℕ) : Multiset ℕ) →
+      (((∃ w ∈ coarseL y, (w : Multiset ℕ) = (([2, 8] : List ℕ) : Multiset ℕ)) ↔
+        (∃ w ∈ coarseL y, (w : Multiset ℕ) = (([4, 4] : List ℕ) : Multiset ℕ))) ∧
+       ((∃ w ∈ coarseL [2, 8], (w : Multiset ℕ) = (y : Multiset ℕ)) ↔
+        (∃ w ∈ coarseL [4, 4], (w : Multiset ℕ) = (y : Multiset ℕ)))) := by
+  decide
+
+theorem incomparable16 :
+    (¬ ∃ w ∈ coarseL [2, 8], (w : Multiset ℕ) = (([4, 4] : List ℕ) : Multiset ℕ)) ∧
+    (¬ ∃ w ∈ coarseL [4, 4], (w : Multiset ℕ) = (([2, 8] : List ℕ) : Multiset ℕ)) := by
+  decide
+
+theorem mem_of_list {n : ℕ} (l : List ℕ) (hp : l.prod = n) (h2 : ∀ x ∈ l, 2 ≤ x) :
+    ((l : Multiset ℕ)) ∈ factorizations n :=
+  mem_factorizations_iff.mpr ⟨by rw [Multiset.prod_coe]; exact hp,
+    fun t ht => h2 t (Multiset.mem_coe.mp ht)⟩
+
+/-- The factorization given by an explicit list of factors. -/
+def facOfList {n : ℕ} (m : List ℕ) (hm : m.prod = n) (hm2 : ∀ x ∈ m, 2 ≤ x) : Factorization n :=
+  Subtype.mk (p := fun x => x ∈ factorizations n) (m : Multiset ℕ) (mem_of_list m hm hm2)
+
+/-- The coatom `{2, 8}` of the factorizations of 16. -/
+def u16 : Factorization 16 := facOfList [2, 8] (by norm_num) (by decide)
+
+/-- The coatom `{4, 4}` of the factorizations of 16. -/
+def v16 : Factorization 16 := facOfList [4, 4] (by norm_num) (by decide)
+
+/-- Every factorization of 16 is (as a multiset) a coarsening of `[2, 2, 2, 2]`. -/
+theorem exists_list_16 (z : Factorization 16) :
+    ∃ y ∈ coarseL [2, 2, 2, 2], (y : Multiset ℕ) = z.val := by
+  have hb : Refines ((Nat.primeFactorsList 16 : List ℕ) : Multiset ℕ) z.val :=
+    factorizationBottom_le (by norm_num : 0 < 16) z
+  have hpf : Nat.primeFactorsList 16 = [2, 2, 2, 2] := by
+    simp
+  rw [hpf] at hb
+  exact exists_coarseL_of_refines _ (by decide) z.val hb
+    (fun h => by have := factorization_factors z.property 1 h; omega)
+
+private theorem le_list_iff (z : Factorization 16) (y : List ℕ) (hy : (y : Multiset ℕ) = z.val)
+    (m : List ℕ) (hm : m.prod = 16) (hm2 : ∀ x ∈ m, 2 ≤ x) :
+    (z ≤ facOfList m hm hm2 ↔
+      ∃ w ∈ coarseL y, (w : Multiset ℕ) = (m : Multiset ℕ)) ∧
+    (facOfList m hm hm2 ≤ z ↔
+      ∃ w ∈ coarseL m, (w : Multiset ℕ) = (y : Multiset ℕ)) := by
+  have hz2 := factorization_factors z.property
+  have hy2 : ∀ x ∈ y, 2 ≤ x := fun x hx => hz2 x (by rw [← hy]; exact Multiset.mem_coe.mpr hx)
+  have hy1 : 1 ∉ y := fun h => by have := hy2 1 h; omega
+  have hm1 : 1 ∉ m := fun h => by have := hm2 1 h; omega
+  constructor
+  · show Refines z.val (m : Multiset ℕ) ↔ _
+    rw [← hy]
+    exact refines_coe_iff y m hy2 hm1
+  · show Refines (m : Multiset ℕ) z.val ↔ _
+    rw [← hy]
+    exact refines_coe_iff m y hm2 hy1
+
+/-- **Example (the exceptional shape `λ = (4)`).** The poset of factorizations of `16 = 2^4`
+(isomorphic to the integer partitions of 4, the paper's `V_(4)`) has an automorphism that
+exchanges the coatoms `{2, 8}` and `{4, 4}`; in particular it is not the identity, although it
+fixes every other element. -/
+theorem aut16 : ∃ ψ : Factorization 16 ≃o Factorization 16,
+    ψ u16 = v16 ∧ ψ v16 = u16 ∧ ∀ z, z ≠ u16 → z ≠ v16 → ψ z = z := by
+  classical
+  have huv : ¬ u16 ≤ v16 := by
+    intro h
+    have := ((le_list_iff v16 [4, 4] rfl [2, 8] rfl (by decide)).2).mp h
+    exact incomparable16.1 this
+  have hvu : ¬ v16 ≤ u16 := by
+    intro h
+    have := ((le_list_iff u16 [2, 8] rfl [4, 4] rfl (by decide)).2).mp h
+    exact incomparable16.2 this
+  have hfacts : ∀ z : Factorization 16, z ≠ u16 → z ≠ v16 →
+      (z ≤ u16 ↔ z ≤ v16) ∧ (u16 ≤ z ↔ v16 ≤ z) := by
+    intro z hzu hzv
+    obtain ⟨y, hy, hyz⟩ := exists_list_16 z
+    have hyu : (y : Multiset ℕ) ≠ (([2, 8] : List ℕ) : Multiset ℕ) := by
+      intro h; apply hzu; apply Subtype.ext; rw [← hyz, h]; rfl
+    have hyv : (y : Multiset ℕ) ≠ (([4, 4] : List ℕ) : Multiset ℕ) := by
+      intro h; apply hzv; apply Subtype.ext; rw [← hyz, h]; rfl
+    obtain ⟨f1, f2⟩ := facts16 y hy hyu hyv
+    have A := le_list_iff z y hyz [2, 8] rfl (by decide)
+    have B := le_list_iff z y hyz [4, 4] rfl (by decide)
+    exact ⟨A.1.trans (f1.trans B.1.symm), A.2.trans (f2.trans B.2.symm)⟩
+  refine ⟨swapOrderIso u16 v16 huv hvu (fun z h1 h2 => (hfacts z h1 h2).1)
+    (fun z h1 h2 => (hfacts z h1 h2).2), ?_, ?_, ?_⟩
+  · exact swapOrderIso_apply_left _ _ _ _ _ _
+  · show Equiv.swap u16 v16 v16 = u16
+    exact Equiv.swap_apply_right u16 v16
+  · intro z h1 h2
+    show Equiv.swap u16 v16 z = z
+    exact Equiv.swap_apply_of_ne_of_ne h1 h2
+
+theorem u16_ne_v16 : u16 ≠ v16 := by
+  intro h
+  have h' : (([2, 8] : List ℕ) : Multiset ℕ) = (([4, 4] : List ℕ) : Multiset ℕ) :=
+    congrArg Subtype.val h
+  exact absurd h' (by decide)
+
+/-- The factorization poset of 16 has a non-identity automorphism. -/
+theorem aut16_ne_refl : ∃ ψ : Factorization 16 ≃o Factorization 16, ψ ≠ OrderIso.refl _ := by
+  obtain ⟨ψ, h1, -, -⟩ := aut16
+  refine ⟨ψ, fun h => u16_ne_v16 ?_⟩
+  rw [h] at h1
+  exact h1
+
+/-! ### Rank: order automorphisms preserve the number of factors
+
+The paper's Proposition 2.1 (grading) is used in Corollary 3.3 only through "an automorphism
+preserves rank". Here: the coheight of a factorization (the length of the longest chain above
+it) is its number of factors minus one, so every order automorphism preserves the number of
+factors. -/
+
+/-- The coheight of a factorization is its number of factors minus one. -/
+theorem coheight_eq_card_sub_one {n : ℕ} : ∀ k, ∀ x : Factorization n, x.val.card = k →
+    Order.coheight x = ((k - 1 : ℕ) : ℕ∞) := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro x hk
+  apply le_antisymm
+  · rw [Order.coheight_le_coe_iff]
+    intro y hy
+    have hlt : y.val.card < x.val.card :=
+      refines_card_lt y.property (fun h => hy.ne (Subtype.ext h)) hy.le
+    rw [ih _ (hk ▸ hlt) y rfl]
+    have hy1 : 1 ≤ y.val.card := by
+      by_contra h0
+      have h0' : y.val = 0 := Multiset.card_eq_zero.mp (by omega)
+      have hn : n = 1 := by
+        have := factorization_prod y.property
+        rw [h0', Multiset.prod_zero] at this
+        exact this.symm
+      subst hn
+      apply hy.ne
+      apply Subtype.ext
+      rw [factorization_one x.property, h0']
+    exact_mod_cast (by omega : y.val.card - 1 < k - 1)
+  · rcases Nat.lt_or_ge k 2 with hk2 | hk2
+    · have : k - 1 = 0 := by omega
+      rw [this]
+      exact bot_le
+    · obtain ⟨a, b, s, hx⟩ : ∃ a b s, x.val = a ::ₘ b ::ₘ s := by
+        rcases empty_or_cons x.val with h | ⟨a, t, ht⟩
+        · rw [h] at hk; simp at hk; omega
+        rcases empty_or_cons t with h | ⟨b, s, hs⟩
+        · rw [ht, h] at hk; simp at hk; omega
+        exact ⟨a, b, s, by rw [ht, hs]⟩
+      have hz : ((a * b) ::ₘ s) ∈ pairMerges x.val :=
+        mem_pairMerges_iff.mpr ⟨a, b, s, hx, rfl⟩
+      obtain ⟨hzmem, hzc, hxz⟩ := pair_merge_properties x.property hz
+      let z : Factorization n := ⟨(a * b) ::ₘ s, hzmem⟩
+      have hxz' : x < z := by
+        refine lt_of_le_of_ne hxz ?_
+        intro h
+        have hc : x.val.card = ((a * b) ::ₘ s).card :=
+          congrArg (fun w : Factorization n => w.val.card) h
+        omega
+      have hzk : z.val.card = k - 1 := by
+        show ((a * b) ::ₘ s).card = k - 1
+        omega
+      have h1 := Order.coheight_add_one_le hxz'
+      rw [ih (k - 1) (by omega) z hzk] at h1
+      have : k - 1 = (k - 1 - 1) + 1 := by omega
+      rw [this]
+      exact_mod_cast h1
+
+/-- Every order isomorphism between factorization posets of the same `n` preserves the number
+of factors (the paper: an automorphism of `V_λ` preserves rank, Proposition 2.1). -/
+theorem orderIso_card {n : ℕ} (ψ : Factorization n ≃o Factorization n) (x : Factorization n) :
+    (ψ x).val.card = x.val.card := by
+  have h := Order.coheight_orderIso ψ x
+  rw [coheight_eq_card_sub_one _ (ψ x) rfl, coheight_eq_card_sub_one _ x rfl] at h
+  have h' : (ψ x).val.card - 1 = x.val.card - 1 := by exact_mod_cast h
+  by_cases hn : n = 1
+  · subst hn
+    rw [factorization_one (ψ x).property, factorization_one x.property]
+  · have hpos : ∀ w : Factorization n, 1 ≤ w.val.card := by
+      intro w
+      by_contra h0
+      have h0' : w.val = 0 := Multiset.card_eq_zero.mp (by omega)
+      have := factorization_prod w.property
+      rw [h0', Multiset.prod_zero] at this
+      exact hn this.symm
+    have := hpos x
+    have := hpos (ψ x)
+    omega
+
+/-- **Corollary 3.3 of the paper.** An automorphism of the factorization poset of `n` that
+fixes every factorization having a prime factor (the paper's `W`) is the identity. -/
+theorem cor33_aut {n : ℕ} (ψ : Factorization n ≃o Factorization n)
+    (hW : ∀ σ : Factorization n, (∃ q ∈ σ.val, q.Prime) → ψ σ = σ) : ψ = OrderIso.refl _ := by
+  ext π
+  exact cor33 ψ (orderIso_card ψ) hW π
+
+/-- **Lemma 3.1(c) of the paper.** For distinct primes `p, q` dividing `n`, an element
+`σ ⊎ {p}` of `[0̂, c_p]` lies below `c_q = {q, n / q}` iff `σ` lies below the singleton coatom
+`c'_q = {q, (n / p) / q}` of the factorizations of `n / p`. (The paper's hypothesis `N ≥ 3`
+appears as `1 < n / p / q`.) -/
+theorem lemma31c {n p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hpn : p ∣ n) (hqn : q ∣ n) (h1q : 1 < n / q)
+    (hqn' : q ∣ n / p) (h1' : 1 < n / p / q) (σ : Factorization (n / p)) :
+    addPrime hp hpn σ ≤ singletonCoatom hq hqn h1q ↔ σ ≤ singletonCoatom hq hqn' h1' := by
+  rw [le_singletonCoatom_iff, le_singletonCoatom_iff, addPrime_val, Multiset.mem_cons]
+  constructor
+  · rintro (h | h)
+    · exact absurd h.symm hpq
+    · exact h
+  · exact Or.inr
+
+end OMA.S_oeis_a369713
+
+#print axioms OMA.S_oeis_a369713.eq_singleton_of_prod_prime
+#print axioms OMA.S_oeis_a369713.prime_mem_of_refines
+#print axioms OMA.S_oeis_a369713.refines_cons_prime_iff
+#print axioms OMA.S_oeis_a369713.prime_mul_div
+#print axioms OMA.S_oeis_a369713.singletonCoatom
+#print axioms OMA.S_oeis_a369713.le_singletonCoatom_iff
+#print axioms OMA.S_oeis_a369713.addPrime
+#print axioms OMA.S_oeis_a369713.addPrime_val
+#print axioms OMA.S_oeis_a369713.addPrime_card
+#print axioms OMA.S_oeis_a369713.addPrime_le_iff
+#print axioms OMA.S_oeis_a369713.range_addPrime
+#print axioms OMA.S_oeis_a369713.lowerIntervalIso
+#print axioms OMA.S_oeis_a369713.lowerIntervalIso_apply
+#print axioms OMA.S_oeis_a369713.lemma32_key
+#print axioms OMA.S_oeis_a369713.lemma32
+#print axioms OMA.S_oeis_a369713.cor33
+#print axioms OMA.S_oeis_a369713.swapOrderIso_apply_left
+#print axioms OMA.S_oeis_a369713.facts16
+#print axioms OMA.S_oeis_a369713.incomparable16
+#print axioms OMA.S_oeis_a369713.mem_of_list
+#print axioms OMA.S_oeis_a369713.facOfList
+#print axioms OMA.S_oeis_a369713.u16
+#print axioms OMA.S_oeis_a369713.v16
+#print axioms OMA.S_oeis_a369713.exists_list_16
+#print axioms OMA.S_oeis_a369713.aut16
+#print axioms OMA.S_oeis_a369713.u16_ne_v16
+#print axioms OMA.S_oeis_a369713.aut16_ne_refl
+#print axioms OMA.S_oeis_a369713.coheight_eq_card_sub_one
+#print axioms OMA.S_oeis_a369713.orderIso_card
+#print axioms OMA.S_oeis_a369713.cor33_aut
+#print axioms OMA.S_oeis_a369713.lemma31c
+
+namespace OMA.S_oeis_a369713
+
+attribute [local irreducible] factorizations
+
+/-! ## Automorphisms paper, Sections 4 and 7: the induction step
+
+Continuation of the dictionary above: `ψ` is an automorphism of the factorization poset of `n`
+(the paper's `V_λ`). Fixing a singleton coatom `c_p = {p, n / p}`, it restricts to the lower
+interval `[0̂, c_p]`, which `lowerIntervalIso` identifies with the factorizations of `n / p`
+(the paper's `V_{λ - e_i}`); `inducedAut` is the paper's `τ = ι_i⁻¹ ψ ι_i`. -/
+
+/-- The restriction of an automorphism fixing `c` to the lower interval `Set.Iic c`. -/
+def restrictIic {α : Type*} [PartialOrder α] (ψ : α ≃o α) (c : α) (hc : ψ c = c) :
+    Set.Iic c ≃o Set.Iic c where
+  toFun x := ⟨ψ x.val, by
+    have h := ψ.monotone (Set.mem_Iic.mp x.property)
+    rw [hc] at h
+    exact h⟩
+  invFun x := ⟨ψ.symm x.val, by
+    have h := ψ.symm.monotone (Set.mem_Iic.mp x.property)
+    have hc' : ψ.symm c = c := ψ.symm_apply_eq.mpr hc.symm
+    rw [hc'] at h
+    exact h⟩
+  left_inv x := Subtype.ext (ψ.symm_apply_apply x.val)
+  right_inv x := Subtype.ext (ψ.apply_symm_apply x.val)
+  map_rel_iff' := by
+    intro x y
+    show ψ x.val ≤ ψ y.val ↔ x.val ≤ y.val
+    exact ψ.le_iff_le
+
+/-- The paper's `τ = ι_p⁻¹ ψ ι_p`: the automorphism of the factorizations of `n / p` induced
+by an automorphism `ψ` of the factorizations of `n` that fixes the singleton coatom `c_p`. -/
+def inducedAut {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (ψ : Factorization n ≃o Factorization n)
+    (hc : ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1) :
+    Factorization (n / p) ≃o Factorization (n / p) :=
+  (lowerIntervalIso hp hpn h1).trans
+    ((restrictIic ψ _ hc).trans (lowerIntervalIso hp hpn h1).symm)
+
+/-- `ι_p ∘ τ = ψ ∘ ι_p`. -/
+theorem addPrime_inducedAut {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (ψ : Factorization n ≃o Factorization n)
+    (hc : ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1) (σ : Factorization (n / p)) :
+    addPrime hp hpn (inducedAut hp hpn h1 ψ hc σ) = ψ (addPrime hp hpn σ) :=
+  congrArg Subtype.val ((lowerIntervalIso hp hpn h1).apply_symm_apply
+    ((restrictIic ψ _ hc) (lowerIntervalIso hp hpn h1 σ)))
+
+/-- If the induced automorphism `τ` is the identity, `ψ` is the identity on `[0̂, c_p]`. -/
+theorem fix_below_of_inducedAut_eq_refl {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (ψ : Factorization n ≃o Factorization n)
+    (hc : ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1)
+    (hτ : inducedAut hp hpn h1 ψ hc = OrderIso.refl _) :
+    ∀ x, x ≤ singletonCoatom hp hpn h1 → ψ x = x := by
+  intro x hx
+  have hσ : addPrime hp hpn ((lowerIntervalIso hp hpn h1).symm ⟨x, hx⟩) = x :=
+    congrArg Subtype.val ((lowerIntervalIso hp hpn h1).apply_symm_apply ⟨x, hx⟩)
+  have h := addPrime_inducedAut hp hpn h1 ψ hc ((lowerIntervalIso hp hpn h1).symm ⟨x, hx⟩)
+  rw [hτ, OrderIso.refl_apply, hσ] at h
+  exact h.symm
+
+/-- Arithmetic: if `p ∣ n`, `q ∣ n / p` and `n / p / q > 1`, then `q ∣ n` and `n / q > 1`. -/
+theorem dvd_and_one_lt_of_div {n p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpn : p ∣ n)
+    (hqn' : q ∣ n / p) (h1' : 1 < n / p / q) : q ∣ n ∧ 1 < n / q := by
+  have e : n = q * (p * (n / p / q)) := by
+    have e1 := Nat.mul_div_cancel' hpn
+    have e2 := Nat.mul_div_cancel' hqn'
+    calc n = p * (n / p) := e1.symm
+      _ = p * (q * (n / p / q)) := by rw [e2]
+      _ = q * (p * (n / p / q)) := by ring
+  refine ⟨⟨p * (n / p / q), e⟩, ?_⟩
+  rw [e, Nat.mul_div_cancel_left _ hq.pos]
+  have := hp.two_le
+  nlinarith
+
+/-- **Step 2 of the proof of Theorem 4.2 (the part using Lemma 3.1(c)).** If `ψ` fixes the
+singleton coatoms `c_p` and `c_q` (`q ≠ p`), the induced automorphism `τ` of the factorizations
+of `n / p` fixes the singleton coatom `c'_q = {q, n / p / q}`. -/
+theorem inducedAut_fix {n p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hpn : p ∣ n) (h1 : 1 < n / p) (ψ : Factorization n ≃o Factorization n)
+    (hc : ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1)
+    (hqn' : q ∣ n / p) (h1' : 1 < n / p / q)
+    (hcq : ∀ (hqn : q ∣ n) (h1q : 1 < n / q),
+      ψ (singletonCoatom hq hqn h1q) = singletonCoatom hq hqn h1q) :
+    inducedAut hp hpn h1 ψ hc (singletonCoatom hq hqn' h1') = singletonCoatom hq hqn' h1' := by
+  obtain ⟨hqn, h1q⟩ := dvd_and_one_lt_of_div hp hq hpn hqn' h1'
+  have key : ∀ σ, inducedAut hp hpn h1 ψ hc σ ≤ singletonCoatom hq hqn' h1' ↔
+      σ ≤ singletonCoatom hq hqn' h1' := by
+    intro σ
+    rw [← lemma31c hp hq hpq hpn hqn h1q hqn' h1', ← lemma31c hp hq hpq hpn hqn h1q hqn' h1',
+      addPrime_inducedAut]
+    conv_lhs => rw [← hcq hqn h1q]
+    exact ψ.le_iff_le
+  apply le_antisymm
+  · exact (key _).mpr le_rfl
+  · have h2 := (key ((inducedAut hp hpn h1 ψ hc).symm (singletonCoatom hq hqn' h1'))).mp
+      (le_of_eq (OrderIso.apply_symm_apply _ _))
+    have h3 := (inducedAut hp hpn h1 ψ hc).monotone h2
+    rw [OrderIso.apply_symm_apply] at h3
+    exact h3
+
+/-- **Theorem 4.2 of the paper, the part after the colour permutation has been corrected
+(Steps 2–3).** Let `ψ` be an automorphism of the factorization poset of `n` that fixes every
+singleton coatom `c_q = {q, n / q}`. Suppose that for every prime `p ∣ n` with `n / p > 1`, the
+only automorphism of the factorizations of `n / p` fixing every singleton coatom `c'_q` of a
+prime `q ≠ p` is the identity (in the paper this follows from the induction hypothesis H1 for
+`λ - e_i` together with faithfulness: such an automorphism is induced by a colour permutation
+fixing every colour `≠ i`, hence by the identity). Then `ψ` is the identity.
+Proof as in the paper: each `τ_p` is the identity, so `ψ` fixes every `[0̂, c_p]`, i.e. every
+factorization with a prime factor (Lemma 3.1(a)), and Corollary 3.3 (`cor33_aut`) applies. -/
+theorem aut_eq_refl_of_fix_singletonCoatoms {n : ℕ} (ψ : Factorization n ≃o Factorization n)
+    (hfix : ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      ψ (singletonCoatom hq hqn h1) = singletonCoatom hq hqn h1)
+    (hH : ∀ p (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p),
+      ∀ φ : Factorization (n / p) ≃o Factorization (n / p),
+        (∀ q (hq : q.Prime), q ≠ p → ∀ (hqn' : q ∣ n / p) (h1' : 1 < n / p / q),
+          φ (singletonCoatom hq hqn' h1') = singletonCoatom hq hqn' h1') →
+        φ = OrderIso.refl _) :
+    ψ = OrderIso.refl _ := by
+  apply cor33_aut ψ
+  rintro σ ⟨q, hqσ, hq⟩
+  have hqn : q ∣ n := by
+    have h := Multiset.dvd_prod hqσ
+    rwa [factorization_prod σ.property] at h
+  by_cases h1 : 1 < n / q
+  · have hτ := hH q hq hqn h1 (inducedAut hq hqn h1 ψ (hfix q hq hqn h1))
+      (fun r hr hrq hrn' h1' => inducedAut_fix hq hr (Ne.symm hrq) hqn h1 ψ (hfix q hq hqn h1)
+        hrn' h1' (fun hrn h1r => hfix r hr hrn h1r))
+    exact fix_below_of_inducedAut_eq_refl hq hqn h1 ψ _ hτ σ
+      ((le_singletonCoatom_iff hq hqn h1 σ).mpr hqσ)
+  · -- `n = q`: the poset has a single element `{q}`
+    have hpos : 0 < σ.val.prod := Multiset.prod_pos (fun a ha => by
+      have := factorization_factors σ.property a ha; omega)
+    rw [factorization_prod σ.property] at hpos
+    obtain ⟨c, hc⟩ := id hqn
+    have hdiv : n / q = c := by rw [hc, Nat.mul_div_cancel_left c hq.pos]
+    have hc0 : c ≠ 0 := by
+      intro h0
+      rw [h0, mul_zero] at hc
+      omega
+    have hc1 : c = 1 := by omega
+    rw [hc1, mul_one] at hc
+    have huniq : ∀ y : Factorization n, y.val = {q} := fun y =>
+      eq_singleton_of_prod_prime hq (factorization_factors y.property)
+        (by rw [factorization_prod y.property, hc])
+    exact Subtype.ext (by rw [huniq (ψ σ), huniq σ])
+
+/-- **The one-colour induction step (Theorem 4.2 for one colour; the skeleton of the proof of
+Corollary 1.3).** Written with `p ^ (k + 1)` (the paper's `V_(k+1)`, mass `N = k + 1`) and its
+lower interval `p ^ k` (the paper's `V_(k)`), to avoid truncated subtraction in the exponent;
+internally `p ^ (k + 1) / p = p ^ k`. If an automorphism `ψ` of the factorizations of
+`p ^ (k + 1)` fixes the singleton coatom `{p, p ^ k}` and the factorizations of `p ^ k` have
+only the identity automorphism, then `ψ` is the identity. (The paper's hypothesis `N ≥ 3` is
+not needed in this form.) -/
+theorem one_colour_step {p k : ℕ} (hp : p.Prime)
+    (ψ : Factorization (p ^ (k + 1)) ≃o Factorization (p ^ (k + 1)))
+    (hc : ∀ (hpn : p ∣ p ^ (k + 1)) (h1 : 1 < p ^ (k + 1) / p),
+      ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1)
+    (hrig : ∀ φ : Factorization (p ^ k) ≃o Factorization (p ^ k), φ = OrderIso.refl _) :
+    ψ = OrderIso.refl _ := by
+  apply aut_eq_refl_of_fix_singletonCoatoms ψ
+  · intro q hq hqn h1
+    have hqp : q = p := (Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow hqn)
+    subst hqp
+    exact hc hqn h1
+  · intro q hq hqn h1
+    have hqp : q = p := (Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow hqn)
+    subst hqp
+    have e : q ^ (k + 1) / q = q ^ k := by rw [pow_succ, Nat.mul_div_cancel _ hq.pos]
+    rw [e]
+    intro φ _
+    exact hrig φ
+
+/-! ### The starting point `2^6 = 64`: the factorization poset of 64 is rigid
+
+The paper's base case `V_(6)` (integer partitions of 6, eleven elements). Names of the eleven
+factorizations (partition of the exponent 6 in brackets):
+`T = {64}` (6), `F = {2,32}` (1+5), `G = {4,16}` (2+4), `H = {8,8}` (3+3),
+`C = {2,2,16}` (1+1+4), `D = {2,4,8}` (1+2+3), `E = {4,4,4}` (2+2+2),
+`A = {2,2,2,8}` (1+1+1+3), `B = {2,2,4,4}` (1+1+2+2), `S = {2,2,2,2,4}`, `Z = {2,2,2,2,2,2}`.
+Proof: an automorphism preserves the number of factors (`orderIso_card`); `E` is the only
+three-factor element below a single two-factor element, so it is fixed; then `G` (above `E`),
+`B` (below `E`), `A`, `D` (below every two-factor element), `C`, `F` (above `C`, not `G`), `H`
+are fixed in turn. All order facts are finite checks by `decide`. -/
+
+/-- Comparison of explicit factorizations is decided by `coarseL`. -/
+theorem facOfList_le_iff {n : ℕ} (l m : List ℕ) (hl : l.prod = n) (hl2 : ∀ x ∈ l, 2 ≤ x)
+    (hm : m.prod = n) (hm2 : ∀ x ∈ m, 2 ≤ x) :
+    facOfList l hl hl2 ≤ facOfList m hm hm2 ↔ ∃ w ∈ coarseL l, (w : Multiset ℕ) = (m : Multiset ℕ) :=
+  refines_coe_iff l m hl2 (fun h => by have := hm2 1 h; omega)
+
+theorem facOfList_ne {n : ℕ} (l m : List ℕ) (hl : l.prod = n) (hl2 : ∀ x ∈ l, 2 ≤ x)
+    (hm : m.prod = n) (hm2 : ∀ x ∈ m, 2 ≤ x) (h : (l : Multiset ℕ) ≠ (m : Multiset ℕ)) :
+    facOfList l hl hl2 ≠ facOfList m hm hm2 := fun e => h (congrArg Subtype.val e)
+
+def T64 : Factorization 64 := facOfList [64] (by norm_num) (by decide)
+def F64 : Factorization 64 := facOfList [2, 32] (by norm_num) (by decide)
+def G64 : Factorization 64 := facOfList [4, 16] (by norm_num) (by decide)
+def H64 : Factorization 64 := facOfList [8, 8] (by norm_num) (by decide)
+def C64 : Factorization 64 := facOfList [2, 2, 16] (by norm_num) (by decide)
+def D64 : Factorization 64 := facOfList [2, 4, 8] (by norm_num) (by decide)
+def E64 : Factorization 64 := facOfList [4, 4, 4] (by norm_num) (by decide)
+def A64 : Factorization 64 := facOfList [2, 2, 2, 8] (by norm_num) (by decide)
+def B64 : Factorization 64 := facOfList [2, 2, 4, 4] (by norm_num) (by decide)
+def S64 : Factorization 64 := facOfList [2, 2, 2, 2, 4] (by norm_num) (by decide)
+def Z64 : Factorization 64 := facOfList [2, 2, 2, 2, 2, 2] (by norm_num) (by decide)
+
+/-- Every factorization of 64 is a coarsening of `[2, 2, 2, 2, 2, 2]`. -/
+theorem exists_list_64 (z : Factorization 64) :
+    ∃ y ∈ coarseL [2, 2, 2, 2, 2, 2], (y : Multiset ℕ) = z.val := by
+  have hb : Refines ((Nat.primeFactorsList 64 : List ℕ) : Multiset ℕ) z.val :=
+    factorizationBottom_le (by norm_num : 0 < 64) z
+  have hpf : Nat.primeFactorsList 64 = [2, 2, 2, 2, 2, 2] := by simp
+  rw [hpf] at hb
+  exact exists_coarseL_of_refines _ (by decide) z.val hb
+    (fun h => by have := factorization_factors z.property 1 h; omega)
+
+set_option maxRecDepth 100000 in
+/-- The finite enumeration: the coarsenings of `[2, 2, 2, 2, 2, 2]`, sorted by length. -/
+theorem enum64 : ∀ y ∈ coarseL [2, 2, 2, 2, 2, 2],
+    (y.length = 1 → (y : Multiset ℕ) = (([64] : List ℕ) : Multiset ℕ)) ∧
+    (y.length = 2 → (y : Multiset ℕ) = (([2, 32] : List ℕ) : Multiset ℕ) ∨
+      (y : Multiset ℕ) = (([4, 16] : List ℕ) : Multiset ℕ) ∨
+      (y : Multiset ℕ) = (([8, 8] : List ℕ) : Multiset ℕ)) ∧
+    (y.length = 3 → (y : Multiset ℕ) = (([2, 2, 16] : List ℕ) : Multiset ℕ) ∨
+      (y : Multiset ℕ) = (([2, 4, 8] : List ℕ) : Multiset ℕ) ∨
+      (y : Multiset ℕ) = (([4, 4, 4] : List ℕ) : Multiset ℕ)) ∧
+    (y.length = 4 → (y : Multiset ℕ) = (([2, 2, 2, 8] : List ℕ) : Multiset ℕ) ∨
+      (y : Multiset ℕ) = (([2, 2, 4, 4] : List ℕ) : Multiset ℕ)) ∧
+    (y.length = 5 → (y : Multiset ℕ) = (([2, 2, 2, 2, 4] : List ℕ) : Multiset ℕ)) ∧
+    (y.length = 6 → (y : Multiset ℕ) = (([2, 2, 2, 2, 2, 2] : List ℕ) : Multiset ℕ)) ∧
+    1 ≤ y.length ∧ y.length ≤ 6 := by
+  decide
+
+/-- The eleven factorizations of 64, by number of factors. -/
+theorem classify64 (z : Factorization 64) :
+    (z.val.card = 1 → z = T64) ∧ (z.val.card = 2 → z = F64 ∨ z = G64 ∨ z = H64) ∧
+    (z.val.card = 3 → z = C64 ∨ z = D64 ∨ z = E64) ∧ (z.val.card = 4 → z = A64 ∨ z = B64) ∧
+    (z.val.card = 5 → z = S64) ∧ (z.val.card = 6 → z = Z64) ∧
+    1 ≤ z.val.card ∧ z.val.card ≤ 6 := by
+  obtain ⟨y, hy, hyz⟩ := exists_list_64 z
+  have hlen : z.val.card = y.length := by rw [← hyz]; rfl
+  have ext : ∀ (m : List ℕ) (hm : m.prod = 64) (hm2 : ∀ x ∈ m, 2 ≤ x),
+      (y : Multiset ℕ) = (m : Multiset ℕ) → z = facOfList m hm hm2 :=
+    fun m hm hm2 h => Subtype.ext (hyz.symm.trans h)
+  obtain ⟨e1, e2, e3, e4, e5, e6, e7, e8⟩ := enum64 y hy
+  rw [hlen]
+  refine ⟨fun h => ext _ _ _ (e1 h), fun h => ?_, fun h => ?_, fun h => ?_,
+    fun h => ext _ _ _ (e5 h), fun h => ext _ _ _ (e6 h), e7, e8⟩
+  · rcases e2 h with h | h | h
+    · exact Or.inl (ext _ _ _ h)
+    · exact Or.inr (Or.inl (ext _ _ _ h))
+    · exact Or.inr (Or.inr (ext _ _ _ h))
+  · rcases e3 h with h | h | h
+    · exact Or.inl (ext _ _ _ h)
+    · exact Or.inr (Or.inl (ext _ _ _ h))
+    · exact Or.inr (Or.inr (ext _ _ _ h))
+  · rcases e4 h with h | h
+    · exact Or.inl (ext _ _ _ h)
+    · exact Or.inr (ext _ _ _ h)
+
+theorem order_facts64 :
+    C64 ≤ F64 ∧ C64 ≤ G64 ∧ D64 ≤ F64 ∧ D64 ≤ G64 ∧ D64 ≤ H64 ∧ E64 ≤ G64 ∧ B64 ≤ E64 ∧
+    ¬ E64 ≤ F64 ∧ ¬ E64 ≤ H64 ∧ ¬ A64 ≤ E64 ∧ ¬ C64 ≤ H64 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    first
+    | exact (facOfList_le_iff _ _ _ _ _ _).mpr (by decide)
+    | exact fun h => absurd ((facOfList_le_iff _ _ _ _ _ _).mp h) (by decide)
+
+theorem ne_facts64 :
+    A64 ≠ B64 ∧ C64 ≠ D64 ∧ C64 ≠ E64 ∧ D64 ≠ E64 ∧ F64 ≠ G64 ∧ F64 ≠ H64 ∧ G64 ≠ H64 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> exact facOfList_ne _ _ _ _ _ _ (by decide)
+
+/-- **The starting point `V_(6)`: the factorization poset of `64 = 2^6` has only the identity
+automorphism.** -/
+theorem aut64_eq_refl (ψ : Factorization 64 ≃o Factorization 64) : ψ = OrderIso.refl _ := by
+  obtain ⟨hCF, hCG, hDF, hDG, hDH, hEG, hBE, hEF, hEH, hAE, hCH⟩ := order_facts64
+  obtain ⟨hAB, hCD, hCE, hDE, hFG, hFH, hGH⟩ := ne_facts64
+  have hc : ∀ x, (ψ x).val.card = x.val.card := orderIso_card ψ
+  have hcs : ∀ x, (ψ.symm x).val.card = x.val.card := orderIso_card ψ.symm
+  have two : ∀ z : Factorization 64, z.val.card = 2 → z = F64 ∨ z = G64 ∨ z = H64 :=
+    fun z => (classify64 z).2.1
+  have three : ∀ z : Factorization 64, z.val.card = 3 → z = C64 ∨ z = D64 ∨ z = E64 :=
+    fun z => (classify64 z).2.2.1
+  have four : ∀ z : Factorization 64, z.val.card = 4 → z = A64 ∨ z = B64 :=
+    fun z => (classify64 z).2.2.2.1
+  -- two-factor elements above `E`: only `G`
+  have aboveE : ∀ z : Factorization 64, z.val.card = 2 → E64 ≤ z → z = G64 := by
+    intro z hz h
+    rcases two z hz with rfl | rfl | rfl
+    · exact absurd h hEF
+    · rfl
+    · exact absurd h hEH
+  have up : ∀ x y, x ≤ ψ y → ψ.symm x ≤ y := by
+    intro x y h
+    have := ψ.symm.monotone h
+    rwa [OrderIso.symm_apply_apply] at this
+  have hE : ψ E64 = E64 := by
+    rcases three (ψ E64) (by rw [hc]; rfl) with h | h | h
+    · exfalso
+      have g1 := aboveE (ψ.symm F64) (by rw [hcs]; rfl) (by rw [← ψ.le_iff_le, ψ.apply_symm_apply, h]; exact hCF)
+      have g2 := aboveE (ψ.symm G64) (by rw [hcs]; rfl) (by rw [← ψ.le_iff_le, ψ.apply_symm_apply, h]; exact hCG)
+      exact hFG (ψ.symm.injective (g1.trans g2.symm))
+    · exfalso
+      have g1 := aboveE (ψ.symm F64) (by rw [hcs]; rfl) (by rw [← ψ.le_iff_le, ψ.apply_symm_apply, h]; exact hDF)
+      have g2 := aboveE (ψ.symm G64) (by rw [hcs]; rfl) (by rw [← ψ.le_iff_le, ψ.apply_symm_apply, h]; exact hDG)
+      exact hFG (ψ.symm.injective (g1.trans g2.symm))
+    · exact h
+  have hG : ψ G64 = G64 :=
+    aboveE (ψ G64) (by rw [hc]; rfl) (by rw [← hE, ψ.le_iff_le]; exact hEG)
+  have hB : ψ B64 = B64 := by
+    have hle : ψ B64 ≤ E64 := by rw [← hE, ψ.le_iff_le]; exact hBE
+    rcases four (ψ B64) (by rw [hc]; rfl) with h | h
+    · rw [h] at hle; exact absurd hle hAE
+    · exact h
+  have hA : ψ A64 = A64 := by
+    rcases four (ψ A64) (by rw [hc]; rfl) with h | h
+    · exact h
+    · exact absurd (ψ.injective (h.trans hB.symm)) hAB
+  have hD : ψ D64 = D64 := by
+    have hall : ∀ z : Factorization 64, z.val.card = 2 → ψ D64 ≤ z := by
+      intro z hz
+      have hz' : D64 ≤ ψ.symm z := by
+        rcases two (ψ.symm z) (by rw [hcs]; exact hz) with h | h | h <;> rw [h]
+        · exact hDF
+        · exact hDG
+        · exact hDH
+      have := ψ.monotone hz'
+      rwa [ψ.apply_symm_apply] at this
+    rcases three (ψ D64) (by rw [hc]; rfl) with h | h | h
+    · exact absurd (h ▸ hall H64 rfl) hCH
+    · exact h
+    · exact absurd (h ▸ hall F64 rfl) hEF
+  have hC : ψ C64 = C64 := by
+    rcases three (ψ C64) (by rw [hc]; rfl) with h | h | h
+    · exact h
+    · exact absurd (ψ.injective (h.trans hD.symm)) hCD
+    · exact absurd (ψ.injective (h.trans hE.symm)) hCE
+  have hF : ψ F64 = F64 := by
+    have hle : C64 ≤ ψ F64 := by rw [← hC, ψ.le_iff_le]; exact hCF
+    rcases two (ψ F64) (by rw [hc]; rfl) with h | h | h
+    · exact h
+    · exact absurd (ψ.injective (h.trans hG.symm)) hFG
+    · rw [h] at hle; exact absurd hle hCH
+  have hH : ψ H64 = H64 := by
+    rcases two (ψ H64) (by rw [hc]; rfl) with h | h | h
+    · exact absurd (ψ.injective (h.trans hF.symm)) hFH.symm
+    · exact absurd (ψ.injective (h.trans hG.symm)) hGH.symm
+    · exact h
+  ext z
+  show ψ z = z
+  obtain ⟨k1, k2, k3, k4, k5, k6, klo, khi⟩ := classify64 z
+  have hzc := hc z
+  rcases (by omega : z.val.card = 1 ∨ z.val.card = 2 ∨ z.val.card = 3 ∨ z.val.card = 4 ∨
+      z.val.card = 5 ∨ z.val.card = 6) with h | h | h | h | h | h
+  · have e := k1 h; subst e
+    exact (classify64 (ψ T64)).1 (by rw [hzc, h])
+  · rcases k2 h with e | e | e <;> subst e
+    · exact hF
+    · exact hG
+    · exact hH
+  · rcases k3 h with e | e | e <;> subst e
+    · exact hC
+    · exact hD
+    · exact hE
+  · rcases k4 h with e | e <;> subst e
+    · exact hA
+    · exact hB
+  · have e := k5 h; subst e
+    exact (classify64 (ψ S64)).2.2.2.2.1 (by rw [hzc, h])
+  · have e := k6 h; subst e
+    exact (classify64 (ψ Z64)).2.2.2.2.2.1 (by rw [hzc, h])
+
+/-- **Example: the induction step from the base case.** An automorphism of the factorization
+poset of `128 = 2^7` that fixes the singleton coatom `{2, 64}` is the identity
+(`one_colour_step` with the rigid base case `aut64_eq_refl`). -/
+theorem aut128_eq_refl_of_fix (ψ : Factorization (2 ^ (6 + 1)) ≃o Factorization (2 ^ (6 + 1)))
+    (hc : ∀ (hpn : 2 ∣ 2 ^ (6 + 1)) (h1 : 1 < 2 ^ (6 + 1) / 2),
+      ψ (singletonCoatom Nat.prime_two hpn h1) = singletonCoatom Nat.prime_two hpn h1) :
+    ψ = OrderIso.refl _ :=
+  one_colour_step Nat.prime_two ψ hc aut64_eq_refl
+
+end OMA.S_oeis_a369713
+
+#print axioms OMA.S_oeis_a369713.restrictIic
+#print axioms OMA.S_oeis_a369713.inducedAut
+#print axioms OMA.S_oeis_a369713.addPrime_inducedAut
+#print axioms OMA.S_oeis_a369713.fix_below_of_inducedAut_eq_refl
+#print axioms OMA.S_oeis_a369713.dvd_and_one_lt_of_div
+#print axioms OMA.S_oeis_a369713.inducedAut_fix
+#print axioms OMA.S_oeis_a369713.aut_eq_refl_of_fix_singletonCoatoms
+#print axioms OMA.S_oeis_a369713.one_colour_step
+#print axioms OMA.S_oeis_a369713.facOfList_le_iff
+#print axioms OMA.S_oeis_a369713.facOfList_ne
+#print axioms OMA.S_oeis_a369713.T64
+#print axioms OMA.S_oeis_a369713.F64
+#print axioms OMA.S_oeis_a369713.G64
+#print axioms OMA.S_oeis_a369713.H64
+#print axioms OMA.S_oeis_a369713.C64
+#print axioms OMA.S_oeis_a369713.D64
+#print axioms OMA.S_oeis_a369713.E64
+#print axioms OMA.S_oeis_a369713.A64
+#print axioms OMA.S_oeis_a369713.B64
+#print axioms OMA.S_oeis_a369713.S64
+#print axioms OMA.S_oeis_a369713.Z64
+#print axioms OMA.S_oeis_a369713.exists_list_64
+#print axioms OMA.S_oeis_a369713.enum64
+#print axioms OMA.S_oeis_a369713.classify64
+#print axioms OMA.S_oeis_a369713.order_facts64
+#print axioms OMA.S_oeis_a369713.ne_facts64
+#print axioms OMA.S_oeis_a369713.aut64_eq_refl
+#print axioms OMA.S_oeis_a369713.aut128_eq_refl_of_fix
+
+namespace OMA.S_oeis_a369713
+
+attribute [local irreducible] factorizations
+
+/-! ## One colour: every automorphism of the factorizations of `p ^ n` (`n ≥ 6`) is trivial
+
+The paper's Corollary 1.3 for one colour (`V_(n)`, the integer partitions of `n` under merging).
+
+### The one-colour poset does not depend on the prime
+
+`powOrderIso`: the factorizations of `p ^ n` and of `q ^ n` are order-isomorphic (replace every
+factor `p ^ e` by `q ^ e`). -/
+
+/-- Every factor of a factorization of `p ^ n` is a power `p ^ e` with `e ≥ 1`. -/
+theorem factor_eq_pow {p n : ℕ} (hp : p.Prime) {x : Multiset ℕ} (hx : x ∈ factorizations (p ^ n))
+    {t : ℕ} (ht : t ∈ x) : ∃ e, 1 ≤ e ∧ t = p ^ e := by
+  have hdvd : t ∣ p ^ n := by
+    have h := Multiset.dvd_prod ht
+    rwa [factorization_prod hx] at h
+  obtain ⟨e, -, rfl⟩ := (Nat.dvd_prime_pow hp).mp hdvd
+  refine ⟨e, ?_, rfl⟩
+  rcases Nat.eq_zero_or_pos e with h0 | h0
+  · have := factorization_factors hx _ ht
+    rw [h0, pow_zero] at this
+    omega
+  · exact h0
+
+/-- `t ↦ q ^ (exponent of p in t)`. -/
+def expMap (p q t : ℕ) : ℕ := q ^ t.factorization p
+
+theorem expMap_mul (p q : ℕ) {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    expMap p q (a * b) = expMap p q a * expMap p q b := by
+  simp only [expMap, Nat.factorization_mul ha hb, Finsupp.add_apply, pow_add]
+
+theorem expMap_prod (p q : ℕ) {B : Multiset ℕ} (hB : ∀ t ∈ B, t ≠ 0) :
+    (B.map (expMap p q)).prod = expMap p q B.prod := by
+  induction B using Multiset.induction_on with
+  | empty => simp [expMap]
+  | cons a B ih =>
+    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.prod_cons,
+      ih (fun t ht => hB t (Multiset.mem_cons_of_mem ht)),
+      expMap_mul p q (hB a (Multiset.mem_cons_self a B))
+        (Multiset.prod_ne_zero (fun h => hB 0 (Multiset.mem_cons_of_mem h) rfl))]
+
+theorem expMap_pow {p : ℕ} (q : ℕ) (hp : p.Prime) (e : ℕ) : expMap p q (p ^ e) = q ^ e := by
+  simp [expMap, hp.factorization_pow]
+
+theorem sum_map_map (f : ℕ → ℕ) (b : Multiset (Multiset ℕ)) :
+    (b.map (Multiset.map f)).sum = b.sum.map f := by
+  induction b using Multiset.induction_on with
+  | empty => simp
+  | cons B b ih => simp [ih]
+
+theorem refines_map_expMap (p q : ℕ) {x y : Multiset ℕ} (hx : ∀ t ∈ x, t ≠ 0)
+    (h : Refines x y) : Refines (x.map (expMap p q)) (y.map (expMap p q)) := by
+  obtain ⟨b, rfl, rfl⟩ := h
+  refine ⟨b.map (Multiset.map (expMap p q)), sum_map_map _ b, ?_⟩
+  rw [Multiset.map_map, Multiset.map_map]
+  apply Multiset.map_congr rfl
+  intro B hB
+  exact expMap_prod p q (fun t ht => hx t (Multiset.mem_join.mpr ⟨B, hB, ht⟩))
+
+theorem expMap_mem {p q n : ℕ} (hp : p.Prime) (hq : q.Prime) {x : Multiset ℕ}
+    (hx : x ∈ factorizations (p ^ n)) : x.map (expMap p q) ∈ factorizations (q ^ n) := by
+  apply mem_factorizations_iff.mpr
+  constructor
+  · rw [expMap_prod p q (fun t ht h0 => by have := factorization_factors hx t ht; omega),
+      factorization_prod hx, expMap_pow q hp]
+  · intro t ht
+    obtain ⟨u, hu, rfl⟩ := Multiset.mem_map.mp ht
+    obtain ⟨e, he, rfl⟩ := factor_eq_pow hp hx hu
+    rw [expMap_pow q hp]
+    calc 2 ≤ q := hq.two_le
+      _ = q ^ 1 := (pow_one q).symm
+      _ ≤ q ^ e := Nat.pow_le_pow_right hq.pos he
+
+theorem expMap_expMap {p q n : ℕ} (hp : p.Prime) (hq : q.Prime) {x : Multiset ℕ}
+    (hx : x ∈ factorizations (p ^ n)) : (x.map (expMap p q)).map (expMap q p) = x := by
+  rw [Multiset.map_map]
+  conv_rhs => rw [← Multiset.map_id x]
+  apply Multiset.map_congr rfl
+  intro t ht
+  obtain ⟨e, -, rfl⟩ := factor_eq_pow hp hx ht
+  show expMap q p (expMap p q (p ^ e)) = p ^ e
+  rw [expMap_pow q hp, expMap_pow p hq]
+
+/-- **The one-colour factorization poset does not depend on the prime** (the paper's `V_(n)`):
+for primes `p, q`, the factorizations of `p ^ n` and of `q ^ n` are order-isomorphic via
+`p ^ e ↦ q ^ e` on every factor. -/
+def powOrderIso {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (n : ℕ) :
+    Factorization (p ^ n) ≃o Factorization (q ^ n) where
+  toFun x := ⟨x.val.map (expMap p q), expMap_mem hp hq x.property⟩
+  invFun y := ⟨y.val.map (expMap q p), expMap_mem hq hp y.property⟩
+  left_inv x := Subtype.ext (expMap_expMap hp hq x.property)
+  right_inv y := Subtype.ext (expMap_expMap hq hp y.property)
+  map_rel_iff' := by
+    intro x y
+    have hx0 : ∀ t ∈ x.val, t ≠ 0 := fun t ht h0 => by
+      have := factorization_factors x.property t ht; omega
+    have hy0 : ∀ t ∈ x.val.map (expMap p q), t ≠ 0 := fun t ht h0 => by
+      have := factorization_factors (expMap_mem (n := n) hp hq x.property) t ht; omega
+    constructor
+    · intro h
+      have h' : Refines (x.val.map (expMap p q)) (y.val.map (expMap p q)) := h
+      have h2 := refines_map_expMap q p hy0 h'
+      rwa [expMap_expMap hp hq x.property, expMap_expMap hp hq y.property] at h2
+    · intro h
+      exact refines_map_expMap p q hx0 h
+
+/-- Rigidity transfers along order isomorphisms. -/
+theorem rigid_of_orderIso {α β : Type*} [PartialOrder α] [PartialOrder β] (e : α ≃o β)
+    (h : ∀ φ : β ≃o β, φ = OrderIso.refl β) (ψ : α ≃o α) : ψ = OrderIso.refl α := by
+  have h1 := h (e.symm.trans (ψ.trans e))
+  ext x
+  have h2 := congrArg (fun φ : β ≃o β => φ (e x)) h1
+  simp only [OrderIso.trans_apply, OrderIso.symm_apply_apply, OrderIso.refl_apply] at h2
+  exact e.injective h2
+
+/-- **The base case `V_(6)` for every prime**: the factorizations of `p ^ 6` have only the
+identity automorphism (`aut64_eq_refl` transported by `powOrderIso`). -/
+theorem aut_pow_six_eq_refl {p : ℕ} (hp : p.Prime) (ψ : Factorization (p ^ 6) ≃o Factorization (p ^ 6)) :
+    ψ = OrderIso.refl _ :=
+  rigid_of_orderIso (powOrderIso hp Nat.prime_two 6) aut64_eq_refl ψ
+
+/-! ### Covers, hooks and the coatom `{p, p ^ (n - 1)}`
+
+A different proof from the paper's Theorem 5.2 (which compares the numbers `X` of elements in
+four parts of an interval with `p_3(n - 1)`). Here, in the language of partitions of the
+exponent `n`:
+* the *hooks* `h_k = {k, 1^(n-k)}` are fixed one by one, starting from the bottom `h_1`:
+  the upper covers of `h_k` are `h_(k+1)` and `g_k = {k, 2, 1^(n-k-2)}`, and `h_(k+1)` has at
+  most two upper covers while `g_k` (`k ≥ 2`) has three, so an automorphism fixing `h_k` fixes
+  `h_(k+1)` (`hook_step`, up to `h_(n-2)`);
+* hence it permutes the two upper covers `c_1 = h_(n-1) = {n-1, 1}` and `c_2 = {n-2, 2}` of
+  `h_(n-2)`; for `n ≥ 8` every element with `⌊n/2⌋` parts lies below `c_2`, while the element
+  `{2, …, 2}` (or `{3, 2, …, 2}`) with `⌊n/2⌋` parts does not lie below `c_1`; so `c_1` is fixed
+  (`fix_coatom_one`). -/
+
+/-- `y` covers `x`: `x ≤ y` with exactly one factor fewer. -/
+def Cov {m : ℕ} (x y : Factorization m) : Prop := x ≤ y ∧ y.val.card + 1 = x.val.card
+
+theorem cov_map {m : ℕ} (ψ : Factorization m ≃o Factorization m) {x y : Factorization m}
+    (h : Cov x y) : Cov (ψ x) (ψ y) :=
+  ⟨ψ.monotone h.1, by rw [orderIso_card, orderIso_card]; exact h.2⟩
+
+theorem merge_of_cov {m : ℕ} {x y : Factorization m} (h : Cov x y) :
+    ElementaryMerge x.val y.val := by
+  obtain ⟨hle, hc⟩ := h
+  have hne : x.val ≠ y.val := fun e => by rw [e] at hc; omega
+  obtain ⟨z, hz, hzy⟩ := strict_refines_pair y.property hne hle
+  obtain ⟨-, hzc, -⟩ := pair_merge_properties x.property hz
+  have hzy' : z = y.val := (refines_card y.property hzy).2 (by omega)
+  rw [← hzy']
+  exact mem_pairMerges_iff.mp hz
+
+theorem cov_of_merge {m : ℕ} {x y : Factorization m} (h : ElementaryMerge x.val y.val) :
+    Cov x y := by
+  obtain ⟨-, hc, hr⟩ := pair_merge_properties x.property (mem_pairMerges_iff.mpr h)
+  exact ⟨hr, hc⟩
+
+theorem replicate_eq_cons {r d b : ℕ} {X : Multiset ℕ} (h : Multiset.replicate r d = b ::ₘ X) :
+    b = d ∧ 1 ≤ r ∧ X = Multiset.replicate (r - 1) d := by
+  have hb : b ∈ Multiset.replicate r d := by rw [h]; exact Multiset.mem_cons_self b X
+  have hbd := Multiset.eq_of_mem_replicate hb
+  subst hbd
+  cases r with
+  | zero => simp at h
+  | succ r =>
+    rw [Multiset.replicate_succ] at h
+    exact ⟨rfl, by omega, by simpa using ((Multiset.cons_inj_right b).mp h).symm⟩
+
+/-- The elementary merges of `c :: d^r`. -/
+theorem merge_cons_replicate {c d r a b : ℕ} {s : Multiset ℕ}
+    (h : c ::ₘ Multiset.replicate r d = a ::ₘ b ::ₘ s) :
+    (a * b) ::ₘ s = (c * d) ::ₘ Multiset.replicate (r - 1) d ∨
+      ((a * b) ::ₘ s = (d * d) ::ₘ c ::ₘ Multiset.replicate (r - 2) d ∧ 2 ≤ r) := by
+  rcases Multiset.cons_eq_cons.mp h with ⟨hca, hR⟩ | ⟨-, cs, hR, hs⟩
+  · obtain ⟨hb, -, hs⟩ := replicate_eq_cons hR
+    left
+    rw [← hca, hb, hs]
+  · obtain ⟨ha, hr1, hcs⟩ := replicate_eq_cons hR
+    rw [hcs] at hs
+    rcases Multiset.cons_eq_cons.mp hs with ⟨hbc, hs'⟩ | ⟨-, cs', hs', hR'⟩
+    · left
+      rw [ha, hbc, hs', mul_comm]
+    · obtain ⟨hb, hr2, hcs'⟩ := replicate_eq_cons hR'
+      right
+      have e : r - 1 - 1 = r - 2 := by omega
+      refine ⟨?_, by omega⟩
+      rw [ha, hb, hs', hcs', e]
+
+/-- The hook `{p^k, p, …, p}` (exponent partition `{k, 1^(n-k)}`). -/
+def hookM (p n k : ℕ) : Multiset ℕ := p ^ k ::ₘ Multiset.replicate (n - k) p
+
+/-- `{p^k, p^2, p, …, p}` (exponent partition `{k, 2, 1^(n-k-2)}`). -/
+def gM (p n k : ℕ) : Multiset ℕ := p ^ k ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - k - 2) p
+
+theorem two_le_pow {p e : ℕ} (hp : p.Prime) (he : 1 ≤ e) : 2 ≤ p ^ e :=
+  le_trans hp.two_le (by
+    calc p = p ^ 1 := (pow_one p).symm
+      _ ≤ p ^ e := Nat.pow_le_pow_right hp.pos he)
+
+theorem hookM_mem {p n k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hkn : k ≤ n) :
+    hookM p n k ∈ factorizations (p ^ n) := by
+  apply mem_factorizations_iff.mpr
+  constructor
+  · rw [hookM, Multiset.prod_cons, Multiset.prod_replicate, ← pow_add, Nat.add_sub_cancel' hkn]
+  · intro t ht
+    rcases Multiset.mem_cons.mp ht with rfl | h
+    · exact two_le_pow hp hk
+    · rw [Multiset.eq_of_mem_replicate h]; exact hp.two_le
+
+theorem gM_mem {p n k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hkn : k + 2 ≤ n) :
+    gM p n k ∈ factorizations (p ^ n) := by
+  apply mem_factorizations_iff.mpr
+  constructor
+  · rw [gM, Multiset.prod_cons, Multiset.prod_cons, Multiset.prod_replicate, ← pow_add,
+      ← pow_add]
+    congr 1
+    omega
+  · intro t ht
+    rcases Multiset.mem_cons.mp ht with rfl | h
+    · exact two_le_pow hp hk
+    rcases Multiset.mem_cons.mp h with rfl | h
+    · exact two_le_pow hp (by omega)
+    · rw [Multiset.eq_of_mem_replicate h]; exact hp.two_le
+
+/-- The hook `h_k` as a factorization of `p ^ n`. -/
+def hookF {p : ℕ} (hp : p.Prime) (n k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n) : Factorization (p ^ n) :=
+  ⟨hookM p n k, hookM_mem hp hk hkn⟩
+
+/-- `g_k` as a factorization of `p ^ n`. -/
+def gF {p : ℕ} (hp : p.Prime) (n k : ℕ) (hk : 1 ≤ k) (hkn : k + 2 ≤ n) : Factorization (p ^ n) :=
+  ⟨gM p n k, gM_mem hp hk hkn⟩
+
+/-- The upper covers of a hook `h_k` are `h_(k+1)` and `g_k`. -/
+theorem hook_cover {p n k : ℕ} {x y : Factorization (p ^ n)} (hx : x.val = hookM p n k)
+    (h : Cov x y) : y.val = hookM p n (k + 1) ∨ y.val = gM p n k := by
+  obtain ⟨a, b, s, hxs, hys⟩ := merge_of_cov h
+  rw [hx, hookM] at hxs
+  rcases merge_cons_replicate hxs with h1 | ⟨h2, -⟩
+  · left
+    rw [hys, h1, hookM, pow_succ, Nat.sub_sub]
+  · right
+    rw [hys, h2, gM, sq]
+    exact Multiset.cons_swap _ _ _
+
+theorem hook_cov_succ {p n k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hkn : k + 1 ≤ n) :
+    Cov (hookF hp n k hk (by omega)) (hookF hp n (k + 1) (by omega) hkn) := by
+  apply cov_of_merge
+  refine ⟨p ^ k, p, Multiset.replicate (n - k - 1) p, ?_, ?_⟩
+  · show p ^ k ::ₘ Multiset.replicate (n - k) p = _
+    rw [show n - k = (n - k - 1) + 1 by omega, Multiset.replicate_succ]
+    rfl
+  · show p ^ (k + 1) ::ₘ Multiset.replicate (n - (k + 1)) p = _
+    rw [pow_succ, Nat.sub_sub]
+
+theorem pow_inj {p a b : ℕ} (hp : p.Prime) (h : p ^ a = p ^ b) : a = b :=
+  Nat.pow_right_injective hp.two_le h
+
+theorem pow_mem_cons {p e a : ℕ} (hp : p.Prime) {s : Multiset ℕ} (h : p ^ e ∈ p ^ a ::ₘ s) :
+    e = a ∨ p ^ e ∈ s := by
+  rcases Multiset.mem_cons.mp h with h | h
+  · exact Or.inl (pow_inj hp h)
+  · exact Or.inr h
+
+theorem pow_mem_replicate {p e r : ℕ} (hp : p.Prime) (h : p ^ e ∈ Multiset.replicate r p) :
+    e = 1 := pow_inj hp ((Multiset.eq_of_mem_replicate h).trans (pow_one p).symm)
+
+/-- One step of the hook chain: an automorphism fixing `h_k` fixes `h_(k+1)` (`k + 3 ≤ n`,
+`n ≥ 6`). -/
+theorem hook_step {p n k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hkn : k + 3 ≤ n) (hn : 6 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n))
+    (hfix : ψ (hookF hp n k hk (by omega)) = hookF hp n k hk (by omega)) :
+    ψ (hookF hp n (k + 1) (by omega) (by omega)) = hookF hp n (k + 1) (by omega) (by omega) := by
+  have hc' := cov_map ψ (hook_cov_succ hp hk (n := n) (by omega))
+  rw [hfix] at hc'
+  rcases hook_cover rfl hc' with h | h
+  · exact Subtype.ext h
+  by_cases hk1 : k = 1
+  · subst hk1
+    apply Subtype.ext
+    rw [h]
+    show p ^ 1 ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - 1 - 2) p =
+      p ^ (1 + 1) ::ₘ Multiset.replicate (n - (1 + 1)) p
+    rw [pow_one, show n - (1 + 1) = (n - 1 - 2) + 1 by omega, Multiset.replicate_succ]
+    exact Multiset.cons_swap _ _ _
+  exfalso
+  set H := hookF hp n (k + 1) (by omega) (by omega) with hH
+  have hψH : ψ H = gF hp n k hk (by omega) := Subtype.ext h
+  have hsH : ψ.symm (gF hp n k hk (by omega)) = H := by rw [← hψH, OrderIso.symm_apply_apply]
+  -- the three upper covers of `g_k`
+  have hg : gM p n k = p ^ k ::ₘ p ^ 2 ::ₘ p ::ₘ Multiset.replicate (n - k - 3) p := by
+    rw [gM, show n - k - 2 = (n - k - 3) + 1 by omega, Multiset.replicate_succ]
+  let u1 : Factorization (p ^ n) := hookF hp n (k + 2) (by omega) (by omega)
+  let u2 : Factorization (p ^ n) := gF hp n (k + 1) (by omega) (by omega)
+  have c1 : Cov (gF hp n k hk (by omega)) u1 := by
+    apply cov_of_merge
+    refine ⟨p ^ k, p ^ 2, Multiset.replicate (n - k - 2) p, rfl, ?_⟩
+    show p ^ (k + 2) ::ₘ Multiset.replicate (n - (k + 2)) p = _
+    rw [pow_add, Nat.sub_sub]
+  have c2 : Cov (gF hp n k hk (by omega)) u2 := by
+    apply cov_of_merge
+    refine ⟨p ^ k, p, p ^ 2 ::ₘ Multiset.replicate (n - k - 3) p, ?_, ?_⟩
+    · show gM p n k = _
+      rw [hg, Multiset.cons_swap (p ^ 2) p]
+    · show p ^ (k + 1) ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - (k + 1) - 2) p = _
+      rw [pow_succ, show n - (k + 1) - 2 = n - k - 3 by omega]
+  -- the third cover, and its distinctness
+  obtain ⟨u3, c3, h31, h32⟩ : ∃ u3 : Factorization (p ^ n), Cov (gF hp n k hk (by omega)) u3 ∧
+      u3 ≠ u1 ∧ u3 ≠ u2 := by
+    by_cases hk4 : k + 4 ≤ n
+    · have hmem : (p ^ 2 ::ₘ p ^ k ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - k - 4) p) ∈
+          factorizations (p ^ n) := by
+        apply mem_factorizations_iff.mpr
+        constructor
+        · rw [Multiset.prod_cons, Multiset.prod_cons, Multiset.prod_cons, Multiset.prod_replicate,
+            ← pow_add, ← pow_add, ← pow_add]
+          congr 1
+          omega
+        · intro t ht
+          rcases Multiset.mem_cons.mp ht with rfl | ht
+          · exact two_le_pow hp (by omega)
+          rcases Multiset.mem_cons.mp ht with rfl | ht
+          · exact two_le_pow hp hk
+          rcases Multiset.mem_cons.mp ht with rfl | ht
+          · exact two_le_pow hp (by omega)
+          · rw [Multiset.eq_of_mem_replicate ht]; exact hp.two_le
+      refine ⟨⟨_, hmem⟩, ?_, ?_, ?_⟩
+      · apply cov_of_merge
+        refine ⟨p, p, p ^ k ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - k - 4) p, ?_, ?_⟩
+        · show gM p n k = _
+          rw [hg, show n - k - 3 = (n - k - 4) + 1 by omega, Multiset.replicate_succ]
+          simp only [← Multiset.singleton_add]
+          abel
+        · exact congrArg (fun t => t ::ₘ (p ^ k ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - k - 4) p))
+            (sq p)
+      · intro he
+        have hm : p ^ (k + 2) ∈ (p ^ 2 ::ₘ p ^ k ::ₘ p ^ 2 ::ₘ
+            Multiset.replicate (n - k - 4) p) := by
+          have hv := congrArg Subtype.val he
+          have hu : p ^ (k + 2) ∈ u1.val := by
+            show p ^ (k + 2) ∈ p ^ (k + 2) ::ₘ Multiset.replicate (n - (k + 2)) p
+            exact Multiset.mem_cons_self _ _
+          rw [← hv] at hu; exact hu
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        have := pow_mem_replicate hp hm; omega
+      · intro he
+        have hm : p ^ (k + 1) ∈ (p ^ 2 ::ₘ p ^ k ::ₘ p ^ 2 ::ₘ
+            Multiset.replicate (n - k - 4) p) := by
+          have hv := congrArg Subtype.val he
+          have hu : p ^ (k + 1) ∈ u2.val := by
+            show p ^ (k + 1) ∈ p ^ (k + 1) ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - (k + 1) - 2) p
+            exact Multiset.mem_cons_self _ _
+          rw [← hv] at hu; exact hu
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        have := pow_mem_replicate hp hm; omega
+    · have hk3 : 3 ≤ k := by omega
+      have hmem : (p ^ 3 ::ₘ p ^ k ::ₘ Multiset.replicate (n - k - 3) p) ∈
+          factorizations (p ^ n) := by
+        apply mem_factorizations_iff.mpr
+        constructor
+        · rw [Multiset.prod_cons, Multiset.prod_cons, Multiset.prod_replicate,
+            ← pow_add, ← pow_add]
+          congr 1
+          omega
+        · intro t ht
+          rcases Multiset.mem_cons.mp ht with rfl | ht
+          · exact two_le_pow hp (by omega)
+          rcases Multiset.mem_cons.mp ht with rfl | ht
+          · exact two_le_pow hp hk
+          · rw [Multiset.eq_of_mem_replicate ht]; exact hp.two_le
+      refine ⟨⟨_, hmem⟩, ?_, ?_, ?_⟩
+      · apply cov_of_merge
+        refine ⟨p ^ 2, p, p ^ k ::ₘ Multiset.replicate (n - k - 3) p, ?_, ?_⟩
+        · show gM p n k = _
+          rw [hg]
+          simp only [← Multiset.singleton_add]
+          abel
+        · show _ = (p ^ 2 * p) ::ₘ _
+          rw [← pow_succ]
+      · intro he
+        have hm : p ^ (k + 2) ∈ (p ^ 3 ::ₘ p ^ k ::ₘ Multiset.replicate (n - k - 3) p) := by
+          have hv := congrArg Subtype.val he
+          have hu : p ^ (k + 2) ∈ u1.val := by
+            show p ^ (k + 2) ∈ p ^ (k + 2) ::ₘ Multiset.replicate (n - (k + 2)) p
+            exact Multiset.mem_cons_self _ _
+          rw [← hv] at hu; exact hu
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        have := pow_mem_replicate hp hm; omega
+      · intro he
+        have hm : p ^ (k + 1) ∈ (p ^ 3 ::ₘ p ^ k ::ₘ Multiset.replicate (n - k - 3) p) := by
+          have hv := congrArg Subtype.val he
+          have hu : p ^ (k + 1) ∈ u2.val := by
+            show p ^ (k + 1) ∈ p ^ (k + 1) ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - (k + 1) - 2) p
+            exact Multiset.mem_cons_self _ _
+          rw [← hv] at hu; exact hu
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        rcases pow_mem_cons hp hm with h | hm; · omega
+        have := pow_mem_replicate hp hm; omega
+  have h12 : u1 ≠ u2 := by
+    intro he
+    have hm : p ^ (k + 2) ∈ gM p n (k + 1) := by
+      have hv := congrArg Subtype.val he
+      have hu : p ^ (k + 2) ∈ u1.val := by
+            show p ^ (k + 2) ∈ p ^ (k + 2) ::ₘ Multiset.replicate (n - (k + 2)) p
+            exact Multiset.mem_cons_self _ _
+      rw [hv] at hu; exact hu
+    rcases pow_mem_cons hp hm with h | hm; · omega
+    rcases pow_mem_cons hp hm with h | hm; · omega
+    have := pow_mem_replicate hp hm; omega
+  -- pull the three covers back to covers of `H = h_(k+1)`
+  have back : ∀ u, Cov (gF hp n k hk (by omega)) u →
+      (ψ.symm u).val = hookM p n (k + 2) ∨ (ψ.symm u).val = gM p n (k + 1) := by
+    intro u hu
+    have := cov_map ψ.symm hu
+    rw [hsH] at this
+    exact hook_cover rfl this
+  have e1 := back u1 c1
+  have e2 := back u2 c2
+  have e3 := back u3 c3
+  have i12 : (ψ.symm u1).val ≠ (ψ.symm u2).val := fun e => h12 (ψ.symm.injective (Subtype.ext e))
+  have i13 : (ψ.symm u3).val ≠ (ψ.symm u1).val := fun e => h31 (ψ.symm.injective (Subtype.ext e))
+  have i23 : (ψ.symm u3).val ≠ (ψ.symm u2).val := fun e => h32 (ψ.symm.injective (Subtype.ext e))
+  rcases e1 with e1 | e1 <;> rcases e2 with e2 | e2 <;> rcases e3 with e3 | e3
+  all_goals first
+    | exact i12 (e1.trans e2.symm)
+    | exact i13 (e3.trans e1.symm)
+    | exact i23 (e3.trans e2.symm)
+
+/-- The bottom `h_1 = {p, …, p}` lies below every factorization of `p ^ n`. -/
+theorem hook_one_le {p n : ℕ} (hp : p.Prime) (hn : 1 ≤ n) (x : Factorization (p ^ n)) :
+    hookF hp n 1 le_rfl hn ≤ x := by
+  have hb : Refines ((Nat.primeFactorsList (p ^ n) : List ℕ) : Multiset ℕ) x.val :=
+    factorizationBottom_le (pow_pos hp.pos n) x
+  rw [hp.primeFactorsList_pow, Multiset.coe_replicate] at hb
+  show Refines (hookM p n 1) x.val
+  rw [hookM, pow_one, ← Multiset.replicate_succ, show n - 1 + 1 = n by omega]
+  exact hb
+
+/-- **The hook chain.** For `n ≥ 6`, every automorphism of the factorizations of `p ^ n` fixes
+every hook `h_k = {p^k, p, …, p}` with `1 ≤ k ≤ n - 2`. -/
+theorem hook_fixed {p n : ℕ} (hp : p.Prime) (hn : 6 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n)) :
+    ∀ k (hk : 1 ≤ k) (hkn : k + 2 ≤ n),
+      ψ (hookF hp n k hk (by omega)) = hookF hp n k hk (by omega) := by
+  intro k hk
+  induction k, hk using Nat.le_induction with
+  | base =>
+    intro _
+    apply le_antisymm
+    · have h := ψ.monotone (hook_one_le hp (by omega) (ψ.symm (hookF hp n 1 le_rfl (by omega))))
+      rwa [OrderIso.apply_symm_apply] at h
+    · exact hook_one_le hp (by omega) _
+  | succ k hk ih =>
+    intro hkn
+    exact hook_step hp hk (by omega) hn ψ (ih (by omega))
+
+/-- The element `{p^2, …, p^2}` (or `{p^3, p^2, …, p^2}`) with `⌊n/2⌋` factors and no factor
+`p`. -/
+def zM (p n : ℕ) : Multiset ℕ :=
+  p ^ (n - 2 * (n / 2 - 1)) ::ₘ Multiset.replicate (n / 2 - 1) (p ^ 2)
+
+theorem zM_mem {p n : ℕ} (hp : p.Prime) (hn : 2 ≤ n) : zM p n ∈ factorizations (p ^ n) := by
+  apply mem_factorizations_iff.mpr
+  constructor
+  · rw [zM, Multiset.prod_cons, Multiset.prod_replicate, ← pow_mul, ← pow_add]
+    congr 1
+    omega
+  · intro t ht
+    rcases Multiset.mem_cons.mp ht with rfl | h
+    · exact two_le_pow hp (by omega)
+    · rw [Multiset.eq_of_mem_replicate h]; exact two_le_pow hp (by omega)
+
+/-- For `n ≥ 8`, every factorization of `p ^ n` with `⌊n/2⌋` factors lies below
+`c_2 = {p^(n-2), p^2}`. -/
+theorem le_c2_of_card {p n : ℕ} (hp : p.Prime) (hn : 8 ≤ n) (x : Factorization (p ^ n))
+    (hc : x.val.card = n / 2) : Refines x.val (gM p n (n - 2)) := by
+  have hg : gM p n (n - 2) = {p ^ 2} + {p ^ (n - 2)} := by
+    rw [gM, show n - (n - 2) - 2 = 0 by omega, Multiset.replicate_zero, Multiset.singleton_add]
+    exact Multiset.cons_swap _ _ _
+  have hprod := factorization_prod x.property
+  have hpos : 0 < p ^ 2 := pow_pos hp.pos 2
+  by_cases hsq : p ^ 2 ∈ x.val
+  · obtain ⟨s, hs⟩ := Multiset.exists_cons_of_mem hsq
+    have hsp : s.prod = p ^ (n - 2) := by
+      rw [hs, Multiset.prod_cons] at hprod
+      have h' : p ^ 2 * s.prod = p ^ 2 * p ^ (n - 2) := by
+        rw [hprod, ← pow_add]; congr 1; omega
+      exact Nat.eq_of_mul_eq_mul_left hpos h'
+    rw [hg, hs, ← Multiset.singleton_add]
+    apply refines_add (refines_refl _)
+    simpa [hsp] using refines_singleton s
+  by_cases hpp : 2 ≤ x.val.count p
+  · have hp1 : p ∈ x.val := Multiset.count_pos.mp (by omega)
+    obtain ⟨s1, hs1⟩ := Multiset.exists_cons_of_mem hp1
+    have hp2 : p ∈ s1 := by
+      have := Multiset.count_cons_self p s1
+      rw [← hs1] at this
+      exact Multiset.count_pos.mp (by omega)
+    obtain ⟨s, hs⟩ := Multiset.exists_cons_of_mem hp2
+    rw [hs] at hs1
+    have hsp : s.prod = p ^ (n - 2) := by
+      rw [hs1, Multiset.prod_cons, Multiset.prod_cons, ← mul_assoc, ← sq] at hprod
+      have h' : p ^ 2 * s.prod = p ^ 2 * p ^ (n - 2) := by
+        rw [hprod, ← pow_add]; congr 1; omega
+      exact Nat.eq_of_mul_eq_mul_left hpos h'
+    rw [hg, hs1]
+    have e : p ::ₘ p ::ₘ s = ({p, p} : Multiset ℕ) + s := by simp
+    rw [e]
+    apply refines_add
+    · simpa [sq] using refines_singleton ({p, p} : Multiset ℕ)
+    · simpa [hsp] using refines_singleton s
+  exfalso
+  set R := x.val.filter (fun t => ¬ t = p) with hRdef
+  have hsplit : Multiset.filter (fun t => t = p) x.val + R = x.val := Multiset.filter_add_not _ _
+  have hfp : Multiset.filter (fun t => t = p) x.val = Multiset.replicate (x.val.count p) p :=
+    Multiset.filter_eq' x.val p
+  have hR3 : ∀ t ∈ R, p ^ 3 ≤ t := by
+    intro t ht
+    obtain ⟨htx, htp⟩ := Multiset.mem_filter.mp ht
+    obtain ⟨e, he, rfl⟩ := factor_eq_pow hp x.property htx
+    have he1 : e ≠ 1 := fun h => htp (by rw [h, pow_one])
+    have he2 : e ≠ 2 := fun h => hsq (h ▸ htx)
+    exact Nat.pow_le_pow_right hp.pos (by omega)
+  have hRprod : (p ^ 3) ^ R.card ≤ R.prod := Multiset.pow_card_le_prod hR3
+  have hcardR : x.val.count p + R.card = n / 2 := by
+    have := congrArg Multiset.card hsplit
+    rw [Multiset.card_add, hfp, Multiset.card_replicate] at this
+    omega
+  have hprod2 : p ^ (x.val.count p) * R.prod = p ^ n := by
+    have h' : (Multiset.filter (fun t => t = p) x.val + R).prod = x.val.prod := by rw [hsplit]
+    rw [Multiset.prod_add, hfp, Multiset.prod_replicate] at h'
+    exact h'.trans hprod
+  have hle : p ^ (x.val.count p + 3 * R.card) ≤ p ^ n :=
+    calc p ^ (x.val.count p + 3 * R.card) = p ^ (x.val.count p) * (p ^ 3) ^ R.card := by
+          rw [pow_add, pow_mul]
+      _ ≤ p ^ (x.val.count p) * R.prod := Nat.mul_le_mul_left _ hRprod
+      _ = p ^ n := hprod2
+  have := (Nat.pow_le_pow_iff_right hp.one_lt).mp hle
+  omega
+
+/-- **The paper's Theorem 5.2 for one colour, `n ≥ 8` (different proof).** Every automorphism
+of the factorizations of `p ^ n` fixes the singleton coatom `c_1 = {p^(n-1), p}`. -/
+theorem fix_coatom_one {p n : ℕ} (hp : p.Prime) (hn : 8 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n)) :
+    ψ (hookF hp n (n - 1) (by omega) (by omega)) = hookF hp n (n - 1) (by omega) (by omega) := by
+  have hfix := hook_fixed hp (by omega) ψ (n - 2) (by omega) (by omega)
+  have hcov := hook_cov_succ hp (n := n) (k := n - 2) (by omega) (by omega)
+  have e : n - 2 + 1 = n - 1 := by omega
+  have hEq : hookF hp n (n - 2 + 1) (by omega) (by omega) = hookF hp n (n - 1) (by omega) (by omega) := by
+    apply Subtype.ext
+    show hookM p n (n - 2 + 1) = hookM p n (n - 1)
+    rw [e]
+  have hc' := cov_map ψ hcov
+  rw [hfix, hEq] at hc'
+  rcases hook_cover rfl hc' with h | h
+  · apply Subtype.ext
+    rw [h, e]
+    rfl
+  exfalso
+  -- `ψ c_1 = c_2`
+  have hzmem := zM_mem hp (n := n) (by omega)
+  let z : Factorization (p ^ n) := ⟨zM p n, hzmem⟩
+  have hzc : (ψ z).val.card = n / 2 := by
+    rw [orderIso_card]
+    show (zM p n).card = n / 2
+    rw [zM, Multiset.card_cons, Multiset.card_replicate]
+    omega
+  have h1 : ψ z ≤ ψ (hookF hp n (n - 1) (by omega) (by omega)) := by
+    show Refines (ψ z).val (ψ (hookF hp n (n - 1) (by omega) (by omega))).val
+    rw [h]
+    exact le_c2_of_card hp hn (ψ z) hzc
+  have h2 : z ≤ hookF hp n (n - 1) (by omega) (by omega) := ψ.le_iff_le.mp h1
+  have hpz : p ∈ zM p n := by
+    refine prime_mem_of_refines hp (factorization_factors hzmem) h2 ?_
+    show p ∈ hookM p n (n - 1)
+    rw [hookM, show n - (n - 1) = 0 + 1 by omega, Multiset.replicate_succ]
+    exact Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _)
+  have hpz' : p ^ 1 ∈ p ^ (n - 2 * (n / 2 - 1)) ::ₘ Multiset.replicate (n / 2 - 1) (p ^ 2) := by
+    rw [pow_one]; exact hpz
+  rcases pow_mem_cons hp hpz' with h | h
+  · omega
+  · have := Multiset.eq_of_mem_replicate h
+    have := pow_inj hp this
+    omega
+
+/-! ### The induction, and the case `n = 7` -/
+
+/-- The singleton coatom `{p, p^(k+1) / p}` is the hook `h_k = {p^k, p}`. -/
+theorem singletonCoatom_eq_hook {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hpn : p ∣ p ^ (k + 1))
+    (h1 : 1 < p ^ (k + 1) / p) :
+    singletonCoatom hp hpn h1 = hookF hp (k + 1) k hk (by omega) := by
+  apply Subtype.ext
+  show ({p, p ^ (k + 1) / p} : Multiset ℕ) = p ^ k ::ₘ Multiset.replicate (k + 1 - k) p
+  rw [pow_succ, Nat.mul_div_cancel _ hp.pos, show k + 1 - k = 1 by omega, Multiset.insert_eq_cons,
+    Multiset.replicate_one]
+  exact Multiset.cons_swap _ _ _
+
+/-- **The induction step for one colour, `n ≥ 8`.** If the factorizations of `p ^ k` (`k ≥ 7`)
+have only the identity automorphism, so do those of `p ^ (k + 1)` (`fix_coatom_one` and
+`one_colour_step`). -/
+theorem rigid_succ {p k : ℕ} (hp : p.Prime) (hk : 7 ≤ k)
+    (hrig : ∀ φ : Factorization (p ^ k) ≃o Factorization (p ^ k), φ = OrderIso.refl _)
+    (ψ : Factorization (p ^ (k + 1)) ≃o Factorization (p ^ (k + 1))) : ψ = OrderIso.refl _ := by
+  refine one_colour_step hp ψ (fun hpn h1 => ?_) hrig
+  rw [singletonCoatom_eq_hook hp (by omega) hpn h1]
+  exact fix_coatom_one hp (n := k + 1) (by omega) ψ
+
+/-- **Conditional one-colour theorem.** If the factorizations of `p ^ 7` have only the identity
+automorphism, so do those of `p ^ n` for every `n ≥ 7`. -/
+theorem rigid_of_seven {p : ℕ} (hp : p.Prime)
+    (h7 : ∀ φ : Factorization (p ^ 7) ≃o Factorization (p ^ 7), φ = OrderIso.refl _) :
+    ∀ n, 7 ≤ n → ∀ ψ : Factorization (p ^ n) ≃o Factorization (p ^ n), ψ = OrderIso.refl _ := by
+  intro n hn
+  induction n, hn using Nat.le_induction with
+  | base => exact h7
+  | succ k hk ih => exact rigid_succ hp hk ih
+
+/-- An automorphism fixing `h_k` and `h_(k+1)` fixes `g_k` (`k ≥ 2`). -/
+theorem g_fixed {p n k : ℕ} (hp : p.Prime) (hk : 2 ≤ k) (hkn : k + 2 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n))
+    (h1 : ψ (hookF hp n k (by omega) (by omega)) = hookF hp n k (by omega) (by omega))
+    (h2 : ψ (hookF hp n (k + 1) (by omega) (by omega)) = hookF hp n (k + 1) (by omega) (by omega)) :
+    ψ (gF hp n k (by omega) hkn) = gF hp n k (by omega) hkn := by
+  have hcov : Cov (hookF hp n k (by omega) (by omega)) (gF hp n k (by omega) hkn) := by
+    apply cov_of_merge
+    refine ⟨p, p, p ^ k ::ₘ Multiset.replicate (n - k - 2) p, ?_, ?_⟩
+    · show p ^ k ::ₘ Multiset.replicate (n - k) p = _
+      rw [show n - k = (n - k - 2) + 1 + 1 by omega, Multiset.replicate_succ,
+        Multiset.replicate_succ]
+      simp only [← Multiset.singleton_add]
+      abel
+    · show p ^ k ::ₘ p ^ 2 ::ₘ Multiset.replicate (n - k - 2) p = _
+      rw [sq]
+      exact Multiset.cons_swap _ _ _
+  have hc' := cov_map ψ hcov
+  rw [h1] at hc'
+  rcases hook_cover rfl hc' with h | h
+  · exfalso
+    have he : ψ (gF hp n k (by omega) hkn) = ψ (hookF hp n (k + 1) (by omega) (by omega)) := by
+      rw [h2]; exact Subtype.ext h
+    have hv : gM p n k = hookM p n (k + 1) := congrArg Subtype.val (ψ.injective he)
+    have hm : p ^ (k + 1) ∈ gM p n k := by
+      rw [hv]; exact Multiset.mem_cons_self _ _
+    rcases pow_mem_cons hp hm with h | hm; · omega
+    rcases pow_mem_cons hp hm with h | hm; · omega
+    have := pow_mem_replicate hp hm; omega
+  · exact Subtype.ext h
+
+theorem facts7A : ∀ y ∈ coarseL [4, 4, 2, 2, 2], y.length = 4 →
+    (y : Multiset ℕ) = (([4, 4, 4, 2] : List ℕ) : Multiset ℕ) ∨
+    (y : Multiset ℕ) = (([8, 4, 2, 2] : List ℕ) : Multiset ℕ) ∨
+    (y : Multiset ℕ) = (([16, 2, 2, 2] : List ℕ) : Multiset ℕ) := by
+  decide
+
+theorem facts7B : ∀ y ∈ coarseL [4, 4, 4, 2], y.length = 3 →
+    (y : Multiset ℕ) = (([16, 4, 2] : List ℕ) : Multiset ℕ) ∨
+    (y : Multiset ℕ) = (([8, 4, 4] : List ℕ) : Multiset ℕ) := by
+  decide
+
+/-- The case `n = 7` of `fix_coatom_one` (where the counting argument for `n ≥ 8` does not
+apply), for `p = 2`: an automorphism of the factorizations of `2^7` fixes `{2^6, 2}`. Besides
+the hook chain it uses `{4,4,4,2}` (covers `g_2`), `{8,4,4}` (covers it), which lies below
+`c_2 = {32, 4}` but not below `c_1 = {64, 2}`; the finite checks are by `decide`. -/
+theorem fix_coatom_one_seven (ψ : Factorization (2 ^ (6 + 1)) ≃o Factorization (2 ^ (6 + 1))) :
+    ψ (hookF Nat.prime_two (6 + 1) 6 (by norm_num) (by norm_num)) =
+      hookF Nat.prime_two (6 + 1) 6 (by norm_num) (by norm_num) := by
+  have hp := Nat.prime_two
+  have hh := hook_fixed hp (n := 6 + 1) (by norm_num) ψ
+  have h2 := hh 2 (by norm_num) (by norm_num)
+  have h3 := hh 3 (by norm_num) (by norm_num)
+  have h4 := hh 4 (by norm_num) (by norm_num)
+  have h5 := hh 5 (by norm_num) (by norm_num)
+  have g2 := g_fixed hp (n := 6 + 1) (k := 2) (by norm_num) (by norm_num) ψ h2 h3
+  have g3 := g_fixed hp (n := 6 + 1) (k := 3) (by norm_num) (by norm_num) ψ h3 h4
+  have g4 := g_fixed hp (n := 6 + 1) (k := 4) (by norm_num) (by norm_num) ψ h4 h5
+  have vg2 : gM 2 (6 + 1) 2 = (([4, 4, 2, 2, 2] : List ℕ) : Multiset ℕ) := by decide
+  have vg3 : gM 2 (6 + 1) 3 = (([8, 4, 2, 2] : List ℕ) : Multiset ℕ) := by decide
+  have vg4 : gM 2 (6 + 1) 4 = (([16, 4, 2] : List ℕ) : Multiset ℕ) := by decide
+  have vh4 : hookM 2 (6 + 1) 4 = (([16, 2, 2, 2] : List ℕ) : Multiset ℕ) := by decide
+  have vc1 : hookM 2 (6 + 1) 6 = (([64, 2] : List ℕ) : Multiset ℕ) := by decide
+  have vc2 : gM 2 (6 + 1) 5 = (([32, 4] : List ℕ) : Multiset ℕ) := by decide
+  let W : Factorization (2 ^ (6 + 1)) := facOfList [4, 4, 4, 2] (by norm_num) (by decide)
+  let X : Factorization (2 ^ (6 + 1)) := facOfList [8, 4, 4] (by norm_num) (by decide)
+  have no1 : ∀ z : Factorization (2 ^ (6 + 1)), 1 ∉ z.val := fun z h => by
+    have := factorization_factors z.property 1 h; omega
+  -- step A: `ψ W = W`
+  have cW : Cov (gF hp (6 + 1) 2 (by norm_num) (by norm_num)) W := by
+    refine ⟨?_, ?_⟩
+    · show Refines (gM 2 (6 + 1) 2) (([4, 4, 4, 2] : List ℕ) : Multiset ℕ)
+      rw [vg2]
+      exact (refines_coe_iff _ _ (by decide) (by decide)).mpr (by decide)
+    · show (([4, 4, 4, 2] : List ℕ) : Multiset ℕ).card + 1 = (gM 2 (6 + 1) 2).card
+      rw [vg2]; rfl
+  have hA := cov_map ψ cW
+  rw [g2] at hA
+  have hWfix : ψ W = W := by
+    have href : Refines (([4, 4, 2, 2, 2] : List ℕ) : Multiset ℕ) (ψ W).val := by
+      have := hA.1
+      change Refines (gM 2 (6 + 1) 2) (ψ W).val at this
+      rwa [vg2] at this
+    obtain ⟨y, hy, hyv⟩ := exists_coarseL_of_refines _ (by decide) _ href (no1 _)
+    have hlen : y.length = 4 := by
+      have := congrArg Multiset.card hyv
+      rw [orderIso_card] at this
+      simp only [Multiset.coe_card] at this
+      rw [this]; rfl
+    rcases facts7A y hy hlen with e | e | e
+    · exact Subtype.ext (hyv.symm.trans e)
+    · exfalso
+      have he : ψ W = ψ (gF hp (6 + 1) 3 (by norm_num) (by norm_num)) := by
+        rw [g3]; apply Subtype.ext; rw [← hyv, e]; exact vg3.symm
+      have := congrArg Subtype.val (ψ.injective he)
+      change (([4, 4, 4, 2] : List ℕ) : Multiset ℕ) = gM 2 (6 + 1) 3 at this
+      rw [vg3] at this
+      exact absurd this (by decide)
+    · exfalso
+      have he : ψ W = ψ (hookF hp (6 + 1) 4 (by norm_num) (by norm_num)) := by
+        rw [h4]; apply Subtype.ext; rw [← hyv, e]; exact vh4.symm
+      have := congrArg Subtype.val (ψ.injective he)
+      change (([4, 4, 4, 2] : List ℕ) : Multiset ℕ) = hookM 2 (6 + 1) 4 at this
+      rw [vh4] at this
+      exact absurd this (by decide)
+  -- step B: `ψ X = X`
+  have cX : Cov W X := by
+    refine ⟨?_, rfl⟩
+    show Refines (([4, 4, 4, 2] : List ℕ) : Multiset ℕ) (([8, 4, 4] : List ℕ) : Multiset ℕ)
+    exact (refines_coe_iff _ _ (by decide) (by decide)).mpr (by decide)
+  have hB := cov_map ψ cX
+  rw [hWfix] at hB
+  have hXfix : ψ X = X := by
+    have href : Refines (([4, 4, 4, 2] : List ℕ) : Multiset ℕ) (ψ X).val := hB.1
+    obtain ⟨y, hy, hyv⟩ := exists_coarseL_of_refines _ (by decide) _ href (no1 _)
+    have hlen : y.length = 3 := by
+      have := congrArg Multiset.card hyv
+      rw [orderIso_card] at this
+      simp only [Multiset.coe_card] at this
+      rw [this]; rfl
+    rcases facts7B y hy hlen with e | e
+    · exfalso
+      have he : ψ X = ψ (gF hp (6 + 1) 4 (by norm_num) (by norm_num)) := by
+        rw [g4]; apply Subtype.ext; rw [← hyv, e]; exact vg4.symm
+      have := congrArg Subtype.val (ψ.injective he)
+      change (([8, 4, 4] : List ℕ) : Multiset ℕ) = gM 2 (6 + 1) 4 at this
+      rw [vg4] at this
+      exact absurd this (by decide)
+    · exact Subtype.ext (hyv.symm.trans e)
+  -- step C: `ψ c_1 = c_1`
+  have hc' := cov_map ψ (hook_cov_succ hp (n := 6 + 1) (k := 5) (by norm_num) (by norm_num))
+  rw [h5] at hc'
+  rcases hook_cover rfl hc' with h | h
+  · exact Subtype.ext h
+  exfalso
+  have hXc : X ≤ ψ (hookF hp (6 + 1) (5 + 1) (by norm_num) (by norm_num)) := by
+    show Refines (([8, 4, 4] : List ℕ) : Multiset ℕ) _
+    rw [h, vc2]
+    exact (refines_coe_iff _ _ (by decide) (by decide)).mpr (by decide)
+  rw [← hXfix] at hXc
+  have hXc' := ψ.le_iff_le.mp hXc
+  change Refines (([8, 4, 4] : List ℕ) : Multiset ℕ) (hookM 2 (6 + 1) (5 + 1)) at hXc'
+  rw [show (5 + 1 : ℕ) = 6 by rfl, vc1] at hXc'
+  exact absurd ((refines_coe_iff _ _ (by decide) (by decide)).mp hXc') (by decide)
+
+/-- The factorizations of `2^7` have only the identity automorphism. -/
+theorem aut_two_pow_seven (ψ : Factorization (2 ^ (6 + 1)) ≃o Factorization (2 ^ (6 + 1))) :
+    ψ = OrderIso.refl _ :=
+  aut128_eq_refl_of_fix ψ (fun hpn h1 => by
+    rw [singletonCoatom_eq_hook Nat.prime_two (k := 6) (by norm_num) hpn h1]
+    exact fix_coatom_one_seven ψ)
+
+/-- The factorizations of `p^7` have only the identity automorphism, for every prime `p`. -/
+theorem aut_pow_seven_eq_refl {p : ℕ} (hp : p.Prime)
+    (ψ : Factorization (p ^ 7) ≃o Factorization (p ^ 7)) : ψ = OrderIso.refl _ :=
+  rigid_of_orderIso (powOrderIso hp Nat.prime_two 7) aut_two_pow_seven ψ
+
+/-- **The paper's Corollary 1.3 for one colour.** For every prime `p` and every `n ≥ 6`, the
+only automorphism of the factorization poset of `p ^ n` (the integer partitions of `n` under
+merging, the paper's `V_(n)`) is the identity. Proof: base cases `n = 6` (`aut64_eq_refl`) and
+`n = 7` (`aut_two_pow_seven`), transported to `p` by `powOrderIso`; induction by
+`one_colour_step`, the coatom `{p, p^(n-1)}` being fixed by `fix_coatom_one` (a different proof
+from the paper's Theorem 5.2). -/
+theorem one_colour_rigid {p n : ℕ} (hp : p.Prime) (hn : 6 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n)) : ψ = OrderIso.refl _ := by
+  rcases Nat.eq_or_lt_of_le hn with rfl | h
+  · exact aut_pow_six_eq_refl hp ψ
+  · exact rigid_of_seven hp (aut_pow_seven_eq_refl hp) n (by omega) ψ
+
+end OMA.S_oeis_a369713
+
+#print axioms OMA.S_oeis_a369713.factor_eq_pow
+#print axioms OMA.S_oeis_a369713.expMap
+#print axioms OMA.S_oeis_a369713.expMap_mul
+#print axioms OMA.S_oeis_a369713.expMap_prod
+#print axioms OMA.S_oeis_a369713.expMap_pow
+#print axioms OMA.S_oeis_a369713.sum_map_map
+#print axioms OMA.S_oeis_a369713.refines_map_expMap
+#print axioms OMA.S_oeis_a369713.expMap_mem
+#print axioms OMA.S_oeis_a369713.expMap_expMap
+#print axioms OMA.S_oeis_a369713.powOrderIso
+#print axioms OMA.S_oeis_a369713.rigid_of_orderIso
+#print axioms OMA.S_oeis_a369713.aut_pow_six_eq_refl
+#print axioms OMA.S_oeis_a369713.Cov
+#print axioms OMA.S_oeis_a369713.cov_map
+#print axioms OMA.S_oeis_a369713.merge_of_cov
+#print axioms OMA.S_oeis_a369713.cov_of_merge
+#print axioms OMA.S_oeis_a369713.replicate_eq_cons
+#print axioms OMA.S_oeis_a369713.merge_cons_replicate
+#print axioms OMA.S_oeis_a369713.hookM
+#print axioms OMA.S_oeis_a369713.gM
+#print axioms OMA.S_oeis_a369713.two_le_pow
+#print axioms OMA.S_oeis_a369713.hookM_mem
+#print axioms OMA.S_oeis_a369713.gM_mem
+#print axioms OMA.S_oeis_a369713.hookF
+#print axioms OMA.S_oeis_a369713.gF
+#print axioms OMA.S_oeis_a369713.hook_cover
+#print axioms OMA.S_oeis_a369713.hook_cov_succ
+#print axioms OMA.S_oeis_a369713.pow_inj
+#print axioms OMA.S_oeis_a369713.pow_mem_cons
+#print axioms OMA.S_oeis_a369713.pow_mem_replicate
+#print axioms OMA.S_oeis_a369713.hook_step
+#print axioms OMA.S_oeis_a369713.hook_one_le
+#print axioms OMA.S_oeis_a369713.hook_fixed
+#print axioms OMA.S_oeis_a369713.zM
+#print axioms OMA.S_oeis_a369713.zM_mem
+#print axioms OMA.S_oeis_a369713.le_c2_of_card
+#print axioms OMA.S_oeis_a369713.fix_coatom_one
+#print axioms OMA.S_oeis_a369713.singletonCoatom_eq_hook
+#print axioms OMA.S_oeis_a369713.rigid_succ
+#print axioms OMA.S_oeis_a369713.rigid_of_seven
+#print axioms OMA.S_oeis_a369713.g_fixed
+#print axioms OMA.S_oeis_a369713.facts7A
+#print axioms OMA.S_oeis_a369713.facts7B
+#print axioms OMA.S_oeis_a369713.fix_coatom_one_seven
+#print axioms OMA.S_oeis_a369713.aut_two_pow_seven
+#print axioms OMA.S_oeis_a369713.aut_pow_seven_eq_refl
+#print axioms OMA.S_oeis_a369713.one_colour_rigid
+
+namespace OMA.S_oeis_a369713
+
+attribute [local irreducible] factorizations
+
+/-! ## Several colours: automorphisms fixing every singleton coatom
+
+The core of the paper's Theorem 4.2 (Steps 2–3): an automorphism of the factorization poset of
+`n` that fixes every singleton coatom `c_q = {q, n / q}` is the identity (`CoreRigid n`).
+
+The paper deduces it from the full theorem for `n / q` (the induction hypothesis H1) together
+with faithfulness. Here it is proved by a *different, local* argument that never uses the
+full theorem for smaller `n`:
+* the induced automorphism `τ_q` of the factorizations of `n / q` (`inducedAut`) fixes every
+  singleton coatom `c'_r` of `n / q` with `r ≠ q` (`inducedAut_fix`, Lemma 3.1(c));
+* if `q ^ 2 ∣ n`, it also fixes `c'_q`, because `ψ` fixes `x_q = {q, q, n / q^2}`
+  (`fix_xq`): `ψ x_q` lies below `c_q`, so it is `{q, a, b}` with `a b = n / q`; if neither
+  `a` nor `b` is `q` and `a ≠ b`, the element `{q, a, b}` has three distinct upper covers
+  `{qa, b}`, `{a, qb}`, `{q, ab}`, while `x_q` has at most two, `{q^2, n / q^2}` and
+  `{q, n / q}` — impossible for an automorphism. The remaining case `n / q = a^2` with
+  `a ≠ q` is `fix_xq_bad`, used inside the induction of `coreRigid_all`;
+* so `τ_q` fixes every singleton coatom of `n / q`, and `CoreRigid (n / q)` makes it the
+  identity; when every `τ_q` is the identity, `ψ` fixes every factorization with a prime
+  factor, and Corollary 3.3 (`cor33_aut`) applies (`aut_eq_refl_of_inducedAut_eq_refl`). -/
+
+/-- **The core property** (the paper's Theorem 4.2 after the colour correction): every
+automorphism fixing all singleton coatoms `{q, n / q}` is the identity. -/
+def CoreRigid (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n,
+    (∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      ψ (singletonCoatom hq hqn h1) = singletonCoatom hq hqn h1) → ψ = OrderIso.refl _
+
+/-- If every induced automorphism `τ_q` is the identity, so is `ψ` (Lemma 3.1(a) and
+Corollary 3.3). -/
+theorem aut_eq_refl_of_inducedAut_eq_refl {n : ℕ} (ψ : Factorization n ≃o Factorization n)
+    (hfix : ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      ψ (singletonCoatom hq hqn h1) = singletonCoatom hq hqn h1)
+    (hτ : ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      inducedAut hq hqn h1 ψ (hfix q hq hqn h1) = OrderIso.refl _) :
+    ψ = OrderIso.refl _ := by
+  apply cor33_aut ψ
+  rintro σ ⟨q, hqσ, hq⟩
+  have hqn : q ∣ n := by
+    have h := Multiset.dvd_prod hqσ
+    rwa [factorization_prod σ.property] at h
+  by_cases h1 : 1 < n / q
+  · exact fix_below_of_inducedAut_eq_refl hq hqn h1 ψ _ (hτ q hq hqn h1) σ
+      ((le_singletonCoatom_iff hq hqn h1 σ).mpr hqσ)
+  · have hpos : 0 < σ.val.prod := Multiset.prod_pos (fun a ha => by
+      have := factorization_factors σ.property a ha; omega)
+    rw [factorization_prod σ.property] at hpos
+    obtain ⟨c, hc⟩ := id hqn
+    have hdiv : n / q = c := by rw [hc, Nat.mul_div_cancel_left c hq.pos]
+    have hc0 : c ≠ 0 := by
+      intro h0
+      rw [h0, mul_zero] at hc
+      omega
+    have hc1 : c = 1 := by omega
+    rw [hc1, mul_one] at hc
+    have huniq : ∀ y : Factorization n, y.val = {q} := fun y =>
+      eq_singleton_of_prod_prime hq (factorization_factors y.property)
+        (by rw [factorization_prod y.property, hc])
+    exact Subtype.ext (by rw [huniq (ψ σ), huniq σ])
+
+theorem addPrime_injective {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) {σ τ : Factorization (n / p)}
+    (h : addPrime hp hpn σ = addPrime hp hpn τ) : σ = τ :=
+  Subtype.ext ((Multiset.cons_inj_right p).mp (congrArg Subtype.val h))
+
+/-- Merging the first two factors of a factorization. -/
+def mergeF {n : ℕ} (x : Factorization n) (a b : ℕ) (s : Multiset ℕ)
+    (h : x.val = a ::ₘ b ::ₘ s) : Factorization n :=
+  ⟨(a * b) ::ₘ s, by
+    have hp := factorization_prod x.property
+    have h2 := factorization_factors x.property
+    rw [h] at hp h2
+    apply mem_factorizations_iff.mpr
+    refine ⟨?_, ?_⟩
+    · rw [Multiset.prod_cons, Multiset.prod_cons] at hp
+      rw [Multiset.prod_cons, ← hp, mul_assoc]
+    · intro t ht
+      rcases Multiset.mem_cons.mp ht with rfl | ht
+      · have ha := h2 a (Multiset.mem_cons_self _ _)
+        have hb := h2 b (Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _))
+        nlinarith
+      · exact h2 t (Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem ht))⟩
+
+theorem cov_mergeF {n : ℕ} (x : Factorization n) (a b : ℕ) (s : Multiset ℕ)
+    (h : x.val = a ::ₘ b ::ₘ s) : Cov x (mergeF x a b s h) :=
+  cov_of_merge ⟨a, b, s, h, rfl⟩
+
+theorem xqM_mem {n q : ℕ} (hq : q.Prime) (hqn : q * q ∣ n) (h2 : 2 ≤ n / (q * q)) :
+    (n / (q * q)) ::ₘ Multiset.replicate 2 q ∈ factorizations n := by
+  apply mem_factorizations_iff.mpr
+  constructor
+  · rw [Multiset.prod_cons, Multiset.prod_replicate, pow_two, mul_comm, Nat.mul_div_cancel' hqn]
+  · intro t ht
+    rcases Multiset.mem_cons.mp ht with rfl | h
+    · exact h2
+    · rw [Multiset.eq_of_mem_replicate h]; exact hq.two_le
+
+/-- `x_q = {q, q, n / q^2}`. -/
+def xqF {n q : ℕ} (hq : q.Prime) (hqn : q * q ∣ n) (h2 : 2 ≤ n / (q * q)) : Factorization n :=
+  ⟨(n / (q * q)) ::ₘ Multiset.replicate 2 q, xqM_mem hq hqn h2⟩
+
+/-- The upper covers of `x_q`: `{q^2, n / q^2}` and `{q, n / q}` (as multisets). -/
+theorem cover_xq {n q : ℕ} (hq : q.Prime) (hqn : q * q ∣ n) (h2 : 2 ≤ n / (q * q))
+    {y : Factorization n} (h : Cov (xqF hq hqn h2) y) :
+    y.val = (n / (q * q) * q) ::ₘ Multiset.replicate 1 q ∨
+      y.val = (q * q) ::ₘ (n / (q * q)) ::ₘ Multiset.replicate 0 q := by
+  obtain ⟨a, b, s, hx, hy⟩ := merge_of_cov h
+  rw [hy]
+  rcases merge_cons_replicate (c := n / (q * q)) (d := q) (r := 2) hx with h | ⟨h, -⟩
+  · exact Or.inl h
+  · exact Or.inr h
+
+/-- **`ψ x_q` is `x_q` or `{q, a, a}` with `a^2 = n / q`** whenever `ψ` fixes `c_q` (a local
+argument by counting upper covers; not in the paper). -/
+theorem fix_xq_or {n q : ℕ} (hq : q.Prime) (hqn : q * q ∣ n) (h2 : 2 ≤ n / (q * q))
+    (ψ : Factorization n ≃o Factorization n) (hq1 : q ∣ n) (h1 : 1 < n / q)
+    (hc : ψ (singletonCoatom hq hq1 h1) = singletonCoatom hq hq1 h1) :
+    ψ (xqF hq hqn h2) = xqF hq hqn h2 ∨
+      ∃ a, a * a = n / q ∧ (ψ (xqF hq hqn h2)).val = q ::ₘ a ::ₘ a ::ₘ 0 := by
+  set X := xqF hq hqn h2 with hX
+  have hXc : X ≤ singletonCoatom hq hq1 h1 := (le_singletonCoatom_iff hq hq1 h1 X).mpr (by
+    show q ∈ (n / (q * q)) ::ₘ Multiset.replicate 2 q
+    exact Multiset.mem_cons_of_mem (Multiset.mem_replicate.mpr ⟨by norm_num, rfl⟩))
+  have hY : ψ X ≤ singletonCoatom hq hq1 h1 := by rw [← hc]; exact ψ.monotone hXc
+  have hqY := (le_singletonCoatom_iff hq hq1 h1 (ψ X)).mp hY
+  obtain ⟨s, hs⟩ := Multiset.exists_cons_of_mem hqY
+  have hcard : (ψ X).val.card = 3 := by rw [orderIso_card]; rfl
+  have hs2 : s.card = 2 := by rw [hs, Multiset.card_cons] at hcard; omega
+  obtain ⟨a, b, hab⟩ := Multiset.card_eq_two.mp hs2
+  have hv : (ψ X).val = q ::ₘ a ::ₘ b ::ₘ 0 := by rw [hs, hab]; rfl
+  have hY2 := factorization_factors (ψ X).property
+  have hYp := factorization_prod (ψ X).property
+  rw [hv] at hY2 hYp
+  have ha2 : 2 ≤ a := hY2 a (Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _))
+  have hb2 : 2 ≤ b := hY2 b
+    (Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _)))
+  have hprod : q * (a * b) = n := by
+    simpa only [Multiset.prod_cons, Multiset.prod_zero, mul_one] using hYp
+  have hq2 := hq.two_le
+  have hnq : n / q = a * b := by rw [← hprod, Nat.mul_div_cancel_left _ hq.pos]
+  by_cases haq : a = q
+  · left
+    subst haq
+    have hb : n / (a * a) = b := by
+      rw [← hprod, ← mul_assoc, Nat.mul_div_cancel_left _ (by positivity)]
+    apply Subtype.ext
+    rw [hv]
+    show _ = (n / (a * a)) ::ₘ Multiset.replicate 2 a
+    rw [hb, show (2 : ℕ) = 0 + 1 + 1 from rfl, Multiset.replicate_succ, Multiset.replicate_succ,
+      Multiset.replicate_zero, Multiset.cons_swap b a, Multiset.cons_swap b a]
+  by_cases hbq : b = q
+  · left
+    subst hbq
+    have ha : n / (b * b) = a := by
+      rw [← hprod, mul_comm a b, ← mul_assoc, Nat.mul_div_cancel_left _ (by positivity)]
+    apply Subtype.ext
+    rw [hv]
+    show _ = (n / (b * b)) ::ₘ Multiset.replicate 2 b
+    rw [ha, show (2 : ℕ) = 0 + 1 + 1 from rfl, Multiset.replicate_succ, Multiset.replicate_succ,
+      Multiset.replicate_zero]
+    exact Multiset.cons_swap _ _ _
+  by_cases habe : a = b
+  · subst habe
+    exact Or.inr ⟨a, hnq.symm, hv⟩
+  have habne : a ≠ b := habe
+  exfalso
+  -- the three upper covers of `ψ X = {q, a, b}`
+  have e1 : (ψ X).val = q ::ₘ a ::ₘ (b ::ₘ 0) := hv
+  have e2 : (ψ X).val = q ::ₘ b ::ₘ (a ::ₘ 0) := by rw [hv, Multiset.cons_swap a b]
+  have e3 : (ψ X).val = a ::ₘ b ::ₘ (q ::ₘ 0) := by
+    rw [hv, Multiset.cons_swap q a, Multiset.cons_swap q b]
+  set u1 := mergeF (ψ X) q a _ e1
+  set u2 := mergeF (ψ X) q b _ e2
+  set u3 := mergeF (ψ X) a b _ e3
+  have c1 := cov_mergeF (ψ X) q a _ e1
+  have c2 := cov_mergeF (ψ X) q b _ e2
+  have c3 := cov_mergeF (ψ X) a b _ e3
+  have v1 : u1.val = (q * a) ::ₘ b ::ₘ 0 := rfl
+  have v2 : u2.val = (q * b) ::ₘ a ::ₘ 0 := rfl
+  have v3 : u3.val = (a * b) ::ₘ q ::ₘ 0 := rfl
+  have i12 : u1 ≠ u2 := by
+    intro e
+    have hm : q * a ∈ u2.val := by rw [← e, v1]; exact Multiset.mem_cons_self _ _
+    rw [v2] at hm
+    rcases Multiset.mem_cons.mp hm with h | h
+    · exact habne (Nat.eq_of_mul_eq_mul_left hq.pos h)
+    · rw [Multiset.mem_cons] at h
+      rcases h with h | h
+      · nlinarith
+      · simp at h
+  have i13 : u1 ≠ u3 := by
+    intro e
+    have hm : q * a ∈ u3.val := by rw [← e, v1]; exact Multiset.mem_cons_self _ _
+    rw [v3] at hm
+    rcases Multiset.mem_cons.mp hm with h | h
+    · rw [mul_comm q a] at h
+      exact hbq (Nat.eq_of_mul_eq_mul_left (by omega) h).symm
+    · rw [Multiset.mem_cons] at h
+      rcases h with h | h
+      · nlinarith
+      · simp at h
+  have i23 : u2 ≠ u3 := by
+    intro e
+    have hm : q * b ∈ u3.val := by rw [← e, v2]; exact Multiset.mem_cons_self _ _
+    rw [v3] at hm
+    rcases Multiset.mem_cons.mp hm with h | h
+    · rw [mul_comm a b, mul_comm q b] at h
+      exact haq (Nat.eq_of_mul_eq_mul_left (by omega) h).symm
+    · rw [Multiset.mem_cons] at h
+      rcases h with h | h
+      · nlinarith
+      · simp at h
+  have back : ∀ u, Cov (ψ X) u →
+      (ψ.symm u).val = (n / (q * q) * q) ::ₘ Multiset.replicate 1 q ∨
+        (ψ.symm u).val = (q * q) ::ₘ (n / (q * q)) ::ₘ Multiset.replicate 0 q := by
+    intro u hu
+    have := cov_map ψ.symm hu
+    rw [OrderIso.symm_apply_apply] at this
+    exact cover_xq hq hqn h2 this
+  have j12 : (ψ.symm u1).val ≠ (ψ.symm u2).val := fun e => i12 (ψ.symm.injective (Subtype.ext e))
+  have j13 : (ψ.symm u1).val ≠ (ψ.symm u3).val := fun e => i13 (ψ.symm.injective (Subtype.ext e))
+  have j23 : (ψ.symm u2).val ≠ (ψ.symm u3).val := fun e => i23 (ψ.symm.injective (Subtype.ext e))
+  rcases back u1 c1 with f1 | f1 <;> rcases back u2 c2 with f2 | f2 <;>
+    rcases back u3 c3 with f3 | f3
+  all_goals first
+    | exact j12 (f1.trans f2.symm)
+    | exact j13 (f1.trans f3.symm)
+    | exact j23 (f2.trans f3.symm)
+
+/-- **`ψ` fixes `x_q = {q, q, n / q^2}`** whenever it fixes `c_q` and `n / q` is not the square
+of a number `≠ q`. -/
+theorem fix_xq {n q : ℕ} (hq : q.Prime) (hqn : q * q ∣ n) (h2 : 2 ≤ n / (q * q))
+    (hsq : ∀ a, a * a = n / q → a = q)
+    (ψ : Factorization n ≃o Factorization n) (hq1 : q ∣ n) (h1 : 1 < n / q)
+    (hc : ψ (singletonCoatom hq hq1 h1) = singletonCoatom hq hq1 h1) :
+    ψ (xqF hq hqn h2) = xqF hq hqn h2 := by
+  rcases fix_xq_or hq hqn h2 ψ hq1 h1 hc with h | ⟨a, ha, hv⟩
+  · exact h
+  · have haq := hsq a ha
+    subst haq
+    have hM : n / (a * a) = a := by
+      rw [← Nat.div_div_eq_div_mul, ← ha, Nat.mul_div_cancel_left _ (by have := hq.two_le; omega)]
+    apply Subtype.ext
+    rw [hv]
+    show _ = (n / (a * a)) ::ₘ Multiset.replicate 2 a
+    rw [hM]
+    rfl
+
+/-- **`τ_q` fixes every singleton coatom of `n / q`**, provided `ψ` fixes every singleton
+coatom of `n` and (when `q ^ 2 ∣ n`) the element `x_q = {q, q, n / q^2}`. -/
+theorem inducedAut_fix_all_of_xq {n q : ℕ} (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q)
+    (ψ : Factorization n ≃o Factorization n)
+    (hfix : ∀ r (hr : r.Prime) (hrn : r ∣ n) (h1r : 1 < n / r),
+      ψ (singletonCoatom hr hrn h1r) = singletonCoatom hr hrn h1r)
+    (hXq : ∀ (hqq : q * q ∣ n) (h2 : 2 ≤ n / (q * q)), ψ (xqF hq hqq h2) = xqF hq hqq h2) :
+    ∀ r (hr : r.Prime) (hrn : r ∣ n / q) (h1r : 1 < n / q / r),
+      inducedAut hq hqn h1 ψ (hfix q hq hqn h1) (singletonCoatom hr hrn h1r) =
+        singletonCoatom hr hrn h1r := by
+  intro r hr hrn h1r
+  by_cases hrq : r = q
+  · subst hrq
+    have hdd : n / r / r = n / (r * r) := Nat.div_div_eq_div_mul n r r
+    have hqq : r * r ∣ n := by
+      obtain ⟨k, hk⟩ := hrn
+      refine ⟨k, ?_⟩
+      rw [← Nat.mul_div_cancel' hqn, hk, mul_assoc]
+    have h2 : 2 ≤ n / (r * r) := by omega
+    have hX := hXq hqq h2
+    have hA : addPrime hr hqn (singletonCoatom hr hrn h1r) = xqF hr hqq h2 := by
+      apply Subtype.ext
+      show r ::ₘ ({r, n / r / r} : Multiset ℕ) = (n / (r * r)) ::ₘ Multiset.replicate 2 r
+      rw [hdd, show (2 : ℕ) = 0 + 1 + 1 from rfl, Multiset.replicate_succ,
+        Multiset.replicate_succ, Multiset.replicate_zero, Multiset.insert_eq_cons,
+        Multiset.cons_swap (n / (r * r)) r, Multiset.cons_swap (n / (r * r)) r]
+      rfl
+    apply addPrime_injective hr hqn
+    rw [addPrime_inducedAut, hA, hX]
+  · exact inducedAut_fix hq hr (Ne.symm hrq) hqn h1 ψ (hfix q hq hqn h1) hrn h1r
+      (fun hrn' h1r' => hfix r hr hrn' h1r')
+
+/-- **`τ_q` fixes every singleton coatom of `n / q`**, provided `ψ` fixes every singleton
+coatom of `n` and `n / q` is not the square of a number `≠ q` (via `fix_xq`). -/
+theorem inducedAut_fix_all {n q : ℕ} (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q)
+    (ψ : Factorization n ≃o Factorization n)
+    (hfix : ∀ r (hr : r.Prime) (hrn : r ∣ n) (h1r : 1 < n / r),
+      ψ (singletonCoatom hr hrn h1r) = singletonCoatom hr hrn h1r)
+    (hsq : q * q ∣ n → ∀ a, a * a = n / q → a = q) :
+    ∀ r (hr : r.Prime) (hrn : r ∣ n / q) (h1r : 1 < n / q / r),
+      inducedAut hq hqn h1 ψ (hfix q hq hqn h1) (singletonCoatom hr hrn h1r) =
+        singletonCoatom hr hrn h1r :=
+  inducedAut_fix_all_of_xq hq hqn h1 ψ hfix (fun hqq h2 =>
+    fix_xq hq hqq h2 (hsq hqq) ψ hqn h1 (hfix q hq hqn h1))
+
+/-- **Transfer between two primes.** If `ψ` fixes every factorization having the prime `q` as
+a factor, then the induced `τ_p` (`p ≠ q`) fixes every factorization of `n / p` having `q` as a
+factor. -/
+theorem inducedAut_fix_of_mem {n p q : ℕ} (hp : p.Prime) (_hq : q.Prime) (hpn : p ∣ n)
+    (h1 : 1 < n / p) (ψ : Factorization n ≃o Factorization n)
+    (hc : ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1)
+    (hfixq : ∀ x : Factorization n, q ∈ x.val → ψ x = x)
+    (σ : Factorization (n / p)) (hσ : q ∈ σ.val) :
+    inducedAut hp hpn h1 ψ hc σ = σ := by
+  apply addPrime_injective hp hpn
+  rw [addPrime_inducedAut]
+  exact hfixq _ (Multiset.mem_cons_of_mem hσ)
+
+/-! ### The core for one colour -/
+
+theorem refl_of_allEq {n : ℕ} (h : ∀ x y : Factorization n, x = y)
+    (ψ : Factorization n ≃o Factorization n) : ψ = OrderIso.refl _ := by
+  ext x
+  show ψ x = x
+  exact h _ _
+
+theorem allEq_pow_le_one {q k : ℕ} (hq : q.Prime) (hk : k ≤ 1) (x y : Factorization (q ^ k)) :
+    x = y := by
+  have hx := mem_factorizations_iff.mp x.property
+  have hy := mem_factorizations_iff.mp y.property
+  interval_cases k
+  · have hx' : x.val ∈ factorizations 1 :=
+      mem_factorizations_iff.mpr ⟨by rw [hx.1, pow_zero], hx.2⟩
+    have hy' : y.val ∈ factorizations 1 :=
+      mem_factorizations_iff.mpr ⟨by rw [hy.1, pow_zero], hy.2⟩
+    exact Subtype.ext ((factorization_one hx').trans (factorization_one hy').symm)
+  · have ex := eq_singleton_of_prod_prime hq hx.2 (by rw [hx.1, pow_one])
+    have ey := eq_singleton_of_prod_prime hq hy.2 (by rw [hy.1, pow_one])
+    exact Subtype.ext (ex.trans ey.symm)
+
+/-- The bottom `{p, …, p}` is fixed by every automorphism. -/
+theorem fix_hook_one {p n : ℕ} (hp : p.Prime) (hn : 1 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n)) :
+    ψ (hookF hp n 1 le_rfl hn) = hookF hp n 1 le_rfl hn := by
+  apply le_antisymm
+  · have h := ψ.monotone (hook_one_le hp hn (ψ.symm (hookF hp n 1 le_rfl hn)))
+    rwa [OrderIso.apply_symm_apply] at h
+  · exact hook_one_le hp hn _
+
+theorem rigid_pow_two {q : ℕ} (hq : q.Prime)
+    (ψ : Factorization (q ^ (1 + 1)) ≃o Factorization (q ^ (1 + 1))) : ψ = OrderIso.refl _ :=
+  one_colour_step hq ψ (fun hpn h1 => by
+      rw [singletonCoatom_eq_hook hq le_rfl hpn h1]
+      exact fix_hook_one hq (by norm_num) ψ)
+    (refl_of_allEq (allEq_pow_le_one hq le_rfl))
+
+theorem rigid_pow_three {q : ℕ} (hq : q.Prime)
+    (ψ : Factorization (q ^ (2 + 1)) ≃o Factorization (q ^ (2 + 1))) : ψ = OrderIso.refl _ :=
+  one_colour_step hq ψ (fun hpn h1 => by
+      rw [singletonCoatom_eq_hook hq (by norm_num) hpn h1]
+      have hb := fix_hook_one hq (n := 2 + 1) (by norm_num) ψ
+      have hc' := cov_map ψ (hook_cov_succ hq (n := 2 + 1) (k := 1) le_rfl (by norm_num))
+      rw [hb] at hc'
+      rcases hook_cover rfl hc' with h | h
+      · exact Subtype.ext h
+      · apply Subtype.ext
+        rw [h]
+        show q ^ 1 ::ₘ q ^ 2 ::ₘ Multiset.replicate (2 + 1 - 1 - 2) q =
+          q ^ 2 ::ₘ Multiset.replicate (2 + 1 - 2) q
+        rw [show 2 + 1 - 1 - 2 = 0 from rfl, show 2 + 1 - 2 = 0 + 1 from rfl,
+          Multiset.replicate_succ, pow_one]
+        exact Multiset.cons_swap _ _ _)
+    (rigid_pow_two hq)
+
+/-- **The core for one colour**: for `k ≠ 5`, an automorphism of the factorizations of `q ^ k`
+fixing `{q, q^(k-1)}` is the identity (for `k = 5` it fails: `{q, q^2, q^2} ↔ {q, q, q^3}`). -/
+theorem coreRigid_prime_pow {q k : ℕ} (hq : q.Prime) (hk : k ≠ 5) : CoreRigid (q ^ k) := by
+  intro ψ hfix
+  rcases (by omega : k ≤ 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ 6 ≤ k) with h | rfl | rfl | rfl | h
+  · exact refl_of_allEq (allEq_pow_le_one hq h) ψ
+  · exact one_colour_step (k := 1) hq ψ (fun hpn h1 => hfix q hq hpn h1)
+      (refl_of_allEq (allEq_pow_le_one hq le_rfl))
+  · exact one_colour_step (k := 2) hq ψ (fun hpn h1 => hfix q hq hpn h1) (rigid_pow_two hq)
+  · exact one_colour_step (k := 3) hq ψ (fun hpn h1 => hfix q hq hpn h1) (rigid_pow_three hq)
+  · exact one_colour_rigid hq h ψ
+
+/-! ### The automorphisms that come from the primes (`W1`)
+
+`primeMap f` extends a map `f` of the primes multiplicatively (`∏ q^e ↦ ∏ f(q)^e`);
+`primeMapIso` is the induced order isomorphism of factorization posets (apply `primeMap f` to
+every factor), for any `f`, `g` that are mutually inverse on the divisors. For a permutation `π`
+of the primes of `n` preserving exponents (the paper's colour permutations), `f = π`,
+`g = π⁻¹` give an automorphism of the factorizations of `n`. The paper's Theorem 1.1 is
+`AutFromPrimes n`; `autFromPrimes_of_coreRigid` reduces it to the core `CoreRigid n` plus the
+statement that every automorphism agrees on the singleton coatoms with one coming from the
+primes (the paper's (C) and the colour correction of Theorem 4.2). -/
+
+/-- The multiplicative extension of a map on primes: `∏ q^e ↦ ∏ f(q)^e`. -/
+def primeMap (f : ℕ → ℕ) (t : ℕ) : ℕ := t.factorization.prod (fun q e => f q ^ e)
+
+theorem primeMap_mul (f : ℕ → ℕ) {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    primeMap f (a * b) = primeMap f a * primeMap f b := by
+  unfold primeMap
+  rw [Nat.factorization_mul ha hb]
+  exact Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
+
+theorem primeMap_zero (f : ℕ → ℕ) : primeMap f 0 = 1 := by simp [primeMap]
+
+theorem primeMap_one (f : ℕ → ℕ) : primeMap f 1 = 1 := by simp [primeMap]
+
+theorem primeMap_prime_pow (f : ℕ → ℕ) {p : ℕ} (hp : p.Prime) (e : ℕ) :
+    primeMap f (p ^ e) = f p ^ e := by
+  simp [primeMap, hp.factorization_pow]
+
+theorem primeMap_id {t : ℕ} (ht : t ≠ 0) : primeMap id t = t :=
+  Nat.prod_factorization_pow_eq_self ht
+
+theorem primeMap_prod (f : ℕ → ℕ) {B : Multiset ℕ} (hB : ∀ t ∈ B, t ≠ 0) :
+    (B.map (primeMap f)).prod = primeMap f B.prod := by
+  induction B using Multiset.induction_on with
+  | empty => simp [primeMap_one]
+  | cons a B ih =>
+    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.prod_cons,
+      ih (fun t ht => hB t (Multiset.mem_cons_of_mem ht)),
+      primeMap_mul f (hB a (Multiset.mem_cons_self a B))
+        (Multiset.prod_ne_zero (fun h => hB 0 (Multiset.mem_cons_of_mem h) rfl))]
+
+theorem refines_map_primeMap (f : ℕ → ℕ) {x y : Multiset ℕ} (hx : ∀ t ∈ x, t ≠ 0)
+    (h : Refines x y) : Refines (x.map (primeMap f)) (y.map (primeMap f)) := by
+  obtain ⟨b, rfl, rfl⟩ := h
+  refine ⟨b.map (Multiset.map (primeMap f)), sum_map_map _ b, ?_⟩
+  rw [Multiset.map_map, Multiset.map_map]
+  apply Multiset.map_congr rfl
+  intro B hB
+  exact primeMap_prod f (fun t ht => hx t (Multiset.mem_join.mpr ⟨B, hB, ht⟩))
+
+theorem primeMap_mem {n m : ℕ} (f g : ℕ → ℕ) (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    (hn : primeMap f n = m) {x : Multiset ℕ} (hx : x ∈ factorizations n) :
+    x.map (primeMap f) ∈ factorizations m := by
+  have h0 : ∀ t ∈ x, t ≠ 0 := fun t ht h0 => by have := factorization_factors hx t ht; omega
+  apply mem_factorizations_iff.mpr
+  constructor
+  · rw [primeMap_prod f h0, factorization_prod hx, hn]
+  · intro t ht
+    obtain ⟨u, hu, rfl⟩ := Multiset.mem_map.mp ht
+    have hu2 := factorization_factors hx u hu
+    have hud : u ∣ n := by
+      have h := Multiset.dvd_prod hu
+      rwa [factorization_prod hx] at h
+    have hback := hfg u hud
+    by_contra hlt
+    rcases (by omega : primeMap f u = 0 ∨ primeMap f u = 1) with h | h
+    · rw [h, primeMap_zero] at hback; omega
+    · rw [h, primeMap_one] at hback; omega
+
+theorem primeMap_map_map {n : ℕ} (f g : ℕ → ℕ) (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    {x : Multiset ℕ} (hx : x ∈ factorizations n) :
+    (x.map (primeMap f)).map (primeMap g) = x := by
+  rw [Multiset.map_map]
+  conv_rhs => rw [← Multiset.map_id x]
+  apply Multiset.map_congr rfl
+  intro t ht
+  have h := Multiset.dvd_prod ht
+  rw [factorization_prod hx] at h
+  exact hfg t h
+
+/-- **The order isomorphism induced by a map of the primes** (`W1`). If `f` and `g` are
+mutually inverse on divisors (through `primeMap`) and `primeMap f n = m`, replacing every
+factor `t` by `primeMap f t` is an order isomorphism from the factorizations of `n` to those of
+`m`. -/
+def primeMapIso {n m : ℕ} (f g : ℕ → ℕ) (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    (hgf : ∀ t, t ∣ m → primeMap f (primeMap g t) = t) (hn : primeMap f n = m) :
+    Factorization n ≃o Factorization m where
+  toFun x := ⟨x.val.map (primeMap f), primeMap_mem f g hfg hn x.property⟩
+  invFun y := ⟨y.val.map (primeMap g), primeMap_mem g f hgf
+    (by rw [← hn]; exact hfg n dvd_rfl) y.property⟩
+  left_inv x := Subtype.ext (primeMap_map_map f g hfg x.property)
+  right_inv y := Subtype.ext (primeMap_map_map g f hgf y.property)
+  map_rel_iff' := by
+    intro x y
+    have hx0 : ∀ t ∈ x.val, t ≠ 0 := fun t ht h0 => by
+      have := factorization_factors x.property t ht; omega
+    have hy0 : ∀ t ∈ x.val.map (primeMap f), t ≠ 0 := fun t ht h0 => by
+      have := factorization_factors (primeMap_mem f g hfg hn x.property) t ht; omega
+    constructor
+    · intro h
+      have h' : Refines (x.val.map (primeMap f)) (y.val.map (primeMap f)) := h
+      have h2 := refines_map_primeMap g hy0 h'
+      rwa [primeMap_map_map f g hfg x.property, primeMap_map_map f g hfg y.property] at h2
+    · intro h
+      exact refines_map_primeMap f hx0 h
+
+theorem primeMapIso_val {n m : ℕ} (f g : ℕ → ℕ) (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    (hgf : ∀ t, t ∣ m → primeMap f (primeMap g t) = t) (hn : primeMap f n = m)
+    (x : Factorization n) : (primeMapIso f g hfg hgf hn x).val = x.val.map (primeMap f) := rfl
+
+/-- **The statement of the paper's Theorem 1.1** (`W1`): every automorphism of the
+factorization poset of `n` is induced by a map of the primes. -/
+def AutFromPrimes (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n, ∃ (f g : ℕ → ℕ)
+    (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    (hgf : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn : primeMap f n = n),
+    ψ = primeMapIso f g hfg hgf hn
+
+/-- **Reduction of Theorem 1.1 to the core.** If `CoreRigid n` holds and every automorphism
+agrees on the singleton coatoms with an automorphism coming from the primes (the paper's (C)
+together with the colour correction of Theorem 4.2), then every automorphism comes from the
+primes. -/
+theorem autFromPrimes_of_coreRigid {n : ℕ} (hcore : CoreRigid n)
+    (hcorr : ∀ ψ : Factorization n ≃o Factorization n, ∃ (f g : ℕ → ℕ)
+      (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+      (hgf : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn : primeMap f n = n),
+      ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+        ψ (singletonCoatom hq hqn h1) = primeMapIso f g hfg hgf hn (singletonCoatom hq hqn h1)) :
+    AutFromPrimes n := by
+  intro ψ
+  obtain ⟨f, g, hfg, hgf, hn, hc⟩ := hcorr ψ
+  refine ⟨f, g, hfg, hgf, hn, ?_⟩
+  have h := hcore (ψ.trans (primeMapIso f g hfg hgf hn).symm) (fun q hq hqn h1 => by
+    rw [OrderIso.trans_apply, hc q hq hqn h1, OrderIso.symm_apply_apply])
+  ext x
+  have hx := congrArg (fun φ : Factorization n ≃o Factorization n => φ x) h
+  simp only [OrderIso.trans_apply, OrderIso.refl_apply] at hx
+  show ψ x = primeMapIso f g hfg hgf hn x
+  exact (OrderIso.symm_apply_eq _).mp hx
+
+/-! ### The remaining case: `n / q` a square
+
+When `q ^ 2 ∣ n` and `n / q = a ^ 2` with `a ≠ q` (so `n = q^(2k+1) m^2`, `k ≥ 1`, `m > 1`),
+`fix_xq_or` leaves `ψ x_q ∈ {x_q, {q, a, a}}`. Take a prime `s ≠ q` dividing `n`; then `n / s` is
+not a square (the exponent of `q` is odd), so `τ_s` is the identity by induction and `ψ` fixes
+every factorization containing `s`. If `ψ x_q = {q, a, a}`, the cover `{q^2, n / q^2}` of `x_q`
+goes to the cover `{qa, a}` (the other cover `c_q` is fixed). Splitting off `s` gives a
+factorization `z ∋ s` below `{qa, a}` but not below `{q^2, n / q^2}` (no factors of `z` multiply
+to `q^2`); `z` is fixed, a contradiction (`fix_xq_bad`). -/
+
+/-- Splitting a factor `u w` into `u, w`. -/
+def splitF {n : ℕ} (y : Factorization n) (u w : ℕ) (s : Multiset ℕ) (h : y.val = (u * w) ::ₘ s)
+    (hu : 2 ≤ u) (hw : 2 ≤ w) : Factorization n :=
+  ⟨u ::ₘ w ::ₘ s, by
+    have hp := factorization_prod y.property
+    have h2 := factorization_factors y.property
+    rw [h] at hp h2
+    apply mem_factorizations_iff.mpr
+    refine ⟨?_, ?_⟩
+    · rw [Multiset.prod_cons] at hp
+      rw [Multiset.prod_cons, Multiset.prod_cons, ← hp, mul_assoc]
+    · intro t ht
+      rcases Multiset.mem_cons.mp ht with rfl | ht
+      · exact hu
+      rcases Multiset.mem_cons.mp ht with rfl | ht
+      · exact hw
+      · exact h2 t (Multiset.mem_cons_of_mem ht)⟩
+
+theorem splitF_le {n : ℕ} (y : Factorization n) (u w : ℕ) (s : Multiset ℕ)
+    (h : y.val = (u * w) ::ₘ s) (hu : 2 ≤ u) (hw : 2 ≤ w) : splitF y u w s h hu hw ≤ y :=
+  (cov_of_merge ⟨u, w, s, rfl, h⟩).1
+
+/-- If no factor of `z` is `q^2` and `q` occurs at most once, no sub-multiset of `z` multiplies
+to `q^2`, so `z` does not refine `{q^2, …}`. -/
+theorem not_refines_sq {q : ℕ} (hq : q.Prime) {z rest : Multiset ℕ} (hz2 : ∀ t ∈ z, 2 ≤ t)
+    (hqq : q * q ∉ z) (hcount : z.count q ≤ 1) : ¬ Refines z ((q * q) ::ₘ rest) := by
+  rintro ⟨b, hsum, hmap⟩
+  have hmem : q * q ∈ b.map Multiset.prod := by rw [hmap]; exact Multiset.mem_cons_self _ _
+  obtain ⟨B, hB, hBp⟩ := Multiset.mem_map.mp hmem
+  have hBz : B ≤ z := by
+    obtain ⟨b', rfl⟩ := Multiset.exists_cons_of_mem hB
+    rw [← hsum, Multiset.sum_cons]
+    exact Multiset.le_add_right _ _
+  have hall : ∀ t ∈ B, t = q := by
+    intro t ht
+    have htz := Multiset.mem_of_le hBz ht
+    have ht2 := hz2 t htz
+    have hdvd : t ∣ q ^ 2 := by rw [sq, ← hBp]; exact Multiset.dvd_prod ht
+    obtain ⟨i, hi, rfl⟩ := (Nat.dvd_prime_pow hq).mp hdvd
+    interval_cases i
+    · simp at ht2
+    · exact pow_one q
+    · rw [sq] at htz; exact absurd htz hqq
+  have hrep : B = Multiset.replicate B.card q := Multiset.eq_replicate.mpr ⟨rfl, hall⟩
+  have hc : B.card ≤ 1 := by
+    have h := Multiset.count_le_of_le q hBz
+    rw [hrep, Multiset.count_replicate_self] at h
+    omega
+  rw [hrep, Multiset.prod_replicate] at hBp
+  have hq2 := hq.two_le
+  rcases (by omega : B.card = 0 ∨ B.card = 1) with h | h <;> rw [h] at hBp <;> simp at hBp <;>
+    nlinarith
+
+theorem count_three_le {x1 x2 x3 v : ℕ} (h1 : x1 ≠ v) (h3 : x3 ≠ v) :
+    (x1 ::ₘ x2 ::ₘ x3 ::ₘ 0).count v ≤ 1 := by
+  simp only [Multiset.count_cons, Multiset.count_zero]
+  split_ifs <;> omega
+
+theorem not_mem_three {x1 x2 x3 v : ℕ} (h1 : x1 ≠ v) (h2 : x2 ≠ v) (h3 : x3 ≠ v) :
+    v ∉ x1 ::ₘ x2 ::ₘ x3 ::ₘ 0 := by
+  intro h
+  simp only [Multiset.mem_cons] at h
+  rcases h with h | h | h | h
+  · exact h1 h.symm
+  · exact h2 h.symm
+  · exact h3 h.symm
+  · simp at h
+
+/-- The exponent of `q` in `q a^2` is odd, so `q a^2 / s` (`s ≠ q` prime) is not a square. -/
+theorem not_square_div {n q s a b : ℕ} (hq : q.Prime) (hs : s.Prime) (hqs : q ≠ s)
+    (hn : n = q * (a * a)) (hn0 : n ≠ 0) (hsn : s ∣ n) (hb : b * b = n / s) : False := by
+  have hn' : n = s * (b * b) := by rw [hb, Nat.mul_div_cancel' hsn]
+  have ha0 : a ≠ 0 := by rintro rfl; simp at hn; exact hn0 hn
+  have hb0 : b ≠ 0 := by rintro rfl; simp at hn'; exact hn0 hn'
+  have hsq0 : s.factorization q = 0 := by
+    rw [hs.factorization, Finsupp.single_apply, if_neg (Ne.symm hqs)]
+  have e1 : (q * (a * a)).factorization q = (s * (b * b)).factorization q := by rw [← hn, ← hn']
+  rw [Nat.factorization_mul hq.ne_zero (mul_ne_zero ha0 ha0),
+    Nat.factorization_mul hs.ne_zero (mul_ne_zero hb0 hb0), Finsupp.add_apply, Finsupp.add_apply,
+    Nat.factorization_mul ha0 ha0, Nat.factorization_mul hb0 hb0, Finsupp.add_apply,
+    Finsupp.add_apply, hq.factorization_self, hsq0] at e1
+  omega
+
+/-- **`ψ` fixes `x_q` in the square case**, if it fixes `c_q` and every factorization
+containing a prime `s ≠ q` dividing `n`. -/
+theorem fix_xq_bad {n q s a : ℕ} (hq : q.Prime) (hs : s.Prime) (hqs : q ≠ s) (hsn : s ∣ n)
+    (hqq : q * q ∣ n) (h2 : 2 ≤ n / (q * q)) (ha : a * a = n / q) (haq : a ≠ q)
+    (ψ : Factorization n ≃o Factorization n) (hq1 : q ∣ n) (h1 : 1 < n / q)
+    (hc : ψ (singletonCoatom hq hq1 h1) = singletonCoatom hq hq1 h1)
+    (hfs : ∀ x : Factorization n, s ∈ x.val → ψ x = x) :
+    ψ (xqF hq hqq h2) = xqF hq hqq h2 := by
+  rcases fix_xq_or hq hqq h2 ψ hq1 h1 hc with h | ⟨b, hb, hv⟩
+  · exact h
+  exfalso
+  have hba : b = a := Nat.mul_self_inj.mp (hb.trans ha.symm)
+  subst hba
+  have hq2 := hq.two_le
+  have hn : n = q * (b * b) := by rw [hb, Nat.mul_div_cancel' hq1]
+  have hqb : q ∣ b := by
+    have h' : q ∣ b * b := by
+      obtain ⟨k, hk⟩ := hqq
+      refine ⟨k, ?_⟩
+      apply Nat.eq_of_mul_eq_mul_left hq.pos
+      rw [← hn, hk, mul_assoc]
+    exact ((Nat.Prime.dvd_mul hq).mp h').elim id id
+  have hsb : s ∣ b := by
+    have h' : s ∣ b * b := by
+      have h'' : s ∣ q * (b * b) := hn ▸ hsn
+      exact ((Nat.Prime.dvd_mul hs).mp h'').resolve_left
+        (fun h => hqs ((Nat.prime_dvd_prime_iff_eq hs hq).mp h).symm)
+    exact ((Nat.Prime.dvd_mul hs).mp h').elim id id
+  have hb0 : b ≠ 0 := by rintro rfl; simp at hn; omega
+  have hb2 : 2 ≤ b := by
+    rcases (by omega : b = 1 ∨ 2 ≤ b) with h | h
+    · subst h; exact absurd (Nat.le_of_dvd one_pos hqb) (by omega)
+    · exact h
+  have hs2 := hs.two_le
+  set X := xqF hq hqq h2 with hXdef
+  have eX : X.val = q ::ₘ q ::ₘ ((n / (q * q)) ::ₘ 0) := by
+    show (n / (q * q)) ::ₘ Multiset.replicate 2 q = _
+    rw [show (2 : ℕ) = 0 + 1 + 1 from rfl, Multiset.replicate_succ, Multiset.replicate_succ,
+      Multiset.replicate_zero, Multiset.cons_swap (n / (q * q)) q,
+      Multiset.cons_swap (n / (q * q)) q]
+  set Y := mergeF X q q _ eX with hYdef
+  have vY : Y.val = (q * q) ::ₘ (n / (q * q)) ::ₘ 0 := rfl
+  have hY := cov_map ψ (cov_mergeF X q q _ eX)
+  obtain ⟨u, w, t, hx', hy'⟩ := merge_of_cov hY
+  have hv2 : q ::ₘ Multiset.replicate 2 b = u ::ₘ w ::ₘ t := by rw [← hx', hv]; rfl
+  rcases merge_cons_replicate hv2 with hW | ⟨hW, -⟩
+  · -- `ψ Y = {q b, b}`
+    have hW' : (ψ Y).val = (q * b) ::ₘ b ::ₘ 0 := by rw [hy', hW]; rfl
+    -- the factorization `z ∋ s` below `ψ Y` but not below `Y`
+    have hneq : ∀ z : Factorization n, s ∈ z.val → z ≤ ψ Y → Refines z.val Y.val := by
+      intro z hz hle
+      have hle' : ψ z ≤ ψ Y := by rw [hfs z hz]; exact hle
+      exact ψ.le_iff_le.mp hle'
+    by_cases hbs : b / s = q * q
+    · -- split `q b = s · q^3`
+      have hbv : b = s * (q * q) := by rw [← hbs, Nat.mul_div_cancel' hsb]
+      have e : (ψ Y).val = (s * (q * (q * q))) ::ₘ (b ::ₘ 0) := by
+        rw [hW', hbv]; congr 1; ring
+      have hz2 : 2 ≤ q * (q * q) := by nlinarith
+      set z := splitF (ψ Y) s (q * (q * q)) _ e hs2 hz2
+      have hle := splitF_le (ψ Y) s (q * (q * q)) _ e hs2 hz2
+      have hzv : z.val = s ::ₘ (q * (q * q)) ::ₘ b ::ₘ 0 := rfl
+      have hr := hneq z (by rw [hzv]; exact Multiset.mem_cons_self _ _) hle
+      rw [vY] at hr
+      rw [hzv] at hr
+      refine not_refines_sq hq (fun t ht => factorization_factors z.property t ht) ?_ ?_ hr
+      · apply not_mem_three
+        · intro h; have := hs.eq_one_or_self_of_dvd q ⟨q, h⟩; omega
+        · intro h; nlinarith
+        · intro h; rw [hbv] at h; nlinarith
+      · apply count_three_le
+        · exact Ne.symm hqs
+        · intro h; rw [hbv] at h; nlinarith
+    · -- split `b = s · (b / s)`
+      have hbs2 : 2 ≤ b / s := by
+        rcases Nat.lt_trichotomy (b / s) 1 with h | h | h
+        · exfalso
+          have h0 := Nat.lt_one_iff.mp h
+          have := Nat.mul_div_cancel' hsb
+          rw [h0, mul_zero] at this
+          omega
+        · have hbsv := Nat.mul_div_cancel' hsb
+          rw [h, mul_one] at hbsv
+          have := (Nat.prime_dvd_prime_iff_eq hq hs).mp (hbsv ▸ hqb)
+          exact absurd this hqs
+        · exact h
+      have e : (ψ Y).val = (s * (b / s)) ::ₘ ((q * b) ::ₘ 0) := by
+        rw [hW', Nat.mul_div_cancel' hsb]; exact Multiset.cons_swap _ _ _
+      set z := splitF (ψ Y) s (b / s) _ e hs2 hbs2
+      have hle := splitF_le (ψ Y) s (b / s) _ e hs2 hbs2
+      have hzv : z.val = s ::ₘ (b / s) ::ₘ (q * b) ::ₘ 0 := rfl
+      have hr := hneq z (by rw [hzv]; exact Multiset.mem_cons_self _ _) hle
+      rw [vY] at hr
+      rw [hzv] at hr
+      refine not_refines_sq hq (fun t ht => factorization_factors z.property t ht) ?_ ?_ hr
+      · apply not_mem_three
+        · intro h; have := hs.eq_one_or_self_of_dvd q ⟨q, h⟩; omega
+        · exact hbs
+        · intro h; exact haq (Nat.eq_of_mul_eq_mul_left hq.pos h)
+      · apply count_three_le
+        · exact Ne.symm hqs
+        · intro h; nlinarith
+  · -- `ψ Y = c_q`, impossible
+    have hW' : (ψ Y).val = (singletonCoatom hq hq1 h1).val := by
+      rw [hy', hW]
+      show (b * b) ::ₘ q ::ₘ Multiset.replicate 0 b = ({q, n / q} : Multiset ℕ)
+      rw [← hb, Multiset.replicate_zero]
+      exact Multiset.cons_swap _ _ _
+    have hYc : Y = singletonCoatom hq hq1 h1 :=
+      ψ.injective ((Subtype.ext hW').trans hc.symm)
+    have hm : q * q ∈ (singletonCoatom hq hq1 h1).val := by
+      rw [← hYc, vY]; exact Multiset.mem_cons_self _ _
+    simp only [singletonCoatom, Multiset.insert_eq_cons, Multiset.mem_cons,
+      Multiset.mem_singleton] at hm
+    rcases hm with h | h
+    · nlinarith
+    · rw [← hb] at h
+      exact haq (Nat.mul_self_inj.mp h.symm)
+
+/-- **The core, unconditionally, for every `n` (`W2`).** For every `n > 0` that is not the
+fifth power of a prime, every automorphism of the factorization poset of `n` fixing all
+singleton coatoms `{q, n / q}` is the identity. (For `n = q^5` it fails.)
+Proof (local, different from the paper, which uses the full theorem for `n / q` and
+faithfulness): strong induction on `n`. The induced `τ_p` fixes every singleton coatom of
+`n / p` (`inducedAut_fix_all_of_xq`): the extra one `{p, n / p^2}` comes from `x_p` being fixed,
+by `fix_xq` (counting upper covers) or, when `n / p` is a square, by `fix_xq_bad` (after
+`τ_s = id` for another prime `s`, by induction). One colour is `coreRigid_prime_pow`; when
+`n / p = r^5` (where the core fails), first `τ_r = id` (as `n / r = p r^4`), so `ψ` fixes every
+factorization containing `r`, hence `τ_p` fixes every factorization of `r^5` with a prime
+factor (`inducedAut_fix_of_mem`) and is the identity by Corollary 3.3. -/
+theorem coreRigid_all :
+    ∀ n, 0 < n → (∀ q, q.Prime → n ≠ q ^ 5) → CoreRigid n := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro hn0 h5
+  by_cases htwo : ∃ q s, q.Prime ∧ s.Prime ∧ q ≠ s ∧ q ∣ n ∧ s ∣ n
+  · obtain ⟨q0, s0, hq0, hs0, hqs0, hq0n, hs0n⟩ := htwo
+    have other : ∀ p, p.Prime → p ∣ n → ∃ s, s.Prime ∧ s ≠ p ∧ s ∣ n := by
+      intro p hp hpn
+      by_cases h : q0 = p
+      · exact ⟨s0, hs0, fun e => hqs0 (h.trans e.symm), hs0n⟩
+      · exact ⟨q0, hq0, h, hq0n⟩
+    have IH : ∀ p, p.Prime → p ∣ n → 1 < n / p → (∀ r, r.Prime → n / p ≠ r ^ 5) →
+        CoreRigid (n / p) := fun p hp hpn h1 h5' =>
+      ih (n / p) (Nat.div_lt_self hn0 hp.one_lt) (by omega) h5'
+    intro ψ hfix
+    have τfix := fun p (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p) =>
+      inducedAut_fix_all_of_xq hp hpn h1 ψ hfix (fun hpp h2 => by
+        by_cases hsq : ∃ a, a ≠ p ∧ a * a = n / p
+        · obtain ⟨a, hap, ha⟩ := hsq
+          obtain ⟨s, hs, hsp, hsn⟩ := other p hp hpn
+          have hnpa : n = p * (a * a) := by rw [ha, Nat.mul_div_cancel' hpn]
+          have hsa : s ∣ a := by
+            have h' : s ∣ a * a := by
+              have h'' : s ∣ p * (a * a) := hnpa ▸ hsn
+              exact ((Nat.Prime.dvd_mul hs).mp h'').resolve_left
+                (fun h => hsp ((Nat.prime_dvd_prime_iff_eq hs hp).mp h))
+            exact ((Nat.Prime.dvd_mul hs).mp h').elim id id
+          obtain ⟨t, ht⟩ := hsa
+          have hns : n / s = s * (p * (t * t)) := by
+            rw [hnpa, ht, show p * (s * t * (s * t)) = s * (s * (p * (t * t))) by ring,
+              Nat.mul_div_cancel_left _ hs.pos]
+          have ht0 : t ≠ 0 := by rintro rfl; rw [ht] at hnpa; simp at hnpa; omega
+          have h1s : 1 < n / s := by
+            rw [hns]
+            have h3 : 1 ≤ p * (t * t) :=
+              Nat.one_le_iff_ne_zero.mpr (mul_ne_zero hp.ne_zero (mul_ne_zero ht0 ht0))
+            have := hs.two_le
+            nlinarith
+          have h5s : ∀ r, r.Prime → n / s ≠ r ^ 5 := by
+            intro r hr e
+            rw [hns] at e
+            have hsr : s ∣ r ^ 5 := e ▸ dvd_mul_right s _
+            have hpr : p ∣ r ^ 5 := e ▸ Dvd.dvd.mul_left (dvd_mul_right p _) s
+            have e1 := (Nat.prime_dvd_prime_iff_eq hs hr).mp (hs.dvd_of_dvd_pow hsr)
+            have e2 := (Nat.prime_dvd_prime_iff_eq hp hr).mp (hp.dvd_of_dvd_pow hpr)
+            exact hsp (e1.trans e2.symm)
+          have hτs := IH s hs hsn h1s h5s _ (inducedAut_fix_all hs hsn h1s ψ hfix
+            (fun _ b hb => (not_square_div hp hs (Ne.symm hsp) hnpa (by omega) hsn hb).elim))
+          have hfs : ∀ x : Factorization n, s ∈ x.val → ψ x = x := fun x hx =>
+            fix_below_of_inducedAut_eq_refl hs hsn h1s ψ _ hτs x
+              ((le_singletonCoatom_iff hs hsn h1s x).mpr hx)
+          exact fix_xq_bad hp hs (Ne.symm hsp) hsn hpp h2 ha hap ψ hpn h1 (hfix p hp hpn h1) hfs
+        · push Not at hsq
+          exact fix_xq hp hpp h2 (fun a ha => by
+            by_contra hne
+            exact hsq a hne ha) ψ hpn h1 (hfix p hp hpn h1))
+    apply aut_eq_refl_of_inducedAut_eq_refl ψ hfix
+    intro p hp hpn h1
+    by_cases hp5 : ∃ r, r.Prime ∧ n / p = r ^ 5
+    · obtain ⟨r, hr, hr5⟩ := hp5
+      have hn : n = p * r ^ 5 := by rw [← hr5, Nat.mul_div_cancel' hpn]
+      have hrp : r ≠ p := by
+        intro e
+        subst e
+        obtain ⟨s, hs, hsp, hsn⟩ := other r hr hpn
+        have h6 : s ∣ r ^ 6 := by rw [hn] at hsn; rw [pow_succ']; exact hsn
+        exact hsp ((Nat.prime_dvd_prime_iff_eq hs hr).mp (hs.dvd_of_dvd_pow h6))
+      have hrn : r ∣ n := by
+        rw [hn]; exact Dvd.dvd.mul_left (dvd_pow_self r (by norm_num)) p
+      have hnr : n / r = p * r ^ 4 := by
+        rw [hn, show p * r ^ 5 = r * (p * r ^ 4) by ring, Nat.mul_div_cancel_left _ hr.pos]
+      have h1r : 1 < n / r := by
+        rw [hnr]
+        have := hp.two_le
+        have := Nat.one_le_pow 4 r hr.pos
+        nlinarith
+      have h5r : ∀ t, t.Prime → n / r ≠ t ^ 5 := by
+        intro t ht e
+        rw [hnr] at e
+        have htp : p ∣ t ^ 5 := e ▸ dvd_mul_right p _
+        have hpt : p = t := (Nat.prime_dvd_prime_iff_eq hp ht).mp (hp.dvd_of_dvd_pow htp)
+        subst hpt
+        have h4 : r ^ 4 = p ^ 4 := by
+          apply Nat.eq_of_mul_eq_mul_left hp.pos
+          rw [e]; ring
+        exact hrp (Nat.pow_left_injective (by norm_num) h4)
+      have hτr := IH r hr hrn h1r h5r _ (τfix r hr hrn h1r)
+      have hfixr : ∀ x : Factorization n, r ∈ x.val → ψ x = x := fun x hx =>
+        fix_below_of_inducedAut_eq_refl hr hrn h1r ψ _ hτr x
+          ((le_singletonCoatom_iff hr hrn h1r x).mpr hx)
+      apply cor33_aut
+      rintro σ ⟨s, hsσ, hs⟩
+      have hs_dvd : s ∣ r ^ 5 := by
+        rw [← hr5]
+        have := Multiset.dvd_prod hsσ
+        rwa [factorization_prod σ.property] at this
+      have hsr : s = r := (Nat.prime_dvd_prime_iff_eq hs hr).mp (hs.dvd_of_dvd_pow hs_dvd)
+      subst hsr
+      exact inducedAut_fix_of_mem hp hs hpn h1 ψ _ hfixr σ hsσ
+    · push Not at hp5
+      exact IH p hp hpn h1 (fun r hr => hp5 r hr) _ (τfix p hp hpn h1)
+  · push Not at htwo
+    by_cases hn1 : n = 1
+    · subst hn1
+      exact coreRigid_prime_pow (q := 2) (k := 0) Nat.prime_two (by norm_num)
+    · have hp := Nat.minFac_prime hn1
+      have huniq : ∀ {d}, Nat.Prime d → d ∣ n → d = n.minFac := by
+        intro d hd hdn
+        by_contra hne
+        exact htwo d n.minFac hd hp hne hdn (Nat.minFac_dvd n)
+      have hk := Nat.eq_prime_pow_of_unique_prime_dvd (by omega) huniq
+      rw [hk]
+      apply coreRigid_prime_pow hp
+      intro e
+      rw [e] at hk
+      exact h5 _ hp hk
+
+
+/-! ### Singleton coatoms are recognised locally (`W3`, the paper's (C)) for cube-free `n`
+
+Call two coatoms *adjacent* if they have a common lower cover, and a coatom *universal* if it
+is adjacent to every other coatom; automorphisms preserve both notions (`universal_map`).
+* Every singleton coatom `{q, n / q}` is universal (`singletonCoatom_universal`): for a coatom
+  `{u, v}` with `q ∣ u`, `u = q x`, the factorization `{q, x, v}` lies below both.
+* Two adjacent coatoms `c ≠ c'` share the structure of a 3-part factorization, so some factor
+  of `c'` divides some factor of `c` (`adj_part`).
+* For cube-free `n`, a coatom `{a, b}` with neither factor prime is not universal: if `a`, `b`
+  are coprime, with primes `p ∣ a`, `r ∣ b`, the coatom `{p r, n / (p r)}` is not adjacent
+  to it;
+  if they share a prime `p`, use `{p^2, n / p^2}` (`not_universal_cubefree`).
+Hence every automorphism maps singleton coatoms to singleton coatoms
+(`map_singletonCoatom_cubefree`). This replaces the paper's counting invariant `D` by a local
+one. (Universality characterises the singleton coatoms exactly when all exponents are `≤ 2`;
+for a prime of exponent `≥ 3`, `{p^2, n / p^2}` is also universal.) -/
+
+/-- Two coatoms are adjacent if they have a common lower cover. -/
+def Adj {n : ℕ} (c c' : Factorization n) : Prop := ∃ x, Cov x c ∧ Cov x c'
+
+/-- A coatom adjacent to every other coatom. -/
+def UniversalCoatom {n : ℕ} (c : Factorization n) : Prop :=
+  c.val.card = 2 ∧ ∀ c' : Factorization n, c'.val.card = 2 → c' = c ∨ Adj c c'
+
+theorem universal_map {n : ℕ} (ψ : Factorization n ≃o Factorization n) {c : Factorization n}
+    (h : UniversalCoatom c) : UniversalCoatom (ψ c) := by
+  refine ⟨by rw [orderIso_card]; exact h.1, fun c' hc' => ?_⟩
+  rcases h.2 (ψ.symm c') (by rw [orderIso_card]; exact hc') with e | ⟨x, h1, h2⟩
+  · left
+    rw [← e, OrderIso.apply_symm_apply]
+  · right
+    refine ⟨ψ x, cov_map ψ h1, ?_⟩
+    have := cov_map ψ h2
+    rwa [OrderIso.apply_symm_apply] at this
+
+theorem mem_two {n a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (h : a * b = n) :
+    a ::ₘ b ::ₘ 0 ∈ factorizations n := by
+  apply mem_factorizations_iff.mpr
+  refine ⟨by simp only [Multiset.prod_cons, Multiset.prod_zero, mul_one]; exact h, ?_⟩
+  intro t ht
+  rcases Multiset.mem_cons.mp ht with rfl | ht
+  · exact ha
+  rcases Multiset.mem_cons.mp ht with rfl | ht
+  · exact hb
+  · simp at ht
+
+theorem mem_three {n a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c) (h : a * b * c = n) :
+    a ::ₘ b ::ₘ c ::ₘ 0 ∈ factorizations n := by
+  apply mem_factorizations_iff.mpr
+  refine ⟨by simp only [Multiset.prod_cons, Multiset.prod_zero, mul_one]; rw [← h, mul_assoc], ?_⟩
+  intro t ht
+  rcases Multiset.mem_cons.mp ht with rfl | ht
+  · exact ha
+  rcases Multiset.mem_cons.mp ht with rfl | ht
+  · exact hb
+  rcases Multiset.mem_cons.mp ht with rfl | ht
+  · exact hc
+  · simp at ht
+
+theorem mem_pair {x a b : ℕ} (h : x ∈ a ::ₘ b ::ₘ 0) : x = a ∨ x = b := by
+  rcases Multiset.mem_cons.mp h with h | h
+  · exact Or.inl h
+  rcases Multiset.mem_cons.mp h with h | h
+  · exact Or.inr h
+  · simp at h
+
+theorem two_vals {n : ℕ} (c : Factorization n) {a b : ℕ} (hc : c.val = a ::ₘ b ::ₘ 0) :
+    2 ≤ a ∧ 2 ≤ b ∧ a * b = n := by
+  have hp := factorization_prod c.property
+  have h2 := factorization_factors c.property
+  rw [hc] at hp h2
+  exact ⟨h2 a (Multiset.mem_cons_self _ _),
+    h2 b (Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _)), by simpa using hp⟩
+
+theorem adj_singleton_aux {n q u v : ℕ} (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q)
+    (c' : Factorization n) (hc' : c'.val = u ::ₘ v ::ₘ 0) (hqu : q ∣ u) :
+    c' = singletonCoatom hq hqn h1 ∨ Adj (singletonCoatom hq hqn h1) c' := by
+  obtain ⟨hu2, hv2, huv⟩ := two_vals c' hc'
+  obtain ⟨x, rfl⟩ := hqu
+  have hnq : n / q = x * v := by rw [← huv, mul_assoc, Nat.mul_div_cancel_left _ hq.pos]
+  by_cases hx : x = 1
+  · subst hx
+    left
+    apply Subtype.ext
+    rw [hc']
+    show _ = ({q, n / q} : Multiset ℕ)
+    rw [hnq, mul_one, one_mul]
+    rfl
+  · right
+    have hx2 : 2 ≤ x := by
+      rcases Nat.lt_or_ge x 2 with h | h
+      · interval_cases x
+        · simp at hu2
+        · exact absurd rfl hx
+      · exact h
+    let z : Factorization n := ⟨q ::ₘ x ::ₘ v ::ₘ 0, mem_three hq.two_le hx2 hv2 huv⟩
+    refine ⟨z, ?_, ?_⟩
+    · apply cov_of_merge
+      refine ⟨x, v, q ::ₘ 0, ?_, ?_⟩
+      · show q ::ₘ x ::ₘ v ::ₘ 0 = x ::ₘ v ::ₘ q ::ₘ 0
+        rw [Multiset.cons_swap q x, Multiset.cons_swap q v]
+      · show ({q, n / q} : Multiset ℕ) = (x * v) ::ₘ q ::ₘ 0
+        rw [hnq, Multiset.insert_eq_cons]
+        exact Multiset.cons_swap _ _ _
+    · exact cov_of_merge ⟨q, x, v ::ₘ 0, rfl, hc'⟩
+
+/-- **Every singleton coatom is universal.** -/
+theorem singletonCoatom_universal {n q : ℕ} (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q) :
+    UniversalCoatom (singletonCoatom hq hqn h1) := by
+  refine ⟨by show ({q, n / q} : Multiset ℕ).card = 2; simp, fun c' hc' => ?_⟩
+  obtain ⟨u, v, huv⟩ := Multiset.card_eq_two.mp hc'
+  have hc'' : c'.val = u ::ₘ v ::ₘ 0 := by rw [huv]; rfl
+  obtain ⟨-, -, hp⟩ := two_vals c' hc''
+  have hd : q ∣ u * v := by rw [hp]; exact hqn
+  rcases (Nat.Prime.dvd_mul hq).mp hd with h | h
+  · exact adj_singleton_aux hq hqn h1 c' hc'' h
+  · exact adj_singleton_aux hq hqn h1 c' (by rw [hc'']; exact Multiset.cons_swap _ _ _) h
+
+theorem perm_three (a b c : ℕ) : a ::ₘ b ::ₘ ({c} : Multiset ℕ) = c ::ₘ a ::ₘ b ::ₘ 0 := by
+  rw [show ({c} : Multiset ℕ) = c ::ₘ 0 from rfl, Multiset.cons_swap b c, Multiset.cons_swap a c]
+
+/-- Two distinct adjacent coatoms: some factor of `c'` divides some factor of `c`. -/
+theorem adj_part {n : ℕ} {c c' : Factorization n} (h : Adj c c') (hc : c.val.card = 2)
+    (hne : c' ≠ c) : ∃ y ∈ c'.val, ∃ P ∈ c.val, y ∣ P := by
+  obtain ⟨x, h1, h2⟩ := h
+  obtain ⟨s1, s2, S, hx, hcv⟩ := merge_of_cov h1
+  obtain ⟨s1', s2', S', hx', hcv'⟩ := merge_of_cov h2
+  have hS : S.card = 1 := by rw [hcv, Multiset.card_cons] at hc; omega
+  obtain ⟨t, rfl⟩ := Multiset.card_eq_one.mp hS
+  have hS' : S'.card = 1 := by
+    have := congrArg Multiset.card (hx.symm.trans hx')
+    simp only [Multiset.card_cons, Multiset.card_singleton] at this
+    omega
+  obtain ⟨t', rfl⟩ := Multiset.card_eq_one.mp hS'
+  have hyc : t' ∈ c'.val := by
+    rw [hcv']; exact Multiset.mem_cons_of_mem (Multiset.mem_singleton_self t')
+  have hPc : s1 * s2 ∈ c.val := by rw [hcv]; exact Multiset.mem_cons_self _ _
+  have ht' : t' ∈ s1 ::ₘ s2 ::ₘ ({t} : Multiset ℕ) := by
+    rw [← hx, hx']
+    exact Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem (Multiset.mem_singleton_self t'))
+  rcases Multiset.mem_cons.mp ht' with e | ht'
+  · exact ⟨t', hyc, s1 * s2, hPc, e ▸ dvd_mul_right _ _⟩
+  rcases Multiset.mem_cons.mp ht' with e | ht'
+  · exact ⟨t', hyc, s1 * s2, hPc, e ▸ dvd_mul_left _ _⟩
+  · rw [Multiset.mem_singleton] at ht'
+    subst ht'
+    exfalso
+    apply hne
+    apply Subtype.ext
+    have e : s1' ::ₘ s2' ::ₘ 0 = s1 ::ₘ s2 ::ₘ 0 := by
+      have h3 := hx'.symm.trans hx
+      rw [perm_three, perm_three] at h3
+      exact (Multiset.cons_inj_right t').mp h3
+    have hpr := congrArg Multiset.prod e
+    simp only [Multiset.prod_cons, Multiset.prod_zero, mul_one] at hpr
+    rw [hcv', hcv, hpr]
+
+/-- **For cube-free `n`, a coatom with no prime factor is not universal.** If `a` and `b` share
+a prime `p`, the coatom `{p^2, n / p^2}` is not adjacent to `{a, b}`; otherwise, with primes
+`p ∣ a`, `r ∣ b`, the coatom `{p r, n / (p r)}` is not. -/
+theorem not_universal_cubefree {n : ℕ} (hn : ∀ p, p.Prime → ¬ p * p * p ∣ n) (c : Factorization n) {a b : ℕ}
+    (hc : c.val = a ::ₘ b ::ₘ 0) (ha : ¬ a.Prime) (hb : ¬ b.Prime) : ¬ UniversalCoatom c := by
+  rintro ⟨hc2, hU⟩
+  obtain ⟨ha2, hb2, hab⟩ := two_vals c hc
+  by_cases hshare : ∃ p, p.Prime ∧ p ∣ a ∧ p ∣ b
+  · obtain ⟨p, hp, ⟨a', ha'⟩, ⟨b', hb'⟩⟩ := hshare
+    have hp2 := hp.two_le
+    have ha'2 : 2 ≤ a' := by
+      rcases (by omega : a' = 0 ∨ a' = 1 ∨ 2 ≤ a') with h | h | h
+      · rw [h, mul_zero] at ha'; omega
+      · rw [h, mul_one] at ha'; exact absurd (ha' ▸ hp) ha
+      · exact h
+    have hb'2 : 2 ≤ b' := by
+      rcases (by omega : b' = 0 ∨ b' = 1 ∨ 2 ≤ b') with h | h | h
+      · rw [h, mul_zero] at hb'; omega
+      · rw [h, mul_one] at hb'; exact absurd (hb' ▸ hp) hb
+      · exact h
+    have hpa : p * p ∣ a → False := fun h =>
+      hn p hp (by rw [← hab]; exact mul_dvd_mul h ⟨b', hb'⟩)
+    have hpb : p * p ∣ b → False := fun h =>
+      hn p hp (by rw [← hab, mul_comm a b]; exact mul_dvd_mul h ⟨a', ha'⟩)
+    have hprod : p * p * (a' * b') = n := by rw [← hab, ha', hb']; ring
+    let c' : Factorization n := ⟨(p * p) ::ₘ (a' * b') ::ₘ 0,
+      mem_two (by nlinarith) (by nlinarith) hprod⟩
+    have hc'v : c'.val = (p * p) ::ₘ (a' * b') ::ₘ 0 := rfl
+    have hne : c' ≠ c := by
+      intro e
+      have hm : p * p ∈ c.val := by rw [← e, hc'v]; exact Multiset.mem_cons_self _ _
+      rw [hc] at hm
+      rcases mem_pair hm with h | h
+      · exact hpa ⟨1, by rw [h, mul_one]⟩
+      · exact hpb ⟨1, by rw [h, mul_one]⟩
+    rcases hU c' (by rw [hc'v]; rfl) with e | hadj
+    · exact hne e
+    obtain ⟨y, hy, P, hP, hyP⟩ := adj_part hadj hc2 hne
+    rw [hc] at hP
+    rw [hc'v] at hy
+    rcases mem_pair hy with rfl | rfl <;> rcases mem_pair hP with rfl | rfl
+    · exact hpa hyP
+    · exact hpb hyP
+    · rw [ha', mul_comm p a'] at hyP
+      have h' := Nat.dvd_of_mul_dvd_mul_left (by omega) hyP
+      rcases hp.eq_one_or_self_of_dvd b' h' with h | h
+      · omega
+      · exact hpb ⟨1, by rw [hb', h, mul_one]⟩
+    · rw [hb'] at hyP
+      have h' := Nat.dvd_of_mul_dvd_mul_right (by omega) hyP
+      rcases hp.eq_one_or_self_of_dvd a' h' with h | h
+      · omega
+      · exact hpa ⟨1, by rw [ha', h, mul_one]⟩
+  push Not at hshare
+  have hp1 : a.minFac.Prime := Nat.minFac_prime (by omega)
+  have hr : b.minFac.Prime := Nat.minFac_prime (by omega)
+  obtain ⟨a', ha'⟩ := Nat.minFac_dvd a
+  obtain ⟨b', hb'⟩ := Nat.minFac_dvd b
+  set p1 := a.minFac
+  set r := b.minFac
+  have ha'2 : 2 ≤ a' := by
+    rcases (by omega : a' = 0 ∨ a' = 1 ∨ 2 ≤ a') with h | h | h
+    · rw [h, mul_zero] at ha'; omega
+    · rw [h, mul_one] at ha'; exact absurd (ha' ▸ hp1) ha
+    · exact h
+  have hb'2 : 2 ≤ b' := by
+    rcases (by omega : b' = 0 ∨ b' = 1 ∨ 2 ≤ b') with h | h | h
+    · rw [h, mul_zero] at hb'; omega
+    · rw [h, mul_one] at hb'; exact absurd (hb' ▸ hr) hb
+    · exact h
+  have hp1b : ¬ p1 ∣ b := hshare p1 hp1 (Nat.minFac_dvd a)
+  have hra : ¬ r ∣ a := fun h => hshare r hr h (Nat.minFac_dvd b)
+  have hprod : p1 * r * (a' * b') = n := by rw [← hab, ha', hb']; ring
+  let c' : Factorization n := ⟨(p1 * r) ::ₘ (a' * b') ::ₘ 0,
+    mem_two (by nlinarith [hp1.two_le, hr.two_le]) (by nlinarith) hprod⟩
+  have hc'v : c'.val = (p1 * r) ::ₘ (a' * b') ::ₘ 0 := rfl
+  have hne : c' ≠ c := by
+    intro e
+    have hm : p1 * r ∈ c.val := by rw [← e, hc'v]; exact Multiset.mem_cons_self _ _
+    rw [hc] at hm
+    rcases mem_pair hm with h | h
+    · exact hra ⟨p1, by rw [← h]; ring⟩
+    · exact hp1b ⟨r, by rw [← h]⟩
+  rcases hU c' (by rw [hc'v]; rfl) with e | hadj
+  · exact hne e
+  obtain ⟨y, hy, P, hP, hyP⟩ := adj_part hadj hc2 hne
+  rw [hc] at hP
+  have hP' : P = a ∨ P = b := mem_pair hP
+  rw [hc'v] at hy
+  have hy' : y = p1 * r ∨ y = a' * b' := mem_pair hy
+  rcases hy' with rfl | rfl <;> rcases hP' with rfl | rfl
+  · exact hra (dvd_trans (dvd_mul_left r p1) hyP)
+  · exact hp1b (dvd_trans (dvd_mul_right p1 r) hyP)
+  · rw [ha', mul_comm p1 a'] at hyP
+    have h' := Nat.dvd_of_mul_dvd_mul_left (by omega) hyP
+    rcases hp1.eq_one_or_self_of_dvd b' h' with h | h
+    · omega
+    · exact hp1b (h ▸ (⟨r, by rw [hb', mul_comm]⟩ : b' ∣ b))
+  · rw [hb'] at hyP
+    have h' := Nat.dvd_of_mul_dvd_mul_right (by omega) hyP
+    rcases hr.eq_one_or_self_of_dvd a' h' with h | h
+    · omega
+    · exact hra (h ▸ (⟨p1, by rw [ha', mul_comm]⟩ : a' ∣ a))
+
+/-- **The paper's (C) for cube-free `n`**: every automorphism maps each singleton coatom to a
+singleton coatom. -/
+theorem map_singletonCoatom_cubefree {n : ℕ} (hn : ∀ p, p.Prime → ¬ p * p * p ∣ n)
+    (ψ : Factorization n ≃o Factorization n) {q : ℕ} (hq : q.Prime) (hqn : q ∣ n)
+    (h1 : 1 < n / q) :
+    ∃ q', q'.Prime ∧ q' ∣ n ∧ (ψ (singletonCoatom hq hqn h1)).val = {q', n / q'} := by
+  have U := universal_map ψ (singletonCoatom_universal hq hqn h1)
+  obtain ⟨a, b, hab⟩ := Multiset.card_eq_two.mp U.1
+  have hv : (ψ (singletonCoatom hq hqn h1)).val = a ::ₘ b ::ₘ 0 := by rw [hab]; rfl
+  obtain ⟨ha2, hb2, hab'⟩ := two_vals _ hv
+  by_cases ha : a.Prime
+  · refine ⟨a, ha, ⟨b, hab'.symm⟩, ?_⟩
+    rw [hv, ← hab', Nat.mul_div_cancel_left _ ha.pos]
+    rfl
+  by_cases hb : b.Prime
+  · refine ⟨b, hb, ⟨a, by rw [← hab', mul_comm]⟩, ?_⟩
+    rw [hv, ← hab', Nat.mul_div_cancel _ hb.pos]
+    exact Multiset.cons_swap _ _ _
+  exact absurd U (not_universal_cubefree hn _ hv ha hb)
+
+/-! ### The colour correction (`W4`), and Theorem 1.1 for squarefree `n`
+
+If every automorphism maps each singleton coatom `c_q` to a singleton coatom `c_{q'}` with the
+same exponent (`CoatomMapProp`, the paper's (C) plus exponent preservation), then the induced
+map `q ↦ q'` of the primes (`coatomPerm`) is a bijection preserving exponents, the automorphism
+`primeMapIso` it defines agrees with `ψ` on the singleton coatoms, and `CoreRigid n`
+(`coreRigid_all`) forces them to be equal (`autFromPrimes_of_coatomMap`). For squarefree `n`
+both hypotheses hold (`map_singletonCoatom_cubefree`), giving Theorem 1.1 for every squarefree
+`n` (`autFromPrimes_sqfree`; the classical `Aut(Π_k) = S_k`). -/
+
+theorem primeMap_inv {f g : ℕ → ℕ} {t : ℕ} (ht : t ≠ 0)
+    (hf : ∀ q ∈ t.primeFactors, (f q).Prime) (hgf : ∀ q ∈ t.primeFactors, g (f q) = q) :
+    primeMap g (primeMap f t) = t := by
+  have key : primeMap f t = (Finsupp.mapDomain f t.factorization).prod (fun q e => q ^ e) := by
+    unfold primeMap
+    rw [Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
+  have hsupp : ∀ p ∈ (Finsupp.mapDomain f t.factorization).support, p.Prime := by
+    intro p hp
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hp)
+    exact hf q (by rwa [Nat.support_factorization] at hq)
+  have hfac : (primeMap f t).factorization = Finsupp.mapDomain f t.factorization := by
+    rw [key]; exact Nat.prod_pow_factorization_eq_self hsupp
+  show (primeMap f t).factorization.prod (fun q e => g q ^ e) = t
+  rw [hfac, Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
+  conv_rhs => rw [← Nat.prod_factorization_pow_eq_self ht]
+  apply Finsupp.prod_congr
+  intro q hq
+  rw [hgf q (by rwa [Nat.support_factorization] at hq)]
+
+theorem primeMap_eq_self {f g : ℕ → ℕ} {n : ℕ} (hn : n ≠ 0)
+    (hf : ∀ q ∈ n.primeFactors, f q ∈ n.primeFactors)
+    (hg : ∀ q ∈ n.primeFactors, g q ∈ n.primeFactors)
+    (hgf : ∀ q ∈ n.primeFactors, g (f q) = q) (hfg : ∀ q ∈ n.primeFactors, f (g q) = q)
+    (hexp : ∀ q ∈ n.primeFactors, n.factorization (f q) = n.factorization q) :
+    primeMap f n = n := by
+  conv_rhs => rw [← Nat.prod_factorization_pow_eq_self hn]
+  unfold primeMap Finsupp.prod
+  rw [Nat.support_factorization]
+  exact Finset.prod_nbij' f g hf hg hgf hfg (fun q hq => by rw [hexp q hq])
+
+theorem primeMap_prime (f : ℕ → ℕ) {q : ℕ} (hq : q.Prime) : primeMap f q = f q := by
+  have := primeMap_prime_pow f hq 1
+  rwa [pow_one, pow_one] at this
+
+/-- **`W4`, the assembly.** If `ψ` maps every singleton coatom `c_q` to `c_{f q}`, where `f` is
+a bijection of the primes of `n` (inverse `g`) preserving exponents, then `ψ` is the
+automorphism induced by `f` (using `CoreRigid n`). -/
+theorem eq_primeMapIso {n : ℕ} (hn : n ≠ 0) (hcore : CoreRigid n)
+    (ψ : Factorization n ≃o Factorization n) (f g : ℕ → ℕ)
+    (hf : ∀ q ∈ n.primeFactors, f q ∈ n.primeFactors)
+    (hg : ∀ q ∈ n.primeFactors, g q ∈ n.primeFactors)
+    (hgf : ∀ q ∈ n.primeFactors, g (f q) = q) (hfg : ∀ q ∈ n.primeFactors, f (g q) = q)
+    (hexp : ∀ q ∈ n.primeFactors, n.factorization (f q) = n.factorization q)
+    (hψ : ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      (ψ (singletonCoatom hq hqn h1)).val = {f q, n / f q}) :
+    ∃ (hfg' : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+      (hgf' : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn' : primeMap f n = n),
+      ψ = primeMapIso f g hfg' hgf' hn' := by
+  have hsub : ∀ t, t ∣ n → t.primeFactors ⊆ n.primeFactors :=
+    fun t ht => Nat.primeFactors_mono ht hn
+  have ht0 : ∀ t, t ∣ n → t ≠ 0 := fun t ht h0 => by
+    subst h0; exact hn (Nat.eq_zero_of_zero_dvd ht)
+  have hfg' : ∀ t, t ∣ n → primeMap g (primeMap f t) = t := fun t ht =>
+    primeMap_inv (ht0 t ht) (fun q hq => Nat.prime_of_mem_primeFactors (hf q (hsub t ht hq)))
+      (fun q hq => hgf q (hsub t ht hq))
+  have hgf' : ∀ t, t ∣ n → primeMap f (primeMap g t) = t := fun t ht =>
+    primeMap_inv (ht0 t ht) (fun q hq => Nat.prime_of_mem_primeFactors (hg q (hsub t ht hq)))
+      (fun q hq => hfg q (hsub t ht hq))
+  have hn' : primeMap f n = n := primeMap_eq_self hn hf hg hgf hfg hexp
+  refine ⟨hfg', hgf', hn', ?_⟩
+  set Φ := primeMapIso f g hfg' hgf' hn' with hΦ
+  have hc : ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      (ψ.trans Φ.symm) (singletonCoatom hq hqn h1) = singletonCoatom hq hqn h1 := by
+    intro q hq hqn h1
+    rw [OrderIso.trans_apply, OrderIso.symm_apply_eq]
+    apply Subtype.ext
+    rw [hψ q hq hqn h1, hΦ, primeMapIso_val]
+    show _ = ({q, n / q} : Multiset ℕ).map (primeMap f)
+    have hnq0 : n / q ≠ 0 := by omega
+    have hfq := primeMap_prime f hq
+    have hfq0 : 0 < f q :=
+      (Nat.prime_of_mem_primeFactors (hf q (Nat.mem_primeFactors.mpr ⟨hq, hqn, hn⟩))).pos
+    have hm := primeMap_mul f hq.ne_zero hnq0
+    rw [Nat.mul_div_cancel' hqn, hn', hfq] at hm
+    have hfnq : primeMap f (n / q) = n / f q := by
+      conv_rhs => rw [hm]
+      exact (Nat.mul_div_cancel_left _ hfq0).symm
+    rw [show ({q, n / q} : Multiset ℕ) = q ::ₘ (n / q) ::ₘ 0 from rfl, Multiset.map_cons,
+      Multiset.map_cons, Multiset.map_zero, hfq, hfnq]
+    rfl
+  have h := hcore _ hc
+  ext x
+  have hx := congrArg (fun φ : Factorization n ≃o Factorization n => φ x) h
+  simp only [OrderIso.trans_apply, OrderIso.refl_apply] at hx
+  show ψ x = Φ x
+  exact (OrderIso.symm_apply_eq _).mp hx
+
+/-- The paper's (C) together with exponent preservation: every automorphism maps each
+singleton coatom to a singleton coatom of a prime with the same exponent. -/
+def CoatomMapProp (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n, ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+    ∃ q', q'.Prime ∧ q' ∣ n ∧ n.factorization q' = n.factorization q ∧
+      (ψ (singletonCoatom hq hqn h1)).val = {q', n / q'}
+
+open Classical in
+/-- The map of the primes induced by `ψ` on the singleton coatoms (fixed points kept). -/
+noncomputable def coatomPerm {n : ℕ} (hPE : CoatomMapProp n)
+    (ψ : Factorization n ≃o Factorization n) (q : ℕ) : ℕ :=
+  if h : q.Prime ∧ q ∣ n ∧ 1 < n / q then
+    (if ψ (singletonCoatom h.1 h.2.1 h.2.2) = singletonCoatom h.1 h.2.1 h.2.2 then q
+      else Classical.choose (hPE ψ q h.1 h.2.1 h.2.2))
+  else q
+
+theorem coatomPerm_spec {n : ℕ} (hPE : CoatomMapProp n) (ψ : Factorization n ≃o Factorization n)
+    {q : ℕ} (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q) :
+    (coatomPerm hPE ψ q).Prime ∧ coatomPerm hPE ψ q ∣ n ∧
+      n.factorization (coatomPerm hPE ψ q) = n.factorization q ∧
+      (ψ (singletonCoatom hq hqn h1)).val =
+        {coatomPerm hPE ψ q, n / coatomPerm hPE ψ q} := by
+  unfold coatomPerm
+  rw [dif_pos ⟨hq, hqn, h1⟩]
+  split_ifs with hfix
+  · exact ⟨hq, hqn, rfl, by rw [hfix]; rfl⟩
+  · exact Classical.choose_spec (hPE ψ q hq hqn h1)
+
+theorem coatomPerm_of_not {n : ℕ} (hPE : CoatomMapProp n) (ψ : Factorization n ≃o Factorization n)
+    {q : ℕ} (h : ¬ (q.Prime ∧ q ∣ n ∧ 1 < n / q)) : coatomPerm hPE ψ q = q := by
+  unfold coatomPerm
+  rw [dif_neg h]
+
+theorem coatomPerm_of_fix {n : ℕ} (hPE : CoatomMapProp n) (ψ : Factorization n ≃o Factorization n)
+    {q : ℕ} (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q)
+    (hfix : ψ (singletonCoatom hq hqn h1) = singletonCoatom hq hqn h1) :
+    coatomPerm hPE ψ q = q := by
+  unfold coatomPerm
+  rw [dif_pos ⟨hq, hqn, h1⟩, if_pos hfix]
+
+theorem pair_eq {x u y v : ℕ} (h : ({x, u} : Multiset ℕ) = {y, v}) :
+    (x = y ∧ u = v) ∨ (x = v ∧ u = y) := by
+  rw [Multiset.insert_eq_cons, Multiset.insert_eq_cons, Multiset.cons_eq_cons] at h
+  rcases h with ⟨h1, h2⟩ | ⟨-, cs, h1, h2⟩
+  · exact Or.inl ⟨h1, Multiset.singleton_inj.mp h2⟩
+  · right
+    have hy : y ∈ ({u} : Multiset ℕ) := by rw [h1]; exact Multiset.mem_cons_self _ _
+    have hx : x ∈ ({v} : Multiset ℕ) := by rw [h2]; exact Multiset.mem_cons_self _ _
+    exact ⟨Multiset.mem_singleton.mp hx, (Multiset.mem_singleton.mp hy).symm⟩
+
+theorem coatomPerm_inv {n : ℕ} (hPE : CoatomMapProp n) (ψ : Factorization n ≃o Factorization n)
+    {q : ℕ} (hq : q ∈ n.primeFactors) :
+    coatomPerm hPE ψ.symm (coatomPerm hPE ψ q) = q := by
+  obtain ⟨hqp, hqn, hn0⟩ := Nat.mem_primeFactors.mp hq
+  by_cases h1 : 1 < n / q
+  swap
+  · have h : ¬ (q.Prime ∧ q ∣ n ∧ 1 < n / q) := fun h => h1 h.2.2
+    rw [coatomPerm_of_not hPE ψ h, coatomPerm_of_not hPE ψ.symm h]
+  by_cases hfix : ψ (singletonCoatom hqp hqn h1) = singletonCoatom hqp hqn h1
+  · rw [coatomPerm_of_fix hPE ψ hqp hqn h1 hfix]
+    exact coatomPerm_of_fix hPE ψ.symm hqp hqn h1 (ψ.symm_apply_eq.mpr hfix.symm)
+  obtain ⟨hp', hd', -, hv⟩ := coatomPerm_spec hPE ψ hqp hqn h1
+  set q' := coatomPerm hPE ψ q with hq'
+  have h1' : 1 < n / q' := by
+    have hm : n / q' ∈ (ψ (singletonCoatom hqp hqn h1)).val := by
+      rw [hv]; simp
+    have := factorization_factors (ψ (singletonCoatom hqp hqn h1)).property _ hm
+    omega
+  have hψ : ψ (singletonCoatom hqp hqn h1) = singletonCoatom hp' hd' h1' := Subtype.ext hv
+  have hsymm : ψ.symm (singletonCoatom hp' hd' h1') = singletonCoatom hqp hqn h1 := by
+    rw [← hψ, OrderIso.symm_apply_apply]
+  have hnfix : ψ.symm (singletonCoatom hp' hd' h1') ≠ singletonCoatom hp' hd' h1' := by
+    intro e
+    rw [hsymm] at e
+    exact hfix (hψ.trans e.symm)
+  obtain ⟨hr, hrd, -, hv2⟩ := coatomPerm_spec hPE ψ.symm hp' hd' h1'
+  rw [hsymm] at hv2
+  rcases pair_eq hv2 with ⟨h, -⟩ | ⟨h, h'⟩
+  · exact h.symm
+  · exfalso
+    apply hfix
+    rw [hψ]
+    apply Subtype.ext
+    show ({q', n / q'} : Multiset ℕ) = {q, n / q}
+    set r := coatomPerm hPE ψ.symm q'
+    have hn : n = q * r := by rw [← h', Nat.mul_div_cancel' hqn]
+    have hq'd : q' ∣ q * r := hn ▸ hd'
+    rcases (Nat.Prime.dvd_mul hp').mp hq'd with hd | hd
+    · have e := (Nat.prime_dvd_prime_iff_eq hp' hqp).mp hd
+      rw [e]
+    · have e := (Nat.prime_dvd_prime_iff_eq hp' hr).mp hd
+      rw [e, h', ← h]
+      exact Multiset.pair_comm _ _
+
+/-- **Theorem 1.1 from (C) with exponents** (`W4`): if `CoatomMapProp n` and `CoreRigid n`,
+every automorphism is induced by a permutation of the primes preserving exponents. -/
+theorem autFromPrimes_of_coatomMap {n : ℕ} (hn : n ≠ 0) (hcore : CoreRigid n)
+    (hPE : CoatomMapProp n) : AutFromPrimes n := by
+  intro ψ
+  have hmem : ∀ (φ : Factorization n ≃o Factorization n) q, q ∈ n.primeFactors →
+      coatomPerm hPE φ q ∈ n.primeFactors := by
+    intro φ q hq
+    obtain ⟨hqp, hqn, hn0⟩ := Nat.mem_primeFactors.mp hq
+    by_cases h1 : 1 < n / q
+    · obtain ⟨hp', hd', -, -⟩ := coatomPerm_spec hPE φ hqp hqn h1
+      exact Nat.mem_primeFactors.mpr ⟨hp', hd', hn0⟩
+    · rw [coatomPerm_of_not hPE φ (fun h => h1 h.2.2)]; exact hq
+  have hexp : ∀ q ∈ n.primeFactors,
+      n.factorization (coatomPerm hPE ψ q) = n.factorization q := by
+    intro q hq
+    obtain ⟨hqp, hqn, hn0⟩ := Nat.mem_primeFactors.mp hq
+    by_cases h1 : 1 < n / q
+    · exact (coatomPerm_spec hPE ψ hqp hqn h1).2.2.1
+    · rw [coatomPerm_of_not hPE ψ (fun h => h1 h.2.2)]
+  obtain ⟨hfg', hgf', hn', e⟩ := eq_primeMapIso hn hcore ψ (coatomPerm hPE ψ)
+    (coatomPerm hPE ψ.symm) (hmem ψ) (hmem ψ.symm) (fun q hq => coatomPerm_inv hPE ψ hq)
+    (fun q hq => by
+      have := coatomPerm_inv hPE ψ.symm hq
+      rwa [OrderIso.symm_symm] at this)
+    hexp (fun q hq hqn h1 => (coatomPerm_spec hPE ψ hq hqn h1).2.2.2)
+  exact ⟨_, _, hfg', hgf', hn', e⟩
+
+/-- **Theorem 1.1 of the paper for every squarefree `n`** (`W3` + `W4` for this family, with
+the local (C) of `map_singletonCoatom_sqfree` and the core `coreRigid_all`): every automorphism
+of the factorization poset of a squarefree `n` (the partition lattice `Π_k`) is induced by a
+permutation of its primes. -/
+theorem autFromPrimes_sqfree {n : ℕ} (hn : Squarefree n) : AutFromPrimes n := by
+  have hn0 : n ≠ 0 := by rintro rfl; exact not_squarefree_zero hn
+  have hcore : CoreRigid n := coreRigid_all n (Nat.pos_of_ne_zero hn0) (fun q hq e => by
+    have h := hn q (by rw [e]; exact ⟨q ^ 3, by ring⟩)
+    exact hq.one_lt.ne' (Nat.isUnit_iff.mp h))
+  have hone : ∀ q, q.Prime → q ∣ n → n.factorization q = 1 := fun q hq hqn =>
+    le_antisymm (hn.natFactorization_le_one q) (hq.factorization_pos_of_dvd hn0 hqn)
+  apply autFromPrimes_of_coatomMap hn0 hcore
+  intro ψ q hq hqn h1
+  have hcube : ∀ p, p.Prime → ¬ p * p * p ∣ n := fun p hp h =>
+    hp.one_lt.ne' (Nat.isUnit_iff.mp (hn p (dvd_trans ⟨p, by ring⟩ h)))
+  obtain ⟨q', hq', hq'n, hv⟩ := map_singletonCoatom_cubefree hcube ψ hq hqn h1
+  exact ⟨q', hq', hq'n, by rw [hone q' hq' hq'n, hone q hq hqn], hv⟩
+
+/-! ### Exponent preservation (`W4`) by atoms outside a singleton coatom, and Theorem 1.1 for
+cube-free `n`
+
+Local invariant: the atoms (upper covers of the bottom) that are *not* below a singleton
+coatom `c_p` are the merges of two prime factors that use up every copy of `p`. If `p^2 ∣ n`
+there is at most one (`atom_out_unique`: it must be `{p^2} ∪ rest`); if `p ∥ n` and `n` has two
+further primes `r ≠ s`, the merges `{p r} ∪ …` and `{p s} ∪ …` give two
+(`two_atoms_out`). Automorphisms fix the bottom and preserve covers, so they cannot map `c_q`
+with `q ∥ n` to `c_p` with `p^2 ∣ n` (`not_sq_of_map`). For cube-free `n` this is exactly
+exponent preservation, except for `n = p^2 q`, where the swap of the two coatoms is a genuine
+non-prime automorphism (mass 3). This replaces the paper's shape recovery (H2) by a count of
+atoms (one versus at least two). -/
+
+theorem bot_map {n : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n) :
+    ψ (factorizationBottom hn) = factorizationBottom hn := by
+  apply le_antisymm
+  · have h := ψ.monotone (factorizationBottom_le hn (ψ.symm (factorizationBottom hn)))
+    rwa [OrderIso.apply_symm_apply] at h
+  · exact factorizationBottom_le hn _
+
+theorem prime_of_mem_bot {n : ℕ} (hn : 0 < n) {t : ℕ}
+    (ht : t ∈ (factorizationBottom hn).val) : t.Prime :=
+  Nat.prime_of_mem_primeFactorsList (by exact Multiset.mem_coe.mp ht)
+
+theorem mem_bot {n t : ℕ} (hn : 0 < n) (ht : t.Prime) (htn : t ∣ n) :
+    t ∈ (factorizationBottom hn).val := by
+  show t ∈ (n.primeFactorsList : Multiset ℕ)
+  rw [Multiset.mem_coe]
+  exact (Nat.mem_primeFactorsList hn.ne').mpr ⟨ht, htn⟩
+
+/-- **At most one atom avoids the prime `p` when `p^2 ∣ n`.** -/
+theorem atom_out_unique {n p : ℕ} (hn : 0 < n) (hp : p.Prime) (hpp : p * p ∣ n)
+    {α β : Factorization n} (hα : Cov (factorizationBottom hn) α)
+    (hβ : Cov (factorizationBottom hn) β) (hpα : p ∉ α.val) (hpβ : p ∉ β.val) : α = β := by
+  have key : ∀ γ : Factorization n, Cov (factorizationBottom hn) γ → p ∉ γ.val →
+      ∃ s, (factorizationBottom hn).val = p ::ₘ p ::ₘ s ∧ γ.val = (p * p) ::ₘ s := by
+    intro γ hγ hpγ
+    obtain ⟨a, b, s, hb, hg⟩ := merge_of_cov hγ
+    have hps : p ∉ s := fun h => hpγ (by rw [hg]; exact Multiset.mem_cons_of_mem h)
+    have hpr : n = a * b * s.prod := by
+      have := factorization_prod (factorizationBottom hn).property
+      rw [hb] at this
+      simp only [Multiset.prod_cons] at this
+      rw [← this, mul_assoc]
+    have hsd : ¬ p ∣ s.prod := by
+      intro h
+      obtain ⟨t, ht, hpt⟩ := (Nat.Prime.prime hp).exists_mem_multiset_dvd h
+      have htp : t.Prime := prime_of_mem_bot hn
+        (by rw [hb]; exact Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem ht))
+      exact hps ((Nat.prime_dvd_prime_iff_eq hp htp).mp hpt ▸ ht)
+    have ha : a.Prime := prime_of_mem_bot hn (by rw [hb]; exact Multiset.mem_cons_self _ _)
+    have hb' : b.Prime := prime_of_mem_bot hn
+      (by rw [hb]; exact Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _))
+    have hc : Nat.Coprime p s.prod := (Nat.Prime.coprime_iff_not_dvd hp).mpr hsd
+    have hab : p * p ∣ a * b := (Nat.coprime_mul_iff_left.mpr ⟨hc, hc⟩).dvd_of_dvd_mul_right (hpr ▸ hpp)
+    have h1 : p ∣ a * b := dvd_trans (dvd_mul_right p p) hab
+    have hpa : p = a ∧ p = b := by
+      rcases (Nat.Prime.dvd_mul hp).mp h1 with h | h
+      · have e := (Nat.prime_dvd_prime_iff_eq hp ha).mp h
+        rw [← e] at hab
+        exact ⟨e, (Nat.prime_dvd_prime_iff_eq hp hb').mp (Nat.dvd_of_mul_dvd_mul_left hp.pos hab)⟩
+      · have e := (Nat.prime_dvd_prime_iff_eq hp hb').mp h
+        rw [← e] at hab
+        exact ⟨(Nat.prime_dvd_prime_iff_eq hp ha).mp (Nat.dvd_of_mul_dvd_mul_right hp.pos hab), e⟩
+    obtain ⟨e1, e2⟩ := hpa
+    exact ⟨s, by rw [hb, ← e1, ← e2], by rw [hg, ← e1, ← e2]⟩
+  obtain ⟨s, h1, h2⟩ := key α hα hpα
+  obtain ⟨s', h1', h2'⟩ := key β hβ hpβ
+  have e : s = s' :=
+    (Multiset.cons_inj_right p).mp ((Multiset.cons_inj_right p).mp (h1.symm.trans h1'))
+  exact Subtype.ext (by rw [h2, h2', e])
+
+/-- The atom merging the prime `q` (with `q ∥ n`) and another prime `r`. -/
+theorem atom_qr {n q r : ℕ} (hn : 0 < n) (hq : q.Prime) (hr : r.Prime) (hqn : q ∣ n)
+    (hrn : r ∣ n) (hqq : ¬ q * q ∣ n) (hqr : q ≠ r) :
+    ∃ α : Factorization n, Cov (factorizationBottom hn) α ∧ q ∉ α.val ∧ q * r ∈ α.val ∧
+      ∀ t ∈ α.val, t ≠ q * r → t.Prime := by
+  obtain ⟨t, ht⟩ := Multiset.exists_cons_of_mem (mem_bot hn hq hqn)
+  have hrt : r ∈ t := by
+    have h := mem_bot hn hr hrn
+    rw [ht] at h
+    rcases Multiset.mem_cons.mp h with h | h
+    · exact absurd h.symm hqr
+    · exact h
+  obtain ⟨u, hu⟩ := Multiset.exists_cons_of_mem hrt
+  have h : (factorizationBottom hn).val = q ::ₘ r ::ₘ u := by rw [ht, hu]
+  refine ⟨mergeF _ q r u h, cov_mergeF _ q r u h, ?_, Multiset.mem_cons_self _ _, ?_⟩
+  · intro hm
+    rcases Multiset.mem_cons.mp hm with e | hm
+    · have : q * r = q * 1 := by rw [mul_one]; exact e.symm
+      have := Nat.eq_of_mul_eq_mul_left hq.pos this
+      exact hr.one_lt.ne' this
+    · apply hqq
+      have hp := factorization_prod (factorizationBottom hn).property
+      rw [h] at hp
+      simp only [Multiset.prod_cons] at hp
+      rw [← hp]
+      exact mul_dvd_mul_left q (dvd_mul_of_dvd_right (Multiset.dvd_prod hm) r)
+  · intro x hx hne
+    rcases Multiset.mem_cons.mp hx with e | hx
+    · exact absurd e hne
+    · exact prime_of_mem_bot hn
+        (by rw [h]; exact Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem hx))
+
+/-- **Two atoms avoid `q` when `q ∥ n` and `n` has two further primes.** -/
+theorem two_atoms_out {n q r s : ℕ} (hn : 0 < n) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hqn : q ∣ n) (hrn : r ∣ n) (hsn : s ∣ n) (hqq : ¬ q * q ∣ n) (hqr : q ≠ r) (hqs : q ≠ s)
+    (hrs : r ≠ s) :
+    ∃ α β : Factorization n, Cov (factorizationBottom hn) α ∧ Cov (factorizationBottom hn) β ∧
+      q ∉ α.val ∧ q ∉ β.val ∧ α ≠ β := by
+  obtain ⟨α, hα, hqα, hmα, -⟩ := atom_qr hn hq hr hqn hrn hqq hqr
+  obtain ⟨β, hβ, hqβ, hmβ, hpβ⟩ := atom_qr hn hq hs hqn hsn hqq hqs
+  refine ⟨α, β, hα, hβ, hqα, hqβ, fun e => ?_⟩
+  rw [e] at hmα
+  by_cases h : q * r = q * s
+  · exact hrs (Nat.eq_of_mul_eq_mul_left hq.pos h)
+  · have := hpβ _ hmα h
+    rcases Nat.prime_mul_iff.mp this with ⟨-, h1⟩ | ⟨-, h1⟩
+    · exact hr.one_lt.ne' h1
+    · exact hq.one_lt.ne' h1
+
+/-- **Automorphisms do not map `c_q` with `q ∥ n` to `c_p` with `p^2 ∣ n`**, when `n` has two
+primes other than `q`. -/
+theorem not_sq_of_map {n q p r s : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q)
+    (h1p : 1 < n / p)
+    (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p)
+    (hqq : ¬ q * q ∣ n) (hr : r.Prime) (hs : s.Prime) (hrn : r ∣ n) (hsn : s ∣ n)
+    (hqr : q ≠ r) (hqs : q ≠ s) (hrs : r ≠ s) : ¬ p * p ∣ n := by
+  intro hpp
+  obtain ⟨α, β, hα, hβ, hqα, hqβ, hne⟩ := two_atoms_out hn hq hr hs hqn hrn hsn hqq hqr hqs hrs
+  have hcov : ∀ γ, Cov (factorizationBottom hn) γ → Cov (factorizationBottom hn) (ψ γ) := by
+    intro γ hγ
+    have := cov_map ψ hγ
+    rwa [bot_map hn ψ] at this
+  have hout : ∀ γ : Factorization n, q ∉ γ.val → p ∉ (ψ γ).val := by
+    intro γ hγ h
+    have h' := (le_singletonCoatom_iff hp hpn h1p (ψ γ)).mpr h
+    rw [← hmap] at h'
+    exact hγ ((le_singletonCoatom_iff hq hqn h1q γ).mp (ψ.le_iff_le.mp h'))
+  exact hne (ψ.injective
+    (atom_out_unique hn hp hpp (hcov α hα) (hcov β hβ) (hout α hqα) (hout β hqβ)))
+
+theorem fac_eq_of_sq_iff {n p q : ℕ} (hn : n ≠ 0) (hp3 : ¬ p * p * p ∣ n)
+    (hq3 : ¬ q * q * q ∣ n) (hp : p.Prime) (hq : q.Prime) (hpn : p ∣ n) (hqn : q ∣ n) (h : p * p ∣ n ↔ q * q ∣ n) :
+    n.factorization p = n.factorization q := by
+  have ep := fun k => hp.pow_dvd_iff_le_factorization (k := k) hn
+  have eq := fun k => hq.pow_dvd_iff_le_factorization (k := k) hn
+  have p1 : 1 ≤ n.factorization p := (ep 1).mp (by rwa [pow_one])
+  have q1 : 1 ≤ n.factorization q := (eq 1).mp (by rwa [pow_one])
+  have p3 : ¬ 3 ≤ n.factorization p := fun h3 =>
+    hp3 (by have := (ep 3).mpr h3; rwa [pow_succ, pow_two] at this)
+  have q3 : ¬ 3 ≤ n.factorization q := fun h3 =>
+    hq3 (by have := (eq 3).mpr h3; rwa [pow_succ, pow_two] at this)
+  have h2 : 2 ≤ n.factorization p ↔ 2 ≤ n.factorization q := by
+    rw [← ep 2, ← eq 2, pow_two, pow_two]; exact h
+  omega
+
+/-- For `n ≠ p^2 q`: a prime `q ∥ n` and a prime `p ∥^2 n` (`p^2 ∣ n`, `p^3 ∤ n`) leave two
+further distinct primes `r ≠ s`, both different from `q`. -/
+theorem two_others {n q p : ℕ} (hn : n ≠ 0)
+    (hshape : ∀ p q, p.Prime → q.Prime → p ≠ q → n ≠ p * p * q)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hqq : ¬ q * q ∣ n) (hpp : p * p ∣ n)
+    (hp3 : ¬ p * p * p ∣ n) :
+    ∃ r s, r.Prime ∧ s.Prime ∧ r ∣ n ∧ s ∣ n ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s := by
+  have hpq : p ≠ q := fun e => hqq (e ▸ hpp)
+  have hcop : Nat.Coprime (p * p) q := by
+    have := (Nat.coprime_primes hp hq).mpr hpq
+    exact Nat.coprime_mul_iff_left.mpr ⟨this, this⟩
+  obtain ⟨m, hm⟩ := hcop.mul_dvd_of_dvd_of_dvd hpp hqn
+  have hm0 : m ≠ 0 := by rintro rfl; rw [mul_zero] at hm; exact hn hm
+  have hm1 : m ≠ 1 := by rintro rfl; rw [mul_one] at hm; exact hshape p q hp hq hpq hm
+  have hs := Nat.minFac_prime hm1
+  have hsm := Nat.minFac_dvd m
+  have hsn : m.minFac ∣ n := by rw [hm]; exact dvd_mul_of_dvd_right hsm _
+  refine ⟨p, m.minFac, hp, hs, dvd_trans (dvd_mul_right p p) hpp, hsn, hpq.symm, ?_, ?_⟩
+  · intro e
+    obtain ⟨k, hk⟩ := hsm
+    apply hqq
+    rw [hm, hk, ← e]
+    exact ⟨p * p * k, by ring⟩
+  · intro e
+    obtain ⟨k, hk⟩ := hsm
+    apply hp3
+    rw [hm, hk, ← e]
+    exact ⟨q * k, by ring⟩
+
+theorem one_lt_div_of_mem {n q : ℕ} (c : Factorization n) (hc : c.val = {q, n / q}) :
+    1 < n / q := by
+  have hm : n / q ∈ c.val := by rw [hc]; simp
+  have := factorization_factors c.property _ hm
+  omega
+
+/-- **Theorem 1.1 of the paper for every cube-free `n` other than `p^2 q`** (all of `W1`–`W4`
+for this family, by local arguments: `coreRigid_all`, `map_singletonCoatom_cubefree`,
+`not_sq_of_map`). Every automorphism of the factorization poset is induced by a permutation of
+the primes preserving exponents. (For `n = p^2 q` the statement is false.) -/
+theorem autFromPrimes_cubefree {n : ℕ} (hn0 : n ≠ 0) (hcube : ∀ p, p.Prime → ¬ p * p * p ∣ n)
+    (hshape : ∀ p q, p.Prime → q.Prime → p ≠ q → n ≠ p * p * q) : AutFromPrimes n := by
+  have hpos : 0 < n := Nat.pos_of_ne_zero hn0
+  have hcore : CoreRigid n := coreRigid_all n hpos (fun q hq e =>
+    hcube q hq (by rw [e]; exact ⟨q * q, by ring⟩))
+  apply autFromPrimes_of_coatomMap hn0 hcore
+  intro ψ q hq hqn h1
+  obtain ⟨q', hq', hq'n, hv⟩ := map_singletonCoatom_cubefree hcube ψ hq hqn h1
+  have h1' : 1 < n / q' := one_lt_div_of_mem _ hv
+  have hmap : ψ (singletonCoatom hq hqn h1) = singletonCoatom hq' hq'n h1' := Subtype.ext hv
+  have hmap' : ψ.symm (singletonCoatom hq' hq'n h1') = singletonCoatom hq hqn h1 := by
+    rw [← hmap, OrderIso.symm_apply_apply]
+  refine ⟨q', hq', hq'n, fac_eq_of_sq_iff hn0 (hcube q' hq') (hcube q hq) hq' hq hq'n hqn
+    ⟨fun h => ?_, fun h => ?_⟩, hv⟩
+  · by_contra hqq
+    obtain ⟨r, s, hr, hs, hrn, hsn, hqr, hqs, hrs⟩ :=
+      two_others hn0 hshape hq hq' hqn hqq h (hcube q' hq')
+    exact not_sq_of_map hpos ψ hq hq' hqn hq'n h1 h1' hmap hqq hr hs hrn hsn hqr hqs hrs h
+  · by_contra hqq
+    obtain ⟨r, s, hr, hs, hrn, hsn, hqr, hqs, hrs⟩ :=
+      two_others hn0 hshape hq' hq hq'n hqq h (hcube q hq)
+    exact not_sq_of_map hpos ψ.symm hq' hq hq'n hqn h1' h1 hmap' hqq hr hs hrn hsn hqr hqs hrs h
+
+/-! ### Theorem 1.1 for one colour, and the general case from (C)
+
+* One colour (`autFromPrimes_prime_pow`): from `one_colour_rigid`.
+* General `n`: the atoms outside `c_p` number `ω - 1`, `1` or `0` according as `p ∥ n`,
+  `p^2 ∥ n` or `p^3 ∣ n` (`atom_qr`, `atom_out_sq`, `no_atom_out`). So an automorphism with
+  `ψ c_q = c_p` keeps the exponent class `min(e, 3)` (`cube_iff_of_map`, `not_sq_of_map`),
+  except for `n = p^2 q`. Hence (C) alone gives Theorem 1.1 whenever all exponents `≥ 3` are
+  equal (`autFromPrimes_of_C`). What remains open in this local approach is (C) itself when
+  some exponent is `≥ 3` (universality no longer characterises singleton coatoms: `{p^2, n/p^2}`
+  is also universal), and the separation of different exponents `≥ 3`. -/
+
+theorem autFromPrimes_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 6 ≤ k) :
+    AutFromPrimes (p ^ k) := by
+  intro ψ
+  have hn0 : p ^ k ≠ 0 := pow_ne_zero _ hp.ne_zero
+  have hid : ∀ t, t ∣ p ^ k → primeMap id (primeMap id t) = t := fun t ht => by
+    have ht0 : t ≠ 0 := fun h => hn0 (Nat.eq_zero_of_zero_dvd (h ▸ ht))
+    rw [primeMap_id ht0, primeMap_id ht0]
+  refine ⟨id, id, hid, hid, primeMap_id hn0, ?_⟩
+  rw [one_colour_rigid hp hk ψ]
+  ext x
+  apply Subtype.ext
+  show x.val = x.val.map (primeMap id)
+  conv_lhs => rw [← Multiset.map_id x.val]
+  apply Multiset.map_congr rfl
+  intro t ht
+  have := factorization_factors x.property t ht
+  exact (primeMap_id (t := t) (by omega)).symm
+
+theorem cov_bot_map {n : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    {γ : Factorization n} (hγ : Cov (factorizationBottom hn) γ) :
+    Cov (factorizationBottom hn) (ψ γ) := by
+  have := cov_map ψ hγ
+  rwa [bot_map hn ψ] at this
+
+theorem out_map {n q p : ℕ} (ψ : Factorization n ≃o Factorization n) (hq : q.Prime)
+    (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q) (h1p : 1 < n / p)
+    (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p)
+    {γ : Factorization n} (hγ : q ∉ γ.val) : p ∉ (ψ γ).val := by
+  intro h
+  have h' := (le_singletonCoatom_iff hp hpn h1p (ψ γ)).mpr h
+  rw [← hmap] at h'
+  exact hγ ((le_singletonCoatom_iff hq hqn h1q γ).mp (ψ.le_iff_le.mp h'))
+
+/-- **No atom avoids `p` when `p^3 ∣ n`.** -/
+theorem no_atom_out {n p : ℕ} (hn : 0 < n) (hp : p.Prime) (hp3 : p * p * p ∣ n)
+    {α : Factorization n} (hα : Cov (factorizationBottom hn) α) : p ∈ α.val := by
+  by_contra hpα
+  obtain ⟨a, b, s, hb, hg⟩ := merge_of_cov hα
+  have hps : p ∉ s := fun h => hpα (by rw [hg]; exact Multiset.mem_cons_of_mem h)
+  have hpr : n = a * b * s.prod := by
+    have := factorization_prod (factorizationBottom hn).property
+    rw [hb] at this
+    simp only [Multiset.prod_cons] at this
+    rw [← this, mul_assoc]
+  have hsd : ¬ p ∣ s.prod := by
+    intro h
+    obtain ⟨t, ht, hpt⟩ := (Nat.Prime.prime hp).exists_mem_multiset_dvd h
+    have htp : t.Prime := prime_of_mem_bot hn
+      (by rw [hb]; exact Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem ht))
+    exact hps ((Nat.prime_dvd_prime_iff_eq hp htp).mp hpt ▸ ht)
+  have ha : a.Prime := prime_of_mem_bot hn (by rw [hb]; exact Multiset.mem_cons_self _ _)
+  have hb' : b.Prime := prime_of_mem_bot hn
+    (by rw [hb]; exact Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _))
+  have hc : Nat.Coprime p s.prod := (Nat.Prime.coprime_iff_not_dvd hp).mpr hsd
+  have hc3 : Nat.Coprime (p * p * p) s.prod :=
+    Nat.coprime_mul_iff_left.mpr ⟨Nat.coprime_mul_iff_left.mpr ⟨hc, hc⟩, hc⟩
+  have hab : p * p * p ∣ a * b := hc3.dvd_of_dvd_mul_right (hpr ▸ hp3)
+  have h1 : p ∣ a * b := dvd_trans ⟨p * p, by ring⟩ hab
+  have hsq : ∀ c : ℕ, c.Prime → ¬ p * p ∣ c := by
+    intro c hc' h2
+    rcases hc'.eq_one_or_self_of_dvd _ h2 with h3 | h3
+    · nlinarith [hp.two_le]
+    · have h4 : (p * p).Prime := by rw [h3]; exact hc'
+      rcases Nat.prime_mul_iff.mp h4 with ⟨-, h5⟩ | ⟨-, h5⟩ <;> exact hp.one_lt.ne' h5
+  rw [show p * p * p = p * (p * p) by ring] at hab
+  rcases (Nat.Prime.dvd_mul hp).mp h1 with h | h
+  · have e := (Nat.prime_dvd_prime_iff_eq hp ha).mp h
+    rw [← e] at hab
+    exact hsq b hb' (Nat.dvd_of_mul_dvd_mul_left hp.pos hab)
+  · have e := (Nat.prime_dvd_prime_iff_eq hp hb').mp h
+    rw [← e, mul_comm a p] at hab
+    exact hsq a ha (Nat.dvd_of_mul_dvd_mul_left hp.pos hab)
+
+/-- The atom `{p^2} ∪ rest` avoids `p` when `p^2 ∥ n`. -/
+theorem atom_out_sq {n p : ℕ} (hn : 0 < n) (hp : p.Prime) (hpp : p * p ∣ n)
+    (hp3 : ¬ p * p * p ∣ n) : ∃ α : Factorization n, Cov (factorizationBottom hn) α ∧ p ∉ α.val := by
+  have hpn : p ∣ n := dvd_trans (dvd_mul_right p p) hpp
+  obtain ⟨t, ht⟩ := Multiset.exists_cons_of_mem (mem_bot hn hp hpn)
+  have hprod : n = p * t.prod := by
+    have := factorization_prod (factorizationBottom hn).property
+    rw [ht, Multiset.prod_cons] at this
+    exact this.symm
+  have hpt : p ∈ t := by
+    have h2 : p ∣ t.prod := by
+      rw [hprod] at hpp
+      exact Nat.dvd_of_mul_dvd_mul_left hp.pos hpp
+    obtain ⟨x, hx, hpx⟩ := (Nat.Prime.prime hp).exists_mem_multiset_dvd h2
+    have hxp : x.Prime := prime_of_mem_bot hn (by rw [ht]; exact Multiset.mem_cons_of_mem hx)
+    exact (Nat.prime_dvd_prime_iff_eq hp hxp).mp hpx ▸ hx
+  obtain ⟨u, hu⟩ := Multiset.exists_cons_of_mem hpt
+  have h : (factorizationBottom hn).val = p ::ₘ p ::ₘ u := by rw [ht, hu]
+  refine ⟨mergeF _ p p u h, cov_mergeF _ p p u h, ?_⟩
+  intro hm
+  rcases Multiset.mem_cons.mp hm with e | hm
+  · nlinarith [hp.two_le]
+  · apply hp3
+    rw [hprod, hu, Multiset.prod_cons, mul_assoc]
+    exact mul_dvd_mul_left p (mul_dvd_mul_left p (Multiset.dvd_prod hm))
+
+/-- Some atom avoids `q` unless `q^3 ∣ n`. -/
+theorem atom_out_of_not_cube {n q : ℕ} (hn : 0 < n) (hq : q.Prime) (hqn : q ∣ n)
+    (h1q : 1 < n / q) (hq3 : ¬ q * q * q ∣ n) :
+    ∃ α : Factorization n, Cov (factorizationBottom hn) α ∧ q ∉ α.val := by
+  by_cases hqq : q * q ∣ n
+  · exact atom_out_sq hn hq hqq hq3
+  · have hm1 : n / q ≠ 1 := by omega
+    have hr := Nat.minFac_prime hm1
+    have hrn : (n / q).minFac ∣ n := dvd_trans (Nat.minFac_dvd _) (Nat.div_dvd_of_dvd hqn)
+    have hqr : q ≠ (n / q).minFac := by
+      intro e
+      apply hqq
+      obtain ⟨k, hk⟩ := Nat.minFac_dvd (n / q)
+      rw [← e] at hk
+      rw [← Nat.mul_div_cancel' hqn, hk]
+      exact ⟨k, by ring⟩
+    obtain ⟨α, hα, hqα, -, -⟩ := atom_qr hn hq hr hqn hrn hqq hqr
+    exact ⟨α, hα, hqα⟩
+
+theorem cube_of_map {n q p : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q)
+    (h1p : 1 < n / p)
+    (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p)
+    (hp3 : p * p * p ∣ n) : q * q * q ∣ n := by
+  by_contra hq3
+  obtain ⟨α, hα, hqα⟩ := atom_out_of_not_cube hn hq hqn h1q hq3
+  exact out_map ψ hq hp hqn hpn h1q h1p hmap hqα (no_atom_out hn hp hp3 (cov_bot_map hn ψ hα))
+
+/-- **Automorphisms keep the exponent class `min(e, 3)` of singleton coatoms** (for
+`n ≠ p^2 q`). -/
+theorem cube_iff_of_map {n q p : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q)
+    (h1p : 1 < n / p)
+    (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p) :
+    q * q * q ∣ n ↔ p * p * p ∣ n := by
+  have hmap' : ψ.symm (singletonCoatom hp hpn h1p) = singletonCoatom hq hqn h1q := by
+    rw [← hmap, OrderIso.symm_apply_apply]
+  exact ⟨cube_of_map hn ψ.symm hp hq hpn hqn h1p h1q hmap',
+    cube_of_map hn ψ hq hp hqn hpn h1q h1p hmap⟩
+
+theorem sq_iff_of_map {n q p : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hshape : ∀ p q, p.Prime → q.Prime → p ≠ q → n ≠ p * p * q)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q)
+    (h1p : 1 < n / p)
+    (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p)
+    (hq3 : ¬ q * q * q ∣ n) (hp3 : ¬ p * p * p ∣ n) : q * q ∣ n ↔ p * p ∣ n := by
+  have hmap' : ψ.symm (singletonCoatom hp hpn h1p) = singletonCoatom hq hqn h1q := by
+    rw [← hmap, OrderIso.symm_apply_apply]
+  constructor
+  · intro h
+    by_contra hpp
+    obtain ⟨r, s, hr, hs, hrn, hsn, hpr, hps, hrs⟩ :=
+      two_others hn.ne' hshape hp hq hpn hpp h hq3
+    exact not_sq_of_map hn ψ.symm hp hq hpn hqn h1p h1q hmap' hpp hr hs hrn hsn hpr hps hrs h
+  · intro h
+    by_contra hqq
+    obtain ⟨r, s, hr, hs, hrn, hsn, hqr, hqs, hrs⟩ :=
+      two_others hn.ne' hshape hq hp hqn hqq h hp3
+    exact not_sq_of_map hn ψ hq hp hqn hpn h1q h1p hmap hqq hr hs hrn hsn hqr hqs hrs h
+
+/-- The paper's (C): automorphisms map singleton coatoms to singleton coatoms. -/
+def SingletonCoatomsPreserved (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n, ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+    ∃ q', q'.Prime ∧ q' ∣ n ∧ (ψ (singletonCoatom hq hqn h1)).val = {q', n / q'}
+
+/-- **Theorem 1.1 from (C)** (`W4` without the paper's H2, for shapes whose exponents `≥ 3`
+are all equal): if `n ≠ q^5`, `n ≠ p^2 q`, (C) holds, and any two primes with cubes dividing
+`n` have the same exponent, then every automorphism is induced by a permutation of the primes
+preserving exponents. -/
+theorem autFromPrimes_of_C {n : ℕ} (hn0 : n ≠ 0) (h5 : ∀ q, q.Prime → n ≠ q ^ 5)
+    (hshape : ∀ p q, p.Prime → q.Prime → p ≠ q → n ≠ p * p * q)
+    (hbig : ∀ p q, p.Prime → q.Prime → p * p * p ∣ n → q * q * q ∣ n →
+      n.factorization p = n.factorization q)
+    (hC : SingletonCoatomsPreserved n) : AutFromPrimes n := by
+  have hpos : 0 < n := Nat.pos_of_ne_zero hn0
+  apply autFromPrimes_of_coatomMap hn0 (coreRigid_all n hpos h5)
+  intro ψ q hq hqn h1
+  obtain ⟨q', hq', hq'n, hv⟩ := hC ψ q hq hqn h1
+  have h1' : 1 < n / q' := one_lt_div_of_mem _ hv
+  have hmap : ψ (singletonCoatom hq hqn h1) = singletonCoatom hq' hq'n h1' := Subtype.ext hv
+  refine ⟨q', hq', hq'n, ?_, hv⟩
+  have hc := cube_iff_of_map hpos ψ hq hq' hqn hq'n h1 h1' hmap
+  by_cases h3 : q * q * q ∣ n
+  · exact hbig q' q hq' hq (hc.mp h3) h3
+  · have h3' : ¬ q' * q' * q' ∣ n := fun h => h3 (hc.mpr h)
+    exact fac_eq_of_sq_iff hn0 h3' h3 hq' hq hq'n hqn
+      (sq_iff_of_map hpos ψ hshape hq hq' hqn hq'n h1 h1' hmap h3 h3').symm
+
+end OMA.S_oeis_a369713
+
+#print axioms OMA.S_oeis_a369713.CoreRigid
+#print axioms OMA.S_oeis_a369713.aut_eq_refl_of_inducedAut_eq_refl
+#print axioms OMA.S_oeis_a369713.addPrime_injective
+#print axioms OMA.S_oeis_a369713.mergeF
+#print axioms OMA.S_oeis_a369713.cov_mergeF
+#print axioms OMA.S_oeis_a369713.xqM_mem
+#print axioms OMA.S_oeis_a369713.xqF
+#print axioms OMA.S_oeis_a369713.cover_xq
+#print axioms OMA.S_oeis_a369713.fix_xq_or
+#print axioms OMA.S_oeis_a369713.fix_xq
+#print axioms OMA.S_oeis_a369713.inducedAut_fix_all_of_xq
+#print axioms OMA.S_oeis_a369713.inducedAut_fix_all
+#print axioms OMA.S_oeis_a369713.inducedAut_fix_of_mem
+#print axioms OMA.S_oeis_a369713.refl_of_allEq
+#print axioms OMA.S_oeis_a369713.allEq_pow_le_one
+#print axioms OMA.S_oeis_a369713.fix_hook_one
+#print axioms OMA.S_oeis_a369713.rigid_pow_two
+#print axioms OMA.S_oeis_a369713.rigid_pow_three
+#print axioms OMA.S_oeis_a369713.coreRigid_prime_pow
+#print axioms OMA.S_oeis_a369713.primeMap
+#print axioms OMA.S_oeis_a369713.primeMap_mul
+#print axioms OMA.S_oeis_a369713.primeMap_zero
+#print axioms OMA.S_oeis_a369713.primeMap_one
+#print axioms OMA.S_oeis_a369713.primeMap_prime_pow
+#print axioms OMA.S_oeis_a369713.primeMap_id
+#print axioms OMA.S_oeis_a369713.primeMap_prod
+#print axioms OMA.S_oeis_a369713.refines_map_primeMap
+#print axioms OMA.S_oeis_a369713.primeMap_mem
+#print axioms OMA.S_oeis_a369713.primeMap_map_map
+#print axioms OMA.S_oeis_a369713.primeMapIso
+#print axioms OMA.S_oeis_a369713.primeMapIso_val
+#print axioms OMA.S_oeis_a369713.AutFromPrimes
+#print axioms OMA.S_oeis_a369713.autFromPrimes_of_coreRigid
+#print axioms OMA.S_oeis_a369713.splitF
+#print axioms OMA.S_oeis_a369713.splitF_le
+#print axioms OMA.S_oeis_a369713.not_refines_sq
+#print axioms OMA.S_oeis_a369713.count_three_le
+#print axioms OMA.S_oeis_a369713.not_mem_three
+#print axioms OMA.S_oeis_a369713.not_square_div
+#print axioms OMA.S_oeis_a369713.fix_xq_bad
+#print axioms OMA.S_oeis_a369713.coreRigid_all
+#print axioms OMA.S_oeis_a369713.Adj
+#print axioms OMA.S_oeis_a369713.UniversalCoatom
+#print axioms OMA.S_oeis_a369713.universal_map
+#print axioms OMA.S_oeis_a369713.mem_two
+#print axioms OMA.S_oeis_a369713.mem_three
+#print axioms OMA.S_oeis_a369713.mem_pair
+#print axioms OMA.S_oeis_a369713.two_vals
+#print axioms OMA.S_oeis_a369713.adj_singleton_aux
+#print axioms OMA.S_oeis_a369713.singletonCoatom_universal
+#print axioms OMA.S_oeis_a369713.perm_three
+#print axioms OMA.S_oeis_a369713.adj_part
+#print axioms OMA.S_oeis_a369713.not_universal_cubefree
+#print axioms OMA.S_oeis_a369713.map_singletonCoatom_cubefree
+#print axioms OMA.S_oeis_a369713.primeMap_inv
+#print axioms OMA.S_oeis_a369713.primeMap_eq_self
+#print axioms OMA.S_oeis_a369713.primeMap_prime
+#print axioms OMA.S_oeis_a369713.eq_primeMapIso
+#print axioms OMA.S_oeis_a369713.CoatomMapProp
+#print axioms OMA.S_oeis_a369713.coatomPerm_spec
+#print axioms OMA.S_oeis_a369713.coatomPerm_of_not
+#print axioms OMA.S_oeis_a369713.coatomPerm_of_fix
+#print axioms OMA.S_oeis_a369713.pair_eq
+#print axioms OMA.S_oeis_a369713.coatomPerm_inv
+#print axioms OMA.S_oeis_a369713.autFromPrimes_of_coatomMap
+#print axioms OMA.S_oeis_a369713.autFromPrimes_sqfree
+#print axioms OMA.S_oeis_a369713.bot_map
+#print axioms OMA.S_oeis_a369713.prime_of_mem_bot
+#print axioms OMA.S_oeis_a369713.mem_bot
+#print axioms OMA.S_oeis_a369713.atom_out_unique
+#print axioms OMA.S_oeis_a369713.atom_qr
+#print axioms OMA.S_oeis_a369713.two_atoms_out
+#print axioms OMA.S_oeis_a369713.not_sq_of_map
+#print axioms OMA.S_oeis_a369713.fac_eq_of_sq_iff
+#print axioms OMA.S_oeis_a369713.two_others
+#print axioms OMA.S_oeis_a369713.one_lt_div_of_mem
+#print axioms OMA.S_oeis_a369713.autFromPrimes_cubefree
+#print axioms OMA.S_oeis_a369713.autFromPrimes_prime_pow
+#print axioms OMA.S_oeis_a369713.cov_bot_map
+#print axioms OMA.S_oeis_a369713.out_map
+#print axioms OMA.S_oeis_a369713.no_atom_out
+#print axioms OMA.S_oeis_a369713.atom_out_sq
+#print axioms OMA.S_oeis_a369713.atom_out_of_not_cube
+#print axioms OMA.S_oeis_a369713.cube_of_map
+#print axioms OMA.S_oeis_a369713.cube_iff_of_map
+#print axioms OMA.S_oeis_a369713.sq_iff_of_map
+#print axioms OMA.S_oeis_a369713.SingletonCoatomsPreserved
+#print axioms OMA.S_oeis_a369713.autFromPrimes_of_C
