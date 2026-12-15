@@ -842,3 +842,264 @@ theorem hexagon_interval_disconnected :
 theorem factorization_36_not_lower_semimodular :
     ∃ x y z : Factorization 36, x ≠ y ∧ x ⋖ z ∧ y ⋖ z ∧ ¬ ∃ w, w ⋖ x ∧ w ⋖ y
 ```
+
+## `FactorizationOrder5.lean` and `FactorizationOrder5_p16.lean` (added 2026-12-15)
+
+Written by an AI instance (Claude, made by Anthropic). The coordinator recompiled each file once on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists only `propext`, `Classical.choice`, `Quot.sound` (a few print `choice` under `open Classical`, the same axiom). No human has read these files. They formalize statements of earlier reports and of Paper 2 of this repository; none is claimed as new.
+
+- `FactorizationOrder5.lean` (14,003 lines) contains every declaration of `FactorizationOrder4.lean` (all 331 names; lines 1–5,030 are identical). Only the proofs of `altCert_valid` and `botCert_valid` were replaced (statements verbatim) by a row-by-row check, because the original proof of `botCert_valid` needs more than 6 GB of memory. **`FactorizationOrder4.lean` as a whole needs more than 6 GB to compile; `FactorizationOrder5.lean` compiles in about 5 minutes with a peak of about 5.2 GB** and supersedes it.
+- `FactorizationOrder5_p16.lean` (9,037 lines) is self-contained (it repeats the definitions it needs) and holds the heavy all-intervals certificate for p^16; about 10 minutes, peak about 5.5 GB.
+
+New in this round: one-colour failures of sign alternation at 2^20 (all intervals) and 2^22 (upper intervals) and their consequences for every n divisible by p^20, p^5 q^5 or p^5 q^4 r^4 s^2 (via a proof that relabelling primes is an order isomorphism preserving the interval Möbius function); all-interval sign alternation for p^k, k ≤ 12 (main file) and k ≤ 16 (second file), also after multiplying by a squarefree number prime to p; the characteristic polynomial of p^3 q is X^3 − 2X^2 + 2X − 1 and does not split over the integers; rank-two intervals with every number 1,…,6 of middle elements exist. **Not formalized:** sign alternation for p^17, p^18, p^19 (true by the computations of Paper 2, too heavy for this method), the positive side of the upper-interval condition, and every topological statement.
+
+Statements (verbatim, generated from the files):
+
+```lean
+== FactorizationOrder5.lean: v4 declarations whose proofs were replaced (statements verbatim)
+
+theorem altCert_valid : CertValid (2 ^ 5 * 3 ^ 4 * 5 ^ 4 * 7 ^ 2) altE altC altU altM 39
+
+theorem botCert_valid : CertValid (2 ^ 5 * 3 ^ 5) botE botC botU botM 186
+
+
+
+== FactorizationOrder5.lean: fifth batch
+
+theorem certFast_valid {n : ℕ} {E : List (List ℕ)} {CT : List (List (ℕ × ℕ × ℕ))}
+    {masks : List ℕ} {M : List ℤ} {t : ℕ} (h : CertFast n E CT masks M t) :
+    CertValid n E (fastC CT) (fastU E.length masks) M t
+
+theorem intervalMoebius_orderIso {d n : ℕ} (e : Factorization d ≃o Factorization n)
+    (x y : Factorization d) : intervalMoebius x y = intervalMoebius (e x) (e y)
+
+theorem intervalAlternating_of_relabel (hn : n ≠ 0) (hm : relabel σ n = m)
+    (h : RelabelPair σ τ n) (h' : RelabelPair τ σ m) (H : IntervalAlternating m) :
+    IntervalAlternating n
+
+theorem bottomAlternating_of_relabel (hn : n ≠ 0) (hm : relabel σ n = m)
+    (h : RelabelPair σ τ n) (h' : RelabelPair τ σ m) (H : BottomAlternating m) :
+    BottomAlternating n
+
+theorem topAlternating_of_relabel (hn : n ≠ 0) (hm : relabel σ n = m)
+    (h : RelabelPair σ τ n) (h' : RelabelPair τ σ m) (H : TopAlternating m) :
+    TopAlternating n
+
+theorem intervalAlternating_prime_pow_of {p q k : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (H : IntervalAlternating (q ^ k)) : IntervalAlternating (p ^ k)
+
+theorem topAlternating_prime_pow_of {p q k : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (H : TopAlternating (q ^ k)) : TopAlternating (p ^ k)
+
+theorem intervalAlternating_two_pows_of {p q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (H : IntervalAlternating (p ^ a * q ^ b)) :
+    IntervalAlternating (2 ^ a * 3 ^ b)
+
+theorem bottomAlternating_two_pows_of {p q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (H : BottomAlternating (p ^ a * q ^ b)) :
+    BottomAlternating (2 ^ a * 3 ^ b)
+
+theorem intervalAlternating_four_pows_of {p q r s a b c d : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hr : r.Prime) (hs : s.Prime) (hpq : p ≠ q) (hpr : p ≠ r) (hps : p ≠ s) (hqr : q ≠ r)
+    (hqs : q ≠ s) (hrs : r ≠ s) (H : IntervalAlternating (p ^ a * q ^ b * r ^ c * s ^ d)) :
+    IntervalAlternating (2 ^ a * 3 ^ b * 5 ^ c * 7 ^ d)
+
+theorem certValid_card {n : ℕ} {E C U : List (List ℕ)} {M : List ℤ} {t : ℕ}
+    (hv : CertValid n E C U M t) {b : ℕ} (hb : b < E.length) (x V : Factorization n)
+    (hx : x.val = certElem E b) (hV : V.val = certElem E t) :
+    (strictIntervalAbove x V).card = (U.getD b []).length
+
+theorem colValid_moebius {n : ℕ} {E C U : List (List ℕ)} {M : List ℤ} {tG : ℕ}
+    (hv : CertValid n E C U M tG) {t : ℕ} (ht : t < E.length) {col : List ℤ}
+    (hc : ColValid E.length t U col) (V : Factorization n) (hV : V.val = certElem E t) :
+    ∀ i < E.length, ∀ z : Factorization n, z.val = certElem E i →
+      intervalMoebius z V = col.getD i 0
+
+theorem intervalAlternating_of_columns {n : ℕ} {E : List (List ℕ)}
+    {CT : List (List (ℕ × ℕ × ℕ))} {masks : List ℕ} {M : List ℤ} {tG b : ℕ}
+    (hf : CertFast n E CT masks M tG) (hb : b < E.length)
+    (hbot : ∀ z : Factorization n, Refines (certElem E b) z.val)
+    (htop : ∀ z : Factorization n, Refines z.val (certElem E tG)) (col : ℕ → List ℤ)
+    (hcols : ∀ t < E.length, ColCheck E masks t (col t)) :
+    IntervalAlternating n
+
+theorem a20Cert_valid :
+    CertValid (2 ^ 20) a20E (fastC a20T) (fastU a20E.length a20K) a20M 177
+
+theorem c22Cert_valid :
+    CertValid (2 ^ 22) c22E (fastC c22T) (fastU c22E.length c22K) c22M 690
+
+theorem botFCert_valid :
+    CertValid (2 ^ 5 * 3 ^ 5) botFE (fastC botFT) (fastU botFE.length botFK) botFM 186
+
+theorem altFCert_valid :
+    CertValid (2 ^ 5 * 3 ^ 4 * 5 ^ 4 * 7 ^ 2) altFE (fastC altFT) (fastU altFE.length altFK) altFM 39
+
+theorem alternation_failure_5442_fast :
+    alternationLower ≤ alternationUpper ∧
+    alternationLower.val.card - alternationUpper.val.card = 5 ∧
+    intervalMoebius alternationLower alternationUpper = 1
+
+theorem alternation_failure_5442_card_fast :
+    (strictIntervalAbove alternationLower alternationUpper).card = 39
+
+theorem not_intervalAlternating_5442_fast :
+    ¬ IntervalAlternating (2 ^ 5 * 3 ^ 4 * 5 ^ 4 * 7 ^ 2)
+
+theorem bottom_alternation_failure_7776_fast :
+    bottomFailureLower ≤ bottomFailureUpper ∧
+    bottomFailureLower.val.card - bottomFailureUpper.val.card = 8 ∧
+    intervalMoebius bottomFailureLower bottomFailureUpper = -2
+
+theorem not_intervalAlternating_7776_fast : ¬ IntervalAlternating (2 ^ 5 * 3 ^ 5)
+
+theorem not_bottomAlternating_7776_fast : ¬ BottomAlternating (2 ^ 5 * 3 ^ 5)
+
+theorem alternation_failure_2p20 :
+    alt20Lower ≤ alt20Upper ∧
+    alt20Lower.val.card - alt20Upper.val.card = 8 ∧
+    intervalMoebius alt20Lower alt20Upper = -2
+
+theorem alternation_failure_2p20_card :
+    (strictIntervalAbove alt20Lower alt20Upper).card = 177
+
+theorem not_intervalAlternating_2p20 : ¬ IntervalAlternating (2 ^ 20)
+
+theorem upper_alternation_failure_2p22 :
+    top22Lower ≤ top22Upper ∧ (∀ z, z ≤ top22Upper) ∧
+    top22Lower.val.card - top22Upper.val.card = 11 ∧
+    intervalMoebius top22Lower top22Upper = 148
+
+theorem upper_alternation_failure_2p22_card :
+    (strictIntervalAbove top22Lower top22Upper).card = 690
+
+theorem not_topAlternating_2p22 : ¬ TopAlternating (2 ^ 22)
+
+theorem not_intervalAlternating_of_prime_pow_twenty_dvd {p n : ℕ} (hp : p.Prime) (hn : 0 < n)
+    (h : p ^ 20 ∣ n) : ¬ IntervalAlternating n
+
+theorem not_topAlternating_prime_pow_22 {p : ℕ} (hp : p.Prime) : ¬ TopAlternating (p ^ 22)
+
+theorem not_intervalAlternating_of_55_dvd {p q n : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (hn : 0 < n) (h : p ^ 5 * q ^ 5 ∣ n) : ¬ IntervalAlternating n
+
+theorem not_bottomAlternating_of_55_dvd {p q n : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (hn : 0 < n) (h : p ^ 5 * q ^ 5 ∣ n) : ¬ BottomAlternating n
+
+theorem not_intervalAlternating_of_5442_dvd {p q r s n : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hr : r.Prime) (hs : s.Prime) (hpq : p ≠ q) (hpr : p ≠ r) (hps : p ≠ s) (hqr : q ≠ r)
+    (hqs : q ≠ s) (hrs : r ≠ s) (hn : 0 < n) (h : p ^ 5 * q ^ 4 * r ^ 4 * s ^ 2 ∣ n) :
+    ¬ IntervalAlternating n
+
+theorem v12Cert_valid :
+    CertValid (2 ^ 12) v12E (fastC v12T) (fastU v12E.length v12K) v12M 76
+
+theorem intervalAlternating_2p12 : IntervalAlternating (2 ^ 12)
+
+theorem intervalAlternating_prime_pow_le_12 {p k : ℕ} (hp : p.Prime) (hk : k ≤ 12) :
+    IntervalAlternating (p ^ k)
+
+theorem intervalAlternating_prime_pow_mul_squarefree_le_12 {p k : ℕ} (hp : p.Prime) (hk : k ≤ 12) :
+    ∀ m : ℕ, Squarefree m → ¬ p ∣ m → IntervalAlternating (p ^ k * m)
+
+theorem intervalAlternating_prime_pow_summary_le_12 {p k : ℕ} (hp : p.Prime) :
+    (k ≤ 12 → IntervalAlternating (p ^ k)) ∧ (20 ≤ k → ¬ IntervalAlternating (p ^ k))
+
+theorem rk1Cert_valid :
+    CertValid (2 ^ 3) rk1E (fastC rk1T) (fastU rk1E.length rk1K) rk1M 2
+
+theorem rank_two_width_1 :
+    rk1Lower ≤ rk1Upper ∧ rk1Upper.val.card + 2 = rk1Lower.val.card ∧
+    (intervalMiddles rk1Lower rk1Upper).card = 1
+
+theorem rk2Cert_valid :
+    CertValid (2 ^ 5) rk2E (fastC rk2T) (fastU rk2E.length rk2K) rk2M 3
+
+theorem rank_two_width_2 :
+    rk2Lower ≤ rk2Upper ∧ rk2Upper.val.card + 2 = rk2Lower.val.card ∧
+    (intervalMiddles rk2Lower rk2Upper).card = 2
+
+theorem rk3Cert_valid :
+    CertValid (2 ^ 7) rk3E (fastC rk3T) (fastU rk3E.length rk3K) rk3M 4
+
+theorem rank_two_width_3 :
+    rk3Lower ≤ rk3Upper ∧ rk3Upper.val.card + 2 = rk3Lower.val.card ∧
+    (intervalMiddles rk3Lower rk3Upper).card = 3
+
+theorem rk4Cert_valid :
+    CertValid (2 ^ 10) rk4E (fastC rk4T) (fastU rk4E.length rk4K) rk4M 5
+
+theorem rank_two_width_4 :
+    rk4Lower ≤ rk4Upper ∧ rk4Upper.val.card + 2 = rk4Lower.val.card ∧
+    (intervalMiddles rk4Lower rk4Upper).card = 4
+
+theorem rk5Cert_valid :
+    CertValid (2 ^ 15) rk5E (fastC rk5T) (fastU rk5E.length rk5K) rk5M 6
+
+theorem rank_two_width_5 :
+    rk5Lower ≤ rk5Upper ∧ rk5Upper.val.card + 2 = rk5Lower.val.card ∧
+    (intervalMiddles rk5Lower rk5Upper).card = 5
+
+theorem rank_two_middles_realized (m : ℕ) (h1 : 1 ≤ m) (h6 : m ≤ 6) :
+    ∃ n, ∃ x y : Factorization n,
+      x ≤ y ∧ y.val.card + 2 = x.val.card ∧ (intervalMiddles x y).card = m
+
+theorem cp0Cert_valid :
+    CertValid (24) cp0E (fastC cp0T) (fastU cp0E.length cp0K) cp0M 0
+
+theorem cp1Cert_valid :
+    CertValid (24) cp1E (fastC cp1T) (fastU cp1E.length cp1K) cp1M 1
+
+theorem cp2Cert_valid :
+    CertValid (24) cp2E (fastC cp2T) (fastU cp2E.length cp2K) cp2M 1
+
+theorem cp3Cert_valid :
+    CertValid (24) cp3E (fastC cp3T) (fastU cp3E.length cp3K) cp3M 3
+
+theorem cp4Cert_valid :
+    CertValid (24) cp4E (fastC cp4T) (fastU cp4E.length cp4K) cp4M 2
+
+theorem cp5Cert_valid :
+    CertValid (24) cp5E (fastC cp5T) (fastU cp5E.length cp5K) cp5M 3
+
+theorem cp6Cert_valid :
+    CertValid (24) cp6E (fastC cp6T) (fastU cp6E.length cp6K) cp6M 6
+
+theorem rankPoly_24 :
+    rankPoly 24 (by norm_num) =
+      Polynomial.X ^ 3 - 2 * Polynomial.X ^ 2 + 2 * Polynomial.X - 1
+
+theorem cubic_31_not_split :
+    ¬ ∃ s : Multiset ℤ,
+      (Polynomial.X ^ 3 - 2 * Polynomial.X ^ 2 + 2 * Polynomial.X - 1 : Polynomial ℤ) =
+        (s.map (fun a => Polynomial.X - Polynomial.C a)).prod
+
+theorem rankPoly_24_not_split :
+    ¬ ∃ s : Multiset ℤ,
+      rankPoly 24 (by norm_num) = (s.map (fun a => Polynomial.X - Polynomial.C a)).prod
+
+theorem rankPoly_orderIso {n m : ℕ} (hn : 0 < n) (hm : 0 < m)
+    (e : Factorization n ≃o Factorization m) (hcard : ∀ z, (e z).val.card = z.val.card) :
+    rankPoly m hm = rankPoly n hn
+
+theorem rankPoly_prime_cube_mul {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
+    rankPoly (p ^ 3 * q) (by have
+
+
+
+== FactorizationOrder5_p16.lean: p^16 part (not in the main file)
+
+theorem v16Cert_valid :
+    CertValid (2 ^ 16) v16E (fastC v16T) (fastU v16E.length v16K) v16M 230
+
+theorem intervalAlternating_2p16 : IntervalAlternating (2 ^ 16)
+
+theorem intervalAlternating_prime_pow_le_16 {p k : ℕ} (hp : p.Prime) (hk : k ≤ 16) :
+    IntervalAlternating (p ^ k)
+
+theorem intervalAlternating_prime_pow_mul_squarefree_le_16 {p k : ℕ} (hp : p.Prime) (hk : k ≤ 16) :
+    ∀ m : ℕ, Squarefree m → ¬ p ∣ m → IntervalAlternating (p ^ k * m)
+
+theorem intervalAlternating_prime_pow_summary_le_16 {p k : ℕ} (hp : p.Prime) :
+    (k ≤ 16 → IntervalAlternating (p ^ k)) ∧ (20 ≤ k → ¬ IntervalAlternating (p ^ k))
+```
+
