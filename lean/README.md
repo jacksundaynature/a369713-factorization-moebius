@@ -2393,3 +2393,88 @@ theorem aut128_eq_refl_of_fix (ψ : Factorization (2 ^ (6 + 1)) ≃o Factorizati
       ψ (singletonCoatom Nat.prime_two hpn h1) = singletonCoatom Nat.prime_two hpn h1) :
     ψ = OrderIso.refl _ := ...
 ```
+
+## `Automorphisms3.lean` (2026-12-16): the one-colour rigidity theorem
+
+Self-contained (2,336 lines); its first 1,493 lines are `Automorphisms2.lean` verbatim (checked with `cmp`). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` (in particular that of `one_colour_rigid`) within `[propext, Classical.choice, Quot.sound]`, about 6 s and 3.2 GB.
+
+Main theorem, `one_colour_rigid`: for every prime `p` and every `n ≥ 6`, the only order automorphism of `Factorization (p ^ n)` is the identity. This is Corollary 1.3 of paper 4 (the refinement order on the partitions of the integer n has trivial automorphism group for n ≥ 6), here without any computation outside Lean: the finite checks (n = 6 and n = 7 for p = 2) are done by `decide` inside the proof.
+
+The proof differs from the paper's. The paper shows that the coatom {p, p^(n−1)} is fixed by comparing the number of four-part elements below a coatom with p_3(n−1) (an inequality for n ≥ 27 and a finite computation below). The Lean proof instead shows that the hooks h_k = {p^k, p, …, p} are fixed one after another (h_k has two upper covers, and they are told apart by their numbers of upper covers), and for n ≥ 8 that the coatoms {p, p^(n−1)} and {p², p^(n−2)} cannot be exchanged, because every element with ⌊n/2⌋ factors lies below the second, while one without a factor p does not lie below the first; n = 7 is handled separately. `powOrderIso` (the poset does not depend on the prime) transports the base cases from p = 2.
+
+Not formalized: the multicolour theorems of paper 4 (Aut(V_λ) = G_λ, reconstruction of the shape), the invariant D, the first half of the reduction theorem.
+
+```lean
+def powOrderIso {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (n : ℕ) :
+    Factorization (p ^ n) ≃o Factorization (q ^ n) where
+  toFun x := ...
+
+theorem rigid_of_orderIso {α β : Type*} [PartialOrder α] [PartialOrder β] (e : α ≃o β)
+    (h : ∀ φ : β ≃o β, φ = OrderIso.refl β) (ψ : α ≃o α) : ψ = OrderIso.refl α := ...
+
+theorem aut_pow_six_eq_refl {p : ℕ} (hp : p.Prime) (ψ : Factorization (p ^ 6) ≃o Factorization (p ^ 6)) :
+    ψ = OrderIso.refl _ := ...
+
+def Cov {m : ℕ} (x y : Factorization m) : Prop := ...
+
+theorem cov_map {m : ℕ} (ψ : Factorization m ≃o Factorization m) {x y : Factorization m}
+    (h : Cov x y) : Cov (ψ x) (ψ y) := ...
+
+def hookM (p n k : ℕ) : Multiset ℕ := ...
+
+def gM (p n k : ℕ) : Multiset ℕ := ...
+
+def hookF {p : ℕ} (hp : p.Prime) (n k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n) : Factorization (p ^ n) := ...
+
+def gF {p : ℕ} (hp : p.Prime) (n k : ℕ) (hk : 1 ≤ k) (hkn : k + 2 ≤ n) : Factorization (p ^ n) := ...
+
+theorem hook_step {p n k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hkn : k + 3 ≤ n) (hn : 6 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n))
+    (hfix : ψ (hookF hp n k hk (by omega)) = hookF hp n k hk (by omega)) :
+    ψ (hookF hp n (k + 1) (by omega) (by omega)) = hookF hp n (k + 1) (by omega) (by omega) := ...
+
+theorem hook_fixed {p n : ℕ} (hp : p.Prime) (hn : 6 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n)) :
+    ∀ k (hk : 1 ≤ k) (hkn : k + 2 ≤ n),
+      ψ (hookF hp n k hk (by omega)) = hookF hp n k hk (by omega) := ...
+
+def zM (p n : ℕ) : Multiset ℕ := ...
+
+theorem le_c2_of_card {p n : ℕ} (hp : p.Prime) (hn : 8 ≤ n) (x : Factorization (p ^ n))
+    (hc : x.val.card = n / 2) : Refines x.val (gM p n (n - 2)) := ...
+
+theorem fix_coatom_one {p n : ℕ} (hp : p.Prime) (hn : 8 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n)) :
+    ψ (hookF hp n (n - 1) (by omega) (by omega)) = hookF hp n (n - 1) (by omega) (by omega) := ...
+
+theorem singletonCoatom_eq_hook {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hpn : p ∣ p ^ (k + 1))
+    (h1 : 1 < p ^ (k + 1) / p) :
+    singletonCoatom hp hpn h1 = hookF hp (k + 1) k hk (by omega) := ...
+
+theorem rigid_succ {p k : ℕ} (hp : p.Prime) (hk : 7 ≤ k)
+    (hrig : ∀ φ : Factorization (p ^ k) ≃o Factorization (p ^ k), φ = OrderIso.refl _)
+    (ψ : Factorization (p ^ (k + 1)) ≃o Factorization (p ^ (k + 1))) : ψ = OrderIso.refl _ := ...
+
+theorem rigid_of_seven {p : ℕ} (hp : p.Prime)
+    (h7 : ∀ φ : Factorization (p ^ 7) ≃o Factorization (p ^ 7), φ = OrderIso.refl _) :
+    ∀ n, 7 ≤ n → ∀ ψ : Factorization (p ^ n) ≃o Factorization (p ^ n), ψ = OrderIso.refl _ := ...
+
+theorem g_fixed {p n k : ℕ} (hp : p.Prime) (hk : 2 ≤ k) (hkn : k + 2 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n))
+    (h1 : ψ (hookF hp n k (by omega) (by omega)) = hookF hp n k (by omega) (by omega))
+    (h2 : ψ (hookF hp n (k + 1) (by omega) (by omega)) = hookF hp n (k + 1) (by omega) (by omega)) :
+    ψ (gF hp n k (by omega) hkn) = gF hp n k (by omega) hkn := ...
+
+theorem fix_coatom_one_seven (ψ : Factorization (2 ^ (6 + 1)) ≃o Factorization (2 ^ (6 + 1))) :
+    ψ (hookF Nat.prime_two (6 + 1) 6 (by norm_num) (by norm_num)) =
+      hookF Nat.prime_two (6 + 1) 6 (by norm_num) (by norm_num) := ...
+
+theorem aut_two_pow_seven (ψ : Factorization (2 ^ (6 + 1)) ≃o Factorization (2 ^ (6 + 1))) :
+    ψ = OrderIso.refl _ := ...
+
+theorem aut_pow_seven_eq_refl {p : ℕ} (hp : p.Prime)
+    (ψ : Factorization (p ^ 7) ≃o Factorization (p ^ 7)) : ψ = OrderIso.refl _ := ...
+
+theorem one_colour_rigid {p n : ℕ} (hp : p.Prime) (hn : 6 ≤ n)
+    (ψ : Factorization (p ^ n) ≃o Factorization (p ^ n)) : ψ = OrderIso.refl _ := ...
+```
