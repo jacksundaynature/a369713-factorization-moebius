@@ -1,0 +1,15 @@
+k=0: |lo|=1 |hi|=2 |E|=2 identical for a=2k+2..2k+4: True
+k=1: |lo|=2 |hi|=4 |E|=6 identical for a=2k+2..2k+4: True
+k=2: |lo|=4 |hi|=7 |E|=15 identical for a=2k+2..2k+4: True
+k=3: |lo|=7 |hi|=12 |E|=31 identical for a=2k+2..2k+4: True
+k=4: |lo|=12 |hi|=19 |E|=60 identical for a=2k+2..2k+4: True
+k=5: |lo|=19 |hi|=30 |E|=107 identical for a=2k+2..2k+4: True
+k=6: |lo|=30 |hi|=45 |E|=184 identical for a=2k+2..2k+4: True
+k=7: |lo|=45 |hi|=67 |E|=302 identical for a=2k+2..2k+4: True
+k=8: |lo|=67 |hi|=97 |E|=483 identical for a=2k+2..2k+4: True
+k=9: |lo|=97 |hi|=139 |E|=750 identical for a=2k+2..2k+4: True
+k=10: |lo|=139 |hi|=195 |E|=1142 identical for a=2k+2..2k+4: True
+k=11: |lo|=195 |hi|=272 |E|=1702 identical for a=2k+2..2k+4: True
+k=12: |lo|=272 |hi|=373 |E|=2499 identical for a=2k+2..2k+4: True
+k=13: |lo|=373 |hi|=508 |E|=3610 identical for a=2k+2..2k+4: True
+k=14: |lo|=508 |hi|=684 |E|=5151 identical for a=2k+2..2k+4: True

@@ -1,0 +1,31 @@
+shape [10] x=((2,), (2,), (2,), (2,), (2,)) rank 5: W_k=7 W_k+1=9 up(x)=1 -> |up|*W_k=7 < W_k+1=9: True
+    cover: ((2,), (2,), (2,), (4,))
+shape [12] x=((2,), (2,), (2,), (2,), (2,), (2,)) rank 6: W_k=11 W_k+1=13 up(x)=1 -> |up|*W_k=11 < W_k+1=13: True
+    cover: ((2,), (2,), (2,), (2,), (4,))
+shape [21] x=((3,), (3,), (3,), (3,), (3,), (3,), (3,)) rank 14: W_k=105 W_k+1=110 up(x)=1 -> |up|*W_k=105 < W_k+1=110: True
+    cover: ((3,), (3,), (3,), (3,), (3,), (6,))
+shape [24] x=((3,), (3,), (3,), (3,), (3,), (3,), (3,), (3,)) rank 16: W_k=186 W_k+1=201 up(x)=1 -> |up|*W_k=186 < W_k+1=201: True
+    cover: ((3,), (3,), (3,), (3,), (3,), (3,), (6,))
+shape [4, 2] x=((0, 2), (1, 0), (1, 0), (1, 0), (1, 0)) rank 1: W_k=3 W_k+1=7 up(x)=2 -> |up|*W_k=6 < W_k+1=7: True
+    cover: ((0, 2), (1, 0), (1, 0), (2, 0))
+    cover: ((1, 0), (1, 0), (1, 0), (1, 2))
+shape [4, 1, 1] x=((0, 1, 1), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)) rank 1: W_k=4 W_k+1=9 up(x)=2 -> |up|*W_k=8 < W_k+1=9: True
+    cover: ((0, 1, 1), (1, 0, 0), (1, 0, 0), (2, 0, 0))
+    cover: ((1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 1, 1))
+shape [7, 2] x=((0, 2), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)) rank 1: W_k=3 W_k+1=7 up(x)=2 -> |up|*W_k=6 < W_k+1=7: True
+    cover: ((0, 2), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (2, 0))
+    cover: ((1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 2))
+shape [4, 1, 1, 1] x=((0, 1, 1, 1), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0)) rank 2: W_k=21 W_k+1=43 up(x)=2 -> |up|*W_k=42 < W_k+1=43: True
+    cover: ((0, 1, 1, 1), (1, 0, 0, 0), (1, 0, 0, 0), (2, 0, 0, 0))
+    cover: ((1, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0), (1, 1, 1, 1))
+all witnesses OK: True
+width check [4, 2]: |P|=29 width(Dilworth)=10 max W=10 Sperner=True
+width check [4, 1, 1]: |P|=38 width(Dilworth)=14 max W=14 Sperner=True
+width check [10]: |P|=42 width(Dilworth)=9 max W=9 Sperner=True
+width check [12]: |P|=77 width(Dilworth)=15 max W=15 Sperner=True
+width check [5, 2]: |P|=47 width(Dilworth)=15 max W=15 Sperner=True
+width check [3, 3]: |P|=31 width(Dilworth)=11 max W=11 Sperner=True
+width check [1, 1, 1, 1, 1]: |P|=52 width(Dilworth)=25 max W=25 Sperner=True
+width check [3, 2, 1]: |P|=52 width(Dilworth)=20 max W=20 Sperner=True
+width check [6, 2]: |P|=77 width(Dilworth)=21 max W=21 Sperner=True
+width check [1, 1, 1, 1, 1, 1]: |P|=203 width(Dilworth)=90 max W=90 Sperner=True

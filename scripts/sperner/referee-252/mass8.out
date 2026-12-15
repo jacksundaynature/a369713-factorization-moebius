@@ -1,0 +1,66 @@
+1 (1,) W= [1] width= 1 maxW= 1 SPERNER LYM
+2 (2,) W= [1, 1] width= 1 maxW= 1 SPERNER LYM
+2 (1, 1) W= [1, 1] width= 1 maxW= 1 SPERNER LYM
+3 (3,) W= [1, 1, 1] width= 1 maxW= 1 SPERNER LYM
+3 (2, 1) W= [1, 2, 1] width= 2 maxW= 2 SPERNER LYM
+3 (1, 1, 1) W= [1, 3, 1] width= 3 maxW= 3 SPERNER LYM
+4 (4,) W= [1, 1, 2, 1] width= 2 maxW= 2 SPERNER LYM
+4 (3, 1) W= [1, 2, 3, 1] width= 3 maxW= 3 SPERNER LYM
+4 (2, 2) W= [1, 3, 4, 1] width= 4 maxW= 4 SPERNER LYM
+4 (2, 1, 1) W= [1, 4, 5, 1] width= 5 maxW= 5 SPERNER LYM
+4 (1, 1, 1, 1) W= [1, 6, 7, 1] width= 7 maxW= 7 SPERNER LYM
+5 (5,) W= [1, 1, 2, 2, 1] width= 2 maxW= 2 SPERNER LYM
+5 (4, 1) W= [1, 2, 4, 4, 1] width= 4 maxW= 4 SPERNER LYM
+5 (3, 2) W= [1, 3, 6, 5, 1] width= 6 maxW= 6 SPERNER LYM
+5 (3, 1, 1) W= [1, 4, 8, 7, 1] width= 8 maxW= 8 SPERNER LYM
+5 (2, 2, 1) W= [1, 5, 11, 8, 1] width= 11 maxW= 11 SPERNER LYM
+5 (2, 1, 1, 1) W= [1, 7, 16, 11, 1] width= 16 maxW= 16 SPERNER LYM
+5 (1, 1, 1, 1, 1) W= [1, 10, 25, 15, 1] width= 25 maxW= 25 SPERNER LYM
+6 (6,) W= [1, 1, 2, 3, 3, 1] width= 3 maxW= 3 SPERNER LYM
+6 (5, 1) W= [1, 2, 4, 6, 5, 1] width= 6 maxW= 6 SPERNER LYM
+6 (4, 2) W= [1, 3, 7, 10, 7, 1] width= 10 maxW= 10 SPERNER NOT-LYM ranks=[(1, 1, 2)]
+6 (4, 1, 1) W= [1, 4, 9, 14, 9, 1] width= 14 maxW= 14 SPERNER NOT-LYM ranks=[(1, 1, 2)]
+6 (3, 3) W= [1, 3, 8, 11, 7, 1] width= 11 maxW= 11 SPERNER LYM
+6 (3, 2, 1) W= [1, 5, 14, 20, 11, 1] width= 20 maxW= 20 SPERNER LYM
+6 (3, 1, 1, 1) W= [1, 7, 20, 30, 15, 1] width= 30 maxW= 30 SPERNER LYM
+6 (2, 2, 2) W= [1, 6, 19, 26, 13, 1] width= 26 maxW= 26 SPERNER LYM
+6 (2, 2, 1, 1) W= [1, 8, 27, 38, 17, 1] width= 38 maxW= 38 SPERNER LYM
+6 (2, 1, 1, 1, 1) W= [1, 11, 41, 58, 23, 1] width= 58 maxW= 58 SPERNER LYM
+6 (1, 1, 1, 1, 1, 1) W= [1, 15, 65, 90, 31, 1] width= 90 maxW= 90 SPERNER LYM
+7 (7,) W= [1, 1, 2, 3, 4, 3, 1] width= 4 maxW= 4 SPERNER LYM
+7 (6, 1) W= [1, 2, 4, 7, 9, 6, 1] width= 9 maxW= 9 SPERNER LYM
+7 (5, 2) W= [1, 3, 7, 12, 15, 8, 1] width= 15 maxW= 15 SPERNER NOT-LYM ranks=[(1, 1, 2)]
+7 (5, 1, 1) W= [1, 4, 9, 17, 21, 11, 1] width= 21 maxW= 21 SPERNER NOT-LYM ranks=[(1, 1, 2)]
+7 (4, 3) W= [1, 3, 9, 16, 18, 9, 1] width= 18 maxW= 18 SPERNER LYM
+7 (4, 2, 1) W= [1, 5, 15, 29, 33, 14, 1] width= 33 maxW= 33 SPERNER LYM
+7 (4, 1, 1, 1) W= [1, 7, 21, 43, 49, 19, 1] width= 49 maxW= 49 SPERNER NOT-LYM ranks=[(2, 1, 2)]
+7 (3, 3, 1) W= [1, 5, 17, 34, 36, 15, 1] width= 36 maxW= 36 SPERNER LYM
+7 (3, 2, 2) W= [1, 6, 22, 44, 46, 17, 1] width= 46 maxW= 46 SPERNER LYM
+7 (3, 2, 1, 1) W= [1, 8, 31, 66, 68, 23, 1] width= 68 maxW= 68 SPERNER LYM
+7 (3, 1, 1, 1, 1) W= [1, 11, 46, 102, 104, 31, 1] width= 104 maxW= 104 SPERNER LYM
+7 (2, 2, 2, 1) W= [1, 9, 40, 87, 85, 26, 1] width= 87 maxW= 87 SPERNER LYM
+7 (2, 2, 1, 1, 1) W= [1, 12, 59, 135, 128, 35, 1] width= 135 maxW= 135 SPERNER LYM
+7 (2, 1, 1, 1, 1, 1) W= [1, 16, 90, 215, 196, 47, 1] width= 215 maxW= 215 SPERNER LYM
+7 (1, 1, 1, 1, 1, 1, 1) W= [1, 21, 140, 350, 301, 63, 1] width= 350 maxW= 350 SPERNER LYM
+8 (8,) W= [1, 1, 2, 3, 5, 5, 4, 1] width= 5 maxW= 5 SPERNER LYM
+8 (7, 1) W= [1, 2, 4, 7, 11, 12, 7, 1] width= 12 maxW= 12 SPERNER LYM
+8 (6, 2) W= [1, 3, 7, 13, 21, 21, 10, 1] width= 21 maxW= 21 SPERNER NOT-LYM ranks=[(1, 1, 2)]
+8 (6, 1, 1) W= [1, 4, 9, 18, 29, 30, 13, 1] width= 30 maxW= 30 SPERNER NOT-LYM ranks=[(1, 1, 2)]
+8 (5, 3) W= [1, 3, 9, 18, 28, 26, 11, 1] width= 28 maxW= 28 SPERNER LYM
+8 (5, 2, 1) W= [1, 5, 15, 32, 52, 48, 17, 1] width= 52 maxW= 52 SPERNER NOT-LYM ranks=[(2, 1, 2)]
+8 (5, 1, 1, 1) W= [1, 7, 21, 47, 78, 72, 23, 1] width= 78 maxW= 78 SPERNER NOT-LYM ranks=[(2, 1, 2)]
+8 (4, 4) W= [1, 3, 10, 21, 32, 29, 12, 1] width= 32 maxW= 32 SPERNER LYM
+8 (4, 3, 1) W= [1, 5, 18, 43, 67, 58, 19, 1] width= 67 maxW= 67 SPERNER LYM
+8 (4, 2, 2) W= [1, 6, 23, 55, 88, 73, 22, 1] width= 88 maxW= 88 SPERNER LYM
+8 (4, 2, 1, 1) W= [1, 8, 32, 81, 132, 108, 29, 1] width= 132 maxW= 132 SPERNER LYM
+8 (4, 1, 1, 1, 1) W= [1, 11, 47, 123, 206, 164, 39, 1] width= 206 maxW= 206 SPERNER LYM
+8 (3, 3, 2) W= [1, 6, 25, 64, 100, 80, 23, 1] width= 100 maxW= 100 SPERNER LYM
+8 (3, 3, 1, 1) W= [1, 8, 35, 96, 152, 120, 31, 1] width= 152 maxW= 152 SPERNER LYM
+8 (3, 2, 2, 1) W= [1, 9, 44, 124, 198, 148, 35, 1] width= 198 maxW= 198 SPERNER LYM
+8 (3, 2, 1, 1, 1) W= [1, 12, 64, 191, 310, 224, 47, 1] width= 310 maxW= 310 SPERNER LYM
+8 (3, 1, 1, 1, 1, 1) W= [1, 16, 96, 300, 496, 342, 63, 1] width= 496 maxW= 496 SPERNER LYM
+8 (2, 2, 2, 2) W= [1, 10, 55, 163, 259, 183, 40, 1] width= 259 maxW= 259 SPERNER LYM
+8 (2, 2, 2, 1, 1) W= [1, 13, 79, 251, 403, 274, 53, 1] width= 403 maxW= 403 SPERNER LYM
+8 (2, 2, 1, 1, 1, 1) W= [1, 17, 117, 397, 643, 416, 71, 1] width= 643 maxW= 643 SPERNER LYM
+8 (2, 1, 1, 1, 1, 1, 1) W= [1, 22, 176, 640, 1041, 634, 95, 1] width= 1041 maxW= 1041 SPERNER LYM
+8 (1, 1, 1, 1, 1, 1, 1, 1) W= [1, 28, 266, 1050, 1701, 966, 127, 1] width= 1701 maxW= 1701 SPERNER LYM

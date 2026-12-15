@@ -1,0 +1,62 @@
+{"shape": [2], "size": 2, "mode": 0, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3], "size": 3, "mode": 0, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4], "size": 5, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [5], "size": 7, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [6], "size": 11, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [7], "size": 15, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [8], "size": 22, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [9], "size": 30, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [10], "size": 42, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[5, 61, 63]], "sec": 0.0}
+{"shape": [11], "size": 56, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [12], "size": 77, "mode": 8, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[6, 141, 143]], "sec": 0.0}
+{"shape": [13], "size": 101, "mode": 8, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [14], "size": 135, "mode": 9, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[7, 295, 300]], "sec": 0.0}
+{"shape": [15], "size": 176, "mode": 10, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [16], "size": 231, "mode": 11, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[8, 610, 616]], "sec": 0.0}
+{"shape": [17], "size": 297, "mode": 12, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [18], "size": 385, "mode": 12, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[9, 1190, 1200]], "sec": 0.01}
+{"shape": [19], "size": 490, "mode": 13, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [20], "size": 627, "mode": 14, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[10, 2256, 2268]], "sec": 0.01}
+{"shape": [21], "size": 792, "mode": 15, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[14, 11545, 11550]], "sec": 0.01}
+{"shape": [22], "size": 1002, "mode": 16, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[11, 4181, 4200]], "sec": 0.02}
+{"shape": [23], "size": 1255, "mode": 16, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.03}
+{"shape": [24], "size": 1575, "mode": 17, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[12, 7601, 7623], [16, 37371, 37386]], "sec": 0.04}
+{"shape": [25], "size": 1958, "mode": 18, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.05}
+{"shape": [26], "size": 2436, "mode": 19, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[13, 13401, 13433]], "sec": 0.06}
+{"shape": [27], "size": 3010, "mode": 20, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[18, 111902, 111936]], "sec": 0.09}
+{"shape": [28], "size": 3718, "mode": 21, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[14, 23451, 23490]], "sec": 0.11}
+{"shape": [29], "size": 4565, "mode": 21, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.14}
+{"shape": [30], "size": 5604, "mode": 22, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[15, 40251, 40304], [20, 316872, 316940]], "sec": 0.18}
+{"shape": [31], "size": 6842, "mode": 23, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.23}
+{"shape": [32], "size": 8349, "mode": 24, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[16, 68081, 68145]], "sec": 0.3}
+{"shape": [33], "size": 10143, "mode": 25, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[22, 849071, 849192]], "sec": 0.39}
+{"shape": [34], "size": 12310, "mode": 26, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[17, 113665, 113751]], "sec": 0.49}
+{"shape": [35], "size": 14883, "mode": 26, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.63}
+{"shape": [36], "size": 17977, "mode": 27, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[18, 187777, 187880], [24, 2188474, 2188680]], "sec": 0.77}
+{"shape": [37], "size": 21637, "mode": 28, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.0}
+{"shape": [38], "size": 26015, "mode": 29, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[19, 306115, 306250]], "sec": 1.25}
+{"shape": [39], "size": 31185, "mode": 30, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[26, 5416153, 5416492]], "sec": 1.54}
+{"shape": [40], "size": 37338, "mode": 30, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[20, 495167, 495330]], "sec": 1.93}
+{"shape": [41], "size": 44583, "mode": 31, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.43}
+{"shape": [42], "size": 53174, "mode": 32, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[21, 791792, 792000], [28, 12984753, 12985290]], "sec": 2.95}
+{"shape": [43], "size": 63261, "mode": 33, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 3.65}
+{"shape": [44], "size": 75175, "mode": 34, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[22, 1255255, 1255506], [33, 46662751, 46662912]], "sec": 4.55}
+{"shape": [45], "size": 89134, "mode": 35, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[30, 30208256, 30209088]], "sec": 5.62}
+{"shape": [46], "size": 105558, "mode": 36, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[23, 1973797, 1974115]], "sec": 7.0}
+{"shape": [47], "size": 124754, "mode": 36, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 9.11}
+{"shape": [48], "size": 147273, "mode": 37, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[24, 3080319, 3080700], [32, 68462513, 68463780], [36, 159332062, 159332544]], "sec": 10.7}
+{"shape": [49], "size": 173525, "mode": 38, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 13.1}
+{"shape": [50], "size": 204226, "mode": 39, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[25, 4765296, 4765772]], "sec": 16.58}
+{"shape": [51], "size": 239943, "mode": 40, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[34, 151403473, 151405365]], "sec": 21.54}
+{"shape": [52], "size": 281589, "mode": 41, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[26, 7326916, 7327488], [39, 516660236, 516661428]], "sec": 26.97}
+{"shape": [53], "size": 329931, "mode": 42, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 6.53}
+{"shape": [54], "size": 386155, "mode": 42, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 7.72}
+{"shape": [55], "size": 451276, "mode": 43, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 9.29}
+{"shape": [56], "size": 526823, "mode": 44, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 11.1}
+{"shape": [57], "size": 614154, "mode": 45, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 13.35}
+{"shape": [58], "size": 715220, "mode": 46, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 15.98}
+{"shape": [59], "size": 831820, "mode": 47, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 19.26}
+{"shape": [60], "size": 966467, "mode": 47, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 22.76}
+{"shape": [61], "size": 1121505, "mode": 48, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": null, "nmp_fail": [], "sec": 26.86}
+{"shape": [62], "skipped": "size>cap"}
+done

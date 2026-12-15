@@ -1,0 +1,272 @@
+{"shape": [1], "size": 1, "mode": 0, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2], "size": 2, "mode": 0, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [1, 1], "size": 2, "mode": 0, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3], "size": 3, "mode": 0, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 1], "size": 4, "mode": 1, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [1, 1, 1], "size": 5, "mode": 1, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4], "size": 5, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 1], "size": 7, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 2], "size": 9, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 1, 1], "size": 11, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [1, 1, 1, 1], "size": 15, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [5], "size": 7, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4, 1], "size": 12, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 2], "size": 16, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 1, 1], "size": 21, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 2, 1], "size": 26, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 1, 1, 1], "size": 36, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [1, 1, 1, 1, 1], "size": 52, "mode": 2, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [6], "size": 11, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [5, 1], "size": 19, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4, 2], "size": 29, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 20, 21]], "sec": 0.0}
+{"shape": [4, 1, 1], "size": 38, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 35, 36]], "sec": 0.0}
+{"shape": [3, 3], "size": 31, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 2, 1], "size": 52, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 1, 1, 1], "size": 74, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 2, 2], "size": 66, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 2, 1, 1], "size": 92, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 1, 1, 1, 1], "size": 135, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [1, 1, 1, 1, 1, 1], "size": 203, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [7], "size": 15, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [6, 1], "size": 30, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [5, 2], "size": 47, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 20, 21]], "sec": 0.0}
+{"shape": [5, 1, 1], "size": 64, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 35, 36]], "sec": 0.0}
+{"shape": [4, 3], "size": 57, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4, 2, 1], "size": 98, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4, 1, 1, 1], "size": 141, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 902, 903]], "sec": 0.0}
+{"shape": [3, 3, 1], "size": 109, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 2, 2], "size": 137, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 2, 1, 1], "size": 198, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 1, 1, 1, 1], "size": 296, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 2, 2, 1], "size": 249, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 2, 1, 1, 1], "size": 371, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [2, 1, 1, 1, 1, 1], "size": 566, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [1, 1, 1, 1, 1, 1, 1], "size": 877, "mode": 3, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [8], "size": 22, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [7, 1], "size": 45, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [6, 2], "size": 77, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 20, 21]], "sec": 0.0}
+{"shape": [6, 1, 1], "size": 105, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 35, 36]], "sec": 0.0}
+{"shape": [5, 3], "size": 97, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [5, 2, 1], "size": 171, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 478, 480]], "sec": 0.0}
+{"shape": [5, 1, 1, 1], "size": 250, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 982, 987]], "sec": 0.0}
+{"shape": [4, 4], "size": 109, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4, 3, 1], "size": 212, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4, 2, 2], "size": 269, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [4, 2, 1, 1], "size": 392, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [4, 1, 1, 1, 1], "size": 592, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [3, 3, 2], "size": 300, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [3, 3, 1, 1], "size": 444, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [3, 2, 2, 1], "size": 560, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [3, 2, 1, 1, 1], "size": 850, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [3, 1, 1, 1, 1, 1], "size": 1315, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.02}
+{"shape": [2, 2, 2, 2], "size": 712, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [2, 2, 2, 1, 1], "size": 1075, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.02}
+{"shape": [2, 2, 1, 1, 1, 1], "size": 1663, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.03}
+{"shape": [2, 1, 1, 1, 1, 1, 1], "size": 2610, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.05}
+{"shape": [1, 1, 1, 1, 1, 1, 1, 1], "size": 4140, "mode": 4, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.08}
+{"shape": [9], "size": 30, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [8, 1], "size": 67, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [7, 2], "size": 118, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 20, 21], [3, 298, 299]], "sec": 0.0}
+{"shape": [7, 1, 1], "size": 165, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 35, 36], [3, 574, 576]], "sec": 0.0}
+{"shape": [6, 3], "size": 162, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 170, 171]], "sec": 0.0}
+{"shape": [6, 2, 1], "size": 289, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 492, 495]], "sec": 0.0}
+{"shape": [6, 1, 1, 1], "size": 426, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 1002, 1008]], "sec": 0.01}
+{"shape": [5, 4], "size": 189, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [5, 3, 1], "size": 382, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [5, 2, 2], "size": 484, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [5, 2, 1, 1], "size": 719, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 14534, 14535]], "sec": 0.01}
+{"shape": [5, 1, 1, 1, 1], "size": 1098, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 33911, 33920]], "sec": 0.02}
+{"shape": [4, 4, 1], "size": 424, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [4, 3, 2], "size": 606, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [4, 3, 1, 1], "size": 907, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.02}
+{"shape": [4, 2, 2, 1], "size": 1150, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.02}
+{"shape": [4, 2, 1, 1, 1], "size": 1763, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.04}
+{"shape": [4, 1, 1, 1, 1, 1], "size": 2752, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.06}
+{"shape": [3, 3, 3], "size": 686, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [3, 3, 2, 1], "size": 1311, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.02}
+{"shape": [3, 3, 1, 1, 1], "size": 2022, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.04}
+{"shape": [3, 2, 2, 2], "size": 1668, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.03}
+{"shape": [3, 2, 2, 1, 1], "size": 2569, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.05}
+{"shape": [3, 2, 1, 1, 1, 1], "size": 4028, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.08}
+{"shape": [3, 1, 1, 1, 1, 1, 1], "size": 6393, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.15}
+{"shape": [2, 2, 2, 2, 1], "size": 3274, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.07}
+{"shape": [2, 2, 2, 1, 1, 1], "size": 5133, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.11}
+{"shape": [2, 2, 1, 1, 1, 1, 1], "size": 8155, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.18}
+{"shape": [2, 1, 1, 1, 1, 1, 1, 1], "size": 13082, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.32}
+{"shape": [1, 1, 1, 1, 1, 1, 1, 1, 1], "size": 21147, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.52}
+{"shape": [10], "size": 42, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[5, 61, 63]], "sec": 0.0}
+{"shape": [9, 1], "size": 97, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [8, 2], "size": 181, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 20, 21], [3, 307, 312]], "sec": 0.0}
+{"shape": [8, 1, 1], "size": 254, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 35, 36], [3, 588, 594]], "sec": 0.0}
+{"shape": [7, 3], "size": 257, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 170, 171]], "sec": 0.0}
+{"shape": [7, 2, 1], "size": 467, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 492, 495]], "sec": 0.01}
+{"shape": [7, 1, 1, 1], "size": 696, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 1002, 1008]], "sec": 0.01}
+{"shape": [6, 4], "size": 323, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [6, 3, 1], "size": 662, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 4602, 4606]], "sec": 0.01}
+{"shape": [6, 2, 2], "size": 843, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 7426, 7434]], "sec": 0.02}
+{"shape": [6, 2, 1, 1], "size": 1261, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 16067, 16082]], "sec": 0.03}
+{"shape": [6, 1, 1, 1, 1], "size": 1940, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 36994, 37023]], "sec": 0.04}
+{"shape": [5, 5], "size": 339, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[5, 7190, 7200]], "sec": 0.01}
+{"shape": [5, 4, 1], "size": 783, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.02}
+{"shape": [5, 3, 2], "size": 1129, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.02}
+{"shape": [5, 3, 1, 1], "size": 1713, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.04}
+{"shape": [5, 2, 2, 1], "size": 2179, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.05}
+{"shape": [5, 2, 1, 1, 1], "size": 3377, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.08}
+{"shape": [5, 1, 1, 1, 1, 1], "size": 5317, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.14}
+{"shape": [4, 4, 2], "size": 1259, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.03}
+{"shape": [4, 4, 1, 1], "size": 1903, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.04}
+{"shape": [4, 3, 3], "size": 1429, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.03}
+{"shape": [4, 3, 2, 1], "size": 2776, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.06}
+{"shape": [4, 3, 1, 1, 1], "size": 4323, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.11}
+{"shape": [4, 2, 2, 2], "size": 3550, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.09}
+{"shape": [4, 2, 2, 1, 1], "size": 5518, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.14}
+{"shape": [4, 2, 1, 1, 1, 1], "size": 8727, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.23}
+{"shape": [4, 1, 1, 1, 1, 1, 1], "size": 13960, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.4}
+{"shape": [3, 3, 3, 1], "size": 3188, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.08}
+{"shape": [3, 3, 2, 2], "size": 4070, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.1}
+{"shape": [3, 3, 2, 1, 1], "size": 6367, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.17}
+{"shape": [3, 3, 1, 1, 1, 1], "size": 10105, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.27}
+{"shape": [3, 2, 2, 2, 1], "size": 8148, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.22}
+{"shape": [3, 2, 2, 1, 1, 1], "size": 12940, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.36}
+{"shape": [3, 2, 1, 1, 1, 1, 1], "size": 20778, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.6}
+{"shape": [3, 1, 1, 1, 1, 1, 1, 1], "size": 33645, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.03}
+{"shape": [2, 2, 2, 2, 2], "size": 10457, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.29}
+{"shape": [2, 2, 2, 2, 1, 1], "size": 16601, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.47}
+{"shape": [2, 2, 2, 1, 1, 1, 1], "size": 26683, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.79}
+{"shape": [2, 2, 1, 1, 1, 1, 1, 1], "size": 43263, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.44}
+{"shape": [2, 1, 1, 1, 1, 1, 1, 1, 1], "size": 70631, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.5}
+{"shape": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "size": 115975, "mode": 5, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 4.36}
+{"shape": [11], "size": 56, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [10, 1], "size": 139, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [9, 2], "size": 267, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 20, 21], [3, 307, 312]], "sec": 0.0}
+{"shape": [9, 1, 1], "size": 381, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 35, 36], [3, 588, 594]], "sec": 0.01}
+{"shape": [8, 3], "size": 401, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 170, 171]], "sec": 0.01}
+{"shape": [8, 2, 1], "size": 737, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 492, 495], [4, 7716, 7722]], "sec": 0.01}
+{"shape": [8, 1, 1, 1], "size": 1106, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 1002, 1008], [3, 4633, 4656], [4, 17047, 17072]], "sec": 0.02}
+{"shape": [7, 4], "size": 522, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 1198, 1200]], "sec": 0.01}
+{"shape": [7, 3, 1], "size": 1097, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 4740, 4747]], "sec": 0.02}
+{"shape": [7, 2, 2], "size": 1397, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 7600, 7611], [4, 30957, 30960]], "sec": 0.03}
+{"shape": [7, 2, 1, 1], "size": 2116, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 16399, 16426]], "sec": 0.06}
+{"shape": [7, 1, 1, 1, 1], "size": 3281, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 37634, 37668]], "sec": 0.09}
+{"shape": [6, 5], "size": 589, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.01}
+{"shape": [6, 4, 1], "size": 1386, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.03}
+{"shape": [6, 3, 2], "size": 2013, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.05}
+{"shape": [6, 3, 1, 1], "size": 3079, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.08}
+{"shape": [6, 2, 2, 1], "size": 3930, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 268270, 268275]], "sec": 0.11}
+{"shape": [6, 2, 1, 1, 1], "size": 6135, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 647922, 647955]], "sec": 0.18}
+{"shape": [6, 1, 1, 1, 1, 1], "size": 9722, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 1620790, 1620876]], "sec": 0.29}
+{"shape": [5, 5, 1], "size": 1481, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.04}
+{"shape": [5, 4, 2], "size": 2400, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.06}
+{"shape": [5, 4, 1, 1], "size": 3681, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.1}
+{"shape": [5, 3, 3], "size": 2744, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.07}
+{"shape": [5, 3, 2, 1], "size": 5413, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.16}
+{"shape": [5, 3, 1, 1, 1], "size": 8511, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.25}
+{"shape": [5, 2, 2, 2], "size": 6937, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.2}
+{"shape": [5, 2, 2, 1, 1], "size": 10903, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.33}
+{"shape": [5, 2, 1, 1, 1, 1], "size": 17386, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.56}
+{"shape": [5, 1, 1, 1, 1, 1, 1], "size": 28009, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.96}
+{"shape": [4, 4, 3], "size": 3058, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.08}
+{"shape": [4, 4, 2, 1], "size": 6033, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.17}
+{"shape": [4, 4, 1, 1, 1], "size": 9484, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.28}
+{"shape": [4, 3, 3, 1], "size": 6957, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.2}
+{"shape": [4, 3, 2, 2], "size": 8921, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.25}
+{"shape": [4, 3, 2, 1, 1], "size": 14086, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.42}
+{"shape": [4, 3, 1, 1, 1, 1], "size": 22541, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.69}
+{"shape": [4, 2, 2, 2, 1], "size": 18102, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.55}
+{"shape": [4, 2, 2, 1, 1, 1], "size": 28988, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.94}
+{"shape": [4, 2, 1, 1, 1, 1, 1], "size": 46897, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.76}
+{"shape": [4, 1, 1, 1, 1, 1, 1, 1], "size": 76464, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.9}
+{"shape": [3, 3, 3, 2], "size": 10306, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.31}
+{"shape": [3, 3, 3, 1, 1], "size": 16343, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.52}
+{"shape": [3, 3, 2, 2, 1], "size": 21007, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.69}
+{"shape": [3, 3, 2, 1, 1, 1], "size": 33748, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.18}
+{"shape": [3, 3, 1, 1, 1, 1, 1], "size": 54725, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.95}
+{"shape": [3, 2, 2, 2, 2], "size": 27055, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.87}
+{"shape": [3, 2, 2, 2, 1, 1], "size": 43492, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.55}
+{"shape": [3, 2, 2, 1, 1, 1, 1], "size": 70610, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.88}
+{"shape": [3, 2, 1, 1, 1, 1, 1, 1], "size": 115500, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 4.72}
+{"shape": [3, 1, 1, 1, 1, 1, 1, 1, 1], "size": 190085, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 9.48}
+{"shape": [2, 2, 2, 2, 2, 1], "size": 56135, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.13}
+{"shape": [2, 2, 2, 2, 1, 1, 1], "size": 91226, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 3.88}
+{"shape": [2, 2, 2, 1, 1, 1, 1, 1], "size": 149410, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 6.69}
+{"shape": [2, 2, 1, 1, 1, 1, 1, 1, 1], "size": 246218, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 11.96}
+{"shape": [2, 1, 1, 1, 1, 1, 1, 1, 1, 1], "size": 407846, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 22.34}
+{"shape": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "size": 678570, "mode": 6, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 38.11}
+{"shape": [12], "size": 77, "mode": 8, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[6, 141, 143]], "sec": 0.0}
+{"shape": [11, 1], "size": 195, "mode": 8, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.0}
+{"shape": [10, 2], "size": 392, "mode": 8, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 20, 21], [3, 307, 312]], "sec": 0.01}
+{"shape": [10, 1, 1], "size": 562, "mode": 8, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[1, 35, 36], [3, 588, 594], [4, 1878, 1881]], "sec": 0.01}
+{"shape": [9, 3], "size": 608, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 170, 171], [4, 2404, 2405]], "sec": 0.01}
+{"shape": [9, 2, 1], "size": 1131, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 492, 495], [4, 7902, 7920]], "sec": 0.03}
+{"shape": [9, 1, 1, 1], "size": 1711, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[2, 1002, 1008], [3, 4633, 4656], [4, 17419, 17460]], "sec": 0.05}
+{"shape": [8, 4], "size": 831, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 1221, 1224]], "sec": 0.02}
+{"shape": [8, 3, 1], "size": 1768, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 4786, 4794]], "sec": 0.05}
+{"shape": [8, 2, 2], "size": 2260, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 7653, 7670], [4, 32686, 32760]], "sec": 0.06}
+{"shape": [8, 2, 1, 1], "size": 3444, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 16470, 16512]], "sec": 0.1}
+{"shape": [8, 1, 1, 1, 1], "size": 5372, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[3, 37762, 37797], [4, 172666, 172870]], "sec": 0.17}
+{"shape": [7, 5], "size": 975, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.02}
+{"shape": [7, 4, 1], "size": 2343, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 36852, 36855]], "sec": 0.07}
+{"shape": [7, 3, 2], "size": 3425, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 77781, 77794]], "sec": 0.13}
+{"shape": [7, 3, 1, 1], "size": 5288, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 178026, 178060]], "sec": 0.18}
+{"shape": [7, 2, 2, 1], "size": 6767, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 290722, 290772]], "sec": 0.22}
+{"shape": [7, 2, 1, 1, 1], "size": 10644, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 697212, 697312]], "sec": 0.37}
+{"shape": [7, 1, 1, 1, 1, 1], "size": 16972, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[4, 1730874, 1731060]], "sec": 0.63}
+{"shape": [6, 6], "size": 1043, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": false, "nmp_fail": [[6, 50149, 50200]], "sec": 0.03}
+{"shape": [6, 5, 1], "size": 2673, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.08}
+{"shape": [6, 4, 2], "size": 4372, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.14}
+{"shape": [6, 4, 1, 1], "size": 6756, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.23}
+{"shape": [6, 3, 3], "size": 5014, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.16}
+{"shape": [6, 3, 2, 1], "size": 10001, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.34}
+{"shape": [6, 3, 1, 1, 1], "size": 15834, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.59}
+{"shape": [6, 2, 2, 2], "size": 12860, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.45}
+{"shape": [6, 2, 2, 1, 1], "size": 20350, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.77}
+{"shape": [6, 2, 1, 1, 1, 1], "size": 32653, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.38}
+{"shape": [6, 1, 1, 1, 1, 1, 1], "size": 52902, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.36}
+{"shape": [5, 5, 2], "size": 4689, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.15}
+{"shape": [5, 5, 1, 1], "size": 7279, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.24}
+{"shape": [5, 4, 3], "size": 6014, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.2}
+{"shape": [5, 4, 2, 1], "size": 12042, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.42}
+{"shape": [5, 4, 1, 1, 1], "size": 19108, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.75}
+{"shape": [5, 3, 3, 1], "size": 13946, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.51}
+{"shape": [5, 3, 2, 2], "size": 17939, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.66}
+{"shape": [5, 3, 2, 1, 1], "size": 28587, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.11}
+{"shape": [5, 3, 1, 1, 1, 1], "size": 46093, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.98}
+{"shape": [5, 2, 2, 2, 1], "size": 36858, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.55}
+{"shape": [5, 2, 2, 1, 1, 1], "size": 59486, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.63}
+{"shape": [5, 2, 1, 1, 1, 1, 1], "size": 96885, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 4.82}
+{"shape": [5, 1, 1, 1, 1, 1, 1, 1], "size": 158926, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 8.85}
+{"shape": [4, 4, 4], "size": 6721, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.22}
+{"shape": [4, 4, 3, 1], "size": 15576, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.56}
+{"shape": [4, 4, 2, 2], "size": 20061, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.75}
+{"shape": [4, 4, 2, 1, 1], "size": 31957, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.24}
+{"shape": [4, 4, 1, 1, 1, 1], "size": 51551, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.32}
+{"shape": [4, 3, 3, 2], "size": 23264, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 0.89}
+{"shape": [4, 3, 3, 1, 1], "size": 37218, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.56}
+{"shape": [4, 3, 2, 2, 1], "size": 48034, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.09}
+{"shape": [4, 3, 2, 1, 1, 1], "size": 77777, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 3.72}
+{"shape": [4, 3, 1, 1, 1, 1, 1], "size": 127024, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 6.71}
+{"shape": [4, 2, 2, 2, 2], "size": 62109, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.87}
+{"shape": [4, 2, 2, 2, 1, 1], "size": 100628, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 5.07}
+{"shape": [4, 2, 2, 1, 1, 1, 1], "size": 164542, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 9.15}
+{"shape": [4, 2, 1, 1, 1, 1, 1, 1], "size": 270920, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 16.21}
+{"shape": [4, 1, 1, 1, 1, 1, 1, 1, 1], "size": 448603, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 28.75}
+{"shape": [3, 3, 3, 3], "size": 27036, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 1.11}
+{"shape": [3, 3, 3, 2, 1], "size": 56031, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 2.6}
+{"shape": [3, 3, 3, 1, 1, 1], "size": 90962, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 4.65}
+{"shape": [3, 3, 2, 2, 2], "size": 72458, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 3.58}
+{"shape": [3, 3, 2, 2, 1, 1], "size": 117750, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 6.28}
+{"shape": [3, 3, 2, 1, 1, 1, 1], "size": 192943, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 10.37}
+{"shape": [3, 3, 1, 1, 1, 1, 1, 1], "size": 318223, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 18.4}
+{"shape": [3, 2, 2, 2, 2, 1], "size": 152623, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 7.67}
+{"shape": [3, 2, 2, 2, 1, 1, 1], "size": 250377, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 13.7}
+{"shape": [3, 2, 2, 1, 1, 1, 1, 1], "size": 413482, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 24.27}
+{"shape": [3, 2, 1, 1, 1, 1, 1, 1, 1], "size": 686558, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 42.49}
+{"shape": [3, 1, 1, 1, 1, 1, 1, 1, 1, 1], "size": 1145246, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 71.23}
+{"shape": [2, 2, 2, 2, 2, 2], "size": 198091, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 9.99}
+{"shape": [2, 2, 2, 2, 2, 1, 1], "size": 325269, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 17.26}
+{"shape": [2, 2, 2, 2, 1, 1, 1, 1], "size": 537813, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 31.17}
+{"shape": [2, 2, 2, 1, 1, 1, 1, 1, 1], "size": 894124, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 53.72}
+{"shape": [2, 2, 1, 1, 1, 1, 1, 1, 1, 1], "size": 1493344, "mode": 7, "unimodal": true, "adj_smaller_side_all": true, "adj_fail": [], "sperner_by_chains": true, "nmp": true, "nmp_fail": [], "sec": 93.93}
+{"shape": [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "skipped": "size>cap"}
+{"shape": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "skipped": "size>cap"}
+done
