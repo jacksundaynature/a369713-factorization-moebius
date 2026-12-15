@@ -4,16 +4,16 @@ Rendering note: GitHub-flavoured Markdown with MathJax; displays use `math` fenc
 
 Produced by AI systems (OpenAI Codex as author, Anthropic Claude as referee, reviser and coordinator); see Section 'Provenance and reliability'
 
-> Claim: complete lattice and characteristic-polynomial classifications, complete classifications of intervals of ranks two and three, and Möbius-sign classifications in the explicitly stated domains.  
-> Evidence: general arguments are paper proofs; explicitly numbered finite propositions are computer-assisted and replayable. The Lean coverage is precisely the table in Section 10 (`lean/FactorizationOrder4.lean`, recompiled by the coordinator on 2026-12-15).  
-> Replay: fast mode (default) 14 of 18 checks PASS in 232.13 seconds (Python 3.9.6), peak 150,568,960 bytes; it omits four checks, listed in Section 9.  Full mode: not run as one command (estimated about 37 minutes); the four omitted checks were each run individually and PASS; the longest took 886.3 seconds (peak 2,112,700,416 bytes), and the largest peak was 2,614,280,192 bytes. Memory stayed below four GB.  
-> Status: AI-produced; no human verification. This is the revision after one AI referee report (Anthropic Claude, a model family different from the author's), which recommended minor revision; Claude also made the revision, and a second-round AI review of the changes (Claude, the same model family as the reviser) recommended acceptance after trivial edits. The unrestricted classification of all-interval sign alternation remains OPEN. Priority for the one-colour results is unresolved: they may be in Ziegler (1986), which we have not read (Section 1.2).
+> Claim: complete lattice and characteristic-polynomial classifications, complete classifications of intervals of ranks two and three, and Möbius-sign classifications in the explicitly stated domains. An appendix extends the (A) classification to at most five repeated colours or core mass at most fourteen.  
+> Evidence: general arguments are paper proofs; explicitly numbered finite propositions are computer-assisted and replayable. The Lean coverage is precisely the table in Section 10 (`lean/FactorizationOrder4.lean`, recompiled by the coordinator on 2026-12-15). The appendix rests on large computer audits that were recomputed by an AI referee but are **not** replayed by the bundled verifier (Section A.7).  
+> Replay: after the appendix was added, fast mode (default) ran 19 of 23 checks, all PASS, in 260.38 seconds (Python 3.9.6), peak 152,371,200 bytes; it omits four checks, listed in Section 9. Full mode on the package before the appendix (18 checks): 18 of 18 PASS in 2,150.6 seconds, peak 2,614,722,560 bytes (coordinator's run); full mode has not been rerun since the five appendix checks were added, and those five checks are all in fast mode. Memory stayed below four GB.  
+> Status: AI-produced; no human verification. This is the revision after one AI referee report (Anthropic Claude, a model family different from the author's), which recommended minor revision; Claude also made the revision, and a second-round AI review of the changes (Claude, the same model family as the reviser) recommended acceptance after trivial edits. The appendix (added 2026-12-15) collects results refereed by AI after that review; the appendix itself was refereed once by an AI (Claude, the same model family as its writer), which recommended acceptance after trivial edits; those edits were applied by the coordinator. This is not independent or human review. The unrestricted classification of all-interval sign alternation remains OPEN. Priority for the one-colour results is unresolved: they may be in Ziegler (1986), which we have not read (Section 1.2).
 
 2026-12-15
 
 ## Abstract
 
-For the refinement poset of partitions of a multiset, we classify latticehood and integral splitting of the characteristic polynomial. We distinguish global diamond conditions from their interval-wise counterparts and classify both. There are six rank-two interval types and exactly 1,421 rank-three types; the only disconnected rank-three proper part is a disjoint union of two hexagons. We distinguish Möbius sign alternation on all intervals, on lower intervals, and on upper intervals. For one colour these hold, respectively, exactly through mass nineteen, at every mass, and exactly through mass twenty-one. With at most four repeated colours, all-interval alternation is characterized by eight minimal forbidden shapes. The unrestricted classification is open. General reductions are proved, and the finite premises have a standalone exact Python verifier. Ziegler (1986) already studied integer partitions under refinement and showed that interval Möbius functions need not alternate in sign. We have not read his full text. The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably his. The one-colour (A) threshold nineteen/twenty is also at risk of appearing there. No priority beyond “not found in what we could access” is claimed. All work is AI-produced and lacks human verification.
+For the refinement poset of partitions of a multiset, we classify latticehood and integral splitting of the characteristic polynomial. We distinguish global diamond conditions from their interval-wise counterparts and classify both. There are six rank-two interval types and exactly 1,421 rank-three types; the only disconnected rank-three proper part is a disjoint union of two hexagons. We distinguish Möbius sign alternation on all intervals, on lower intervals, and on upper intervals. For one colour these hold, respectively, exactly through mass nineteen, at every mass, and exactly through mass twenty-one. With at most four repeated colours, all-interval alternation is characterized by eight minimal forbidden shapes. An appendix extends this characterization to at most five repeated colours or core mass at most fourteen, using large computer audits that were recomputed by an AI referee but are not replayed by our verifier, and narrows, without settling, the four remaining infinite families. The unrestricted classification is open. General reductions are proved, and the finite premises have a standalone exact Python verifier. Ziegler (1986) already studied integer partitions under refinement and showed that interval Möbius functions need not alternate in sign. We have not read his full text. The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably his. The one-colour (A) threshold nineteen/twenty is also at risk of appearing there. No priority beyond “not found in what we could access” is claimed. All work is AI-produced and lacks human verification.
 
 ## 1. Conventions, scope, and prior work
 
@@ -28,7 +28,7 @@ r(u,v)=b(u)-b(v),\qquad \rho(u)=n-b(u).
 \tag{1}
 ```
 
-We also use [P1, Lemma 4.1] for the lower-interval embedding under containment, [P1, Lemma 4.2] for marked-block detachment, and [P1, Section 3] for the rank-two bound. These are cited rather than reproved. The empty shape is used only as an auxiliary one-element poset. Our arguments require no other internal report as a mathematical reference.
+We also use [P1, Lemma 4.1] for the lower-interval embedding under containment, [P1, Lemma 4.2] for marked-block detachment, and [P1, Section 3] for the rank-two bound. These are cited rather than reproved. The empty shape is used only as an auxiliary one-element poset. Our arguments require no other internal report as a mathematical reference. (The Appendix, which no result of Sections 1–13 uses, relies on computations recorded in internal reports; see Section A.8.)
 
 The dictionary $N=\prod_i p_i^{\lambda_i}$, with distinct primes $p_i$, identifies a vector block $w$ with $\prod_i p_i^{w_i}$ and $V_\lambda$ with unordered factorizations of $N$. Equivalently $V_\lambda=\Pi_n/S_\lambda$, where $S_\lambda=\prod_i S_{\lambda_i}$. This is an orbit **poset**. Its order complex is not generally the quotient space of the partition complex.
 
@@ -71,6 +71,7 @@ The principal statements are as follows; shapes are nonempty.
 4. **Computer-assisted:** every rank-three proper part is connected exactly when the shape avoids $(19),(9,2),(5,5),(5,2,2),(3,2,2,2)$ (Theorem 5.6).
 5. **Computer-assisted:** for one colour, (A) holds exactly when $n\le19$, (B) holds for every $n$, and (C) holds exactly when $n\le21$ (Theorem 8.2).
 6. **Computer-assisted:** with at most four repeated colours, (A) is equivalent to avoiding the eight shapes in Theorem 7.5. Arbitrarily many simple colours are allowed.
+7. **Appendix, computer-assisted with inputs not replayed here:** the same equivalence holds with at most five repeated colours, or with core mass at most fourteen (Theorem A.1). The appendix also proves several reductions of the remaining four families; these do not settle them.
 
 The global and total diamond classifications appear separately in Section 4. Strict (A) and strict (B) have a short unconditional classification in Section 7. We do not give a general classification of (B) or (C). The source reports' additional lower-strip and two-colour upper-column classifications are outside the theorem list of this paper; in particular no unbundled support-poset certificate is a hidden premise.
 
@@ -699,7 +700,7 @@ satisfy (A) for every $m\ge0$.
 
 *Proof.* Repeat the preceding case distinction without the length-four restriction. The one- and two-part cases still lie below $(19)$ or $(11,4)$. The isolated three-part case $(5,4,4)$ is already checked. Every remaining avoiding core lies under a member of one of these four families. Conversely, every member of all four families avoids $\mathcal F_A$. Heredity gives both implications. $\square$
 
-**OPEN.** None of the four universal assertions is proved here. This package certifies $m\le3$ for the first family, $m\le2$ for the second, and $m\le1$ for the last two, by Proposition 7.3 and containment. The already refereed source computation also reports the first family through $m=4$; this extra case is not replayed here and is not a premise. [P1] proves the all-twos subfamily in every length, but it does not settle these four families. The unrestricted classification of (A) is therefore not closed.
+**OPEN.** None of the four universal assertions is proved here. This package certifies $m\le3$ for the first family, $m\le2$ for the second, and $m\le1$ for the last two, by Proposition 7.3 and containment. The already refereed source computation also reports the first family through $m=4$; this extra case is not replayed here and is not a premise. The Appendix records AI-refereed computations, not replayed by the bundled verifier, that raise these ranges to $m\le5$, $m\le3$, $m\le2$ and $m\le2$, together with reductions of the remaining problem (Section A.5). [P1] proves the all-twos subfamily in every length, but it does not settle these four families. The unrestricted classification of (A) is therefore not closed.
 
 There is nevertheless a finite obstruction set in principle. By Higman's theorem, finite words over the well-quasi-ordered set $\mathbb N$ are well-quasi-ordered under subsequence domination. On decreasing sequences this order equals coordinatewise containment: an increasing index map has $f(i)\ge i$, so $\alpha_i\le\lambda_{f(i)}\le\lambda_i$; the converse uses the identity map. Hence any antichain of shapes is finite. The failures of (A) and (B) are upward closed, so each has finitely many minimal obstructions. This existence result gives no effective cutoff and does not prove that the currently known list for (A) is complete. [Higman](https://doi.org/10.1112/plms/s3-2.1.326).
 
@@ -800,8 +801,9 @@ python3 verify/run_all.py --full   # every check
 | `positive_19`, `positive_11_4`, `positive_5_4_4`, `positive_7_2_2_2` | yes | yes |
 | `positive_6_4_2_2`, `positive_5_4_3_2`, `positive_4_4_4_2` | **no** | yes |
 | `rank3_reduction_full` (wider ranges of the supplementary checks) | **no** | yes |
+| `extension_boundary`, `extension_templates`, `extension_fibre`, `extension_double_detachment`, `extension_burnside` (Appendix) | yes | yes |
 
-Fast mode therefore does **not** verify the three largest positive maxima of Proposition 7.3, $(6,4,2,2)$, $(5,4,3,2)$ and $(4,4,4,2)$. Those three are verified only in full mode. Theorem 7.5 and Corollary 7.6 depend on them, through Proposition 7.3, for cores below these three shapes. Fast mode names the omitted checks as NOT RUN and never counts them as passed. Every other finite premise of the paper is in fast mode.
+Fast mode therefore does **not** verify the three largest positive maxima of Proposition 7.3, $(6,4,2,2)$, $(5,4,3,2)$ and $(4,4,4,2)$. Those three are verified only in full mode. Theorem 7.5 and Corollary 7.6 depend on them, through Proposition 7.3, for cores below these three shapes. Fast mode names the omitted checks as NOT RUN and never counts them as passed. Every other finite premise of Sections 1–13 is in fast mode. The large audits used by the Appendix are in neither mode (Section A.7).
 
 The runner executes the checks in fresh processes, prints one PASS/FAIL line for each and a final OVERALL line, and records the complete results. Fast mode writes `verification_summary.txt`, and full mode writes `verification_summary_full.txt`. Each line reports elapsed seconds and the child's peak resident memory from the standard-library resource interface. These are measured peaks, not an operating-system-enforced memory limit. A Python interpreter with `int.bit_count` (3.10 or later) gives the intended performance; the core also has a slower population-count fallback for Python 3.9. No Lean, compiled helper, third-party package, network service, or source-report program is needed to run the checks.
 
@@ -833,6 +835,10 @@ The `recurrence` check compares the shortcut with ordinary incidence inversion o
 | 8.1, positive range | `certificates/scalar_positive.json` | `scalar_positive` |
 | 8.1, 24 scalar witnesses | `certificates/scalar_negative.json` | `scalar_negative` |
 | 8.1, two encoding seeds | `certificates/sign_witnesses.json` | `sign_witnesses` |
+| Appendix: case distinctions of A.1, class condition of A.8 | `certificates/extension.json` | `extension_boundary` |
+| Appendix: template counts (A.3), element counts in A.2 and A.12 | `certificates/extension.json` | `extension_templates` |
+| Appendix: table of Theorem A.6 | `certificates/extension.json` | `extension_burnside` |
+| Appendix: tests of (A.1) and (A.5) (evidence, not premises) | `certificates/extension.json` | `extension_fibre`, `extension_double_detachment` |
 
 The optional `boundary` check enumerates all decreasing cores with at most four parts between two and twenty and checks the avoidance/down-set equivalence and immediate-predecessor minimality. It corroborates the case distinction in Theorem 7.5; the written case distinction, not an arbitrary mass cutoff, proves the infinite statement. The `audit` check verifies manifests, required files, and source-level Markdown conventions. It is not a mathematical proof checker.
 
@@ -841,7 +847,10 @@ The optional `boundary` check enumerates all decreasing cores with at most four 
 **Recorded runs of the revised package** (Python 3.9.6, by the reviser, 2026-12-15):
 
 - fast mode: `python3 verify/run_all.py` ran 14 of 18 checks, all PASS, in 232.13 seconds. The peak was 150,568,960 bytes. `rank3` took 50.5 seconds and `rank3_reduction` 146.2 seconds. The latter tested 119,748 spectator configurations (137 target choices with two equal active targets in profile $(3,2)$), 124,340 retention cases, 1,784 translations, and 51,759 directly enumerated intervals of 27 shapes (267 distinct types, all in the catalogue). The four omitted checks are reported as NOT RUN.
-- full mode: a single `--full` run was **not** made. The measured times add up to about 37 minutes under Python 3.9, which exceeded the 30-minute budget of this revision. Instead, each of the four full-only checks was run individually with `python3 verify/verify.py <check>`, and all PASS. The times and peaks were: `positive_6_4_2_2` 340.7 s and 1,089,110,016 bytes; `positive_5_4_3_2` 886.3 s and 2,112,700,416 bytes; `positive_4_4_4_2` 337.6 s and 2,614,280,192 bytes; `rank3_reduction_full` 397.7 s and 48,889,856 bytes. The last tested 312,955 configurations (224 with two equal active targets), 295,505 retention cases, 4,378 translations, and 863,834 directly enumerated intervals of 41 shapes (558 types, all in the catalogue). Their outputs are in `verification_full_only_individual.txt`; no file `verification_summary_full.txt` has been produced yet. Under Python 3.12 the first version's three large checks took 748 seconds in total, so a full run there should take well under 30 minutes, but that has not been measured.
+- full mode: a single `--full` run was **not** made. The measured times add up to about 37 minutes under Python 3.9, which exceeded the 30-minute budget of this revision. Instead, each of the four full-only checks was run individually with `python3 verify/verify.py <check>`, and all PASS. The times and peaks were: `positive_6_4_2_2` 340.7 s and 1,089,110,016 bytes; `positive_5_4_3_2` 886.3 s and 2,112,700,416 bytes; `positive_4_4_4_2` 337.6 s and 2,614,280,192 bytes; `rank3_reduction_full` 397.7 s and 48,889,856 bytes. The last tested 312,955 configurations (224 with two equal active targets), 295,505 retention cases, 4,378 translations, and 863,834 directly enumerated intervals of 41 shapes (558 types, all in the catalogue). Their outputs are in `verification_full_only_individual.txt`; at the time of the revision no file `verification_summary_full.txt` had been produced (see the last item below). Under Python 3.12 the first version's three large checks took 748 seconds in total, so a full run there should take well under 30 minutes, but that has not been measured.
+
+- after the appendix (Python 3.9.6, by the appendix author, 2026-12-15): fast mode ran 19 of 23 checks, all PASS, in 260.38 seconds, peak 152,371,200 bytes. The five appendix checks took 25.7 seconds together. The output was appended to `verification_summary.txt`, after the earlier fast run.
+- full mode on the package before the appendix: the coordinator later ran `python3 verify/run_all.py --full` once, with 18 of 18 checks PASS in 2,150.6 seconds and peak 2,614,722,560 bytes; the output is `verification_summary_full.txt`. Full mode has not been rerun since the appendix checks were added.
 
 The complete per-check results are in `verification_summary.txt` (fast) and `verification_full_only_individual.txt` (the individual runs). No check was dropped to meet the time target. The checks that are not in fast mode are listed above and are reported as NOT RUN there. The first version's recorded run, of 16 checks under Python 3.12, took 782.604 seconds.
 
@@ -883,19 +892,20 @@ Every declaration name below was checked by text search to occur exactly once as
 - the characteristic-polynomial classification;
 - the total diamond classifications (only the global upper diamond and the lower obstruction at $36$ are formalized);
 - the finite sign computations, except the two explicit obstructions $(5,4,4,2)$ and $(5,5)$; in particular the $(A)$-threshold witness at $(20)$, the other five obstructions, the seven positive maxima, and the upper-column witnesses are not formalized;
-- either one-colour threshold, and the eight-obstruction theorem.
+- either one-colour threshold, and the eight-obstruction theorem;
+- everything in the Appendix.
 
 The strict (A)/(B) preservation proof and classification are paper arguments, not asserted as Lean declarations. The imported topological conclusions from [P1] are not formalized by this file. Python certificate checks are exact computations, not Lean proofs of their implementations.
 
 ## 11. Limitations and open problems
 
-1. **Unrestricted (A) is OPEN.** The exact missing assertions are the four infinite families in Proposition 7.7. Finiteness of the obstruction set does not identify it.
+1. **Unrestricted (A) is OPEN.** The exact missing assertions are the four infinite families in Proposition 7.7. Finiteness of the obstruction set does not identify it. The Appendix narrows the gap (known ranges, normal forms, and necessary conditions on a minimal failure) but does not close it.
 2. **General (B) and (C) are not classified in this paper.** In particular (C) cannot be characterized by upward propagation of its failing shapes. The one-colour upper threshold uses explicit encodings, not a heredity argument. The additional closed-domain results in the source reports would require their own fully bundled finite inputs, and the support-poset input where applicable, before inclusion here.
 3. **Conceptual proofs for the finite maxima remain desirable.** The seven sign-positive maxima and the rank-three census are exhaustive computations. The general reductions explaining why they suffice are separate paper proofs. Neither is replaced by checking a large but arbitrary mass range.
 4. **Priority remains unresolved.** We have not obtained Ziegler's full text. An author-hosted scan is public, but its contents were not readable through the author's extraction, and the referee and the reviser did not open it. The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably in Ziegler's paper. The one-colour (A) threshold nineteen/twenty is at risk of being there as well (Section 1.2). A human should read the scan. The statements of source reports that the full text was unavailable describe their access history, not a claim that no public scan exists.
 5. **Formalization and presentation have limits.** No classification outside the explicit Lean table is machine-proved. Markdown was audited at source level; no hosted visual preview was performed. Numerical replay does not certify the general proofs, literature attribution, or rendering on every client. The bounded tests of Section 5.1 (`rank3_reduction`) are evidence for the reduction, not a proof of it.
 
-The unrefereed five-repeated-colour extension is not used or included as a theorem. Removing every mention of that prospective extension leaves all statements and proofs unchanged.
+The five-repeated-colour extension, which had not been refereed when the main text was written, has since been refereed by AI and is now presented in the Appendix. No statement or proof of Sections 1–13 uses it: removing the Appendix and every reference to it leaves all main-text statements and proofs unchanged.
 
 ## 12. Provenance and reliability
 
@@ -907,6 +917,7 @@ The systems had the following roles:
 - *Referee: Anthropic Claude (model Opus 5.5).* It wrote one adversarial referee report on the first version, at the coordinator's request, and recommended minor revision. The referee belongs to a model family different from the author's. It recomputed many finite claims with its own standard-library code, which imports nothing from the author's verifier. It found no false statement and no wrong number. It found a written gap in Section 5.1. This is not human peer review.
 - *Reviser: Anthropic Claude.* It made this revision. In particular it wrote Lemmas 5.2A and 5.2B and the expanded Lemma 5.2, enlarged the $(3,2)$ comparison list, regenerated `patterns5.json`, and added the checks `rank3_reduction` and `rank3_reduction_full` and the fast/full split of the runner. The reviser is the same model family as the referee. The same referee reviewed the changes once more (a second round, same model family as the reviser) and recommended acceptance after trivial edits; this is not independent or human review.
 - *Coordinator: Anthropic Claude.* It recompiled the Lean files. The fourth-stage file `FactorizationOrder4.lean` was written by Claude; the coordinator recompiled it on 2026-12-15 (exit code 0, standard axioms only).
+- *Appendix.* Added on 2026-12-15. The original extension report is by OpenAI Codex, and its referee report is by a separate Codex run; the reduction results are by Claude and were refereed by Claude; the appendix was written by Claude, together with the five verifier checks `extension_*` and `certificates/extension.json`. The appendix itself was refereed once by an AI (Claude, the same model family as its writer), which recommended acceptance after trivial edits; those edits were applied by the coordinator. This is not independent or human review. Details are in Section A.8.
 
 Separately written code provides useful computational redundancy, but it is not independent human peer review.
 
@@ -958,3 +969,280 @@ No outward write, submission, message to an author, or publication was made in p
 - **[H52]** Graham Higman, *Ordering by Divisibility in Abstract Algebras*, Proceedings of the London Mathematical Society, third series, **2** (1952), 326–336. [DOI 10.1112/plms/s3-2.1.326](https://doi.org/10.1112/plms/s3-2.1.326). **Standard well-quasi-order theorem used; original article retrieval failed in this run.** The application to decreasing shapes is proved in Section 7.4.
 - **[T26]** the-omega-institute/trureturing, issue 31640, *Open problem (preregistration): refute the sign clause of Mirzavaziri–Yaqubi Conjecture 8*, opened 19 November 2026. [Issue text](https://github.com/the-omega-institute/trureturing/issues/31640). **Public issue text read for prior attribution and the preprint link; its computational claims are not premises of this paper.**
 - **[O]** OEIS Foundation Inc., *The On-Line Encyclopedia of Integer Sequences*, [A369713](https://oeis.org/A369713). **Direct retrieval attempted on 2026-12-15 JST and failed; consulted through the supplied repository's prior-work discussion.** No classification is attributed to this sequence entry.
+
+## Appendix: the classification of (A) beyond four repeated colours
+
+> Status of this appendix. It was added on 2026-12-15, after the main text had been refereed. Its content comes from three internal reports: an extension report written by OpenAI Codex [R200], refereed by a separate Codex run [R212]; a report on the four infinite families written by Anthropic Claude [R217], refereed by Claude [R219]; and an unrefereed note on failed approaches, also by Claude [R221]. The appendix itself was written by Claude and was refereed once by an AI (Claude, the same model family as its writer), which recommended acceptance after trivial edits; those edits were applied by the coordinator. This is not independent or human review. No statement, number or proof of Sections 1–13 depends on it. The large finite audits on which Theorem A.1 rests are **not** replayed by the bundled verifier (Section A.7).
+
+Throughout, shapes, containment, the core $c(\lambda)$, $b(u)$, $r(u,v)$, $s(u,v)$ and the conditions (A) and (B) are as in Section 1, and $\mathcal F_A$ is the list (32). For a multiset $W$ of nonzero blocks, $U(W)$ denotes the poset of its coarsenings, that is, the upper set of $W$ in $V_\lambda$ for the content $\lambda$ of $W$. For a content $(\kappa,2^m)$ we *distinguish* $m$ colours of multiplicity two, called the doubled colours; the coordinates of $\kappa$ are the core coordinates. In the families below, $\kappa$ collects the colours of multiplicity at least three. For a block $w$, $\pi(w)$ is its projection to the core coordinates.
+
+### A.1. The statement and the finite inputs
+
+**Theorem A.1 (computer-assisted; rests on Proposition A.2, which is not replayed here).** Suppose that $c(\lambda)$ has at most five parts, or that $c(\lambda)$ has mass at most $14$. Then (A) holds for $V_\lambda$ exactly when $\lambda$ contains none of the eight shapes of $\mathcal F_A$. Arbitrarily many simple colours are allowed, and the eight shapes remain containment-minimal failures.
+
+*Proof.* Failure for shapes containing a member of $\mathcal F_A$ is Proposition 7.4 with containment, in every domain; minimality is Theorem 7.5. For the positive direction delete the simple colours by Theorem 7.1.
+
+*At most five parts.* Repeat the case distinction of Theorem 7.5 without the length-four restriction. One and two parts lie below $(19)$ or $(11,4)$. With at least three parts, $(8,2,2)$ bounds the largest part by seven and $(3,3,3,3)$ allows at most three parts above two. Largest part seven forces all other parts to be two; largest part six forces the shape below $(6,4,2,\ldots)$; largest part five with a third part four forbids a fourth part, giving $(5,4,4)$, and otherwise the shape lies below $(5,4,3,2,\ldots)$; a largest part at most four gives $(4,4,4,2,\ldots)$. With at most five parts, every avoiding core therefore lies below one of
+
+```math
+(19),\ (11,4),\ (5,4,4),\ (7,2^4),\ (6,4,2^3),\ (5,4,3,2^2),\ (4,4,4,2^2).
+\tag{A.0}
+```
+
+The first three are Proposition 7.3. The last four lie below the shapes $(7,2^5)$, $(6,4,2^3)$, $(5,4,3,2^2)$, $(4,4,4,2^2)$ of Proposition A.2. Containment completes this case.
+
+*Core mass at most 14.* By the first case only cores with at least six parts remain. Six parts use mass twelve before any part exceeds two, so these cores are exactly
+
+```math
+(2^6),\quad(3,2^5),\quad(4,2^5),\quad(3,3,2^4),\quad(2^7).
+```
+
+The all-twos theorem [P1, Theorem 5.1] (the part of [P1, Theorem B] used in Section 2) gives (A) for $(2^6)$ and $(2^7)$. The shapes $(3,2^5)$ and $(4,2^5)$ lie below $(7,2^5)$, and $(3,3,2^4)$ is audited directly in Proposition A.2. $\square$
+
+*Verification of the combinatorial steps.* The check `extension_boundary` enumerates all 33,649 cores with at most five parts, each between two and nineteen, and confirms that exactly 104 of them, including the empty core, avoid $\mathcal F_A$, and that these are exactly the cores below a member of (A.0). A part of at least twenty contains $(20)$, so this enumeration covers every core with at most five parts. The check also confirms the list of five cores of mass at most fourteen with at least six parts.
+
+**Proposition A.2 (computer-assisted; recorded by [R200], recomputed by [R212]; not replayed by the bundled verifier).** Every interval of each of the following posets has a nonnegative signed Möbius value.
+
+| Shape | Elements | Upper-endpoint orbit representatives | Strict intervals | Violations |
+|---|---:|---:|---:|---:|
+| $(7,2^5)$ | 12,466,025 | 186,125 | 60,401,147,408 | 0 |
+| $(6,4,2^3)$ | 1,862,725 | 380,481 | 4,405,416,506 | 0 |
+| $(5,4,3,2^2)$ | 2,721,664 | 1,455,576 | 7,271,637,739 | 0 |
+| $(4,4,4,2^2)$ | 3,074,371 | 290,759 | 8,532,783,462 | 0 |
+| $(3,3,2^4)$ | 1,622,191 | 53,107 | 1,873,779,679 | 0 |
+
+The five audits cover 82,484,764,794 strict intervals in total.
+
+*How the evidence was obtained.* The audits in [R200] use a compiled engine (`orbit_batch.cpp` and related programs, in the repository folder `scripts/moebius-sign/followup-200/`). It enumerates vector partitions as sorted multisets of block vectors and builds each strict principal ideal from binary block splits. It computes $\mu(u,v)=-1-\sum_{u<w<v}\mu(w,v)$ for one upper endpoint in each orbit of the colour permutations that preserve the content. Lower endpoints are grouped into orbits of the stabilizer of $v$; the orbit-summed recurrence is divided by the orbit size, and the division is asserted to be exact. The strict-interval counts are therefore expanded by exact orbit weights; not every symmetric copy was computed separately. All arithmetic is integral, with signed 128-bit accumulators, and every conversion to 64 bits is asserted. Two audits were run in disjoint segments and assembled; the assemblers compared all overlapping records.
+
+The referee [R212] wrote its own engines, which build each principal ideal as products of vector partitions of the upper blocks rather than by binary splits. It recomputed all five audits and the companion lower-interval audit, and compared all 4,280,250 retained upper-orbit records with the submitted ones; they agree. It checked its optimized engines against a separate full-interval Python computation on all 41 repeated-colour cores of mass at most ten (2,165,827 strict intervals). It also audited five further mass-fourteen shapes, $(4,2^5)$, $(4,3,3,2^2)$, $(4,4,2^3)$, $(5,3,2^3)$ and $(6,2^4)$, with another 2,823,038,240 strict intervals and no violation. The referee's programs are not in the repository.
+
+The bundled verifier recomputes only the element counts in the second column, by the generating function $\prod_{0<w\le\lambda}(1-x^w)^{-1}$ (check `extension_templates`). In the same reports the shape $(5,4,4,2^2)$ was audited for (B) only; it fails (A), since it contains $(5,4,4,2)$, and it is not used here.
+
+**Consequences.** Proposition A.2 and containment prove (A) for $(7,2^m)$ with $m\le5$, $(6,4,2^m)$ with $m\le3$, and $(5,4,3,2^m)$ and $(4,4,4,2^m)$ with $m\le2$. By Theorem A.1, a minimal failure of (A) not in $\mathcal F_A$, if one exists, has at least six repeated colours and core mass at least fifteen. If its largest core part is seven, all its other core parts are two, so it has at least seven repeated colours. Proposition A.12 below adds every shape whose core lies below $(3,2^6)$.
+
+The source report [R200] also classifies (B) in the same domain, with a six-shape list. That classification uses the support-poset input that this paper excludes (Section 1.1), and it is not part of this appendix.
+
+### A.2. A Möbius fibre-sum identity for doubled colours
+
+Fix a content $(\kappa,2^m)$ and a lower endpoint $W$. Form a graph whose vertices are the block occurrences of $W$. A doubled colour lying in two different blocks gives an edge between them, labelled by the colour; a doubled colour occurring twice in one block gives a loop there. Vertices without edges or loops are the pure-core blocks. Build a new multiset $W'$ as follows.
+
+1. Keep every pure-core block.
+2. In every loop-free connected component with exactly two vertices, replace all the parallel doubled colours of the component by one new doubled colour (a *marker*), keeping the core parts of both vertices.
+3. In every other component containing a doubled colour, replace each vertex by a unit of its own new simple colour, dropping its core part.
+
+Let $L$ be the nonnegative linear substitution that fixes the core coordinates, sends a marker to the sum of the doubled coordinates of its component, and sends a new simple colour to the whole original block at its vertex. Then $L(W')=W$, and $W'$ has content $(\kappa',2^{m'},1^f)$ with $\kappa'\le\kappa$ coordinatewise, where $m'$ is the number of loop-free two-vertex components. Blockwise substitution gives an order-preserving map $q:U(W')\to U(W)$ with $b(q(a))=b(a)$.
+
+**Theorem A.3 (proved; [R200, Theorem 2]).** For every $v\in U(W)$,
+
+```math
+\mu_{U(W)}(W,v)=\sum_{a\in U(W'),\ q(a)=v}\mu_{U(W')}(W',a),
+\tag{A.1}
+```
+
+and every summand belongs to an interval of rank $b(W)-b(v)$.
+
+*Proof.* The map $q$ is onto: apply a grouping of the occurrences of $W$ to the corresponding occurrences of $W'$. It preserves the number of blocks because every block of $W'$ has a nonzero image.
+
+Fix $z>W$ and put $C_z=\lbrace p\in U(W'):p>W',\ q(p)\le z\rbrace$. We show that $C_z$ is contractible. Index the blocks of $z$; a grouping of $W$ into $z$ assigns each vertex of the graph to an indexed block. Compare two such assignments $f,g$. For an edge $ab$, the two units of its colour must reach the same target blocks, so $\lbrace f(a),f(b)\rbrace=\lbrace g(a),g(b)\rbrace$ as multisets; a loop forces its vertex to keep its target. If a vertex changes target, propagating along edges shows that its component is loop-free and bipartite, that $f$ sends one side to one target and the other side to another, and that $g$ exchanges the two. Every ambiguity is therefore such a switch.
+
+*Case 1: no component with at least three vertices switches.* Every new simple colour has a fixed target. The doubled-coordinate totals of $z$ fix the totals of every marker in each target, and after subtracting the fixed contributions of the new simple colours the core totals are fixed too. Hence $q^{-1}(z)$ is a single element $a_z$. Every $p\in C_z$ extends to a lift of $z$ by composing groupings, so $p\le a_z$, and $C_z$ has a maximum.
+
+*Case 2: some component with at least three vertices switches.* One side of it contains two distinct vertices $x,y$, and these lie in a common target block in every assignment producing $z$. They are distinct simple colours in $W'$. Let $M$ be $W'$ with these two singleton blocks merged, and for $p\in C_z$ let $F(p)$ merge the blocks of $p$ containing them (leaving $p$ unchanged if they already coincide). Because the two colours are simple, $F$ is well defined and order-preserving, and the forced common target gives $q(F(p))\le z$. The comparisons $p\le F(p)\ge M$, with $M\in C_z$, contract $C_z$. No lattice property is used.
+
+Now $C_z\cup\lbrace W'\rbrace$ is an order ideal of $U(W')$, so contractibility gives $\sum_{p:\,q(p)\le z}\mu_{U(W')}(W',p)=1-\chi(\Delta C_z)=0$. Put $e(y)=\sum_{q(p)=y}\mu_{U(W')}(W',p)$. Rank preservation gives $q^{-1}(W)=\lbrace W'\rbrace$, so $e(W)=1$, and the identity just proved says $\sum_{W\le y\le z}e(y)=0$ for $z>W$. These are the defining recurrences (2) of $\mu_{U(W)}(W,\cdot)$. $\square$
+
+**Corollary A.4 (proved; conditional double-colour lemma).** Suppose (A) holds for $(\kappa,2^{m-1})$. Then every interval $[W,v]$ of $V_{(\kappa,2^m)}$ in which some block of $W$ contains at least two units of the doubled colours has the correct sign.
+
+*Proof.* Equality $m'=m$ holds exactly when every doubled colour forms its own single-edge component, that is, when every block of $W$ contains at most one doubled unit. Under the hypothesis $m'\le m-1$, and $(\kappa',2^{m'},1^f)$ is contained in $(\kappa,2^{m-1},1^f)$. Containment and Theorem 7.1 give (A) there, and (A.1) is a sum of terms of one rank and the correct sign. $\square$
+
+Hence a first failure of (A) in $V_{(\kappa,2^m)}$, as $m$ increases, has a lower endpoint in which every block contains at most one doubled unit. We call such a lower endpoint *normal*. If every coordinate of $\kappa'$ is at most two, the source in (A.1) is an all-twos-and-ones shape, and [P1, Theorem 5.1] gives the sign of $[W,v]$ unconditionally. Corollary A.4 does not prove that adjoining a doubled colour preserves (A).
+
+*Verification.* The check `extension_fibre` constructs $W'$ and $L$ for every lower endpoint with a block containing two doubled units in $(3,2,2)$, $(4,2,2)$, $(3,3,2)$, $(3,2,2,2)$, $(3,3,2,2)$ and $(2,2,2,2)$: 6,071 lower endpoints, with 279,368 strict intervals in the posets $U(W)$ and 282,858 in the posets $U(W')$. It checks surjectivity, preservation of block numbers and (A.1) at every $v$. These totals agree with those of the referee's independent program [R212]. This is a test of a proved identity, not a premise.
+
+### A.3. Normal endpoints and finitely many templates
+
+In a normal lower endpoint each doubled colour $x$ occurs in two different blocks. It is an *undecorated pair* $\lbrace x,x\rbrace$, a *half-decorated pair* $\lbrace x+a,x\rbrace$ with $a\ne0$, or a *fully decorated pair* $\lbrace x+a,x+b\rbrace$ with $a,b\ne0$; here $a,b$ are core vectors. Every normal lower endpoint therefore has the form
+
+```math
+W_{T,b}=\lbrace c_1,\ldots,c_s\rbrace\ \sqcup\ \bigsqcup_{i=1}^{t}\lbrace x_i+a_i,\ x_i+b_i\rbrace\ \sqcup\ \bigsqcup_{i=t+1}^{t+b}\lbrace x_i,\ x_i\rbrace,
+\qquad \sum_j c_j+\sum_{i\le t}(a_i+b_i)=\kappa,
+\tag{A.2}
+```
+
+with nonzero core vectors $c_j$, nonnegative core vectors $a_i,b_i$ with $a_i+b_i\ne0$, and distinct doubled colours $x_i$. The *template* $T$ is the data $(c_j)$ and $(a_i,b_i)$, up to exchanging $a_i$ with $b_i$ and relabelling doubled colours. The number $b$ of undecorated pairs is not part of $T$.
+
+**Proposition A.5 (proved; [R200, Section 3]).** Put $K=\lvert\kappa\rvert$. Every template has $s+t\le K$, so for fixed $\kappa$ there are finitely many templates. The following are equivalent:
+
+1. (A) holds for $(\kappa,2^m)$ for every $m\ge0$;
+2. for every template $T$, every $b\ge0$ and every $v\ge W_{T,b}$, the signed value $s(W_{T,b},v)$ is nonnegative.
+
+For a nonzero core vector $c$ let $h(c)=\bigl(\prod_j(c_j+1)+\epsilon(c)\bigr)/2$, where $\epsilon(c)=1$ if every $c_j$ is even and $0$ otherwise; it counts unordered decompositions $c=a+b$ into nonnegative vectors. Then the number of templates with $t$ decorated pairs is the coefficient of $z^t$ in
+
+```math
+T_\kappa(z)=[x^\kappa]\prod_{0<c\le\kappa}(1-x^c)^{-1}(1-zx^c)^{-h(c)} .
+\tag{A.3}
+```
+
+*Proof.* Each pure-core block and each decorated pair uses at least one core unit, which gives $s+t\le K$. The implication from 1 to 2 is immediate. For the converse induct on $m$: normal lower endpoints of $V_{(\kappa,2^m)}$ are of the form (A.2) with $t+b=m$, and Corollary A.4 handles the others. In (A.3) the first factor chooses the pure-core blocks and the second chooses a multiset of decorated pair types of content $c$; the involution $a\leftrightarrow c-a$ on ordered decompositions has a fixed point exactly when every coordinate of $c$ is even, which gives $h(c)$. $\square$
+
+| Core $\kappa$ | $K$ | Templates |
+|---|---:|---:|
+| $(7)$ | 7 | 233 |
+| $(6,4)$ | 10 | 28,133 |
+| $(5,4,3)$ | 12 | 1,916,320 |
+| $(4,4,4)$ | 12 | 2,203,809 |
+
+For instance $T_{(7)}(z)=15+58z+74z^2+50z^3+23z^4+9z^5+3z^6+z^7$. The number of normal lower endpoints of $V_{(\kappa,2^m)}$ up to permutations of the doubled colours is the sum of the coefficients of $z^0,\ldots,z^m$, and it stabilizes once $m\ge K$.
+
+*Verification.* The check `extension_templates` evaluates (A.3) by exact power-series products, reproduces the four totals and $T_{(7)}$, and compares (A.3) with a direct enumeration of normal lower endpoints up to doubled colours for $\kappa=(3)$, $m=1,2,3$ (9, 12 and 13) and $\kappa=(4)$, $m=2$ (26).
+
+**The limitation is essential.** The number $b$ of undecorated pairs, and with it the set of upper endpoints, is unbounded. Finiteness of the templates gives no finite cutoff for the intervals, and no reduction of that kind is proved here.
+
+### A.4. An exact correction for splitting doubled colours
+
+Split some doubled colours of $\lambda$ into pairs of distinct simple colours, and let $G=(C_2)^k$ exchange the members of the $k$ selected pairs. Then $V_\lambda$ is the orbit poset of the split poset, and the quotient map $q$ preserves ranks. Let $I=(u,v)$ be an open interval of $V_\lambda$ and $P=q^{-1}(I)$ its full preimage, a $G$-invariant poset that in general is not a single interval. For a nonempty chain $C$ of $I$ let $\ell(C)$ be its number of elements and $o(C)$ the number of $G$-orbits of chains of $P$ mapped onto $C$. Put
+
+```math
+E(I)=\frac1{\lvert G\rvert}\sum_{g\in G}\widetilde\chi\bigl(\Delta(P^g)\bigr),
+\qquad
+\mu(u,v)=E(I)+\sum_{\varnothing\ne C\subseteq I}(-1)^{\ell(C)}\bigl(o(C)-1\bigr).
+\tag{A.4}
+```
+
+**Theorem A.6 (proved; [R200, Theorem 4]).** The identity on the right of (A.4) holds.
+
+*Proof.* The action preserves ranks, which are distinct along a chain, so an element fixing a chain setwise fixes it pointwise; the chains fixed by $g$ are the chains of $P^g$ with its induced order. A chain of $P$ maps to a chain of $I$ of the same length. Burnside's lemma, applied to the chains of each length, gives $E(I)=-1+\sum_{C}(-1)^{\ell(C)-1}o(C)$. Also $\mu(u,v)=\widetilde\chi(\Delta I)=-1+\sum_C(-1)^{\ell(C)-1}$. Subtracting gives (A.4). $\square$
+
+This does not identify the order complex of the orbit poset with a quotient of an order complex. For the three failures of Proposition 7.4 in which a doubled colour is appended, split that colour into $x,y$ and let $\tau$ exchange them:
+
+| Shape | Split colour | $\widetilde\chi(\Delta P)$ | $\widetilde\chi(\Delta P^\tau)$ | $E(I)$ | Correction | $\mu(u,v)$ |
+|---|---|---:|---:|---:|---:|---:|
+| $(12,2)$ | $b$ | $-102$ | $-4$ | $-53$ | $58$ | $5$ |
+| $(8,2,2)$ | $c$ | $-6$ | $0$ | $-3$ | $4$ | $1$ |
+| $(5,4,4,2)$ | $d$ | $-1$ | $-1$ | $-1$ | $2$ | $1$ |
+
+For $(5,4,4,2)$ the numbers of chains with one to four elements are $(38,180,264,120)$ in $I$, $(76,364,528,240)$ in $P$, and zero in $P^\tau$, which is empty. The excess orbit counts are $(0,2,0,0)$: two excess orbits of two-element chains turn $E(I)=-1$ into $\mu=1$. All three lower endpoints are normal, with at most one unit of the split colour in each block, so Corollary A.4 does not exclude them; their failure is carried by the excess lift orbits. The $(5,4,4,2)$ example also shows that a failure can occur even when every block value of the lower endpoint occurs at most twice.
+
+*Verification.* The check `extension_burnside` builds each interval, its full preimage and the fixed subposet with the induced order, counts chains by length, and recomputes every entry of the table and the chain counts above.
+
+### A.5. Reduction of the unrestricted problem to the four families
+
+By Proposition 7.7 the eight shapes classify (A) in general exactly when the four families (34) satisfy (A) for every $m$. The ranges now known are listed after Proposition A.2.
+
+**Why Corollary A.4 does not close the induction.** For a normal $W$ every component of the graph of Section A.2 is a single edge, so $W'=W$, $m'=m$, and (A.1) is a tautology. The obstruction is real: the lower endpoint $a^{[6]}\mid(a^2)^{[3]}\mid b\mid b$ of the $(12,2)$ witness in Proposition 7.4 is normal, with $b$ an undecorated pair, and $\mu=5$ at rank nine. So adjoining an undecorated pair does not preserve signs for a general core; a proof for the four families must use a property of their cores.
+
+*Minimal-counterexample framework.* Let $\mathcal Q$ be the class of shapes avoiding $\mathcal F_A$. Suppose (A) fails in $\mathcal Q$, and choose a failing shape of minimal core mass. By Theorem 7.1, Proposition 7.7 and Theorem A.1 it is $(\kappa,2^m)$ with $\kappa$ contained in $(7)$, $(6,4)$, $(5,4,3)$ or $(4,4,4)$, at least six repeated colours and core mass at least fifteen. Among its failing intervals choose $[W,v]$ with the fewest undecorated pairs in $W$. By Corollary A.4, $W$ is normal.
+
+**Lemma A.7 (proved; fixed blocks; [R217, Lemma A]).** Let $[W,v]$ be an interval of $V_{(\kappa,2^m)}$.
+
+1. If some block of $v$ is a single unit $x$ of a doubled colour, then $[W,v]$ is isomorphic to an interval of $V_{(\kappa,2^{m-1},1)}$.
+2. If $x$ is an undecorated pair of $W$ and $x^2$ is a block of $v$, then $[W,v]$ is the product of $[W_0,v_0]$ with a two-element chain, where $W_0,v_0$ omit the $x$-blocks; hence $\mu(W,v)=-\mu(W_0,v_0)$, an interval of $V_{(\kappa,2^{m-1})}$.
+
+In both cases (A) for the smaller content gives the correct sign.
+
+*Proof.* (1) A block of $v$ equal to the unit $x$ can only be the image of a block of $W$ equal to $x$, and the same holds at every intermediate element; deleting this block preserves and reflects groupings, as in the fixed-block case of Theorem 7.1, and $x$ becomes simple. (2) The block $x^2$ of $v$ is the union of the two singleton $x$-blocks of $W$. Every element of the interval has either $x\mid x$ or $x^2$, and the remaining blocks form an arbitrary element of $[W_0,v_0]$; the two parts group independently. $\square$
+
+Call a vector $c$ occurring among the nonzero core projections $\pi(w)$, $w\in W$, a *core value* of $W$, and call the blocks with $\pi(w)=c$ its $c$-blocks. A core value $c$ is *isolated* if any two sub-multisets $S,T$ of the blocks of $W$ with equal vector sums contain the same number of $c$-blocks. It is *$v$-isolated* if this holds whenever, in addition, the common sum lies below some block of $v$.
+
+**Lemma A.8 (proved; isolated-value recoding; [R217, Lemma B]).** Let $c$ be a $v$-isolated core value of $W$ with $n$ $c$-blocks. Let $W^\ast$ replace the core part $c$ of each $c$-block by one unit of a new colour $\gamma$, and let $L$ send $\gamma$ to $c$ and fix the other coordinates. Then blockwise substitution by $L$ is an isomorphism from $[W^\ast,v^\ast]$ onto $[W,v]$, where $v^\ast$ is the unique lift of $v$. The content of $W^\ast$ is $(\kappa-nc)\oplus(n)\oplus2^m$, and its core mass is smaller than that of $(\kappa,2^m)$ when $\lvert c\rvert\ge2$. If $c$ is isolated, $U(W^\ast)\cong U(W)$.
+
+*Proof.* Call a vector *feasible* if it is the sum of a sub-multiset of the blocks of $W^\ast$ and its image under $L$ lies below a block of $v$. If two feasible vectors have equal images, their source sub-multisets have equal sums in $W$ below a block of $v$; by $v$-isolation they contain the same number $k$ of $c$-blocks, so both vectors have $\gamma$-coordinate $k$, and their remaining coordinates agree. Thus $L$ is injective on feasible vectors. Every $z\in[W,v]$ lifts by transporting a grouping $W\to z$; its blocks are feasible, so the lift is unique. If $z\le z'$, transporting a grouping blockwise gives feasible sums mapped to the blocks of $z'$, which by injectivity are the blocks of the lift of $z'$. Conversely, if $q(z^\ast)\le v$, transporting a grouping $q(z^\ast)\to v$ to $z^\ast$ gives feasible sums mapped to the blocks of $v$, which are therefore the blocks of $v^\ast$; so the preimage of $[W,v]$ is $[W^\ast,v^\ast]$. For isolated $c$ omit "below a block of $v$". The core mass falls by at least $n\lvert c\rvert-n$ when $n\ge2$ and by at least $\lvert c\rvert$ when $n=1$. $\square$
+
+**Corollary A.9 (proved; dissociated cores).** If the distinct sub-multisets of the multiset of core values of $W$ have distinct sums, and every core value occurs at most twice, then recoding all values at once gives $U(W)\cong U(W')$ with $W'$ of content $(2^M,1^F)$. Hence every interval $[W,v]$ is Cohen–Macaulay over $\mathbb Q$ by [P1, Theorem 5.1], and in particular has the correct sign, for every number of undecorated pairs.
+
+*Proof.* Equal images of two feasible lifted vectors give equal sums in $W$, which by dissociation contain the same multiset of core values and hence have equal new coordinates. Recoding all values simultaneously avoids the issue that after one recoding a coordinate can drop below three. $\square$
+
+*Class condition (computer-assisted, finite; replayed).* Inside the framework, Lemma A.8 needs the recoded shape to lie in $\mathcal Q$. For each of the 18 cores with all parts at least three contained in one of $(7),(6,4),(5,4,3),(4,4,4)$, each vector $c$ with $\lvert c\rvert\ge2$ and each $n\ge1$ with $nc$ below the core, the parts of size at least three of $(\kappa-nc)\oplus(n)$ lie below one of the four family cores. There are 894 such triples. The check `extension_boundary` recomputes this; the count agrees with [R219].
+
+Consequently a minimal failing interval $[W,v]$ satisfies: (i) $W$ is normal; (ii) no doubled unit is a block of $v$, and no undecorated pair $x$ of $W$ has $x^2$ as a block of $v$; (iii) no core value of $W$ of mass at least two is $v$-isolated. Undecorated pairs do not affect absolute isolation, so the absolute form of (iii) depends on the template only. In the table, *fully isolated* means isolated in this absolute sense, and a core value is *core-isolated* if the isolation condition already holds for sub-multisets of the multiset of core values; a core-isolated value is isolated, since equal block sums have equal sums of core projections. The numbers of templates left by the absolute form of (iii) are as follows (computer-assisted, exact enumeration; not replayed by the bundled verifier).
+
+| Core $\kappa$ | Templates | Core multisets | Core multisets without a core-isolated value of mass at least two | Templates without a fully isolated value of mass at least two |
+|---|---:|---:|---:|---:|
+| $(3)$ | 13 | 3 | 1 | 6 |
+| $(7)$ | 233 | 15 | 5 | 101 |
+| $(6,4)$ | 28,133 | 323 | 113 | 14,192 |
+| $(5,4,3)$ | 1,916,320 | 6,014 | 464 | 305,187 |
+| $(4,4,4)$ | 2,203,809 | 6,721 | 1,696 | 875,984 |
+
+The last column for $(5,4,3)$ and $(4,4,4)$ comes from one implementation, by the referee [R219]; the other entries were computed by two different algorithms [R217, R219]. For $(7)$ the five surviving core multisets are $1^7$, $2\cdot1^5$, $2^2\cdot1^3$, $3\cdot1^4$ and $3\cdot2\cdot1^2$.
+
+Now let $x$ be an undecorated pair of $W$ and write $W=W_0\sqcup\lbrace x,x\rbrace$. The *attaching elements* $a_\beta$ add $x$ to one block $\beta$ of $W_0$ and keep the other $x$ as a singleton, one for each distinct block value $\beta$. The *crossing elements* $c_{\beta,\beta'}$ add $x$ to two different block occurrences $\beta,\beta'$ of $W_0$, with equal results identified. Let $\mathcal A_x(v)$ and $\mathcal X_x(v)$ be the sets of these elements that lie below $v$.
+
+**Proposition A.10 (proved; double detachment; [R217, Proposition C]).** Assume $r(W,v)\ge3$, that no block of $v$ is the unit $x$, and that $x^2$ is not a block of $v$. Then
+
+```math
+\mu(W,v)=-\sum_{a\in\mathcal A_x(v)}\mu(a,v)-\sum_{c\in\mathcal X_x(v)}\mu(c,v).
+\tag{A.5}
+```
+
+This generalizes the construction in the proof of [P1, Lemma 5.5]. There the lower endpoint is the bottom of $V_{(2^m)}$ and the conclusion is a homology comparison; here $W_0$ is an arbitrary multiset over an arbitrary core and the conclusion is an explicit Möbius identity. The double detachment, the four kinds of exceptional elements and the cancellation below are taken from that proof.
+
+*Proof.* For $z\in[W,v]$ let $d(z)$ remove both units of $x$ from their blocks, keep the nonzero remainders, and add two singleton blocks $x$. Composing grouping witnesses shows that $d$ is order-preserving and idempotent, with $W\le d(z)\le z$. The set $E=\lbrace z\in(W,v]:d(z)=W\rbrace$ consists of the elements in which only the units of $x$ have been attached: $\alpha$ (block $x^2$) and the $a_\beta$, of rank one above $W$, and $t_\beta$ (block $x^2+\beta$) and the $c_{\beta,\beta'}$, of rank two. Then $E\cup\lbrace W\rbrace$ is a down-set. Put $D_0=(W,v)\setminus E$. Since $r\ge3$, $v\notin E$, so $q_0=d(v)\ne W$; and $q_0<v$ because no unit of $x$ is a singleton block of $v$. For $z\in D_0$ we have $d(z)\in D_0$ and $d(z)\le q_0\in D_0$, so the comparisons $z\ge d(z)\le q_0$ contract $\Delta D_0$. Since $D_0\cup\lbrace v\rbrace$ is an up-set of $[W,v]$, adjoining a new bottom to it gives $\sum_{z\in D_0\cup\lbrace v\rbrace}\mu(z,v)=-\widetilde\chi(\Delta D_0)=0$, and the recurrence (2) in its upper form gives $\mu(W,v)=-\sum_{e\in E}\mu(e,v)$.
+
+If the two units of $x$ lie in different blocks of $v$, then $\alpha$ and the $t_\beta$ are not below $v$, and this is (A.5). Otherwise the block of $v$ containing $x^2$ is $x^2+p$ with $p\ne0$. In $[\alpha,v]$ every $x$-coordinate is $0$ or $2$; halving it makes $x^2$ a uniquely marked unit whose block grows, and $r(\alpha,v)\ge2$. Formula (27) of Theorem 7.1 gives $\mu(\alpha,v)=-\sum_\beta\mu(t_\beta,v)$, so the terms of $\alpha$ and the $t_\beta$ cancel. $\square$
+
+*Verification.* The check `extension_double_detachment` tests (A.5) at every triple $(W,v,x)$ meeting the hypotheses in $(3,2)$, $(4,2)$, $(5,2)$, $(6,2)$, $(8,2)$, $(2,2,2)$, $(3,2,2)$, $(4,2,2)$, $(3,3,2)$, $(5,2,2)$ and $(3,2,2,2)$ (36,677 triples, the number reported by [R219]) and in $(4,4,2)$, $(7,2,2)$ and $(3,3,2,2)$ (another 117,657). It also recomputes the decomposition of the $(12,2)$ witness, $5=-(19+36)-(-19-32-9)$: the attaching terms have the correct sign and are outweighed by three crossing terms.
+
+**Corollary A.11 (proved; constraints on a minimal failure).** In the framework above the failing interval also satisfies: (iv) $r(W,v)\ge3$; (v) for every undecorated pair $x$ of $W$, $\mathcal X_x(v)\ne\varnothing$ and
+
+```math
+\sum_{c\in\mathcal X_x(v)}\lvert\mu(c,v)\rvert>\sum_{a\in\mathcal A_x(v)}\lvert\mu(a,v)\rvert .
+```
+
+*Proof.* Ranks one and two have $\mu=-1$ and $\mu=j-1\ge0$, where $j\ge1$ is the number of middle elements, by Theorem 5.1 of this paper. Each attaching and crossing element is a lower endpoint with fewer undecorated pairs in the same poset, or a non-normal one, so by minimality all of them have the correct sign. The attaching elements have rank one above $W$ and the crossing elements rank two, so (A.5) gives $s(W,v)=\sum_a\lvert\mu(a,v)\rvert-\sum_c\lvert\mu(c,v)\rvert$, which is negative. $\square$
+
+No pair is removed by this; it is only a necessary condition. There is also no uniform margin: whenever $\mu(W,v)=0$ the two sums in (v) are equal, and such intervals are common. In the eleven small shapes of the verification above, 1,970 of the 36,677 tested triples have $\mu(W,v)=0$. For $(12,2)$ the ratio of the two sums is $60/55$.
+
+**Proposition A.12 (computer-assisted; recorded by [R217]; checked by program reading and small-case comparison in [R219]; not rerun by the referee and not replayed here).** Every interval of $V_{(3,2^6)}$ has a nonnegative signed Möbius value. The poset has 14,160,253 elements and 47,054 upper-endpoint orbit representatives under the permutations of the six doubled colours. The audit covers 35,315,725,381 strict intervals, with no violation, 222,066,862 zero values, and largest absolute Möbius value 227,032,200.
+
+The audit used the engine of Proposition A.2 with only the time alarm changed (folder `scripts/moebius-sign/families-217/`). The referee read the program, confirmed that every column was fully evaluated, and compared it with a naive all-interval computation on $(3,2,2)$, $(4,2,2)$, $(3,2,2,2)$, $(12,2)$ and $(5,5)$; all seven compared fields agree, and the known violations of $(12,2)$ and $(5,5)$ are found. The element count is recomputed by the bundled check `extension_templates`. The shape $(3,2^6)$ has seven repeated colours and core mass fifteen, so neither part of Theorem A.1 covers it. By containment and Theorem 7.1, (A) holds for every shape whose core lies below $(3,2^6)$; for the subfamily $(3,2^m)$ of $(7,2^m)$ the range rises to $m\le6$.
+
+**What a minimal failure must look like.** Combining the above, a minimal failure of (A) in the four families is an interval $[W,v]$ of $V_{(\kappa,2^m)}$, with $\kappa$ below $(7)$, $(6,4)$, $(5,4,3)$ or $(4,4,4)$, core mass at least fifteen and at least six repeated colours, such that:
+
+1. $W$ is normal and no core value of mass at least two is $v$-isolated; in particular its template is among those counted in the last column above;
+2. no doubled unit is a block of $v$, and no undecorated pair $x$ has $x^2$ as a block of $v$;
+3. $r(W,v)\ge3$, and for every undecorated pair the crossing terms strictly dominate the attaching terms in (A.5);
+4. the shape is not contained in $(3,2^6)$, $(7,2^5)$, $(6,4,2^3)$, $(5,4,3,2^2)$ or $(4,4,4,2^2)$.
+
+What is missing is a mechanism that bounds the crossing terms. Templates with no undecorated pair still occur for $m\le\lvert\kappa\rvert$, for example in $(7,2^6)$ and $(7,2^7)$; they form a finite set that has not been verified.
+
+### A.6. Approaches that did not work (unrefereed)
+
+The following negative findings are from [R221], which has **not been refereed**. They are recorded so that the routes are not retried blindly, and they are not used anywhere.
+
+- *A pairing that ignores the core.* Any injection or sign-reversing involution between crossing and attaching terms that does not use the core would give $\sum\lvert\mu(c,v)\rvert\le\sum\lvert\mu(a,v)\rvert$ for every core. The $(12,2)$ witness has $60>55$, so any such pairing must use a property of the four family cores that $(12)$ lacks. None was found.
+- *Splitting a separated undecorated pair.* If the two units of $x$ lie in blocks $x+p_1$ and $x+p_2$ of $v$, recolouring them as two simple colours, following $v$, does not preserve $\mu$. On random intervals of rank at least three, 36 of 150 in $(7,2,2)$ and 21 of 125 in $(5,3,2)$ changed value; examples in $(7,2,2)$ are $57\to60$, $-11\to-14$ and $43\to50$, and in $(5,3,2)$ the absolute value decreased from 8 to 7, so not even a one-sided bound holds. The discrepancy is the correction of Theorem A.6.
+- *Iterating (A.5).* Expanding a crossing element by (A.5) for another undecorated pair produces new crossing terms of the same kind. Two levels of expansion on small examples showed no telescoping.
+- *Closed forms in $b$.* Along natural families of upper endpoints in which every undecorated pair is placed identically, the values of $s$ at the bottom of $V_{(7,2^b)}$ for $b=0,\ldots,4$ were, for example, $0,3,0,800,23186$ and $0,2,6,618,19048$. No recurrence was found. One special family fits the formula $(b-1)!\,(b+k-1)!/k!$ for the upper endpoint with blocks $a^kx_1\cdots x_b$ and $x_1\cdots x_b$ in $V_{(k,2^b)}$, in every computed case ($k\le5$ and $k=7$, small $b$). This is a conjecture from data, not a proved formula, and it does not bear on the sign question.
+- *Direct verification of the templates without undecorated pairs.* For $\kappa=(7)$ and seven half-decorated pairs the coarsening poset $U(W)$ is estimated at about $10^8$ elements before symmetry (the analogous posets with $2,\ldots,6$ half-decorated pairs have 15, 191, 3,715, 99,340 and 3,447,741 elements). This is beyond the four-gigabyte limit of the available engines.
+
+### A.7. What is proved, what is computer-assisted, and what is open
+
+| Statement | Status | Finite input replayed by the bundled verifier |
+|---|---|---|
+| Theorem A.1 | Computer-assisted | Case distinction and the mass-fourteen list (`extension_boundary`); the audits of Proposition A.2 are not replayed |
+| Proposition A.2 | Computer-assisted, recomputed by an AI referee with separate programs | Element counts only (`extension_templates`) |
+| Theorem A.3, Corollary A.4 | Proved | Test on six small shapes (`extension_fibre`), evidence only |
+| Proposition A.5 and the template counts | Proved; counts exact | All four totals, $T_{(7)}$ and four direct enumerations (`extension_templates`) |
+| Theorem A.6 and its three examples | Proved; examples computer-assisted | All table entries (`extension_burnside`) |
+| Lemmas A.7, A.8, Corollary A.9 | Proved | The class condition of Lemma A.8 (`extension_boundary`); Lemma A.8 itself is not tested here |
+| Counts of templates after Lemma A.8 | Computer-assisted, exact | Not replayed |
+| Proposition A.10, Corollary A.11 | Proved | Test on fourteen small shapes and the $(12,2)$ decomposition (`extension_double_detachment`), evidence only |
+| Proposition A.12 | Computer-assisted; program read by an AI referee, not rerun | Element count only |
+| (A) for the four families for all $m$ | **OPEN** | — |
+| Section A.6 | Unrefereed negative findings and one conjecture | Not replayed |
+
+Of the finite inputs of this appendix, the bundled verifier recomputes the case distinctions, the class condition, the template counts, the element counts of the audited shapes and the three correction tables, and it tests the identities (A.1) and (A.5) on small shapes. It does **not** recompute the large audits of Propositions A.2 and A.12, the template counts after Lemma A.8, or the computations of Section A.6. Those rest on the original programs in the repository folders `scripts/moebius-sign/followup-200/` and `scripts/moebius-sign/families-217/`, on the independent recomputation by the referee of [R212] (whose programs are not in the repository), and, for Proposition A.12, on the program reading and small-case comparison in [R219].
+
+### A.8. Provenance of the appendix
+
+The appendix was added on 2026-12-15. The extension and its proofs (Theorems A.1, A.3, A.6, Corollary A.4, Proposition A.5, Proposition A.2) were reported by OpenAI Codex [R200] and refereed by a separate Codex run [R212], which found every proved statement correct and recomputed all finite claims independently; the author and that referee belong to the same model family. The reduction to minimal failures (Lemmas A.7, A.8, Corollary A.9, Proposition A.10, Corollary A.11, Proposition A.12) was reported by Anthropic Claude [R217] and refereed by Claude [R219], again the same model family, with no statement found wrong. Section A.6 is from an unrefereed Claude note [R221]. The appendix itself was written by Claude and was refereed once by an AI (Claude, the same model family as its writer), which recommended acceptance after trivial edits; those edits were applied by the coordinator. This is not independent or human review. No human has checked any of it. The searches recorded in [R200], made on 2026-12-14 JST, did not find a resolution of the remaining families; no claim beyond "not found in what we could access" is made.
+
+**Internal reports cited in the appendix** (in the repository folder `reviews/`):
+
+- **[R200]** `ANS-200-codex-sign-alternation-double-colours.md`, OpenAI Codex, 2026-12-14. [Report](../../reviews/ANS-200-codex-sign-alternation-double-colours.md).
+- **[R212]** `ANS-212-codex-referee-200-201.md`, referee report on [R200] by a separate OpenAI Codex run, 2026-12-15. [Report](../../reviews/ANS-212-codex-referee-200-201.md).
+- **[R217]** `ANS-217-claude-sign-families.md`, Anthropic Claude, 2026-12-15. [Report](../../reviews/ANS-217-claude-sign-families.md).
+- **[R219]** `ANS-219-claude-referee-217.md`, referee report on [R217] by Anthropic Claude, 2026-12-15. [Report](../../reviews/ANS-219-claude-referee-217.md).
+- **[R221]** `ANS-221-claude-sign-families-round2.md`, Anthropic Claude, 2026-12-15, unrefereed. [Report](../../reviews/ANS-221-claude-sign-families-round2.md).

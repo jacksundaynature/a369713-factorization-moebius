@@ -13,6 +13,7 @@ import json,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[1]
 checks=['recurrence','small_order','rank3','rank3_reduction','disconnected','scalar_positive','sign_witnesses','scalar_negative','boundary']
 checks += ['positive_'+s for s in ('19','11_4','5_4_4','7_2_2_2','6_4_2_2','5_4_3_2','4_4_4_2')]
+checks += ['extension_boundary','extension_templates','extension_fibre','extension_double_detachment','extension_burnside']
 checks += ['rank3_reduction_full','audit']
 FULL_ONLY=['positive_6_4_2_2','positive_5_4_3_2','positive_4_4_4_2','rank3_reduction_full']
 full='--full' in sys.argv[1:]

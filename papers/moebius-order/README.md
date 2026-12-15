@@ -10,8 +10,9 @@ Read [paper.md](paper.md). It is GitHub-flavoured Markdown with MathJax, and dis
 - Claude then made this revision. A second-round AI review of the changes (Claude, the same model family as the reviser) recommended acceptance after trivial edits; no human has reviewed it. The coordinator applied that review's six listed replacements and nothing else.
 - The coordinator, also Claude, recompiled the Lean files. `FactorizationOrder4.lean`, which Section 10 cites, was written by Claude and recompiled on 2026-12-15 (exit code 0, standard axioms only). No Lean was run for this manuscript.
 - **Novelty is not established.** We have not obtained Ziegler's full text (JCTA 42, 1986). The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably his. The one-colour (A) threshold nineteen/twenty is at risk of being there too. A public author-hosted scan exists, and a human should read it.
-- The coordinator ran the full verifier (`python3 verify/run_all.py --full`) once on this exact folder on 2026-12-15: 18 of 18 checks PASS, 2,150.6 seconds, peak memory 2,614,722,560 bytes (output in `verification_summary_full.txt`).
+- The coordinator ran the full verifier (`python3 verify/run_all.py --full`) once on 2026-12-15 on the version before the appendix was added: 18 of 18 checks PASS, 2,150.6 seconds, peak memory 2,614,722,560 bytes (output in `verification_summary_full.txt`).
 - Rendering was checked at source level only.
+- **Appendix (added 2026-12-15).** The paper now ends with an appendix on the classification of (A) beyond four repeated colours. The original extension report is by OpenAI Codex, and it was refereed by a separate Codex run; the reduction results for the four infinite families are by Claude and were refereed by Claude; one note on failed approaches is unrefereed. The appendix was written by Claude and was refereed once by an AI (Claude, the same model family as its writer), which recommended acceptance after trivial edits; those edits were applied by the coordinator. This is not independent or human review. No result of the main text depends on it. Its large computer audits were recomputed by the AI referee but are **not** replayed by the bundled verifier.
 
 ## What is claimed
 
@@ -21,8 +22,9 @@ Read [paper.md](paper.md). It is GitHub-flavoured Markdown with MathJax, and dis
 - The disconnected rank-three classification.
 - The one-colour (A)/(B)/(C) thresholds.
 - Eight minimal (A) obstructions for at most four repeated colours.
+- Appendix: the same eight obstructions for at most five repeated colours or core mass at most 14 (computer-assisted; the large audits are not replayed here), a Möbius fibre-sum identity, finitely many normal-form templates, an exact Burnside correction, and reductions of the remaining four families (7,2^m), (6,4,2^m), (5,4,3,2^m), (4,4,4,2^m).
 
-Unrestricted (A) remains open. The unrefereed five-colour extension is not used.
+Unrestricted (A) remains open.
 
 ## Main change in the revision
 
@@ -43,7 +45,7 @@ python3 verify/run_all.py --full   # every check
 
 | Mode | What it runs | What it does NOT run |
 |---|---|---|
-| fast (default) | Every finite premise of the paper except the three largest positive maxima, plus the bounded rank-three tests at the smaller range | `positive_6_4_2_2`, `positive_5_4_3_2`, `positive_4_4_4_2`, `rank3_reduction_full` |
+| fast (default) | Every finite premise of the paper except the three largest positive maxima, plus the bounded rank-three tests at the smaller range and the five appendix checks `extension_*` | `positive_6_4_2_2`, `positive_5_4_3_2`, `positive_4_4_4_2`, `rank3_reduction_full` |
 | `--full` | Every check | nothing |
 
 Fast mode lists the omitted checks as NOT RUN. It never counts them as passed. Fast mode therefore does **not** verify Proposition 7.3 for (6,4,2,2), (5,4,3,2) and (4,4,4,2), on which Theorem 7.5 depends.
@@ -52,6 +54,7 @@ Fast mode lists the omitted checks as NOT RUN. It never counts them as passed. F
 
 - Fast mode: 14 of 18 checks ran, all PASS, in 232 seconds. Peak memory was 0.15 GB. The output is in `verification_summary.txt`.
 - Full mode was **not** run as one command. Its estimated time, about 37 minutes, was over the budget.
+- After the appendix was added (Python 3.9.6, 2026-12-15, by the appendix author): fast mode ran 19 of 23 checks, all PASS, in 260.38 seconds, peak 152,371,200 bytes; the output was appended to `verification_summary.txt`. Full mode has not been rerun since then; the coordinator's full run above covers the 18 checks that existed before the appendix.
 - The four full-only checks were each run individually and all PASS: `positive_6_4_2_2` (341 s), `positive_5_4_3_2` (886 s, 2.11 GB), `positive_4_4_4_2` (338 s, 2.61 GB) and `rank3_reduction_full` (398 s). The output is in `verification_full_only_individual.txt`.
 
 Python 3.10 or later is faster, because it has `int.bit_count`. Python 3.9 uses a slower fallback. Only the standard library is used, and the core verifier is the single file `verify/verify.py`. Fast mode writes `verification_summary.txt`; full mode writes `verification_summary_full.txt`.
@@ -59,6 +62,6 @@ Python 3.10 or later is faster, because it has `int.bit_count`. Python 3.9 uses 
 ## Files
 
 - `paper.md`: the paper.
-- `certificates/`: exact endpoints, expected counts, equality-pattern representatives (`patterns5.json` was regenerated in revision), and the rank-three catalogue. `certificate_manifest.json` records sizes and SHA-256 values.
+- `certificates/`: exact endpoints, the appendix inputs and expected results (`extension.json`), expected counts, equality-pattern representatives (`patterns5.json` was regenerated in revision), and the rank-three catalogue. `certificate_manifest.json` records sizes and SHA-256 values.
 - `verify/`: the verifier and the runner.
 - `inconsistencies.md`: the reconciliation with the source reports, and the changes made in revision (items 24–28).

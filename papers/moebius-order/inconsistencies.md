@@ -36,3 +36,9 @@ The entries below were added by the reviser (Anthropic Claude) after one AI refe
 26. **Completeness argument.** The sentence "each equality signature and spectator selection determines the interval graph" is replaced by Lemmas 5.2A (interval presentation by labelled partitions) and 5.2B (signature transfer), which cover all elements and the order, hence incidences.
 27. **Lean reference.** Section 10 now cites `FactorizationOrder4.lean` (written by Claude; recompiled by the coordinator on 2026-12-15), not `FactorizationOrder3.lean`.
 28. **Ziegler.** The mass-nineteen example and the one-colour connectivity threshold are now described as very probably Ziegler's, and the one-colour (A) threshold as at risk.
+
+## Appendix added on 2026-12-15
+
+The entry below was added by the appendix author (Anthropic Claude).
+
+29. **Item 11 is updated.** The five-repeated-colour extension of ANS-200 has since been refereed (ANS-212, a separate Codex run), and the later reductions of ANS-217 were refereed by Claude (ANS-219). Both are now presented in an appendix to the paper, together with the unrefereed negative findings of ANS-221. No main-text statement depends on the appendix, as item 11 required. The appendix's large audits are not replayed by the bundled verifier; its small finite inputs are (checks `extension_*`).

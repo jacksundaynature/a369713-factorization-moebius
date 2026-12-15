@@ -8,7 +8,9 @@
 > **Paper 2 (2026-12-15): [Order structure and Möbius sign alternation of multiset-partition posets](papers/moebius-order/paper.md).**
 > Lattice and characteristic-polynomial classifications, intervals of ranks two and three, and Möbius sign
 > alternation in explicitly stated domains (the unrestricted classification remains open); with certificates and a
-> verifier ([status and how to reproduce](papers/moebius-order/README.md)). AI-produced (Codex author; Claude referee
+> verifier ([status and how to reproduce](papers/moebius-order/README.md)). An appendix (added 2026-12-15, AI-refereed once) gives the
+> classification for at most five repeated colours or core mass at most 14 and the reduction lemmas for the four
+> remaining families. AI-produced (Codex author; Claude referee
 > and reviser); **no human has verified it; the one-colour results may already be in Ziegler (1986), which we have
 > not read**.
 

@@ -736,6 +736,333 @@ def recurrence_checks():
                         tested+=1
     return dict(shapes=shapes,marked_recurrence_instances=tested,fast_incidence_pairs=fast_pairs)
 
+# ---------------------------------------------------------------------------
+# Checks for the appendix (classification beyond four repeated colours).
+# They recompute the small finite inputs of the appendix.  They do NOT replay
+# the six large all-interval audits or the (3,2^6) audit, which need the
+# compiled orbit engines of the source reports (see the appendix).
+F_A=((20,),(12,2),(5,5),(8,2,2),(7,3,2),(6,3,3),(3,3,3,3),(5,4,4,2))
+FAMILY_CORES=((7,),(6,4),(5,4,3),(4,4,4))
+
+def core_le(a,b):
+    """Containment of decreasing shapes, after padding with zeros."""
+    a=sorted(a,reverse=True);b=sorted(b,reverse=True)
+    return len(a)<=len(b) and all(x<=y for x,y in zip(a,b))
+
+def extension_boundary():
+    """Case distinctions of Theorem A.1 and the class condition of Lemma A.8."""
+    maxima5=((19,),(11,4),(5,4,4),(7,2,2,2,2),(6,4,2,2,2),(5,4,3,2,2),(4,4,4,2,2))
+    def cores(maxpart,length,lo=2):
+        yield ()
+        if length:
+            for first in range(lo,maxpart+1):
+                for tail in cores(first,length-1,lo):yield (first,)+tail
+    total=0;avoiders=0
+    for c in cores(19,5):
+        avoiding=not any(core_le(f,c) for f in F_A)
+        assert avoiding==any(core_le(c,m) for m in maxima5),c
+        total+=1;avoiders+=avoiding
+    assert (total,avoiders)==(33649,104),(total,avoiders)
+    # Cores of mass at most 14 with at least six parts.
+    six=sorted(c for c in cores(14,7) if len(c)>=6 and sum(c)<=14)
+    assert six==sorted([(2,)*6,(3,)+(2,)*5,(4,)+(2,)*5,(3,3)+(2,)*4,(2,)*7]),six
+    for c in six:
+        assert not any(core_le(f,c) for f in F_A)
+        assert set(c)=={2} or core_le(c,(7,)+(2,)*5) or c==(3,3,2,2,2,2)
+    # Unrestricted length (Proposition 7.7), bounded: avoiding cores of length
+    # at most eight with parts at most 20 lie below (19),(11,4),(5,4,4) or a
+    # member of one of the four families.
+    unrestricted=0
+    for c in cores(20,8):
+        avoiding=not any(core_le(f,c) for f in F_A)
+        twos=len(c)
+        dominated=any(core_le(c,m) for m in ((19,),(11,4),(5,4,4)))
+        dominated|=any(core_le(c,k+(2,)*twos) for k in FAMILY_CORES)
+        assert avoiding==dominated,c
+        unrestricted+=1
+    # Class condition of Lemma A.8: recoding a value c of mass >= 2 occurring n
+    # times keeps the parts >= 3 inside a family core.
+    subcores=sorted({tuple(sorted(s,reverse=True)) for k in FAMILY_CORES
+                     for s in product(*(range(x+1) for x in k))
+                     if s and all(x>=3 or x==0 for x in s) and any(s)})
+    subcores=sorted({tuple(x for x in s if x) for s in subcores})
+    assert len(subcores)==18,subcores
+    triples=0
+    for k in subcores:
+        for c in product(*(range(x+1) for x in k)):
+            if sum(c)<2:continue
+            n=1
+            while all(n*ci<=ki for ci,ki in zip(c,k)):
+                parts=[ki-n*ci for ci,ki in zip(c,k)]+[n]
+                big=tuple(sorted((p for p in parts if p>=3),reverse=True))
+                assert any(core_le(big,f) for f in FAMILY_CORES),(k,c,n)
+                triples+=1;n+=1
+    return dict(length5_cores=total,length5_avoiders=avoiders,mass14_six_part=len(six),
+                length8_cores=unrestricted,class_subcores=len(subcores),class_triples=triples)
+
+def template_polynomial(kappa):
+    """Coefficients of T_kappa(z) in (A.3), by exact power-series products."""
+    dims=[x+1 for x in kappa];K=sum(kappa)
+    cells=list(product(*(range(d) for d in dims)))
+    f={cell:[0]*(K+1) for cell in cells};f[(0,)*len(kappa)][0]=1
+    for c in cells:
+        if not any(c):continue
+        h=(math.prod(x+1 for x in c)+int(all(x%2==0 for x in c)))//2
+        # (1-x^c)^(-1): cells in lexicographic order, so k-c is already updated.
+        for k in cells:
+            src=tuple(a-b for a,b in zip(k,c))
+            if min(src)>=0:
+                fk=f[k];fs=f[src]
+                for t in range(K+1):fk[t]+=fs[t]
+        for _ in range(h):
+            for k in cells:
+                src=tuple(a-b for a,b in zip(k,c))
+                if min(src)>=0:
+                    fk=f[k];fs=f[src]
+                    for t in range(K,0,-1):fk[t]+=fs[t-1]
+    return f[tuple(kappa)]
+
+def normal_source_orbits(kappa,m):
+    """Direct count of normal lower endpoints of V_(kappa,2^m) up to doubled colours."""
+    shape=tuple(kappa)+(2,)*m;radix=max(shape)+1;d=len(kappa)
+    els=full_poset(vector_bottom(shape),False)[0]
+    def dec(x):return tuple(x//radix**i%radix for i in range(len(shape)))
+    seen=set()
+    for p in els:
+        blocks=[dec(x) for x in p]
+        if any(sum(b[d:])>1 for b in blocks):continue
+        key=min(tuple(sorted(b[:d]+tuple(b[d+s] for s in perm) for b in blocks)) for perm in permutations(range(m)))
+        seen.add(key)
+    return len(seen)
+
+def vector_partition_count(shape):
+    """Number of elements of V_shape, from the product of (1-x^b)^(-1) over b."""
+    dims=[x+1 for x in shape];f=defaultdict(int);f[(0,)*len(shape)]=1
+    for c in product(*(range(d) for d in dims)):
+        if not any(c):continue
+        for k in product(*(range(ci,x+1) for ci,x in zip(c,shape))):
+            f[k]+=f[tuple(a-b for a,b in zip(k,c))]
+    return f[tuple(shape)]
+
+def extension_templates():
+    expected={(7,):233,(6,4):28133,(5,4,3):1916320,(4,4,4):2203809}
+    out={}
+    for k,total in expected.items():
+        p=template_polynomial(k)
+        assert sum(p)==total,(k,sum(p))
+        assert all(x==0 for x in p[sum(k)+1:])
+        out[str(k)]=sum(p)
+    p7=template_polynomial((7,))
+    assert p7==[15,58,74,50,23,9,3,1],p7
+    direct={}
+    for k,m,expect in (((3,),1,9),((3,),2,12),((3,),3,13),((4,),2,26)):
+        p=template_polynomial(k);n=normal_source_orbits(k,m)
+        assert n==expect==sum(p[:m+1]),(k,m,n,p)
+        direct['%s,m=%d'%(k,m)]=n
+    # Element counts of the audited shapes of Proposition A.2 and A.12.
+    sizes={(7,2,2,2,2,2):12466025,(6,4,2,2,2):1862725,(5,4,3,2,2):2721664,(4,4,4,2,2):3074371,
+           (3,3,2,2,2,2):1622191,(3,2,2,2,2,2,2):14160253}
+    counts={}
+    for shape,n in sizes.items():
+        c=vector_partition_count(shape);assert c==n,(shape,c);counts[','.join(map(str,shape))]=c
+    assert vector_partition_count((4,4,4,2))==127750 and vector_partition_count((7,2,2,2))==22699
+    return dict(totals=out,T7=p7,direct_orbits=direct,audited_shape_elements=counts)
+
+def bottom_column(data):
+    """mu(bottom,z) for every z, by grouped bitset counts (index 0 is bottom)."""
+    els,cov,_=data;n=len(els)
+    down=[1<<i for i in range(n)]
+    for i,cs in enumerate(cov):
+        for j in cs:down[j]|=down[i]
+    values=[0]*n;values[0]=1;groups={1:1}
+    for j in range(1,n):
+        mask=down[j]&~(1<<j)
+        c=-sum(val*popcount(mask&g) for val,g in groups.items())
+        values[j]=c
+        if c:groups[c]=groups.get(c,0)|(1<<j)
+    return values
+
+def fibre_source(blocks,d,m):
+    """The source W' and substitution L of Theorem A.3 for one lower endpoint."""
+    k=len(blocks);parent=list(range(k));loops=set();edges=defaultdict(list)
+    def find(i):
+        while parent[i]!=i:parent[i]=parent[parent[i]];i=parent[i]
+        return i
+    for s in range(m):
+        carriers=[i for i,b in enumerate(blocks) for _ in range(b[d+s])]
+        if carriers[0]==carriers[1]:loops.add(carriers[0])
+        else:parent[find(carriers[0])]=find(carriers[1])
+    comp=defaultdict(list)
+    for i in range(k):comp[find(i)].append(i)
+    touched=[i for i,b in enumerate(blocks) if any(b[d:])]
+    pure=[i for i in range(k) if i not in touched]
+    paired=[];fresh=[]
+    for root,vs in comp.items():
+        if not any(i in touched for i in vs):continue
+        if len(vs)==2 and not (set(vs)&loops):paired.append(vs)
+        else:fresh.extend(vs)
+    width=d+len(paired)+len(fresh);images=[]
+    new=[None]*k
+    for i in pure:new[i]=blocks[i][:d]+(0,)*(width-d)
+    for j,(a,b) in enumerate(paired):
+        img=[0]*(d+m)
+        for s in range(m):
+            if blocks[a][d+s]:img[d+s]=1
+        images.append(tuple(img))
+        for i in (a,b):
+            row=[0]*width;row[:d]=blocks[i][:d];row[d+j]=1;new[i]=tuple(row)
+    for j,i in enumerate(fresh):
+        images.append(blocks[i])
+        row=[0]*width;row[d+len(paired)+j]=1;new[i]=tuple(row)
+    def L(w):
+        out=list(w[:d])+[0]*m
+        for j,img in enumerate(images):
+            if w[d+j]:
+                for t in range(d+m):out[t]+=w[d+j]*img[t]
+        return tuple(out)
+    assert sorted(map(L,new))==sorted(blocks)
+    return new,L,len(paired),len(fresh)
+
+def extension_fibre():
+    """Identity (A.1) on every nontrivially reducing lower endpoint of small shapes."""
+    shapes=((3,2,2),(4,2,2),(3,3,2),(3,2,2,2),(3,3,2,2),(2,2,2,2))
+    stats=Counter()
+    for shape in shapes:
+        d=sum(1 for x in shape if x>2);m=len(shape)-d;radix=max(shape)+1
+        assert all(x==2 for x in shape[d:])
+        els=full_poset(vector_bottom(shape),False)[0]
+        def dec(x,r=radix,w=len(shape)):return tuple(x//r**i%r for i in range(w))
+        for p in els:
+            blocks=[dec(x) for x in p]
+            if all(sum(b[d:])<=1 for b in blocks):continue
+            new,L,mp,f=fibre_source(blocks,d,m)
+            assert mp<=m-1
+            content=tuple(map(sum,zip(*new)));r2=max(content)+1
+            def enc(w,r=r2):return sum(x*r**i for i,x in enumerate(w))
+            def dec2(x,r=r2,w=len(content)):return tuple(x//r**i%r for i in range(w))
+            source=full_poset(tuple(sorted(enc(w) for w in new)),False)
+            target=full_poset(p,False)
+            mu_s=bottom_column(source);mu_t=bottom_column(target)
+            tix={q:i for i,q in enumerate(target[0])};sums=Counter()
+            for a,val in zip(source[0],mu_s):
+                img=tuple(sorted(sum(x*radix**i for i,x in enumerate(L(dec2(y)))) for y in a))
+                assert img in tix and len(img)==len(a)
+                sums[tix[img]]+=val
+            hit=set(tix[tuple(sorted(sum(x*radix**i for i,x in enumerate(L(dec2(y)))) for y in a))] for a in source[0])
+            assert len(hit)==len(target[0])
+            for j,val in enumerate(mu_t):assert sums[j]==val,(shape,p,j)
+            stats['sources']+=1;stats['target_strict']+=len(target[0])-1;stats['source_strict']+=len(source[0])-1
+    assert (stats['sources'],stats['target_strict'],stats['source_strict'])==(6071,279368,282858),stats
+    return dict(shapes=[list(s) for s in shapes],**stats)
+
+def double_detachment_instances(shape):
+    d=sum(1 for x in shape if x>2);radix=max(shape)+1;instances=0;zeros=0
+    data=full_poset(vector_bottom(shape));els=data[0];index={p:i for i,p in enumerate(els)}
+    units=[radix**s for s in range(d,len(shape))]
+    for j,v in enumerate(els):
+        col=None
+        for x in units:
+            if x in v or 2*x in v:continue
+            if col is None:col=mobius_column(data,j)
+            for i in col:
+                W=els[i]
+                if len(W)-len(v)<3 or W.count(x)<2:continue
+                rest=list(W);rest.remove(x);rest.remove(x)
+                attach=set();cross=set()
+                for t in range(len(rest)):
+                    if t and rest[t]==rest[t-1]:continue
+                    attach.add(tuple(sorted(rest[:t]+rest[t+1:]+[rest[t]+x,x])))
+                for s,t in combinations(range(len(rest)),2):
+                    q=list(rest);q[s]+=x;q[t]+=x;cross.add(tuple(sorted(q)))
+                a=[col[index[z]] for z in attach if index[z] in col]
+                c=[col[index[z]] for z in cross if index[z] in col]
+                assert col[i]==-sum(a)-sum(c),(shape,W,v,x)
+                instances+=1;zeros+=col[i]==0
+    return instances,zeros
+
+def extension_double_detachment():
+    """Identity (A.5) exhaustively on small shapes, and the (12,2) decomposition."""
+    shapes=((3,2),(4,2),(5,2),(6,2),(8,2),(2,2,2),(3,2,2),(4,2,2),(3,3,2),(5,2,2),(3,2,2,2))
+    runs=[double_detachment_instances(s) for s in shapes]
+    instances=sum(r[0] for r in runs);zero_values=sum(r[1] for r in runs)
+    assert instances==36677,instances
+    extra=((4,4,2),(7,2,2),(3,3,2,2))
+    extra_instances=sum(double_detachment_instances(s)[0] for s in extra)
+    # The (12,2) witness: 5 = -(19+36) - (-19-32-9).
+    shape=(12,2);u=encode([[1,0]]*6+[[2,0]]*3+[[0,1]]*2,shape);v=encode([[5,1],[7,1]],shape)
+    data=interval_data(u,v);col=mobius_column(data);els=data[0];index={p:i for i,p in enumerate(els)}
+    x=13;rest=list(u);rest.remove(x);rest.remove(x)
+    attach={tuple(sorted(rest[:t]+rest[t+1:]+[rest[t]+x,x])) for t in range(len(rest))}
+    cross=set()
+    for s,t in combinations(range(len(rest)),2):
+        q=list(rest);q[s]+=x;q[t]+=x;cross.add(tuple(sorted(q)))
+    a=sorted(col[index[z]] for z in attach if z in index)
+    c=sorted(col[index[z]] for z in cross if z in index)
+    assert col[0]==5 and a==[19,36] and c==[-32,-19,-9],(col[0],a,c)
+    return dict(shapes=[list(s) for s in shapes],instances=instances,zero_value_instances=zero_values,extra_shapes=[list(s) for s in extra],extra_instances=extra_instances,witness_12_2=dict(mu=5,attaching=a,crossing=c))
+
+def chain_counts(up,mask):
+    """Numbers of chains with 1,2,... vertices in the subposet on the indices in
+    mask, with the order induced from the up-bitsets (not from covers)."""
+    counts=[];f={i:1 for i in bits(mask)}
+    while f:
+        counts.append(sum(f.values()))
+        g=defaultdict(int)
+        for i,c in f.items():
+            for j in bits(up[i]&mask&~(1<<i)):g[j]+=c
+        f=dict(g)
+    return counts
+
+def extension_burnside():
+    """The chain-lift correction (A.4) for the three appending failures."""
+    expected={'12_2':(-102,-4,-53,58,5),'8_2_2':(-6,0,-3,4,1),'5_4_4_2':(-1,-1,-1,2,1)}
+    cases=[('_'.join(map(str,c['shape'])),tuple(c['shape']),c['lower'],c['upper'],c['split_colour'],expected['_'.join(map(str,c['shape']))])
+           for c in json.loads((ROOT/'certificates/extension.json').read_text())['burnside_cases']]
+    out={}
+    for name,shape,lower,upper,k,expected in cases:
+        u=encode(lower,shape);v=encode(upper,shape)
+        data=interval_data(u,v);els=data[0];mu=mobius_column(data)[0]
+        radix=max(shape)+1;width=len(shape)
+        def dec(x):return tuple(x//radix**i%radix for i in range(width))
+        # Split coordinate k into two simple colours placed last.
+        sw=width+1;sr=radix
+        def enc(w):return sum(x*sr**i for i,x in enumerate(w))
+        def lifts(p):
+            blocks=[dec(x) for x in p];rows=set()
+            carriers=[i for i,b in enumerate(blocks) for _ in range(b[k])]
+            for first,second in ((0,1),(1,0)):
+                new=[list(b[:k]+b[k+1:])+[0,0] for b in blocks]
+                new[carriers[first]][-2]+=1;new[carriers[second]][-1]+=1
+                rows.add(tuple(sorted(enc(w) for w in new)))
+            return rows
+        open_part=[p for p in els if p!=u and p!=v]
+        P=sorted({q for p in open_part for q in lifts(p)},key=lambda p:(-len(p),p))
+        dataP=poset_data(P)
+        def tau(p):
+            out=[]
+            for x in p:
+                w=[x//sr**i%sr for i in range(sw)];w[-2],w[-1]=w[-1],w[-2];out.append(enc(w))
+            return tuple(sorted(out))
+        # The fixed points need not be convex in P, so their order is induced.
+        fixed=sum(1<<i for i,p in enumerate(P) if tau(p)==p)
+        dataI=poset_data(sorted(open_part,key=lambda p:(-len(p),p)))
+        cI=chain_counts(dataI[2],(1<<len(open_part))-1)
+        cP=chain_counts(dataP[2],(1<<len(P))-1);cF=chain_counts(dataP[2],fixed)
+        def chi(c):return -1+sum((-1)**i*x for i,x in enumerate(c))
+        E2=chi(cP)+chi(cF);assert E2%2==0,(name,cI,cP,cF,mu);E=E2//2
+        excess=[]
+        for i in range(len(cI)):
+            orbits=(cP[i]+(cF[i] if i<len(cF) else 0));assert orbits%2==0
+            excess.append(orbits//2-cI[i])
+        correction=sum((-1)**(i+1)*x for i,x in enumerate(excess))
+        assert chi(cI)==mu and E+correction==mu,(name,cI,cP,cF,chi(cI),mu,E,correction,excess)
+        assert (chi(cP),chi(cF),E,correction,mu)==expected,(name,chi(cP),chi(cF),E,correction,mu)
+        if name=='5_4_4_2':
+            assert cI==[38,180,264,120] and cP==[76,364,528,240] and cF==[] and excess==[0,2,0,0]
+        out[name]=dict(interval=len(els),preimage=len(P),fixed=popcount(fixed),chains_I=cI,chains_P=cP,
+                       chains_fixed=cF,E=E,correction=correction,mu=mu)
+    return out
+
 def audit():
     import hashlib,re
     manifest=json.loads((ROOT/'certificate_manifest.json').read_text())
@@ -777,6 +1104,15 @@ def run_check(name):
     if name.startswith('positive_'):return positive_check(tuple(map(int,name.split('_')[1:])))
     if name=='rank3_reduction':return rank3_reduction(False)
     if name=='rank3_reduction_full':return rank3_reduction(True)
+    if name.startswith('extension_'):
+        # Appendix checks: the expected results are recorded in the certificate.
+        result=json.loads(json.dumps({'extension_boundary':extension_boundary,'extension_templates':extension_templates,
+            'extension_fibre':extension_fibre,'extension_double_detachment':extension_double_detachment,
+            'extension_burnside':extension_burnside}[name]()))
+        cert=json.loads((ROOT/'certificates/extension.json').read_text())
+        assert cert['obstructions_A']==[list(x) for x in F_A] and cert['family_cores']==[list(x) for x in FAMILY_CORES]
+        assert result==cert['results'][name],(name,result)
+        return result
     result=simple[name]()
     file={'small_order':'small_order.json','disconnected':'disconnected.json','scalar_positive':'scalar_positive.json'}.get(name)
     if file:

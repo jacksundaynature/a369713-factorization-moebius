@@ -3,6 +3,10 @@
     "bytes": 2993,
     "sha256": "1f8377dfdf202937309cd6ba171a9ce53a7607797cb0f92597186cbb3d6a4ce7"
   },
+  "certificates/extension.json": {
+    "bytes": 6383,
+    "sha256": "c0bb5a50a12d6e7c1b7ad5ce23ceef2d0de73a6061d8b85b3a419bf2e791d6c4"
+  },
   "certificates/patterns4.json": {
     "bytes": 401,
     "sha256": "d8c17400b9ff7f776fb9aec415211a0c83d7173baf78ff323ce3f6e582d09770"
