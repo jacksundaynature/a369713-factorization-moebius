@@ -2188,3 +2188,74 @@ theorem reducedEulerChar_5442 :
         HallTheorem.reducedEulerChar ℤ alternationLower alternationUpper < 0 := ...
 ```
 
+## `FactorizationHall2p20.lean` and `CMObstructions3.lean` (added 2026-12-15)
+
+Written by an AI instance (Claude, made by Anthropic); each recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound`. No human has read them. Nothing is claimed as new.
+
+- `FactorizationHall2p20.lean` (2,252 lines, self-contained; about 20 seconds, about 5.0 GB): the rank-8 interval of 2^20 that witnesses the failure of sign alternation has an open part whose order complex has reduced Euler characteristic −2 (`reducedEulerChar_2p20`). The same statement for the 2^22 upper interval was not done (it exceeds the memory limit used here).
+- `CMObstructions3.lean` (2,441 lines; its first 1,590 lines are `CMObstructions2.lean`, unchanged; about 40 seconds, about 4.8 GB): the Möbius form of Proposition 4.4 of Paper 1 for every shape with a simple colour (`intervalMoebius_bot_top_simple`, `prop44_moebius`: |μ(0̂,1̂)|·∏λ_i! = (n−1)! over the other colours, with sign (−1)^(n−1)), and Lemma 4.2 (`detachment_lemma42`: the explicit formula (11) for the detachment map, u ≤ d(z) ≤ z, idempotence, monotonicity). **Not formalized:** the homotopy statement of Proposition 4.4 (a wedge of spheres) — only its Euler-characteristic consequence; the other rows of the table in Proposition 5.7.
+
+Statements added (verbatim, generated from the files; proofs omitted):
+
+```lean
+Round 16: new theorems, statements verbatim (proofs omitted).
+
+== FactorizationHall2p20.lean (the rest is copied verbatim) ==
+/-- The rank-eight interval of `alternation_failure_2p20` (`N = 2^20`, from `1^[5] | 3^[5]` to
+`8 | 12` in exponents of `2`): the order complex of its open interval has reduced Euler
+characteristic `-2`, whose sign contradicts `(-1)^8`. -/
+theorem reducedEulerChar_2p20 :
+    alt20Lower < alt20Upper ∧
+      alt20Lower.val.card - alt20Upper.val.card = 8 ∧
+      HallTheorem.reducedEulerChar ℤ alt20Lower alt20Upper = -2 ∧
+      (-1 : ℤ) ^ (alt20Lower.val.card - alt20Upper.val.card) *
+        HallTheorem.reducedEulerChar ℤ alt20Lower alt20Upper < 0 := ...
+
+== CMObstructions3.lean (lines 1-1590 = CMObstructions2.lean; FactorizationOrder5 declarations copied verbatim) ==
+/-- Counting the rearrangements of a list by their first letter: the number of distinct
+permutations of `l`, times the product of the factorials of the multiplicities, is
+`(length l)!` (the multinomial coefficient). -/
+theorem card_permutations_mul_prod_factorial : ∀ (n : ℕ) (l : List ℕ), l.length = n →
+    ∀ S : Finset ℕ, l.toFinset ⊆ S →
+      l.permutations.toFinset.card * ∏ b ∈ S, (l.count b).factorial = n.factorial := ...
+
+/-- Words for the bottom element: a divisor word `w` of `N` gives the bottom factorization
+`q | p_1 | ⋯` of `q * N` exactly when `w` is a rearrangement of the prime factors of `N`. -/
+theorem divisorWords_bottom {q N : ℕ} (hq : q.Prime) (hN : 0 < N) (hqn : ¬ q ∣ N) :
+    (divisorWords N).filter (fun w => multiplicativeFactor q N w =
+      q ::ₘ (N.primeFactorsList : Multiset ℕ)) = N.primeFactorsList.permutations.toFinset := ...
+
+/-- **Proposition 4.4, Möbius form.** For a simple colour `q` (`q` prime, `q ∤ N`), the
+Möbius value `μ(0̂, 1̂)` of the factorization poset of `q * N` is `(-1)^(n-1)` times the number of
+rearrangements of the prime factors of `N`, where `n - 1 = Ω(N)`. -/
+theorem intervalMoebius_bot_top_simple {q N : ℕ} (hq : q.Prime) (hN : 0 < N) (hqn : ¬ q ∣ N)
+    [Fact (0 < q * N)] :
+    intervalMoebius (⊥ : Factorization (q * N)) ⊤ =
+      (-1 : ℤ) ^ N.primeFactorsList.length * (N.primeFactorsList.permutations.toFinset.card : ℤ) := ...
+
+/-- **Proposition 4.4 ("in particular"), Möbius form.** For a shape of mass `n ≥ 3` with a part
+`λ_j = 1` (a simple colour `q`, the other parts being the exponents of `N`):
+`|μ(0̂, 1̂)| · ∏_{i ≠ j} λ_i! = (n - 1)!`, i.e. `|μ(0̂, 1̂)| = (n-1)!/∏_{i≠j} λ_i!`, the number of
+spheres in (13); the sign is `(-1)^(n-1)`, as for a wedge of `(n-3)`-spheres. -/
+theorem prop44_moebius {q N : ℕ} (hq : q.Prime) (hN : 0 < N) (hqn : ¬ q ∣ N)
+    [Fact (0 < q * N)] (hmass : 2 ≤ N.primeFactorsList.length) :
+    (intervalMoebius (⊥ : Factorization (q * N)) ⊤).natAbs *
+        ∏ p ∈ N.primeFactors, (N.factorization p).factorial =
+      N.primeFactorsList.length.factorial ∧
+    0 < (-1 : ℤ) ^ N.primeFactorsList.length * intervalMoebius (⊥ : Factorization (q * N)) ⊤ := ...
+
+/-- **Lemma 4.2, the detachment map `d` (11).** For `u ≤ z` in the factorization poset of `q * N`
+(`q` a simple colour), `d(z)` replaces the marked block `B_z` of `z` by `w = B_u` and
+`B_z - w` (the factor `B_z / w`, omitted when it is `1`): this is the explicit formula. Then
+`u ≤ d(z) ≤ z`, the marked block of `d(z)` is `w`, `d(d(z)) = d(z)`, and `d` is monotone. -/
+theorem detachment_lemma42 {q N : ℕ} (hq : q.Prime) (hqn : ¬ q ∣ N)
+    {u z : Factorization (q * N)} (huz : u ≤ z) :
+    (intervalDetachment hq hqn u z).val =
+        qFactor q u ::ₘ (top (qFactor q z / qFactor q u) + z.val.erase (qFactor q z)) ∧
+      u ≤ intervalDetachment hq hqn u z ∧ intervalDetachment hq hqn u z ≤ z ∧
+      qFactor q (intervalDetachment hq hqn u z) = qFactor q u ∧
+      intervalDetachment hq hqn u (intervalDetachment hq hqn u z) =
+        intervalDetachment hq hqn u z ∧
+      ∀ x, u ≤ x → x ≤ z → intervalDetachment hq hqn u x ≤ intervalDetachment hq hqn u z := ...
+```
+
