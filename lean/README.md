@@ -1465,3 +1465,128 @@ theorem rankNumber_prime_sq_mul_prime_sq_mul_logConcave_intervalSupport {p q M :
       SeqIntervalSupport (fun k => rankNumber (p ^ 2 * q ^ 2 * M) k)
 ```
 
+## `RankNumbers4.lean` (added 2026-12-15)
+
+Extends `RankNumbers3.lean` (its first 2,740 lines are that file, unchanged) to 3,835 lines; it is now the file to compile for everything about rank numbers. Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound`. About 80 seconds, about 5.1 GB. No human has read it. It formalizes parts of Paper 3; nothing is claimed as new.
+
+Added: Proposition 4.2 (`rankKernel_two_two_ne_comp`: K_(2,2) ≠ K_(2)·K_(2), 11 ≠ 13 at k = 3, r = 1); the top end of every row (Paper 3, §6.2): with n = Ω(N), W_n = 1, W_{n−1} = C(d,2) + r, the closed formula for W_{n−2}, and `rankNumber_top_logConcave_iff`: W_{n−2}·W_n ≤ W_{n−1}^2 holds exactly unless N has at most two distinct primes and all exponents are ≥ 4; the kernel (5): for squarefree M ≠ 1 prime to p, the rank numbers of p^5·M are log-concave with interval support.
+
+**Stated but not proved:** `ManyColoursStatement` is only a *definition* (a `Prop`) transcribing Theorem 7.1 of Paper 3; there is no Lean proof of it. **Differences from the paper and what is not formalized:** the formula for W_{n−2} is proved by a different route (recurrences in the exponents) and under the weaker hypothesis Ω(N) ≥ 2; Theorems 6.3 and 6.4 (including W_3^2 ≥ W_2W_4), Proposition 2.2, the proof of Theorem 7.1, and every kernel other than (2), (3), (4), (5), (2,2) are not formalized.
+
+Statements added in this file (verbatim, generated from the file):
+
+```lean
+== RankNumbers4.lean: ninth batch (definitions in full; theorem statements up to `:=`)
+
+theorem rankKernel_two_two_column_one {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
+    [1, 2, 3, 4, 5].map (fun k => rankKernel (p ^ 2 * q ^ 2) k 1) = [1, 8, 11, 5, 1] ∧
+      [1, 2, 3, 4, 5].map (fun k => ∑ s ∈ Finset.Icc 1 k,
+        rankKernel (p ^ 2) k s * rankKernel (q ^ 2) s 1) = [1, 8, 13, 6, 1]
+
+theorem rankKernel_two_two_ne_comp {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
+    rankKernel (p ^ 2 * q ^ 2) 3 1 ≠
+      ∑ s ∈ Finset.Icc 1 3, rankKernel (p ^ 2) 3 s * rankKernel (q ^ 2) s 1
+
+def topStructures (N m : ℕ) : Finset (Multiset ℕ) :=
+  ((Finset.range (m + 1)).biUnion fun j =>
+    ((N.divisors.filter fun t => 2 ≤ t.primeFactorsList.length).sym j).image Sym.toMultiset).filter
+    (fun y => y.prod ∣ N ∧ (y.map fun t => t.primeFactorsList.length - 1).sum = m)
+
+theorem mem_topStructures {N m : ℕ} (hN : N ≠ 0) {y : Multiset ℕ} :
+    y ∈ topStructures N m ↔ (∀ t ∈ y, 2 ≤ t.primeFactorsList.length) ∧ y.prod ∣ N ∧
+      (y.map fun t => t.primeFactorsList.length - 1).sum = m
+
+theorem rankNumber_top_sub {N m : ℕ} (hN : N ≠ 0) (hm : m ≤ N.primeFactorsList.length) :
+    rankNumber N (N.primeFactorsList.length - m) = (topStructures N m).card
+
+theorem rankNumber_top {N : ℕ} (hN : N ≠ 0) : rankNumber N N.primeFactorsList.length = 1
+
+theorem card_divisors_two_primeFactors {N : ℕ} (hN : N ≠ 0) :
+    (N.divisors.filter fun t => t.primeFactorsList.length = 2).card =
+      N.primeFactors.card.choose 2 +
+        (N.primeFactors.filter fun p => 2 ≤ N.factorization p).card
+
+theorem rankNumber_top_sub_one {N : ℕ} (hN : 2 ≤ N) :
+    rankNumber N (N.primeFactorsList.length - 1) =
+      N.primeFactors.card.choose 2 +
+        (N.primeFactors.filter fun p => 2 ≤ N.factorization p).card
+
+def pairCount (N x y : ℕ) : ℕ :=
+  ((N.divisors ×ˢ N.divisors).filter fun t => t.1.primeFactorsList.length = x ∧
+    t.2.primeFactorsList.length = y ∧ t.1 * t.2 ∣ N).card
+
+def sqDivCount (N x : ℕ) : ℕ :=
+  (N.divisors.filter fun t => t.primeFactorsList.length = x ∧ t * t ∣ N).card
+
+def expCount (N c : ℕ) : ℕ := (N.primeFactors.filter fun q => c ≤ N.factorization q).card
+
+theorem pairCount_prime_pow_mul {p M : ℕ} (hp : p.Prime) (hpM : ¬ p ∣ M)
+    (a x y : ℕ) :
+    pairCount (p ^ a * M) x y = ∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1),
+      if i + j ≤ a then pairCount M (x - i) (y - j) else 0
+
+theorem sqDivCount_prime_pow_mul {p M : ℕ} (hp : p.Prime) (hpM : ¬ p ∣ M)
+    (a x : ℕ) :
+    sqDivCount (p ^ a * M) x = ∑ i ∈ Finset.range (x + 1),
+      if i + i ≤ a then sqDivCount M (x - i) else 0
+
+theorem expCount_prime_pow_mul {p M a : ℕ} (hp : p.Prime) (hpM : ¬ p ∣ M) (hM : M ≠ 0)
+    (ha : 1 ≤ a) (c : ℕ) :
+    expCount (p ^ a * M) c = expCount M c + if c ≤ a then 1 else 0
+
+theorem expCount_one (N : ℕ) : expCount N 1 = N.primeFactors.card
+
+theorem expCount_anti (N : ℕ) {c c' : ℕ} (h : c ≤ c') : expCount N c' ≤ expCount N c
+
+theorem rankNumber_top_sub_two {N : ℕ} (hN : N ≠ 0) (h2 : 2 ≤ N.primeFactorsList.length) :
+    rankNumber N (N.primeFactorsList.length - 2) =
+      (expCount N 1).choose 3 + 3 * (expCount N 1).choose 4 +
+        expCount N 2 * (expCount N 1 - 1) ^ 2 + expCount N 2 * (expCount N 2 - 1) +
+          expCount N 1 * expCount N 3 + expCount N 4
+
+theorem rankNumber_top_lc_defect {N : ℕ} (hN : N ≠ 0) (h2 : 2 ≤ N.primeFactorsList.length) :
+    (rankNumber N (N.primeFactorsList.length - 1) : ℚ) ^ 2 -
+        rankNumber N (N.primeFactorsList.length - 2) * rankNumber N N.primeFactorsList.length =
+      (expCount N 1 : ℚ) * (expCount N 1 + 1) * (expCount N 1 + 2) * (3 * expCount N 1 - 7) / 24 +
+        ((expCount N 1 : ℚ) - expCount N 2) + expCount N 1 * ((expCount N 2 : ℚ) - expCount N 3) +
+          ((expCount N 2 : ℚ) - expCount N 4)
+
+theorem rankNumber_top_logConcave_iff {N : ℕ} (hN : N ≠ 0) (h2 : 2 ≤ N.primeFactorsList.length) :
+    rankNumber N (N.primeFactorsList.length - 2) * rankNumber N N.primeFactorsList.length ≤
+        rankNumber N (N.primeFactorsList.length - 1) ^ 2 ↔
+      ¬ (N.primeFactors.card ≤ 2 ∧ ∀ q ∈ N.primeFactors, 4 ≤ N.factorization q)
+
+theorem rankNumber_top_strict {N : ℕ} (hN : N ≠ 0) (h3 : 3 ≤ N.primeFactors.card) :
+    rankNumber N (N.primeFactorsList.length - 2) * rankNumber N N.primeFactorsList.length <
+        rankNumber N (N.primeFactorsList.length - 1) ^ 2
+
+def kernelFifth : ℕ → ℕ → ℕ :=
+  bandKernel 5 (fun d r => if d = 0 then r * (r + 1) * (r + 2) * (r + 3) * (r + 4)
+    else if d = 1 then 5 * (r + 1) * (r + 2) * (r + 3) * (r + 4)
+    else if d = 2 then 20 * (r + 1) * (r * r + 5 * r + 12)
+    else if d = 3 then 60 * (r * r + 3 * r + 4)
+    else if d = 4 then 120 * (r + 1) else 120)
+
+theorem kernelFifth_eq {p : ℕ} (hp : p.Prime) (k r : ℕ) (hr : 1 ≤ r) :
+    kernelFifth k r = 120 * rankKernel (p ^ 5) k r
+
+theorem kernelFifth_wy (k : ℕ) (hk : 2 ≤ k) : WYCondition kernelFifth k
+
+theorem rankKernel_prime_pow_5_wy {p : ℕ} (hp : p.Prime) (k : ℕ) (hk : 2 ≤ k) :
+    WYCondition (rankKernel (p ^ 5)) k
+
+theorem kernelPreserves_prime_pow_five {p : ℕ} (hp : p.Prime) :
+    KernelPreserves (rankKernel (p ^ 5))
+
+theorem rankNumber_prime_pow_five_mul_logConcave_intervalSupport {p M : ℕ} (hp : p.Prime)
+    (hM : Squarefree M) (hM1 : M ≠ 1) (hpM : ¬ p ∣ M) :
+    SeqLogConcave (fun k => rankNumber (p ^ 5 * M) k) ∧
+      SeqIntervalSupport (fun k => rankNumber (p ^ 5 * M) k)
+
+def ManyColoursStatement : Prop :=
+  ∀ k : ℕ, 2 ≤ k → ∀ N : ℕ, N ≠ 0 →
+    ⌈max (((k : ℝ) + 1) * Real.log ((k + 1).factorial)) ((k : ℝ) ^ 2 * Real.log 16)⌉₊ ≤
+      N.primeFactors.card →
+    rankNumber N (k - 1) * rankNumber N (k + 1) ≤ rankNumber N k ^ 2
+```
+
