@@ -74,3 +74,5 @@ Recorded runs (this machine, Python 3.9.6): see `verification_summary.txt` (fast
 ## After the second-round review
 
 The changes of version 2 were re-reviewed once by an AI (Anthropic Claude, the same model family as the author; `../../reviews/ANS-229-claude-rereview-paper3.md`), which recommended acceptance after eight listed trivial replacements. The coordinator applied exactly those replacements (three in `paper.md` plus one optional rendering fix, one comment in `verify/verify.py`, three in `inconsistencies.md`) and nothing else, then ran the fast verifier on this exact folder on 2026-12-15: 10 of 10 checks PASS, 351 seconds. No human has reviewed anything here.
+
+The coordinator also ran the full verifier (`python3 verify/run_all.py --full`) on this exact folder on 2026-12-15: 10 of 10 checks PASS, 1,171 seconds, peak memory 124,747,776 bytes (output in `verification_summary_full.txt`).
