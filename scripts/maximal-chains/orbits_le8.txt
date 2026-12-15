@@ -1,0 +1,66 @@
+1 (1,) C= 1 orbits= 1 diff 0
+2 (2,) C= 1 orbits= 1 diff 0
+2 (1, 1) C= 1 orbits= 1 diff 0
+3 (3,) C= 1 orbits= 1 diff 0
+3 (2, 1) C= 2 orbits= 2 diff 0
+3 (1, 1, 1) C= 3 orbits= 3 diff 0
+4 (4,) C= 2 orbits= 2 diff 0
+4 (3, 1) C= 5 orbits= 5 diff 0
+4 (2, 2) C= 7 orbits= 7 diff 0
+4 (2, 1, 1) C= 11 orbits= 11 diff 0
+4 (1, 1, 1, 1) C= 18 orbits= 18 diff 0
+5 (5,) C= 4 orbits= 5 diff 1
+5 (4, 1) C= 15 orbits= 16 diff 1
+5 (3, 2) C= 26 orbits= 27 diff 1
+5 (3, 1, 1) C= 45 orbits= 45 diff 0
+5 (2, 2, 1) C= 61 orbits= 62 diff 1
+5 (2, 1, 1, 1) C= 105 orbits= 105 diff 0
+5 (1, 1, 1, 1, 1) C= 180 orbits= 180 diff 0
+6 (6,) C= 11 orbits= 16 diff 5
+6 (5, 1) C= 52 orbits= 61 diff 9
+6 (4, 2) C= 111 orbits= 123 diff 12
+6 (4, 1, 1) C= 202 orbits= 211 diff 9
+6 (3, 3) C= 144 orbits= 152 diff 8
+6 (3, 2, 1) C= 353 orbits= 362 diff 9
+6 (3, 1, 1, 1) C= 630 orbits= 630 diff 0
+6 (2, 2, 2) C= 483 orbits= 501 diff 18
+6 (2, 2, 1, 1) C= 863 orbits= 872 diff 9
+6 (2, 1, 1, 1, 1) C= 1530 orbits= 1530 diff 0
+6 (1, 1, 1, 1, 1, 1) C= 2700 orbits= 2700 diff 0
+7 (7,) C= 33 orbits= 61 diff 28
+7 (6, 1) C= 202 orbits= 272 diff 70
+7 (5, 2) C= 512 orbits= 634 diff 122
+7 (5, 1, 1) C= 987 orbits= 1113 diff 126
+7 (4, 3) C= 822 orbits= 935 diff 113
+7 (4, 2, 1) C= 2122 orbits= 2286 diff 164
+7 (4, 1, 1, 1) C= 3927 orbits= 4053 diff 126
+7 (3, 3, 1) C= 2739 orbits= 2856 diff 117
+7 (3, 2, 2) C= 3757 orbits= 3970 diff 213
+7 (3, 2, 1, 1) C= 6930 orbits= 7056 diff 126
+7 (3, 1, 1, 1, 1) C= 12600 orbits= 12600 diff 0
+7 (2, 2, 2, 1) C= 9567 orbits= 9822 diff 255
+7 (2, 2, 1, 1, 1) C= 17430 orbits= 17556 diff 126
+7 (2, 1, 1, 1, 1, 1) C= 31500 orbits= 31500 diff 0
+7 (1, 1, 1, 1, 1, 1, 1) C= 56700 orbits= 56700 diff 0
+8 (8,) C= 116 orbits= 272 diff 156
+8 (7, 1) C= 867 orbits= 1385 diff 518
+8 (6, 2) C= 2602 orbits= 3671 diff 1069
+8 (6, 1, 1) C= 5193 orbits= 6551 diff 1358
+8 (5, 3) C= 4988 orbits= 6255 diff 1267
+8 (5, 2, 1) C= 13413 orbits= 15621 diff 2208
+8 (5, 1, 1, 1) C= 25578 orbits= 28098 diff 2520
+8 (4, 4) C= 6096 orbits= 7428 diff 1332
+8 (4, 3, 1) C= 21232 orbits= 23307 diff 2075
+8 (4, 2, 2) C= 29415 orbits= 32559 diff 3144
+8 (4, 2, 1, 1) C= 55665 orbits= 58713 diff 3048
+8 (4, 1, 1, 1, 1) C= 103698 orbits= 106218 diff 2520
+8 (3, 3, 2) C= 38022 orbits= 40902 diff 2880
+8 (3, 3, 1, 1) C= 71449 orbits= 73836 diff 2387
+8 (3, 2, 2, 1) C= 99483 orbits= 103314 diff 3831
+8 (3, 2, 1, 1, 1) C= 184716 orbits= 187236 diff 2520
+8 (3, 1, 1, 1, 1, 1) C= 340200 orbits= 340200 diff 0
+8 (2, 2, 2, 2) C= 138702 orbits= 144624 diff 5922
+8 (2, 2, 2, 1, 1) C= 257655 orbits= 262326 diff 4671
+8 (2, 2, 1, 1, 1, 1) C= 474516 orbits= 477036 diff 2520
+8 (2, 1, 1, 1, 1, 1, 1) C= 869400 orbits= 869400 diff 0
+8 (1, 1, 1, 1, 1, 1, 1, 1) C= 1587600 orbits= 1587600 diff 0

@@ -1,0 +1,29 @@
+{"lam": [1], "O_direct": 1, "O_burnside": 1}
+{"lam": [2], "O_direct": 1, "O_burnside": 1}
+{"lam": [1, 1], "O_direct": 1, "O_burnside": 1}
+{"lam": [3], "O_direct": 1, "O_burnside": 1}
+{"lam": [2, 1], "O_direct": 2, "O_burnside": 2}
+{"lam": [1, 1, 1], "O_direct": 3, "O_burnside": 3}
+{"lam": [4], "O_direct": 2, "O_burnside": 2}
+{"lam": [3, 1], "O_direct": 5, "O_burnside": 5}
+{"lam": [2, 2], "O_direct": 7, "O_burnside": 7}
+{"lam": [2, 1, 1], "O_direct": 11, "O_burnside": 11}
+{"lam": [1, 1, 1, 1], "O_direct": 18, "O_burnside": 18}
+{"lam": [5], "O_direct": 5, "O_burnside": 5}
+{"lam": [4, 1], "O_direct": 16, "O_burnside": 16}
+{"lam": [3, 2], "O_direct": 27, "O_burnside": 27}
+{"lam": [3, 1, 1], "O_direct": 45, "O_burnside": 45}
+{"lam": [2, 2, 1], "O_direct": 62, "O_burnside": 62}
+{"lam": [2, 1, 1, 1], "O_direct": 105, "O_burnside": 105}
+{"lam": [1, 1, 1, 1, 1], "O_direct": 180, "O_burnside": 180}
+{"lam": [6], "O_direct": 16, "O_burnside": 16}
+{"lam": [5, 1], "O_direct": 61, "O_burnside": 61}
+{"lam": [4, 2], "O_direct": 123, "O_burnside": 123}
+{"lam": [4, 1, 1], "O_direct": 211, "O_burnside": 211}
+{"lam": [3, 3], "O_direct": 152, "O_burnside": 152}
+{"lam": [3, 2, 1], "O_direct": 362, "O_burnside": 362}
+{"lam": [3, 1, 1, 1], "O_direct": 630, "O_burnside": 630}
+{"lam": [2, 2, 2], "O_direct": 501, "O_burnside": 501}
+{"lam": [2, 2, 1, 1], "O_direct": 872, "O_burnside": 872}
+{"lam": [2, 1, 1, 1, 1], "O_direct": 1530, "O_burnside": 1530}
+{"lam": [1, 1, 1, 1, 1, 1], "O_direct": 2700, "O_burnside": 2700}
