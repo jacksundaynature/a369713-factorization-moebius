@@ -13,6 +13,13 @@
 > remaining families. AI-produced (Codex author; Claude referee
 > and reviser); **no human has verified it; the one-colour results may already be in Ziegler (1986), which we have
 > not read**.
+>
+> **Paper 3 (2026-12-15): [Rank numbers of multiset-partition posets: log-concavity, its failures, and preservation under simple colours](papers/rank-numbers/paper.md).**
+> A kernel identity and a preservation lemma for adjoining simple colours, certified for all cores of mass at most 22
+> and all one-colour cores up to 120; inequalities at both ends of the row for all shapes; a many-colour theorem
+> ([status and how to reproduce](papers/rank-numbers/README.md)). Unimodality and the general log-concavity
+> classification remain open. AI-produced and AI-refereed (Claude); **no human has verified it; novelty is not
+> established** (the family (a,1^j) and its recurrences are known from Griffiths–Mező 2010).
 
 For n > 1, order the factorizations of n (multisets of integers > 1 with product n) by refinement, with the
 one-factor factorization {n} on top, and let μ_n(x) := μ(x, {n}) be the Möbius function. OEIS A369713 lists
