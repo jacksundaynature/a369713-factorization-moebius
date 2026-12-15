@@ -1,0 +1,1 @@
+python3 fast.py 11 11 > fast_all_11.jsonl  932.55s user 1.07s system 99% cpu 15:33.72 total

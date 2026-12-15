@@ -1,0 +1,1 @@
+python3 fast.py 9 13 sf > fast_sf_9_13.jsonl  1584.83s user 1.63s system 99% cpu 26:26.56 total

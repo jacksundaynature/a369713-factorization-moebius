@@ -1,0 +1,47 @@
+(3,) extra integer roots: [0] | residual deg 0 | real-rooted
+(2, 1) extra integer roots: [1] | residual deg 0 | real-rooted
+(4,) extra integer roots: [0, 0] | residual deg 0 | real-rooted
+(2, 2) extra integer roots: [1, 1] | residual deg 0 | real-rooted
+(5,) extra integer roots: [0, 0, 0] | residual deg 0 | real-rooted
+(4, 1) extra integer roots: [1] | residual deg 2 
+(2, 2, 1) extra integer roots: [2] | residual deg 2 
+(6,) extra integer roots: [0, 0, 0, 0] | residual deg 0 | real-rooted
+(3, 3) extra integer roots: [1] | residual deg 3 
+(3, 1, 1, 1) extra integer roots: [2] | residual deg 2 
+(2, 2, 2) extra integer roots: [2, 2] | residual deg 2 
+(2, 2, 1, 1) extra integer roots: [2] | residual deg 3 
+(7,) extra integer roots: [0, 0, 0, 0, 0] | residual deg 0 | real-rooted
+(6, 1) extra integer roots: [1] | residual deg 4 
+(2, 2, 2, 1) extra integer roots: [2] | residual deg 4 
+(8,) extra integer roots: [0, 0, 0, 0, 0, 0] | residual deg 0 | real-rooted
+(4, 4) extra integer roots: [1] | residual deg 5 
+(3, 3, 2) extra integer roots: [2] | residual deg 5 
+(2, 2, 2, 2) extra integer roots: [2] | residual deg 5 
+(2, 2, 2, 1, 1) extra integer roots: [2] | residual deg 5 
+(9,) extra integer roots: [0, 0, 0, 0, 0, 0, 0] | residual deg 0 | real-rooted
+(8, 1) extra integer roots: [1] | residual deg 6 
+(4, 2, 2, 1) extra integer roots: [2] | residual deg 6 
+(2, 2, 2, 2, 1) extra integer roots: [2] | residual deg 6 
+(10,) extra integer roots: [0, 0, 0, 0, 0, 0, 0, 0] | residual deg 0 | real-rooted
+(2, 2, 2, 2, 2) extra integer roots: [2, 3] | residual deg 6 
+(2, 2, 2, 2, 1, 1) extra integer roots: [2, 3] | residual deg 6 
+(11,) extra integer roots: [0, 0, 0, 0, 0, 0, 0, 0, 0] | residual deg 0 | real-rooted
+(10, 1) extra integer roots: [1] | residual deg 8 
+(8, 2, 1) extra integer roots: [1] | residual deg 8 
+(5, 3, 2, 1) extra integer roots: [2] | residual deg 8 
+(4, 3, 2, 1, 1) extra integer roots: [2] | residual deg 8 
+(3, 1, 1, 1, 1, 1, 1, 1, 1) extra integer roots: [5] | residual deg 2 
+(2, 2, 2, 2, 2, 1) extra integer roots: [2, 3] | residual deg 7 
+(2, 2, 2, 2, 1, 1, 1) extra integer roots: [3] | residual deg 7 
+(12,) extra integer roots: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | residual deg 0 | real-rooted
+(8, 4) extra integer roots: [1] | residual deg 9 
+(2, 2, 2, 2, 2, 2) extra integer roots: [2, 3] | residual deg 8 
+(2, 2, 2, 2, 2, 1, 1) extra integer roots: [2, 3] | residual deg 8 
+(13,) extra integer roots: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | residual deg 0 | real-rooted
+(12, 1) extra integer roots: [1] | residual deg 10 
+(4, 4, 4, 1) extra integer roots: [2] | residual deg 10 
+(4, 3, 1, 1, 1, 1, 1, 1) extra integer roots: [4] | residual deg 6 
+(3, 2, 2, 2, 2, 2) extra integer roots: [3] | residual deg 10 
+(3, 2, 2, 2, 2, 1, 1) extra integer roots: [3] | residual deg 10 
+(2, 2, 2, 2, 2, 2, 1) extra integer roots: [2, 3] | residual deg 9 
+(2, 2, 2, 2, 2, 1, 1, 1) extra integer roots: [3] | residual deg 9 
