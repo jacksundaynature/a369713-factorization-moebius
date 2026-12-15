@@ -1,0 +1,12 @@
+Individual runs of the four full-mode-only checks, Python 3.9.6, by the reviser, 2026-12-15.
+These were run one by one with 'python3 verify/verify.py <check>', not through 'run_all.py --full'.
+positive_6_4_2_2 and rank3_reduction_full ran while other checks were running on other cores; positive_5_4_3_2 and positive_4_4_4_2 ran one after the other, alone.
+A single '--full' run was not made: the sum of the measured times (fast mode 232 s plus these four, 1,963 s) is about 37 minutes, over the 30-minute budget for this revision.
+PASS (exit code 0; output below)
+{"check": "positive_6_4_2_2", "peak_rss_bytes": 1089110016, "result": {"bad": 0, "columns": 34544, "computed_pairs": 24304060, "elements": 79921, "intervals": 45763158, "marked_steps": 5517484}, "seconds": 340.668}
+PASS (exit code 0; output below)
+{"check": "positive_5_4_3_2", "peak_rss_bytes": 2112700416, "result": {"bad": 0, "columns": 53116, "computed_pairs": 50521426, "elements": 113773, "intervals": 74024304, "marked_steps": 7940436}, "seconds": 886.269}
+PASS (exit code 0; output below)
+{"check": "positive_4_4_4_2", "peak_rss_bytes": 2614280192, "result": {"bad": 0, "columns": 19125, "computed_pairs": 16079673, "elements": 127750, "intervals": 86261132, "marked_steps": 2280164}, "seconds": 337.601}
+PASS (exit code 0; output below)
+{"check": "rank3_reduction_full", "peak_rss_bytes": 48889856, "result": {"configurations": 312955, "direct_intervals": 863834, "direct_shapes": 41, "direct_types": 558, "equal_active_targets_5": 224, "retentions": 295505, "translations": 4378, "tuples_4": 1001, "tuples_5": 792, "tuples_6": 924}, "seconds": 397.732}

@@ -4,6 +4,13 @@
 > A self-contained write-up of the classification results of 2026-12-14, with certificates and a verifier
 > ([how to read and reproduce it](papers/cm-classification/README.md)). Produced entirely by AI systems, refereed
 > only by another run of the same model family; **no human has verified it, and novelty is not established**.
+>
+> **Paper 2 (2026-12-15): [Order structure and Möbius sign alternation of multiset-partition posets](papers/moebius-order/paper.md).**
+> Lattice and characteristic-polynomial classifications, intervals of ranks two and three, and Möbius sign
+> alternation in explicitly stated domains (the unrestricted classification remains open); with certificates and a
+> verifier ([status and how to reproduce](papers/moebius-order/README.md)). AI-produced (Codex author; Claude referee
+> and reviser); **no human has verified it; the one-colour results may already be in Ziegler (1986), which we have
+> not read**.
 
 For n > 1, order the factorizations of n (multisets of integers > 1 with product n) by refinement, with the
 one-factor factorization {n} on top, and let μ_n(x) := μ(x, {n}) be the Möbius function. OEIS A369713 lists

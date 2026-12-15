@@ -1,0 +1,195 @@
+{
+  "positive_lattice": [
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "negative_lattice": [
+    [
+      5
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      2,
+      1,
+      1
+    ]
+  ],
+  "upper_negative": [
+    [
+      8
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      4,
+      1,
+      1
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      1,
+      1
+    ]
+  ],
+  "lower_negative": [
+    [
+      8
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "result": {
+    "lattice_cases": 8,
+    "diamond_bases": [
+      {
+        "shape": [
+          7
+        ],
+        "upper": true,
+        "forks": 19,
+        "bound_pairs": 60,
+        "global_diamond": true,
+        "total_diamond": true
+      },
+      {
+        "shape": [
+          4,
+          2
+        ],
+        "upper": true,
+        "forks": 82,
+        "bound_pairs": 237,
+        "global_diamond": true,
+        "total_diamond": true
+      },
+      {
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "upper": true,
+        "forks": 342,
+        "bound_pairs": 1116,
+        "global_diamond": true,
+        "total_diamond": true
+      },
+      {
+        "shape": [
+          7
+        ],
+        "upper": false,
+        "forks": 19,
+        "bound_pairs": 97,
+        "global_diamond": true,
+        "total_diamond": true
+      },
+      {
+        "shape": [
+          4,
+          1
+        ],
+        "upper": false,
+        "forks": 16,
+        "bound_pairs": 43,
+        "global_diamond": true,
+        "total_diamond": true
+      },
+      {
+        "shape": [
+          1,
+          1,
+          1
+        ],
+        "upper": false,
+        "forks": 3,
+        "bound_pairs": 3,
+        "global_diamond": true,
+        "total_diamond": true
+      }
+    ],
+    "rank_two_widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "polynomials": {
+      "(1,)": [
+        1
+      ],
+      "(2, 1)": [
+        1,
+        -2,
+        1
+      ],
+      "(2, 2)": [
+        -1,
+        3,
+        -3,
+        1
+      ],
+      "(3, 1)": [
+        -1,
+        2,
+        -2,
+        1
+      ],
+      "(2, 1, 1)": [
+        -3,
+        6,
+        -4,
+        1
+      ]
+    }
+  }
+}

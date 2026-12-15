@@ -1,0 +1,63 @@
+# Order structure and Möbius sign alternation
+
+Read [paper.md](paper.md). It is GitHub-flavoured Markdown with MathJax, and displays use `math` fences.
+
+## Status: read this first
+
+- **Everything here was produced by AI systems. No human has verified any proof or computation.**
+- OpenAI Codex wrote the first version of the manuscript, the verifier and the certificates.
+- Anthropic Claude (model Opus 5.5) wrote one adversarial referee report on that version and recommended minor revision. Claude belongs to a model family different from Codex.
+- Claude then made this revision. A second-round AI review of the changes (Claude, the same model family as the reviser) recommended acceptance after trivial edits; no human has reviewed it. The coordinator applied that review's six listed replacements and nothing else.
+- The coordinator, also Claude, recompiled the Lean files. `FactorizationOrder4.lean`, which Section 10 cites, was written by Claude and recompiled on 2026-12-15 (exit code 0, standard axioms only). No Lean was run for this manuscript.
+- **Novelty is not established.** We have not obtained Ziegler's full text (JCTA 42, 1986). The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably his. The one-colour (A) threshold nineteen/twenty is at risk of being there too. A public author-hosted scan exists, and a human should read it.
+- Rendering was checked at source level only.
+
+## What is claimed
+
+- Complete classifications of latticehood and of integral splitting of the characteristic polynomial.
+- Global and total diamond classifications.
+- Six rank-two and exactly 1,421 rank-three interval types.
+- The disconnected rank-three classification.
+- The one-colour (A)/(B)/(C) thresholds.
+- Eight minimal (A) obstructions for at most four repeated colours.
+
+Unrestricted (A) remains open. The unrefereed five-colour extension is not used.
+
+## Main change in the revision
+
+The referee found a written gap in the rank-three reduction (paper, Section 5.1). The revision makes three changes there:
+
+- It replaces the gap by full proofs: Lemma 5.2A (interval presentation), the expanded Lemma 5.2, and Lemma 5.2B (signature transfer).
+- It adds the missing comparison of a pair with its complementary triple in profile (3,2), and reruns the closure test and the census. The signatures rose from 406 to 659 and the configurations from 37,773 to 57,309. The type count is unchanged at 1,421.
+- It adds bounded computer tests of the reduction (`rank3_reduction`). These are evidence, not proof.
+
+The response to every required change is tabulated in Section 12 of the paper.
+
+## Reproducing the finite checks
+
+```sh
+python3 verify/run_all.py          # fast mode (default)
+python3 verify/run_all.py --full   # every check
+```
+
+| Mode | What it runs | What it does NOT run |
+|---|---|---|
+| fast (default) | Every finite premise of the paper except the three largest positive maxima, plus the bounded rank-three tests at the smaller range | `positive_6_4_2_2`, `positive_5_4_3_2`, `positive_4_4_4_2`, `rank3_reduction_full` |
+| `--full` | Every check | nothing |
+
+Fast mode lists the omitted checks as NOT RUN. It never counts them as passed. Fast mode therefore does **not** verify Proposition 7.3 for (6,4,2,2), (5,4,3,2) and (4,4,4,2), on which Theorem 7.5 depends.
+
+**Recorded runs (Python 3.9.6, 2026-12-15, by the reviser).**
+
+- Fast mode: 14 of 18 checks ran, all PASS, in 232 seconds. Peak memory was 0.15 GB. The output is in `verification_summary.txt`.
+- Full mode was **not** run as one command. Its estimated time, about 37 minutes, was over the budget.
+- The four full-only checks were each run individually and all PASS: `positive_6_4_2_2` (341 s), `positive_5_4_3_2` (886 s, 2.11 GB), `positive_4_4_4_2` (338 s, 2.61 GB) and `rank3_reduction_full` (398 s). The output is in `verification_full_only_individual.txt`.
+
+Python 3.10 or later is faster, because it has `int.bit_count`. Python 3.9 uses a slower fallback. Only the standard library is used, and the core verifier is the single file `verify/verify.py`. Fast mode writes `verification_summary.txt`; full mode writes `verification_summary_full.txt`.
+
+## Files
+
+- `paper.md`: the paper.
+- `certificates/`: exact endpoints, expected counts, equality-pattern representatives (`patterns5.json` was regenerated in revision), and the rank-three catalogue. `certificate_manifest.json` records sizes and SHA-256 values.
+- `verify/`: the verifier and the runner.
+- `inconsistencies.md`: the reconciliation with the source reports, and the changes made in revision (items 24–28).

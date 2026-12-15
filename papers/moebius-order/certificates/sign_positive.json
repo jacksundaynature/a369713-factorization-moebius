@@ -1,0 +1,66 @@
+[
+  {
+    "shape": [
+      19
+    ],
+    "elements": 490,
+    "intervals": 58459
+  },
+  {
+    "shape": [
+      11,
+      4
+    ],
+    "elements": 2876,
+    "intervals": 606621
+  },
+  {
+    "shape": [
+      5,
+      4,
+      4
+    ],
+    "elements": 13528,
+    "intervals": 3697221
+  },
+  {
+    "shape": [
+      7,
+      2,
+      2,
+      2
+    ],
+    "elements": 22699,
+    "intervals": 6556665
+  },
+  {
+    "shape": [
+      6,
+      4,
+      2,
+      2
+    ],
+    "elements": 79921,
+    "intervals": 45763158
+  },
+  {
+    "shape": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "elements": 113773,
+    "intervals": 74024304
+  },
+  {
+    "shape": [
+      4,
+      4,
+      4,
+      2
+    ],
+    "elements": 127750,
+    "intervals": 86261132
+  }
+]

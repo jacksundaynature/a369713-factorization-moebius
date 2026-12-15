@@ -1,0 +1,21 @@
+{
+  "range_C": [
+    1,
+    21
+  ],
+  "A_maximum": 19,
+  "result": {
+    "A19": {
+      "elements": 490,
+      "intervals": 58459,
+      "columns": 490,
+      "computed_pairs": 58459,
+      "bad": 0,
+      "marked_steps": 0
+    },
+    "C_range": [
+      1,
+      21
+    ]
+  }
+}
