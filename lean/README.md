@@ -752,3 +752,93 @@ is inherited by divisors and is unaffected by multiplying by a simple prime: thi
 `reviews/ANS-197-…`. (V4) The same for lower intervals (from the bottom element, the prime factorization). Not
 formalized: any topological statement (Cohen–Macaulayness, shellability), and the finite classifications of sign
 alternation.
+
+## `FactorizationOrder4.lean` (added 2026-12-15)
+
+Extends `FactorizationOrder3.lean` (its first 4,150 lines are unchanged; 5,327 lines in total). Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, every `#print axioms` lists only `propext`, `Classical.choice`, `Quot.sound`. No human has read it. These formalize statements of earlier reports in this repository; none is claimed as new.
+
+Method: explicit finite intervals are handled by certificates (elements, covers, up-sets, Möbius values) produced by exhaustive search outside Lean and checked inside Lean by `decide +kernel`; `certValid_moebius` proves that a valid certificate gives the values of the official `intervalMoebius`.
+
+### `certValid_moebius`
+
+```lean
+theorem certValid_moebius {n : ℕ} {E C U : List (List ℕ)} {M : List ℤ} {t : ℕ}
+    (hv : CertValid n E C U M t) (V : Factorization n) (hV : V.val = certElem E t) :
+    ∀ i < E.length, ∀ z : Factorization n, z.val = certElem E i →
+      intervalMoebius z V = M.getD i 0
+```
+
+### `alternation_failure_5442`
+
+```lean
+theorem alternation_failure_5442 :
+    alternationLower ≤ alternationUpper ∧
+    alternationLower.val.card - alternationUpper.val.card = 5 ∧
+    intervalMoebius alternationLower alternationUpper = 1
+```
+
+### `alternation_failure_5442_card`
+
+```lean
+theorem alternation_failure_5442_card :
+    (strictIntervalAbove alternationLower alternationUpper).card = 39
+```
+
+### `not_intervalAlternating_5442`
+
+```lean
+theorem not_intervalAlternating_5442 : ¬ IntervalAlternating (2 ^ 5 * 3 ^ 4 * 5 ^ 4 * 7 ^ 2)
+```
+
+### `bottom_alternation_failure_7776`
+
+```lean
+theorem bottom_alternation_failure_7776 :
+    bottomFailureLower ≤ bottomFailureUpper ∧
+    bottomFailureLower.val.card - bottomFailureUpper.val.card = 8 ∧
+    intervalMoebius bottomFailureLower bottomFailureUpper = -2
+```
+
+### `not_intervalAlternating_7776`
+
+```lean
+theorem not_intervalAlternating_7776 : ¬ IntervalAlternating (2 ^ 5 * 3 ^ 5)
+```
+
+### `not_bottomAlternating_7776`
+
+```lean
+theorem not_bottomAlternating_7776 : ¬ BottomAlternating (2 ^ 5 * 3 ^ 5)
+```
+
+### `intervalMoebius_rank_three`
+
+```lean
+theorem intervalMoebius_rank_three {n : ℕ} (x y : Factorization n) (hxy : x ≤ y)
+    (hr : y.val.card + 3 = x.val.card) :
+    intervalMoebius x y =
+      (((strictIntervalAbove x y).filter (fun z => z.val.card = y.val.card + 2)).card : ℤ) +
+      (((strictIntervalAbove x y).filter (fun z => z.val.card = y.val.card + 1)).card : ℤ) - 1 -
+      ∑ a ∈ (strictIntervalAbove x y).filter (fun z => z.val.card = y.val.card + 2),
+        ((intervalMiddles a y).card : ℤ)
+```
+
+### `hexagon_interval_disconnected`
+
+```lean
+theorem hexagon_interval_disconnected :
+    hexagonLower ≤ hexagonUpper ∧
+    hexagonUpper.val.card + 3 = hexagonLower.val.card ∧
+    intervalMoebius hexagonLower hexagonUpper = -1 ∧
+    ∃ P : Factorization (2 ^ 9 * 3 ^ 2) → Prop,
+      (∃ z, hexagonLower < z ∧ z < hexagonUpper ∧ P z) ∧
+      (∃ z, hexagonLower < z ∧ z < hexagonUpper ∧ ¬ P z) ∧
+      ∀ z w, hexagonLower < z → w < hexagonUpper → z ≤ w → (P z ↔ P w)
+```
+
+### `factorization_36_not_lower_semimodular`
+
+```lean
+theorem factorization_36_not_lower_semimodular :
+    ∃ x y z : Factorization 36, x ≠ y ∧ x ⋖ z ∧ y ⋖ z ∧ ¬ ∃ w, w ⋖ x ∧ w ⋖ y
+```
