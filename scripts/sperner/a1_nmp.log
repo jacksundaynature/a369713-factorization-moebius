@@ -18,3 +18,13 @@ a=37 size=120770 NMP_all=True fail=[] sec=9.1
 a=38 size=146785 NMP_all=True fail=[] sec=11.9
 a=39 size=177970 NMP_all=True fail=[] sec=15.7
 a=40 size=215308 NMP_all=True fail=[] sec=21.2
+a=41 size=259891 NMP_all=True fail=[] sec=26.7
+a=42 size=313065 NMP_all=True fail=[] sec=34.2
+a=43 size=376326 NMP_all=True fail=[] sec=43.0
+a=44 size=451501 NMP_all=True fail=[] sec=54.3
+a=45 size=540635 NMP_all=True fail=[] sec=64.7
+a=46 size=646193 NMP_all=True fail=[] sec=80.9
+a=47 size=770947 NMP_all=True fail=[] sec=100.2
+a=48 size=918220 NMP_all=True fail=[] sec=125.3
+a=49 size=1091745 NMP_all=True fail=[] sec=156.3
+done

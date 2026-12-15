@@ -32,3 +32,12 @@ k=30 a=62 |lo|=28629 |hi|=35471 NMP=True sec=9.8
 k=31 a=64 |lo|=35471 |hi|=43820 NMP=True sec=13.1
 k=32 a=66 |lo|=43820 |hi|=53963 NMP=True sec=17.6
 k=33 a=68 |lo|=53963 |hi|=66273 NMP=True sec=24.4
+k=34 a=70 |lo|=66273 |hi|=81156 NMP=True sec=31.2
+k=35 a=72 |lo|=81156 |hi|=99133 NMP=True sec=41.1
+k=36 a=74 |lo|=99133 |hi|=120770 NMP=True sec=51.4
+k=37 a=76 |lo|=120770 |hi|=146785 NMP=True sec=66.3
+k=38 a=78 |lo|=146785 |hi|=177970 NMP=True sec=81.9
+k=39 a=80 |lo|=177970 |hi|=215308 NMP=True sec=105.6
+k=40 a=82 |lo|=215308 |hi|=259891 NMP=True sec=131.6
+k=41 a=84 |lo|=259891 |hi|=313065 NMP=True sec=170.2
+done
