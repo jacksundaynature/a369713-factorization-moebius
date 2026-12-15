@@ -14,6 +14,9 @@
 > and reviser); **no human has verified it; the one-colour results may already be in Ziegler (1986), which we have
 > not read**.
 >
+> **Paper 4 (2026-12-16): [Automorphisms and reconstruction of the factorization posets](papers/automorphisms/paper.md).**
+> For every shape λ of mass ≥ 6 the automorphism group of V_λ is the group permuting colours of equal multiplicity, and λ can be recovered from the poset V_λ (except that (2) and (1,1) give the same poset); in particular the refinement order on the partitions of an integer n ≥ 6 has no non-trivial automorphism. Computer-assisted; AI-written, refereed by two AI referees (one from a different AI system), not checked by a human; Ziegler's 1986 paper on the one-colour poset could not be obtained ([status and how to reproduce](papers/automorphisms/README.md)).
+>
 > **Paper 3 (2026-12-15): [Rank numbers of multiset-partition posets: log-concavity, its failures, and preservation under simple colours](papers/rank-numbers/paper.md).**
 > A kernel identity and a preservation lemma for adjoining simple colours, certified for all cores of mass at most 22
 > and all one-colour cores up to 120; inequalities at both ends of the row for all shapes; a many-colour theorem
