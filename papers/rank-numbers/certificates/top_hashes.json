@@ -1,0 +1,6 @@
+{
+ "description": "SHA-256 of the canonical list sorted([[c, M_m(c)] for nonzero M_m(c)]) (compact JSON) computed from the source report data by a different method (product rule); the verifier recomputes M_m by binomial inversion and compares.",
+ "1": "c82fba9e4749a25e24e349c410dc4c591add222e19ccf5a83ab3b7deaf2b6c45",
+ "2": "d9cbc9d67345f66eb45dc739769b488513ffb7050b45d484edf6eb2521c68e4a",
+ "3": "2ec99b9c8aec503e081d866ea53555d461f9765c98ecd3bf6c07ffb09239e100"
+}

@@ -1,0 +1,25 @@
+Exact standalone replay; Python 3.9.6
+Mode: FAST (default)
+No Lean run. Peaks are self-reported by resource.getrusage of each child process.
+PASS rows seconds=3.937 peak_bytes=26345472
+{"check": "rows", "mode": "fast", "ok": true, "peak_rss_bytes": 26345472, "result": {"N": 22, "W2_W3_formulas_checked": 4504, "brute_force_agree": 66, "euler_product_agree": 124, "kernel_identity_checked": 1224, "lc_failed_positions": 126, "lc_failing_by_colours": {"1": 19, "2": 64}, "lc_failing_shapes": 83, "penultimate_formula_checked": 4504, "shapes": 4507, "singleton_recurrence_checked": 1513, "unimodality_failures": 0}, "seconds": 3.937}
+PASS onecolour seconds=0.567 peak_bytes=83378176
+{"check": "onecolour", "mode": "fast", "ok": true, "peak_rss_bytes": 83378176, "result": {"failed_positions": 25679, "failures_outside_upper_half": 30, "n_max": 2000, "partition_function_lc_failures_r_le_999": [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]}, "seconds": 0.567}
+PASS twocolour seconds=0.419 peak_bytes=23560192
+{"check": "twocolour", "mode": "fast", "ok": true, "peak_rss_bytes": 23560192, "result": {"A": 50, "lc_failing": 1128, "two_colour_shapes": 1275}, "seconds": 0.419}
+PASS top seconds=3.435 peak_bytes=124403712
+{"check": "top", "mode": "fast", "ok": true, "peak_rss_bytes": 124403712, "result": {"1": {"classes": 4, "negative": [[[0, 0, 0, 1], -1]], "nonzero": 67, "sha256": "c82fba9e4749a25e24e349c410dc4c591add222e19ccf5a83ab3b7deaf2b6c45", "simplex_points": 70}, "2": {"classes": 6, "negative": [], "nonzero": 2999, "sha256": "d9cbc9d67345f66eb45dc739769b488513ffb7050b45d484edf6eb2521c68e4a", "simplex_points": 3003}, "3": {"classes": 8, "negative": [[[0, 0, 0, 0, 0, 0, 0, 1], -1]], "nonzero": 125963, "pair_coefficients_with_top_class": [2, 2, 29, 66, 65, 57, 39, 31], "sha256": "2ec99b9c8aec503e081d866ea53555d461f9765c98ecd3bf6c07ffb09239e100", "simplex_points": 125970, "values_checked_against_rows": 2700}}, "seconds": 3.435}
+PASS bottom seconds=18.414 peak_bytes=89604096
+{"check": "bottom", "mode": "fast", "ok": true, "peak_rss_bytes": 89604096, "result": {"engines": [{"direct_shapes": 82, "failing": [[4]], "k": 3, "types": 308, "uniform_d": 6}, {"direct_shapes": 624, "failing": [[5]], "k": 4, "types": 2286, "uniform_d": 10}, {"direct_shapes": 3653, "failing": [[6], [8]], "k": 5, "types": 13148, "uniform_d": 14}, {"direct_shapes": 18246, "failing": [[7], [9], [11], [13]], "k": 6, "types": 64676, "uniform_d": 18}], "theoremC_d0_k2_to_6": [12, 25, 45, 70, 100]}, "seconds": 18.414}
+PASS sharpness seconds=0.74 peak_bytes=19070976
+{"check": "sharpness", "mode": "fast", "ok": true, "peak_rss_bytes": 19070976, "result": {"K22_column1": [1, 8, 11, 5, 1], "K2K2_column1": [1, 8, 13, 6, 1], "W(3,1)": [1, 3, 2, 1], "composition_entries_checked": 4320, "cubic_discriminant": -23, "false_substitutes": "all seven counterexamples reproduced", "griffiths_mezo_recurrence_checked": 649, "index0_failing_shapes": [[4], [5], [6], [7], [8], [4, 4], [9], [5, 4], [10], [6, 4], [5, 5]], "index0_shapes_checked": 138, "interval_support_counterexample": [1, 2, 1, 0, 15, 6, 1]}, "seconds": 0.74}
+PASS wy_small seconds=9.585 peak_bytes=21004288
+{"check": "wy_small", "mode": "fast", "ok": true, "peak_rss_bytes": 21004288, "result": {"all_cores_mass_le_12": 271, "one_colour_a_le_40": 40, "parts_ge2_mass_13_16": 154}, "seconds": 9.585}
+PASS wy_mass seconds=247.594 peak_bytes=27770880
+{"check": "wy_mass", "mode": "fast", "ok": true, "peak_rss_bytes": 27770880, "result": {"cores_per_mass_13_22": {"13": 24, "14": 34, "15": 41, "16": 55, "17": 66, "18": 88, "19": 105, "20": 137, "21": 165, "22": 210}, "parts_ge2_mass_17_22": 771, "slowest_core_seconds": 2.58}, "seconds": 247.594}
+PASS wy_onecolour seconds=66.249 peak_bytes=43073536
+{"check": "wy_onecolour", "mode": "fast", "ok": true, "peak_rss_bytes": 43073536, "result": {"certified": 40, "one_colour_range": [41, 80], "slowest_core_seconds": 4.91}, "seconds": 66.249}
+PASS audit seconds=0.002 peak_bytes=17170432
+{"check": "audit", "mode": "fast", "ok": true, "peak_rss_bytes": 17170432, "result": {"folder_bytes": 220470, "manifest_entries": 3, "privacy": "pass", "source_rendering": "pass"}, "seconds": 0.002}
+OVERALL PASS mode=fast checks_run=10 of 10 seconds=351.189 peak_bytes=124403712
+Fast-mode target under 600 seconds: MET

@@ -1,0 +1,14 @@
+{
+ "certificates/expected.json": {
+  "bytes": 2580,
+  "sha256": "71206e0897af494d58c6bb31366e38d4859ad847efbe02070e40b7737062753f"
+ },
+ "certificates/top_hashes.json": {
+  "bytes": 468,
+  "sha256": "339c3dd8341e9ed805fd392b1a15b409b1c78196b77f90795f9d247cd955ad35"
+ },
+ "certificates/wy_records.json": {
+  "bytes": 70942,
+  "sha256": "00b2f6178badccc83e3f9752c903bcd6b584b43ec238c4e2c50d370ed1fa8b3f"
+ }
+}
