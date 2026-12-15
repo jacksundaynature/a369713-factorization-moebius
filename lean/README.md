@@ -1638,3 +1638,32 @@ Differences from the paper:
 Full compile: exit 0, 11 s, max RSS 3,024,176 KB; every #print axioms gives [propext, Classical.choice, Quot.sound].
 ```
 
+## `RankNumbersEnds.lean` (added 2026-12-15)
+
+A separate self-contained file (892 lines; it repeats verbatim 50 declarations of `RankNumbers4.lean`) with parts of Section 6 of Paper 3. Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound`. About 10 seconds, about 3 GB. No human has read it. Nothing is claimed as new.
+
+Proved: strictness in Theorem 6.1 (W_1·W_3 < W_2² when Ω(N) ≥ 3 and ω(N) ≥ 2; by a different proof, not using Proposition 2.2); the eight one-colour exceptions of Theorem 6.4 (they do fail); Theorem 6.3, part 2, for one colour (ω(N) = 1: W_{n−2}·W_{n−4} ≤ W_{n−3}² holds iff n ≤ 7; with natural-number subtraction this is trivially true for n ≤ 3). **Not formalized:** Theorem 6.3 part 1 and part 2 for two or more colours, the positive direction of Theorem 6.4, Corollary 6.5 as a whole.
+
+Main statements (verbatim, extracted from the file by the coordinator):
+
+```lean
+theorem rankNumber_logConcave_two_strict {N : ℕ} (hn : 3 ≤ N.primeFactorsList.length)
+    (hd : 2 ≤ N.primeFactors.card) :
+    rankNumber N 1 * rankNumber N 3 < rankNumber N 2 ^ 2
+
+theorem rankNumber_bottom_exceptions {p : ℕ} (hp : p.Prime) :
+    rankNumber (p ^ 4) 3 ^ 2 < rankNumber (p ^ 4) 2 * rankNumber (p ^ 4) 4 ∧
+    rankNumber (p ^ 5) 4 ^ 2 < rankNumber (p ^ 5) 3 * rankNumber (p ^ 5) 5 ∧
+    rankNumber (p ^ 6) 5 ^ 2 < rankNumber (p ^ 6) 4 * rankNumber (p ^ 6) 6 ∧
+    rankNumber (p ^ 8) 5 ^ 2 < rankNumber (p ^ 8) 4 * rankNumber (p ^ 8) 6 ∧
+    rankNumber (p ^ 7) 6 ^ 2 < rankNumber (p ^ 7) 5 * rankNumber (p ^ 7) 7 ∧
+    rankNumber (p ^ 9) 6 ^ 2 < rankNumber (p ^ 9) 5 * rankNumber (p ^ 9) 7 ∧
+    rankNumber (p ^ 11) 6 ^ 2 < rankNumber (p ^ 11) 5 * rankNumber (p ^ 11) 7 ∧
+    rankNumber (p ^ 13) 6 ^ 2 < rankNumber (p ^ 13) 5 * rankNumber (p ^ 13) 7
+
+theorem rankNumber_top_sub_three_one_colour {N : ℕ} (hN : N.primeFactors.card = 1) :
+    rankNumber N (N.primeFactorsList.length - 2) * rankNumber N (N.primeFactorsList.length - 4) ≤
+        rankNumber N (N.primeFactorsList.length - 3) ^ 2 ↔
+      N.primeFactorsList.length ≤ 7
+```
+

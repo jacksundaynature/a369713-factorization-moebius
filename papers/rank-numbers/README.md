@@ -108,3 +108,5 @@ Two Lean 4 files of this repository machine-check part of the paper: `../../lean
 The full correspondence table, with the declaration names, the exact scope of each, and how each differs from the paper, is Section 12 of the paper. While formalizing, no statement of the paper was found to be false or ambiguous, within the formalized scope. Section 12 was refereed once by an AI of the same model family, which read the Lean sources without compiling them (ANS-232).
 
 Section 12 (Lean) was added on 2026-12-15 (ANS-231) and refereed once (ANS-232); the coordinator applied the 15 replacements of ANS-232 and updated the review-status sentences. The fast verifier was run by the author on the revised text before those replacements (10/10 PASS, 349.8 s); the replacements touch prose only.
+
+Added later on 2026-12-15, not yet in the table of Section 12: `../../lean/RankNumbersEnds.lean` machine-checks strictness in Theorem 6.1, the eight exceptions of Theorem 6.4, and the one-colour case of Theorem 6.3(2).
