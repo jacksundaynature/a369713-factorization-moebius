@@ -10,6 +10,7 @@ Read [paper.md](paper.md). It is GitHub-flavoured Markdown with MathJax, and dis
 - Claude then made this revision. A second-round AI review of the changes (Claude, the same model family as the reviser) recommended acceptance after trivial edits; no human has reviewed it. The coordinator applied that review's six listed replacements and nothing else.
 - The coordinator, also Claude, recompiled the Lean files. `FactorizationOrder4.lean`, which Section 10 cites, was written by Claude and recompiled on 2026-12-15 (exit code 0, standard axioms only). No Lean was run for this manuscript.
 - **Novelty is not established.** We have not obtained Ziegler's full text (JCTA 42, 1986). The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably his. The one-colour (A) threshold nineteen/twenty is at risk of being there too. A public author-hosted scan exists, and a human should read it.
+- The coordinator ran the full verifier (`python3 verify/run_all.py --full`) once on this exact folder on 2026-12-15: 18 of 18 checks PASS, 2,150.6 seconds, peak memory 2,614,722,560 bytes (output in `verification_summary_full.txt`).
 - Rendering was checked at source level only.
 
 ## What is claimed
