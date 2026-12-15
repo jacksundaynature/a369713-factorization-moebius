@@ -1,0 +1,3 @@
+(5, 4, 3) core multisets 6014 templates 1916320 C without core-isolated value 464 templates on them 583815
+(5, 4, 3) enumerated 583815 templates with no fully isolated value of mass >= 2: 305187
+timeout 590 python3 templ.py full "(5,4,3)"  480.32s user 0.64s system 99% cpu 8:01.01 total

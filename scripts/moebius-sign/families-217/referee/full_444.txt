@@ -1,0 +1,1 @@
+timeout 590 python3 templ.py full "(4,4,4)"  588.94s user 1.01s system 99% cpu 9:50.01 total

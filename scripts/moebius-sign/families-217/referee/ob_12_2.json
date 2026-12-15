@@ -1,0 +1,1 @@
+{"shape":[12,2],"mode":"all","N":797,"orbits":797,"first_column":0,"last_column_exclusive":797,"pairs":76186,"evaluated":76186,"compressed_bytes":76186,"badA":1,"zeroA":14029,"badB":0,"zeroB":690,"witnessA":{"u":[[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[2,0],[2,0],[2,0],[0,1],[0,1]],"v":[[5,1],[7,1]],"rank":9,"mu":5},"witnessB":null,"max_abs":645,"seconds":0.00537729,"rss":2195456}

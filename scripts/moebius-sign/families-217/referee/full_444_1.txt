@@ -1,0 +1,2 @@
+(4, 4, 4) core multisets 6721 templates 2203809 C without core-isolated value 1696 templates on them 1268206
+(4, 4, 4) part 1/4 enumerated 317296 templates with no fully isolated value of mass >= 2: 219996
