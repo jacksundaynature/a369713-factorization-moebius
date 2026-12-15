@@ -1667,3 +1667,20 @@ theorem rankNumber_top_sub_three_one_colour {N : ℕ} (hN : N.primeFactors.card 
       N.primeFactorsList.length ≤ 7
 ```
 
+## `CMObstructions.lean` (added 2026-12-15): first machine-checked piece of Paper 1
+
+A separate self-contained file (648 lines; it repeats the official definitions it needs). Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound`. About 10 seconds, about 3.7 GB. No human has read it. Nothing is claimed as new.
+
+It checks the combinatorial part of the direct proof for the shape (9,2) in Proposition 5.7 of Paper 1: in the factorization order of N = 2^9·3^2, the open interval between u = 2·4·4·8·3·6 and v = 16·12·24 (a rank-3 interval) consists of exactly 12 elements, the two hexagons listed in the paper; every element is comparable with exactly 2 others; and the comparability graph has exactly 2 connected components. **Not formalized:** the topological conclusion (the order complex is two disjoint circles, so reduced H_0 ≠ 0 and the poset is not Cohen–Macaulay), and every other statement of Paper 1. Mathlib has no order complex, shellability, EL-labelling or Cohen–Macaulay property to state them with.
+
+```lean
+theorem openInterval92_eq : openInterval92 = H1 ∪ H2
+theorem card_openInterval92 : openInterval92.card = 12
+theorem openInterval92_degree : ∀ x ∈ openInterval92,
+    (openInterval92.filter fun y => y ≠ x ∧ (Refines x y ∨ Refines y x)).card = 2
+theorem openInterval92_components :
+    Nat.card (comparabilityGraph openInterval92).ConnectedComponent = 2
+```
+
+(Displayed for orientation; the exact text is in the file.)
+
