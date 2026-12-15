@@ -1992,3 +1992,98 @@ theorem corollary71_shapeConds (n : ℕ) (hn : 1 ≤ n) :
       (ShapeCondDualCL [n] ↔ n ≤ 13) := ...
 ```
 
+## `HallTheorem.lean` (added 2026-12-15): Philip Hall's theorem
+
+A general file (257 lines) that depends only on Mathlib and on nothing else in this repository. Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, all 11 `#print axioms` list only `propext`, `Classical.choice`, `Quot.sound`. About 10 seconds, about 2.4 GB. No human has read it. This is a classical theorem (P. Hall, 1936); the formalization is not claimed as new. A text search of the copy of Mathlib used here found no such statement in it; other Lean libraries and newer Mathlib versions were not searched.
+
+Statement: in a locally finite partial order, with Mathlib's `IncidenceAlgebra.mu`, for x < y the value μ(x,y) is the alternating sum of the numbers of chains x = z_0 < … < z_i = y (`hall_theorem`), equivalently the reduced Euler characteristic of the order complex of the open interval (`mu_eq_reducedEulerChar`), where that characteristic is *defined* as the alternating count of chains; no homology is involved. **Not done:** connecting this to the factorization orders of the other files (their Möbius function is a separate definition, `intervalMoebius`), and anything about homology, shellability or Cohen–Macaulayness.
+
+Statements (verbatim, generated from the file; proofs omitted):
+
+```lean
+Round 14: statements verbatim from HallTheorem.lean (proofs omitted). Namespace HallTheorem;
+variables: {α : Type*} [PartialOrder α] [LocallyFiniteOrder α] [DecidableEq α] [DecidableLE α]
+
+/-- A finite set is a chain (Mathlib's `IsChain` for `≤`, on the underlying set). -/
+def IsChainFinset (s : Finset α) : Prop := IsChain (· ≤ ·) (s : Set α)
+
+/-- Being a chain is decidable for a finite set. -/
+instance decidableIsChainFinset : DecidablePred (IsChainFinset (α := α)) := fun s =>
+  decidable_of_iff (∀ x ∈ s, ∀ y ∈ s, x ≠ y → x ≤ y ∨ y ≤ x) (by
+    simp only [IsChainFinset, IsChain, Set.Pairwise, Finset.mem_coe])
+
+/-- The subsets of the open interval `Ioo x y` that are chains: the faces of the order complex
+of `Ioo x y`, together with the empty face. -/
+def chainsIoo (x y : α) : Finset (Finset α) :=
+  (Ioo x y).powerset.filter IsChainFinset
+
+/-- The number of subsets of `Ioo x y` with `k` elements that are chains. -/
+def chainCount (x y : α) (k : ℕ) : ℕ := ((chainsIoo x y).filter fun s => s.card = k).card
+
+/-- The number `c_i(x, y)` of chains `x = z_0 < z_1 < ⋯ < z_i = y` of length `i`: for
+`i = 0` it is `1` if `x = y` and `0` otherwise; for `i ≥ 1` it is the number of subsets of
+`Ioo x y` with `i - 1` elements that are chains (and `0` unless `x < y`). -/
+def numChains (x y : α) : ℕ → ℕ
+  | 0 => if x = y then 1 else 0
+  | i + 1 => if x ≤ y ∧ x ≠ y then chainCount x y i else 0
+
+theorem mem_chainsIoo {x y : α} {s : Finset α} :
+    s ∈ chainsIoo x y ↔ s ⊆ Ioo x y ∧ IsChain (· ≤ ·) (s : Set α) := ...
+
+/-- The signed sum of chains of `Ioo x y`: `∑_s (-1)^(#s + 1)`. -/
+def hallSum (𝕜 : Type*) [Ring 𝕜] (x y : α) : 𝕜 :=
+  ∑ s ∈ chainsIoo x y, (-1 : 𝕜) ^ (s.card + 1)
+
+/-- The recursion satisfied by `hallSum`: decompose a nonempty chain by its greatest element. -/
+theorem hallSum_eq (𝕜 : Type*) [Ring 𝕜] (x z : α) :
+    hallSum 𝕜 x z = -(1 + ∑ m ∈ Ioo x z, hallSum 𝕜 x m) := ...
+
+/-- Hall's theorem, as a signed sum over chains: for `x < y`,
+`μ(x, y) = ∑_{s ⊆ Ioo x y chain} (-1)^(#s + 1)`. -/
+theorem mu_eq_hallSum (𝕜 : Type*) [Ring 𝕜] {x y : α} (hxy : x < y) :
+    mu 𝕜 x y = hallSum 𝕜 x y := ...
+
+/-- Grouping the signed sum by the number of elements. -/
+theorem hallSum_eq_sum_chainCount (𝕜 : Type*) [Ring 𝕜] (x y : α) :
+    hallSum 𝕜 x y =
+      ∑ k ∈ range ((Ioo x y).card + 1), (-1 : 𝕜) ^ (k + 1) * (chainCount x y k : 𝕜) := ...
+
+/-- **Philip Hall's theorem.** For `x < y` in a locally finite partial order,
+`μ(x, y) = ∑_{i ≥ 1} (-1)^i c_i(x, y)`, where `c_i(x, y) = numChains x y i` is the number of
+chains `x = z_0 < ⋯ < z_i = y`, counted as the subsets of `Ioo x y` with `i - 1` elements that
+are chains. (Chains longer than `#(Ioo x y) + 1` do not exist.) -/
+theorem hall_theorem (𝕜 : Type*) [Ring 𝕜] {x y : α} (hxy : x < y) :
+    mu 𝕜 x y = ∑ i ∈ Icc 1 ((Ioo x y).card + 1), (-1 : 𝕜) ^ i * (numChains x y i : 𝕜) := ...
+
+/-- Hall's theorem including the case `x = y`: for `x ≤ y`,
+`μ(x, y) = ∑_{i ≥ 0} (-1)^i c_i(x, y)` (with `c_0(x, y) = 1` iff `x = y`). -/
+theorem hall_theorem_of_le (𝕜 : Type*) [Ring 𝕜] {x y : α} (hxy : x ≤ y) :
+    mu 𝕜 x y = ∑ i ∈ range ((Ioo x y).card + 2), (-1 : 𝕜) ^ i * (numChains x y i : 𝕜) := ...
+
+/-- The reduced Euler characteristic of the order complex of `Ioo x y`, defined as the
+alternating count of chains: `-1 + ∑_{j ≥ 0} (-1)^j · #(chains of Ioo x y with j + 1
+elements)` (faces of dimension `j`). -/
+def reducedEulerChar (𝕜 : Type*) [Ring 𝕜] (x y : α) : 𝕜 :=
+  -1 + ∑ j ∈ range (Ioo x y).card, (-1 : 𝕜) ^ j * (chainCount x y (j + 1) : 𝕜)
+
+theorem chainCount_zero (x y : α) : chainCount x y 0 = 1 := ...
+
+/-- **Corollary.** For `x < y`, the Möbius function `μ(x, y)` equals the reduced Euler
+characteristic of the order complex of the open interval `Ioo x y`. -/
+theorem mu_eq_reducedEulerChar (𝕜 : Type*) [Ring 𝕜] {x y : α} (hxy : x < y) :
+    mu 𝕜 x y = reducedEulerChar 𝕜 x y := ...
+
+/-- Chains from `∅` to `univ` in the Boolean lattice of subsets of a three-element set:
+`c_0 = 0`, `c_1 = 1`, `c_2 = 6`, `c_3 = 6`, `c_4 = 0`. -/
+theorem boolean3_numChains :
+    (List.range 5).map (numChains (∅ : Finset (Fin 3)) Finset.univ) = [0, 1, 6, 6, 0] ∧
+      (Ioo (∅ : Finset (Fin 3)) Finset.univ).card = 6 := ...
+
+/-- Hall's theorem on the Boolean lattice of rank three: `μ(∅, univ) = -1 + 6 - 6 = -1`. -/
+theorem boolean3_mu : mu ℤ (∅ : Finset (Fin 3)) Finset.univ = -1 := ...
+
+/-- A four-element chain `0 < 1 < 2 < 3`: `c_1 = 1`, `c_2 = 2`, `c_3 = 1`, so
+`μ(0, 3) = -1 + 2 - 1 = 0`. -/
+theorem fin4_mu : mu ℤ (0 : Fin 4) 3 = 0 := ...
+```
+
