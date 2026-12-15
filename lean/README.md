@@ -1194,3 +1194,133 @@ theorem rankNumber_kernel_identity {N M : ℕ} (hN : 0 < N) (hM : Squarefree M)
       Nat.stirlingSecond M.primeFactors.card r * rankKernel N k r
 ```
 
+## `RankNumbers2.lean` (added 2026-12-15)
+
+Extends `RankNumbers.lean` (its first 1,058 lines are that file, unchanged) to 1,913 lines. Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound`. About 40 seconds, about 4.3 GB. No human has read it. It formalizes parts of Paper 3 of this repository; nothing is claimed as new.
+
+Contents: the preservation lemma of Paper 3 (Lemma 3.1) as a statement about sequences and kernels (`kernelApply_logConcave`: a kernel satisfying the WY condition for k ≥ 2 maps log-concave sequences with interval support to log-concave sequences); log-concavity of the rows of the Stirling numbers of the second kind, proved inside the file (`stirlingSecond_row`); the link to factorizations (`rankNumber_logConcave_of_wy`); and three unconditional consequences: for every prime p and every squarefree M prime to p, the rank numbers of p^2·M and of p^3·M are log-concave, and those of p^4·M are log-concave when M ≠ 1 (the families (2,1^j), (3,1^j), and (4,1^j) with j ≥ 1). Here "log-concave" is `SeqLogConcave`, i.e. W_i·W_{i+2} ≤ W_{i+1}^2 for all i; interval support of these rows is not part of the three corollaries.
+
+**Differences from the paper and what is not formalized:** interval support of the output (`kernelApply_intervalSupport`) takes the band condition of Lemma 2.5 as an explicit hypothesis, and Lemma 2.5 itself is not proved for general kernels; the factorization K_(β,1) = K_β∘K_(1) of Theorem 4.1, every kernel other than p^2, p^3, p^4 (in particular all kernels with two or more repeated colours and the 1-colour range up to a = 120), the inequalities at the ends, and the many-colour theorem are not formalized.
+
+Statements (verbatim, generated from the file; the first part repeats `RankNumbers.lean`'s additions only where listed):
+
+```lean
+== RankNumbers2.lean: seventh batch (definitions in full; theorem statements up to `:=`)
+
+def SeqLogConcave (x : ℕ → ℕ) : Prop := ∀ i, x i * x (i + 2) ≤ x (i + 1) ^ 2
+
+def SeqIntervalSupport (x : ℕ → ℕ) : Prop :=
+  ∀ i j l, i ≤ j → j ≤ l → 0 < x i → 0 < x l → 0 < x j
+
+def kernelApply (K : ℕ → ℕ → ℕ) (x : ℕ → ℕ) (R k : ℕ) : ℕ :=
+  ∑ r ∈ Finset.range (R + 1), K k r * x r
+
+def wyCoeff (K : ℕ → ℕ → ℕ) (k r s : ℕ) : ℤ :=
+  if r = s then (K k r : ℤ) ^ 2 - K (k - 1) r * K (k + 1) r
+  else 2 * K k r * K k s - K (k - 1) r * K (k + 1) s - K (k - 1) s * K (k + 1) r
+
+def WYCondition (K : ℕ → ℕ → ℕ) (k : ℕ) : Prop :=
+  ∀ m ℓ, 1 ≤ ℓ → 0 ≤ ∑ r ∈ Finset.Icc ℓ (m / 2), wyCoeff K k r (m - r)
+
+theorem kernelApply_logConcave {K : ℕ → ℕ → ℕ} {x : ℕ → ℕ} {R : ℕ} (hx0 : x 0 = 0)
+    (hxR : ∀ r, R < r → x r = 0) (hlc : SeqLogConcave x) (hint : SeqIntervalSupport x)
+    (hK0 : ∀ r, 1 ≤ r → K 0 r = 0) (hwy : ∀ k, 2 ≤ k → WYCondition K k) :
+    SeqLogConcave (kernelApply K x R)
+
+theorem kernelApply_intervalSupport {K : ℕ → ℕ → ℕ} {x : ℕ → ℕ} {R b : ℕ} (hx0 : x 0 = 0)
+    (hxR : ∀ r, R < r → x r = 0) (hint : SeqIntervalSupport x)
+    (hband : ∀ k r, 1 ≤ r → (0 < K k r ↔ r ≤ k ∧ k ≤ r + b)) :
+    SeqIntervalSupport (kernelApply K x R)
+
+def bandKernel (b : ℕ) (Q : ℕ → ℕ → ℕ) (k r : ℕ) : ℕ :=
+  if 1 ≤ r ∧ r ≤ k ∧ k ≤ r + b then Q (k - r) r else 0
+
+theorem bandKernel_ne_zero {b : ℕ} {Q : ℕ → ℕ → ℕ} {k r : ℕ} (h : bandKernel b Q k r ≠ 0) :
+    r ≤ k ∧ k ≤ r + b
+
+theorem wy_of_bounded {K : ℕ → ℕ → ℕ} {b k : ℕ}
+    (hband : ∀ k' r', K k' r' ≠ 0 → r' ≤ k' ∧ k' ≤ r' + b)
+    (h : ∀ m < 2 * k + 3, ∀ ℓ < m / 2 + 1, 1 ≤ ℓ →
+      0 ≤ ∑ r ∈ Finset.Icc ℓ (m / 2), wyCoeff K k r (m - r)) :
+    WYCondition K k
+
+theorem wy_of_partialSums {K : ℕ → ℕ → ℕ} {b k : ℕ}
+    (hband : ∀ k' r', K k' r' ≠ 0 → r' ≤ k' ∧ k' ≤ r' + b) (hk : b + 2 ≤ k)
+    (hP : ∀ σ ≤ 2 * b + 4, ∀ I ≤ b + 2,
+      0 ≤ ∑ i ∈ Finset.Icc ((σ + 1) / 2) I, wyCoeff K k (k + 1 - i) (k + 1 + i - σ)) :
+    WYCondition K k
+
+theorem wy_of_scaled {K K' : ℕ → ℕ → ℕ} {L k : ℕ} (hL : 0 < L)
+    (h : ∀ k' r, 1 ≤ r → K' k' r = L * K k' r) (hwy : WYCondition K' k) :
+    WYCondition K k
+
+def kernelOne : ℕ → ℕ → ℕ := bandKernel 1 (fun d r => if d = 0 then r else 1)
+
+theorem kernelOne_wy (k : ℕ) (hk : 2 ≤ k) : WYCondition kernelOne k
+
+theorem stirlingSecond_succ_eq_kernelApply (j : ℕ) (hj : 1 ≤ j) (k : ℕ) :
+    Nat.stirlingSecond (j + 1) k = kernelApply kernelOne (Nat.stirlingSecond j) j k
+
+theorem stirlingSecond_row (j : ℕ) (hj : 1 ≤ j) :
+    Nat.stirlingSecond j 0 = 0 ∧ (∀ r, j < r → Nat.stirlingSecond j r = 0) ∧
+      SeqLogConcave (Nat.stirlingSecond j) ∧ SeqIntervalSupport (Nat.stirlingSecond j)
+
+theorem rankNumber_logConcave_of_wy {N M : ℕ} (hN : 0 < N) (hM : Squarefree M) (hM1 : M ≠ 1)
+    (hNM : N.Coprime M) (hwy : ∀ k, 2 ≤ k → WYCondition (rankKernel N) k) :
+    SeqLogConcave (fun k => rankNumber (N * M) k)
+
+theorem zeta_pow_succ_prime_pow {p : ℕ} (hp : p.Prime) (r e : ℕ) :
+    (ArithmeticFunction.zeta ^ (r + 1) : ArithmeticFunction ℕ) (p ^ e) = (e + r).choose e
+
+theorem rankKernel_prime_pow {p : ℕ} (hp : p.Prime) (e k s : ℕ) :
+    rankKernel (p ^ e) k (s + 1) = if s + 1 ≤ k then
+      ∑ i ∈ Finset.range (e + 1), integerPartitionCount i (k - (s + 1)) *
+        (s + (e - i)).choose (e - i) else 0
+
+def kernelSq : ℕ → ℕ → ℕ :=
+  bandKernel 2 (fun d r => if d = 0 then r * (r + 1) else if d = 1 then 2 * (r + 1) else 2)
+
+theorem kernelSq_eq {p : ℕ} (hp : p.Prime) (k r : ℕ) (hr : 1 ≤ r) :
+    kernelSq k r = 2 * rankKernel (p ^ 2) k r
+
+theorem kernelSq_wy (k : ℕ) (hk : 2 ≤ k) : WYCondition kernelSq k
+
+theorem rankKernel_prime_sq_wy {p : ℕ} (hp : p.Prime) (k : ℕ) (hk : 2 ≤ k) :
+    WYCondition (rankKernel (p ^ 2)) k
+
+theorem rankNumber_prime_sq_mul_logConcave {p M : ℕ} (hp : p.Prime) (hM : Squarefree M)
+    (hpM : ¬ p ∣ M) : SeqLogConcave (fun k => rankNumber (p ^ 2 * M) k)
+
+def kernelCube : ℕ → ℕ → ℕ :=
+  bandKernel 3 (fun d r => if d = 0 then r * (r + 1) * (r + 2)
+    else if d = 1 then 3 * r * (r + 1) + 6 * r + 6 else if d = 2 then 6 * (r + 1) else 6)
+
+def kernelFourth : ℕ → ℕ → ℕ :=
+  bandKernel 4 (fun d r => if d = 0 then r * (r + 1) * (r + 2) * (r + 3)
+    else if d = 1 then 4 * r * (r + 1) * (r + 2) + 12 * r * (r + 1) + 24 * r + 24
+    else if d = 2 then 12 * r * (r + 1) + 24 * r + 48
+    else if d = 3 then 24 * (r + 1) else 24)
+
+theorem kernelCube_eq {p : ℕ} (hp : p.Prime) (k r : ℕ) (hr : 1 ≤ r) :
+    kernelCube k r = 6 * rankKernel (p ^ 3) k r
+
+theorem kernelCube_wy (k : ℕ) (hk : 2 ≤ k) : WYCondition kernelCube k
+
+theorem rankKernel_prime_pow_3_wy {p : ℕ} (hp : p.Prime) (k : ℕ) (hk : 2 ≤ k) :
+    WYCondition (rankKernel (p ^ 3)) k
+
+theorem kernelFourth_eq {p : ℕ} (hp : p.Prime) (k r : ℕ) (hr : 1 ≤ r) :
+    kernelFourth k r = 24 * rankKernel (p ^ 4) k r
+
+theorem kernelFourth_wy (k : ℕ) (hk : 2 ≤ k) : WYCondition kernelFourth k
+
+theorem rankKernel_prime_pow_4_wy {p : ℕ} (hp : p.Prime) (k : ℕ) (hk : 2 ≤ k) :
+    WYCondition (rankKernel (p ^ 4)) k
+
+theorem rankNumber_prime_cube_mul_logConcave {p M : ℕ} (hp : p.Prime) (hM : Squarefree M)
+    (hpM : ¬ p ∣ M) : SeqLogConcave (fun k => rankNumber (p ^ 3 * M) k)
+
+theorem rankNumber_prime_pow_four_mul_logConcave {p M : ℕ} (hp : p.Prime) (hM : Squarefree M)
+    (hM1 : M ≠ 1) (hpM : ¬ p ∣ M) : SeqLogConcave (fun k => rankNumber (p ^ 4 * M) k)
+```
+

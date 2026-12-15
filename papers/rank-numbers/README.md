@@ -78,3 +78,5 @@ The changes of version 2 were re-reviewed once by an AI (Anthropic Claude, the s
 The coordinator also ran the full verifier (`python3 verify/run_all.py --full`) on this exact folder on 2026-12-15: 10 of 10 checks PASS, 1,171 seconds, peak memory 124,747,776 bytes (output in `verification_summary_full.txt`).
 
 **Lean (added after the paper was written).** `../../lean/RankNumbers.lean` now machine-checks the definitions and a few basic statements used here (Stirling and partition cases, Proposition 2.3, a Dirichlet-convolution form of Theorem 2.4, the failure at p^4, and W_1W_3 ≤ W_2²). The paper's text still says that nothing is formalized; none of its log-concavity theorems is.
+
+`../../lean/RankNumbers2.lean` (same day) further machine-checks Lemma 3.1 (log-concavity part; the interval-support part with the band condition as a hypothesis) and the cases β = (2), (3), (4) of the certified preservation, i.e. log-concavity of (2,1^j), (3,1^j) and (4,1^j), j ≥ 1. Everything else in the paper remains unformalized.
