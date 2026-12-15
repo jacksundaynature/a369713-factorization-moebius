@@ -1,0 +1,8 @@
+{"beta": [2], "ok": true, "npoly": 8, "sec": 0.0}
+{"beta": [4], "ok": true, "npoly": 20, "sec": 0.0}
+{"beta": [3, 3], "ok": true, "npoly": 38, "sec": 0.0}
+{"beta": [4, 4], "ok": true, "npoly": 58, "sec": 0.0}
+{"beta": [2, 2, 1], "ok": true, "npoly": 30, "sec": 0.0}
+{"beta": [1, 1], "ok": true, "npoly": 9, "sec": 0.0}
+{"beta": [12], "ok": true, "npoly": 108, "sec": 0.01}
+{"beta": [5, 4, 3], "ok": true, "npoly": 113, "sec": 0.01}

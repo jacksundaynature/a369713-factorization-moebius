@@ -1,0 +1,210 @@
+{"beta": [22], "ok": true, "npoly": 308, "sec": 0.1}
+{"beta": [20, 2], "ok": true, "npoly": 318, "sec": 0.11}
+{"beta": [19, 3], "ok": true, "npoly": 318, "sec": 0.11}
+{"beta": [18, 4], "ok": true, "npoly": 317, "sec": 0.1}
+{"beta": [18, 2, 2], "ok": true, "npoly": 318, "sec": 0.11}
+{"beta": [17, 5], "ok": true, "npoly": 317, "sec": 0.11}
+{"beta": [17, 3, 2], "ok": true, "npoly": 318, "sec": 0.11}
+{"beta": [16, 6], "ok": true, "npoly": 316, "sec": 0.12}
+{"beta": [16, 4, 2], "ok": true, "npoly": 318, "sec": 0.11}
+{"beta": [16, 3, 3], "ok": true, "npoly": 318, "sec": 0.13}
+{"beta": [16, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.14}
+{"beta": [15, 7], "ok": true, "npoly": 316, "sec": 0.1}
+{"beta": [15, 5, 2], "ok": true, "npoly": 318, "sec": 0.12}
+{"beta": [15, 4, 3], "ok": true, "npoly": 318, "sec": 0.13}
+{"beta": [15, 3, 2, 2], "ok": true, "npoly": 318, "sec": 0.14}
+{"beta": [14, 8], "ok": true, "npoly": 315, "sec": 0.11}
+{"beta": [14, 6, 2], "ok": true, "npoly": 318, "sec": 0.12}
+{"beta": [14, 5, 3], "ok": true, "npoly": 318, "sec": 0.12}
+{"beta": [14, 4, 4], "ok": true, "npoly": 317, "sec": 0.12}
+{"beta": [14, 4, 2, 2], "ok": true, "npoly": 318, "sec": 0.15}
+{"beta": [14, 3, 3, 2], "ok": true, "npoly": 318, "sec": 0.16}
+{"beta": [14, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.21}
+{"beta": [13, 9], "ok": true, "npoly": 315, "sec": 0.1}
+{"beta": [13, 7, 2], "ok": true, "npoly": 318, "sec": 0.12}
+{"beta": [13, 6, 3], "ok": true, "npoly": 318, "sec": 0.12}
+{"beta": [13, 5, 4], "ok": true, "npoly": 317, "sec": 0.13}
+{"beta": [13, 5, 2, 2], "ok": true, "npoly": 318, "sec": 0.16}
+{"beta": [13, 4, 3, 2], "ok": true, "npoly": 318, "sec": 0.17}
+{"beta": [13, 3, 3, 3], "ok": true, "npoly": 318, "sec": 0.18}
+{"beta": [13, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.26}
+{"beta": [12, 10], "ok": true, "npoly": 314, "sec": 0.11}
+{"beta": [12, 8, 2], "ok": true, "npoly": 318, "sec": 0.12}
+{"beta": [12, 7, 3], "ok": true, "npoly": 318, "sec": 0.13}
+{"beta": [12, 6, 4], "ok": true, "npoly": 317, "sec": 0.13}
+{"beta": [12, 6, 2, 2], "ok": true, "npoly": 318, "sec": 0.17}
+{"beta": [12, 5, 5], "ok": true, "npoly": 317, "sec": 0.13}
+{"beta": [12, 5, 3, 2], "ok": true, "npoly": 318, "sec": 0.18}
+{"beta": [12, 4, 4, 2], "ok": true, "npoly": 318, "sec": 0.19}
+{"beta": [12, 4, 3, 3], "ok": true, "npoly": 318, "sec": 0.19}
+{"beta": [12, 4, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.29}
+{"beta": [12, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 0.31}
+{"beta": [12, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.52}
+{"beta": [11, 11], "ok": true, "npoly": 314, "sec": 0.11}
+{"beta": [11, 9, 2], "ok": true, "npoly": 318, "sec": 0.12}
+{"beta": [11, 8, 3], "ok": true, "npoly": 318, "sec": 0.13}
+{"beta": [11, 7, 4], "ok": true, "npoly": 317, "sec": 0.13}
+{"beta": [11, 7, 2, 2], "ok": true, "npoly": 318, "sec": 0.17}
+{"beta": [11, 6, 5], "ok": true, "npoly": 317, "sec": 0.14}
+{"beta": [11, 6, 3, 2], "ok": true, "npoly": 318, "sec": 0.19}
+{"beta": [11, 5, 4, 2], "ok": true, "npoly": 318, "sec": 0.2}
+{"beta": [11, 5, 3, 3], "ok": true, "npoly": 318, "sec": 0.21}
+{"beta": [11, 5, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.32}
+{"beta": [11, 4, 4, 3], "ok": true, "npoly": 318, "sec": 0.21}
+{"beta": [11, 4, 3, 2, 2], "ok": true, "npoly": 318, "sec": 0.35}
+{"beta": [11, 3, 3, 3, 2], "ok": true, "npoly": 318, "sec": 0.38}
+{"beta": [11, 3, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.69}
+{"beta": [10, 10, 2], "ok": true, "npoly": 318, "sec": 0.12}
+{"beta": [10, 9, 3], "ok": true, "npoly": 318, "sec": 0.13}
+{"beta": [10, 8, 4], "ok": true, "npoly": 317, "sec": 0.14}
+{"beta": [10, 8, 2, 2], "ok": true, "npoly": 318, "sec": 0.17}
+{"beta": [10, 7, 5], "ok": true, "npoly": 317, "sec": 0.14}
+{"beta": [10, 7, 3, 2], "ok": true, "npoly": 318, "sec": 0.19}
+{"beta": [10, 6, 6], "ok": true, "npoly": 316, "sec": 0.14}
+{"beta": [10, 6, 4, 2], "ok": true, "npoly": 318, "sec": 0.2}
+{"beta": [10, 6, 3, 3], "ok": true, "npoly": 318, "sec": 0.21}
+{"beta": [10, 6, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.34}
+{"beta": [10, 5, 5, 2], "ok": true, "npoly": 318, "sec": 0.21}
+{"beta": [10, 5, 4, 3], "ok": true, "npoly": 318, "sec": 0.23}
+{"beta": [10, 5, 3, 2, 2], "ok": true, "npoly": 318, "sec": 0.39}
+{"beta": [10, 4, 4, 4], "ok": true, "npoly": 317, "sec": 0.24}
+{"beta": [10, 4, 4, 2, 2], "ok": true, "npoly": 318, "sec": 0.41}
+{"beta": [10, 4, 3, 3, 2], "ok": true, "npoly": 318, "sec": 0.44}
+{"beta": [10, 4, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.79}
+{"beta": [10, 3, 3, 3, 3], "ok": true, "npoly": 318, "sec": 0.47}
+{"beta": [10, 3, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.86}
+{"beta": [10, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 1.68}
+{"beta": [9, 9, 4], "ok": true, "npoly": 317, "sec": 0.13}
+{"beta": [9, 9, 2, 2], "ok": true, "npoly": 318, "sec": 0.17}
+{"beta": [9, 8, 5], "ok": true, "npoly": 317, "sec": 0.14}
+{"beta": [9, 8, 3, 2], "ok": true, "npoly": 318, "sec": 0.2}
+{"beta": [9, 7, 6], "ok": true, "npoly": 316, "sec": 0.14}
+{"beta": [9, 7, 4, 2], "ok": true, "npoly": 318, "sec": 0.21}
+{"beta": [9, 7, 3, 3], "ok": true, "npoly": 318, "sec": 0.22}
+{"beta": [9, 7, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.35}
+{"beta": [9, 6, 5, 2], "ok": true, "npoly": 318, "sec": 0.22}
+{"beta": [9, 6, 4, 3], "ok": true, "npoly": 318, "sec": 0.24}
+{"beta": [9, 6, 3, 2, 2], "ok": true, "npoly": 318, "sec": 0.41}
+{"beta": [9, 5, 5, 3], "ok": true, "npoly": 318, "sec": 0.25}
+{"beta": [9, 5, 4, 4], "ok": true, "npoly": 317, "sec": 0.26}
+{"beta": [9, 5, 4, 2, 2], "ok": true, "npoly": 318, "sec": 0.45}
+{"beta": [9, 5, 3, 3, 2], "ok": true, "npoly": 318, "sec": 0.48}
+{"beta": [9, 5, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.88}
+{"beta": [9, 4, 4, 3, 2], "ok": true, "npoly": 318, "sec": 0.51}
+{"beta": [9, 4, 3, 3, 3], "ok": true, "npoly": 318, "sec": 0.54}
+{"beta": [9, 4, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 1.02}
+{"beta": [9, 3, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 1.11}
+{"beta": [9, 3, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 2.24}
+{"beta": [8, 8, 6], "ok": true, "npoly": 316, "sec": 0.14}
+{"beta": [8, 8, 4, 2], "ok": true, "npoly": 318, "sec": 0.21}
+{"beta": [8, 8, 3, 3], "ok": true, "npoly": 318, "sec": 0.22}
+{"beta": [8, 8, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.36}
+{"beta": [8, 7, 7], "ok": true, "npoly": 316, "sec": 0.14}
+{"beta": [8, 7, 5, 2], "ok": true, "npoly": 318, "sec": 0.23}
+{"beta": [8, 7, 4, 3], "ok": true, "npoly": 318, "sec": 0.24}
+{"beta": [8, 7, 3, 2, 2], "ok": true, "npoly": 318, "sec": 0.43}
+{"beta": [8, 6, 6, 2], "ok": true, "npoly": 318, "sec": 0.23}
+{"beta": [8, 6, 5, 3], "ok": true, "npoly": 318, "sec": 0.25}
+{"beta": [8, 6, 4, 4], "ok": true, "npoly": 317, "sec": 0.27}
+{"beta": [8, 6, 4, 2, 2], "ok": true, "npoly": 318, "sec": 0.48}
+{"beta": [8, 6, 3, 3, 2], "ok": true, "npoly": 318, "sec": 0.52}
+{"beta": [8, 6, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.94}
+{"beta": [8, 5, 5, 4], "ok": true, "npoly": 317, "sec": 0.27}
+{"beta": [8, 5, 5, 2, 2], "ok": true, "npoly": 318, "sec": 0.49}
+{"beta": [8, 5, 4, 3, 2], "ok": true, "npoly": 318, "sec": 0.56}
+{"beta": [8, 5, 3, 3, 3], "ok": true, "npoly": 318, "sec": 0.6}
+{"beta": [8, 5, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 1.15}
+{"beta": [8, 4, 4, 4, 2], "ok": true, "npoly": 318, "sec": 0.58}
+{"beta": [8, 4, 4, 3, 3], "ok": true, "npoly": 318, "sec": 0.64}
+{"beta": [8, 4, 4, 2, 2, 2], "ok": true, "npoly": 318, "sec": 1.2}
+{"beta": [8, 4, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 1.31}
+{"beta": [8, 4, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 2.64}
+{"beta": [8, 3, 3, 3, 3, 2], "ok": true, "npoly": 318, "sec": 1.42}
+{"beta": [8, 3, 3, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 2.92}
+{"beta": [8, 2, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 6.09}
+{"beta": [7, 7, 6, 2], "ok": true, "npoly": 318, "sec": 0.24}
+{"beta": [7, 7, 5, 3], "ok": true, "npoly": 318, "sec": 0.26}
+{"beta": [7, 7, 4, 4], "ok": true, "npoly": 317, "sec": 0.27}
+{"beta": [7, 7, 4, 2, 2], "ok": true, "npoly": 318, "sec": 0.5}
+{"beta": [7, 7, 3, 3, 2], "ok": true, "npoly": 318, "sec": 0.52}
+{"beta": [7, 7, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 0.98}
+{"beta": [7, 6, 6, 3], "ok": true, "npoly": 318, "sec": 0.27}
+{"beta": [7, 6, 5, 4], "ok": true, "npoly": 317, "sec": 0.28}
+{"beta": [7, 6, 5, 2, 2], "ok": true, "npoly": 318, "sec": 0.51}
+{"beta": [7, 6, 4, 3, 2], "ok": true, "npoly": 318, "sec": 0.59}
+{"beta": [7, 6, 3, 3, 3], "ok": true, "npoly": 318, "sec": 0.64}
+{"beta": [7, 6, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 1.22}
+{"beta": [7, 5, 5, 5], "ok": true, "npoly": 317, "sec": 0.29}
+{"beta": [7, 5, 5, 3, 2], "ok": true, "npoly": 318, "sec": 0.61}
+{"beta": [7, 5, 4, 4, 2], "ok": true, "npoly": 318, "sec": 0.64}
+{"beta": [7, 5, 4, 3, 3], "ok": true, "npoly": 318, "sec": 0.69}
+{"beta": [7, 5, 4, 2, 2, 2], "ok": true, "npoly": 318, "sec": 1.38}
+{"beta": [7, 5, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 1.47}
+{"beta": [7, 5, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 2.98}
+{"beta": [7, 4, 4, 4, 3], "ok": true, "npoly": 318, "sec": 0.74}
+{"beta": [7, 4, 4, 3, 2, 2], "ok": true, "npoly": 318, "sec": 1.56}
+{"beta": [7, 4, 3, 3, 3, 2], "ok": true, "npoly": 318, "sec": 1.7}
+{"beta": [7, 4, 3, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 3.5}
+{"beta": [7, 3, 3, 3, 3, 3], "ok": true, "npoly": 318, "sec": 1.87}
+{"beta": [7, 3, 3, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 3.79}
+{"beta": [7, 3, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 7.92}
+{"beta": [6, 6, 6, 4], "ok": true, "npoly": 317, "sec": 0.29}
+{"beta": [6, 6, 6, 2, 2], "ok": true, "npoly": 318, "sec": 0.52}
+{"beta": [6, 6, 5, 5], "ok": true, "npoly": 317, "sec": 0.3}
+{"beta": [6, 6, 5, 3, 2], "ok": true, "npoly": 318, "sec": 0.62}
+{"beta": [6, 6, 4, 4, 2], "ok": true, "npoly": 318, "sec": 0.66}
+{"beta": [6, 6, 4, 3, 3], "ok": true, "npoly": 318, "sec": 0.73}
+{"beta": [6, 6, 4, 2, 2, 2], "ok": true, "npoly": 318, "sec": 1.36}
+{"beta": [6, 6, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 1.51}
+{"beta": [6, 6, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 3.05}
+{"beta": [6, 5, 5, 4, 2], "ok": true, "npoly": 318, "sec": 0.7}
+{"beta": [6, 5, 5, 3, 3], "ok": true, "npoly": 318, "sec": 0.78}
+{"beta": [6, 5, 5, 2, 2, 2], "ok": true, "npoly": 318, "sec": 1.48}
+{"beta": [6, 5, 4, 4, 3], "ok": true, "npoly": 318, "sec": 0.79}
+{"beta": [6, 5, 4, 3, 2, 2], "ok": true, "npoly": 318, "sec": 1.65}
+{"beta": [6, 5, 3, 3, 3, 2], "ok": true, "npoly": 318, "sec": 1.8}
+{"beta": [6, 5, 3, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 3.71}
+{"beta": [6, 4, 4, 4, 4], "ok": true, "npoly": 317, "sec": 0.81}
+{"beta": [6, 4, 4, 4, 2, 2], "ok": true, "npoly": 318, "sec": 1.75}
+{"beta": [6, 4, 4, 3, 3, 2], "ok": true, "npoly": 318, "sec": 1.97}
+{"beta": [6, 4, 4, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 4.19}
+{"beta": [6, 4, 3, 3, 3, 3], "ok": true, "npoly": 318, "sec": 2.14}
+{"beta": [6, 4, 3, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 4.34}
+{"beta": [6, 4, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 9.01}
+{"beta": [6, 3, 3, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 4.9}
+{"beta": [6, 3, 3, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 10.54}
+{"beta": [6, 2, 2, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 21.89}
+{"beta": [5, 5, 5, 5, 2], "ok": true, "npoly": 318, "sec": 0.67}
+{"beta": [5, 5, 5, 4, 3], "ok": true, "npoly": 318, "sec": 0.77}
+{"beta": [5, 5, 5, 3, 2, 2], "ok": true, "npoly": 318, "sec": 1.67}
+{"beta": [5, 5, 4, 4, 4], "ok": true, "npoly": 317, "sec": 0.82}
+{"beta": [5, 5, 4, 4, 2, 2], "ok": true, "npoly": 318, "sec": 1.78}
+{"beta": [5, 5, 4, 3, 3, 2], "ok": true, "npoly": 318, "sec": 2.03}
+{"beta": [5, 5, 4, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 4.07}
+{"beta": [5, 5, 3, 3, 3, 3], "ok": true, "npoly": 318, "sec": 2.14}
+{"beta": [5, 5, 3, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 4.49}
+{"beta": [5, 5, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 9.6}
+{"beta": [5, 4, 4, 4, 3, 2], "ok": true, "npoly": 318, "sec": 2.16}
+{"beta": [5, 4, 4, 3, 3, 3], "ok": true, "npoly": 318, "sec": 2.36}
+{"beta": [5, 4, 4, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 4.89}
+{"beta": [5, 4, 3, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 5.38}
+{"beta": [5, 4, 3, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 11.3}
+{"beta": [5, 3, 3, 3, 3, 3, 2], "ok": true, "npoly": 318, "sec": 6.29}
+{"beta": [5, 3, 3, 3, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 12.57}
+{"beta": [5, 3, 2, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 26.32}
+{"beta": [4, 4, 4, 4, 4, 2], "ok": true, "npoly": 318, "sec": 2.19}
+{"beta": [4, 4, 4, 4, 3, 3], "ok": true, "npoly": 318, "sec": 2.38}
+{"beta": [4, 4, 4, 4, 2, 2, 2], "ok": true, "npoly": 318, "sec": 5.02}
+{"beta": [4, 4, 4, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 5.48}
+{"beta": [4, 4, 4, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 11.8}
+{"beta": [4, 4, 3, 3, 3, 3, 2], "ok": true, "npoly": 318, "sec": 6.31}
+{"beta": [4, 4, 3, 3, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 12.57}
+{"beta": [4, 4, 2, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 27.27}
+{"beta": [4, 3, 3, 3, 3, 3, 3], "ok": true, "npoly": 318, "sec": 6.5}
+{"beta": [4, 3, 3, 3, 3, 2, 2, 2], "ok": true, "npoly": 318, "sec": 14.05}
+{"beta": [4, 3, 3, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 29.84}
+{"beta": [4, 2, 2, 2, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 65.31}
+{"beta": [3, 3, 3, 3, 3, 3, 2, 2], "ok": true, "npoly": 318, "sec": 15.07}
+{"beta": [3, 3, 3, 3, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 32.64}
+{"beta": [3, 3, 2, 2, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 73.15}
+{"beta": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "ok": true, "npoly": 318, "sec": 154.28}

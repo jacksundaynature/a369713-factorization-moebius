@@ -1,0 +1,7 @@
+shapes 1211 sec 190.0
+A1 (n-2) failures: []
+A2 (n-3) failures: [(8,), (9,), (10,), (11,), (12,), (13,), (14,), (15,), (16,), (17,)]
+B k=3 failures: [(4,)]
+B k=4 failures: [(5,)]
+B k=5 failures: [(6,), (8,)]
+B k=6 failures: [(7,), (9,), (11,), (13,)]

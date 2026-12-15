@@ -1,0 +1,179 @@
+{"shape": [4, 3], "n": 7, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [4, 3, 3], "n": 10, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [4, 3, 3, 3], "n": 13, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [4, 3, 3, 3, 3], "n": 16, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [4, 3, 3, 3, 3, 3], "n": 19, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [4, 3, 3, 3, 3, 3, 3], "n": 22, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3], "n": 25, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3, 3], "n": 28, "unimodal": true, "lc_fail": [], "sec": 0.02}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 31, "unimodal": true, "lc_fail": [], "sec": 0.03}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 34, "unimodal": true, "lc_fail": [], "sec": 0.04}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 37, "unimodal": true, "lc_fail": [], "sec": 0.06}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 40, "unimodal": true, "lc_fail": [], "sec": 0.08}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 43, "unimodal": true, "lc_fail": [], "sec": 0.11}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 46, "unimodal": true, "lc_fail": [], "sec": 0.14}
+{"shape": [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 49, "unimodal": true, "lc_fail": [], "sec": 0.18}
+{"shape": [5, 3], "n": 8, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [5, 3, 3], "n": 11, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [5, 3, 3, 3], "n": 14, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [5, 3, 3, 3, 3], "n": 17, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [5, 3, 3, 3, 3, 3], "n": 20, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [5, 3, 3, 3, 3, 3, 3], "n": 23, "unimodal": true, "lc_fail": [], "sec": 0.02}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3], "n": 26, "unimodal": true, "lc_fail": [], "sec": 0.03}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3, 3], "n": 29, "unimodal": true, "lc_fail": [], "sec": 0.05}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 32, "unimodal": true, "lc_fail": [], "sec": 0.07}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 35, "unimodal": true, "lc_fail": [], "sec": 0.11}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 38, "unimodal": true, "lc_fail": [], "sec": 0.16}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 41, "unimodal": true, "lc_fail": [], "sec": 0.23}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 44, "unimodal": true, "lc_fail": [], "sec": 0.32}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 47, "unimodal": true, "lc_fail": [], "sec": 0.43}
+{"shape": [5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 50, "unimodal": true, "lc_fail": [], "sec": 0.59}
+{"shape": [6, 3], "n": 9, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [6, 3, 3], "n": 12, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [6, 3, 3, 3], "n": 15, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [6, 3, 3, 3, 3], "n": 18, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [6, 3, 3, 3, 3, 3], "n": 21, "unimodal": true, "lc_fail": [], "sec": 0.02}
+{"shape": [6, 3, 3, 3, 3, 3, 3], "n": 24, "unimodal": true, "lc_fail": [], "sec": 0.04}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3], "n": 27, "unimodal": true, "lc_fail": [], "sec": 0.06}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3, 3], "n": 30, "unimodal": true, "lc_fail": [], "sec": 0.1}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 33, "unimodal": true, "lc_fail": [], "sec": 0.16}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 36, "unimodal": true, "lc_fail": [], "sec": 0.24}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 39, "unimodal": true, "lc_fail": [], "sec": 0.36}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 42, "unimodal": true, "lc_fail": [], "sec": 0.54}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 45, "unimodal": true, "lc_fail": [], "sec": 0.77}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 48, "unimodal": true, "lc_fail": [], "sec": 1.1}
+{"shape": [6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 51, "unimodal": true, "lc_fail": [], "sec": 1.55}
+{"shape": [7, 3], "n": 10, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [7, 3, 3], "n": 13, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [7, 3, 3, 3], "n": 16, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [7, 3, 3, 3, 3], "n": 19, "unimodal": true, "lc_fail": [], "sec": 0.02}
+{"shape": [7, 3, 3, 3, 3, 3], "n": 22, "unimodal": true, "lc_fail": [], "sec": 0.03}
+{"shape": [7, 3, 3, 3, 3, 3, 3], "n": 25, "unimodal": true, "lc_fail": [], "sec": 0.06}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3], "n": 28, "unimodal": true, "lc_fail": [], "sec": 0.11}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3, 3], "n": 31, "unimodal": true, "lc_fail": [], "sec": 0.18}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 34, "unimodal": true, "lc_fail": [], "sec": 0.29}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 37, "unimodal": true, "lc_fail": [], "sec": 0.47}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 40, "unimodal": true, "lc_fail": [], "sec": 0.72}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 43, "unimodal": true, "lc_fail": [], "sec": 1.09}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 46, "unimodal": true, "lc_fail": [], "sec": 1.6}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 49, "unimodal": true, "lc_fail": [], "sec": 2.34}
+{"shape": [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 52, "unimodal": true, "lc_fail": [], "sec": 3.32}
+{"shape": [8, 3], "n": 11, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [8, 3, 3], "n": 14, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [8, 3, 3, 3], "n": 17, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [8, 3, 3, 3, 3], "n": 20, "unimodal": true, "lc_fail": [], "sec": 0.03}
+{"shape": [8, 3, 3, 3, 3, 3], "n": 23, "unimodal": true, "lc_fail": [], "sec": 0.05}
+{"shape": [8, 3, 3, 3, 3, 3, 3], "n": 26, "unimodal": true, "lc_fail": [], "sec": 0.1}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3], "n": 29, "unimodal": true, "lc_fail": [], "sec": 0.17}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3, 3], "n": 32, "unimodal": true, "lc_fail": [], "sec": 0.3}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 35, "unimodal": true, "lc_fail": [], "sec": 0.49}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 38, "unimodal": true, "lc_fail": [], "sec": 0.8}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 41, "unimodal": true, "lc_fail": [], "sec": 1.27}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 44, "unimodal": true, "lc_fail": [], "sec": 1.95}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 47, "unimodal": true, "lc_fail": [], "sec": 3.02}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 50, "unimodal": true, "lc_fail": [], "sec": 4.45}
+{"shape": [8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 53, "unimodal": true, "lc_fail": [], "sec": 6.48}
+{"shape": [9, 3], "n": 12, "unimodal": true, "lc_fail": [], "sec": 0.0}
+{"shape": [9, 3, 3], "n": 15, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [9, 3, 3, 3], "n": 18, "unimodal": true, "lc_fail": [], "sec": 0.02}
+{"shape": [9, 3, 3, 3, 3], "n": 21, "unimodal": true, "lc_fail": [], "sec": 0.04}
+{"shape": [9, 3, 3, 3, 3, 3], "n": 24, "unimodal": true, "lc_fail": [], "sec": 0.08}
+{"shape": [9, 3, 3, 3, 3, 3, 3], "n": 27, "unimodal": true, "lc_fail": [], "sec": 0.15}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3], "n": 30, "unimodal": true, "lc_fail": [], "sec": 0.27}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3, 3], "n": 33, "unimodal": true, "lc_fail": [], "sec": 0.47}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 36, "unimodal": true, "lc_fail": [], "sec": 0.78}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 39, "unimodal": true, "lc_fail": [], "sec": 1.3}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 42, "unimodal": true, "lc_fail": [], "sec": 2.09}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 45, "unimodal": true, "lc_fail": [], "sec": 3.28}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 48, "unimodal": true, "lc_fail": [], "sec": 5.03}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 51, "unimodal": true, "lc_fail": [], "sec": 7.62}
+{"shape": [9, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 54, "unimodal": true, "lc_fail": [], "sec": 11.29}
+{"shape": [10, 3], "n": 13, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [10, 3, 3], "n": 16, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [10, 3, 3, 3], "n": 19, "unimodal": true, "lc_fail": [], "sec": 0.03}
+{"shape": [10, 3, 3, 3, 3], "n": 22, "unimodal": true, "lc_fail": [], "sec": 0.06}
+{"shape": [10, 3, 3, 3, 3, 3], "n": 25, "unimodal": true, "lc_fail": [], "sec": 0.11}
+{"shape": [10, 3, 3, 3, 3, 3, 3], "n": 28, "unimodal": true, "lc_fail": [], "sec": 0.22}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3], "n": 31, "unimodal": true, "lc_fail": [], "sec": 0.39}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3, 3], "n": 34, "unimodal": true, "lc_fail": [], "sec": 0.7}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 37, "unimodal": true, "lc_fail": [], "sec": 1.2}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 40, "unimodal": true, "lc_fail": [], "sec": 2.02}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 43, "unimodal": true, "lc_fail": [], "sec": 3.31}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 46, "unimodal": true, "lc_fail": [], "sec": 5.23}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 49, "unimodal": true, "lc_fail": [], "sec": 8.22}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 52, "unimodal": true, "lc_fail": [], "sec": 12.44}
+{"shape": [10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 55, "unimodal": true, "lc_fail": [], "sec": 18.72}
+{"shape": [11, 3], "n": 14, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [11, 3, 3], "n": 17, "unimodal": true, "lc_fail": [], "sec": 0.02}
+{"shape": [11, 3, 3, 3], "n": 20, "unimodal": true, "lc_fail": [], "sec": 0.04}
+{"shape": [11, 3, 3, 3, 3], "n": 23, "unimodal": true, "lc_fail": [], "sec": 0.09}
+{"shape": [11, 3, 3, 3, 3, 3], "n": 26, "unimodal": true, "lc_fail": [], "sec": 0.19}
+{"shape": [11, 3, 3, 3, 3, 3, 3], "n": 29, "unimodal": true, "lc_fail": [], "sec": 0.33}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3], "n": 32, "unimodal": true, "lc_fail": [], "sec": 0.59}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3, 3], "n": 35, "unimodal": true, "lc_fail": [], "sec": 1.04}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 38, "unimodal": true, "lc_fail": [], "sec": 1.76}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 41, "unimodal": true, "lc_fail": [], "sec": 2.93}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 44, "unimodal": true, "lc_fail": [], "sec": 4.86}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 47, "unimodal": true, "lc_fail": [], "sec": 8.15}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 50, "unimodal": true, "lc_fail": [], "sec": 12.08}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 53, "unimodal": true, "lc_fail": [], "sec": 19.48}
+{"shape": [11, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 56, "unimodal": true, "lc_fail": [], "sec": 28.83}
+{"shape": [12, 3], "n": 15, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [12, 3, 3], "n": 18, "unimodal": true, "lc_fail": [], "sec": 0.03}
+{"shape": [12, 3, 3, 3], "n": 21, "unimodal": true, "lc_fail": [], "sec": 0.06}
+{"shape": [12, 3, 3, 3, 3], "n": 24, "unimodal": true, "lc_fail": [], "sec": 0.12}
+{"shape": [12, 3, 3, 3, 3, 3], "n": 27, "unimodal": true, "lc_fail": [], "sec": 0.23}
+{"shape": [12, 3, 3, 3, 3, 3, 3], "n": 30, "unimodal": true, "lc_fail": [], "sec": 0.43}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3], "n": 33, "unimodal": true, "lc_fail": [], "sec": 0.78}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3, 3], "n": 36, "unimodal": true, "lc_fail": [], "sec": 1.42}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 39, "unimodal": true, "lc_fail": [], "sec": 2.49}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 42, "unimodal": true, "lc_fail": [], "sec": 4.16}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 45, "unimodal": true, "lc_fail": [], "sec": 6.94}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 48, "unimodal": true, "lc_fail": [], "sec": 11.55}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 51, "unimodal": true, "lc_fail": [], "sec": 18.02}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 54, "unimodal": true, "lc_fail": [], "sec": 28.41}
+{"shape": [12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 57, "unimodal": true, "lc_fail": [], "sec": 42.51}
+{"shape": [13, 3], "n": 16, "unimodal": true, "lc_fail": [], "sec": 0.02}
+{"shape": [13, 3, 3], "n": 19, "unimodal": true, "lc_fail": [], "sec": 0.04}
+{"shape": [13, 3, 3, 3], "n": 22, "unimodal": true, "lc_fail": [], "sec": 0.09}
+{"shape": [13, 3, 3, 3, 3], "n": 25, "unimodal": true, "lc_fail": [], "sec": 0.16}
+{"shape": [13, 3, 3, 3, 3, 3], "n": 28, "unimodal": true, "lc_fail": [], "sec": 0.34}
+{"shape": [13, 3, 3, 3, 3, 3, 3], "n": 31, "unimodal": true, "lc_fail": [], "sec": 0.64}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3], "n": 34, "unimodal": true, "lc_fail": [], "sec": 1.12}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3, 3], "n": 37, "unimodal": true, "lc_fail": [], "sec": 2.12}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 40, "unimodal": true, "lc_fail": [], "sec": 3.37}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 43, "unimodal": true, "lc_fail": [], "sec": 5.66}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 46, "unimodal": true, "lc_fail": [], "sec": 9.41}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 49, "unimodal": true, "lc_fail": [], "sec": 15.6}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 52, "unimodal": true, "lc_fail": [], "sec": 24.3}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 55, "unimodal": true, "lc_fail": [], "sec": 38.93}
+{"shape": [13, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 58, "unimodal": true, "lc_fail": [], "sec": 59.64}
+{"shape": [14, 3], "n": 17, "unimodal": true, "lc_fail": [], "sec": 0.02}
+{"shape": [14, 3, 3], "n": 20, "unimodal": true, "lc_fail": [], "sec": 0.05}
+{"shape": [14, 3, 3, 3], "n": 23, "unimodal": true, "lc_fail": [], "sec": 0.11}
+{"shape": [14, 3, 3, 3, 3], "n": 26, "unimodal": true, "lc_fail": [], "sec": 0.22}
+{"shape": [14, 3, 3, 3, 3, 3], "n": 29, "unimodal": true, "lc_fail": [], "sec": 0.43}
+{"shape": [14, 3, 3, 3, 3, 3, 3], "n": 32, "unimodal": true, "lc_fail": [], "sec": 0.81}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3], "n": 35, "unimodal": true, "lc_fail": [], "sec": 1.51}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3, 3], "n": 38, "unimodal": true, "lc_fail": [], "sec": 2.63}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 41, "unimodal": true, "lc_fail": [], "sec": 4.51}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 44, "unimodal": true, "lc_fail": [], "sec": 7.72}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 47, "unimodal": true, "lc_fail": [], "sec": 13.07}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 50, "unimodal": true, "lc_fail": [], "sec": 20.94}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 53, "unimodal": true, "lc_fail": [], "sec": 33.94}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 56, "unimodal": true, "lc_fail": [], "sec": 52.76}
+{"shape": [14, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 59, "unimodal": true, "lc_fail": [], "sec": 81.8}
+{"shape": [15, 3], "n": 18, "unimodal": true, "lc_fail": [], "sec": 0.03}
+{"shape": [15, 3, 3], "n": 21, "unimodal": true, "lc_fail": [], "sec": 0.07}
+{"shape": [15, 3, 3, 3], "n": 24, "unimodal": true, "lc_fail": [], "sec": 0.15}
+{"shape": [15, 3, 3, 3, 3], "n": 27, "unimodal": true, "lc_fail": [], "sec": 0.29}
+{"shape": [15, 3, 3, 3, 3, 3], "n": 30, "unimodal": true, "lc_fail": [], "sec": 0.57}
+{"shape": [15, 3, 3, 3, 3, 3, 3], "n": 33, "unimodal": true, "lc_fail": [], "sec": 1.06}
+{"shape": [15, 3, 3, 3, 3, 3, 3, 3], "n": 36, "unimodal": true, "lc_fail": [], "sec": 1.98}
+{"shape": [15, 3, 3, 3, 3, 3, 3, 3, 3], "n": 39, "unimodal": true, "lc_fail": [], "sec": 3.47}
+{"shape": [15, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 42, "unimodal": true, "lc_fail": [], "sec": 6.08}
+{"shape": [15, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 45, "unimodal": true, "lc_fail": [], "sec": 10.34}
+{"shape": [15, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 48, "unimodal": true, "lc_fail": [], "sec": 17.21}
+{"shape": [15, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 51, "unimodal": true, "lc_fail": [], "sec": 28.0}
+{"shape": [15, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 54, "unimodal": true, "lc_fail": [], "sec": 45.07}
+{"shape": [15, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "n": 57, "unimodal": true, "lc_fail": [], "sec": 70.69}

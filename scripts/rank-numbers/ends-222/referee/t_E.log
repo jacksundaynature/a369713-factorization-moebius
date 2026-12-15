@@ -1,0 +1,14 @@
+{"beta": [13], "npoly": 124, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 124 sec 0.0
+{"beta": [7, 6], "npoly": 127, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 127 sec 0.0
+{"beta": [5, 4, 4], "npoly": 128, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 128 sec 0.0
+{"beta": [3, 3, 3, 2, 2], "npoly": 129, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 129 sec 0.2
+{"beta": [2, 2, 2, 2, 2, 2, 2], "npoly": 146, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 146 sec 2.3
+{"beta": [8, 8], "npoly": 180, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 180 sec 0.0
+{"beta": [6, 5, 5], "npoly": 182, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 182 sec 0.1
+{"beta": [4, 4, 4, 4], "npoly": 182, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 182 sec 0.3
+{"beta": [2, 2, 2, 2, 2, 2, 2, 2], "npoly": 183, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 183 sec 17.3
+{"beta": [41], "npoly": 964, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 964 sec 0.3
+{"beta": [45], "npoly": 1148, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 1148 sec 0.4
+{"beta": [50], "npoly": 1400, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 1400 sec 0.6
+{"beta": [55], "npoly": 1678, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 1678 sec 0.9
+{"beta": [60], "npoly": 1980, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0} | author npoly: 1980 sec 1.3
