@@ -1324,3 +1324,144 @@ theorem rankNumber_prime_pow_four_mul_logConcave {p M : ℕ} (hp : p.Prime) (hM 
     (hM1 : M ≠ 1) (hpM : ¬ p ∣ M) : SeqLogConcave (fun k => rankNumber (p ^ 4 * M) k)
 ```
 
+## `RankNumbers3.lean` (added 2026-12-15)
+
+Extends `RankNumbers2.lean` (its first 1,913 lines are that file, unchanged) to 2,740 lines; it is the file to compile if you want everything about rank numbers. Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound`. About 1 minute, about 4.7 GB. No human has read it. It formalizes parts of Paper 3; nothing is claimed as new.
+
+Added: positivity of rank numbers and interval support of every row (`rankNumber_pos_iff`, `rankNumber_intervalSupport`); the positivity part of Lemma 2.5 for every N (`rankKernel_pos_iff`), which removes the extra hypothesis of the previous file, so the corollaries for p^2·M, p^3·M, p^4·M now include interval support; Theorem 4.1 (`rankKernel_prime_mul`: K_{qN} = K_N·K_(1) for a prime q not dividing N) and its consequences in the paper's form (`KernelPreserves`, `kernelPreserves_prime_mul`, `kernelPreserves_mul_squarefree`); a first two-colour kernel: for distinct primes p, q and squarefree M prime to pq, the rank numbers of p^2·q^2·M are log-concave with interval support (`rankNumber_prime_sq_mul_prime_sq_mul_logConcave_intervalSupport`).
+
+**Differences from the paper and what is not formalized:** Theorem 4.1 is proved by a direct computation with divisor sums, not by the paper's argument; of Lemma 2.5, the statements "Q_i is a polynomial of degree b−i" and "the support is exactly [s_1, s_2+b]" are not proved; Proposition 4.2 (K_(2,2) ≠ K_(2)·K_(2)) is not formalized; no kernel other than (2), (3), (4), (2,2) is certified in Lean (the paper certifies all kernels of mass ≤ 22 and a ≤ 120 by computer); the inequalities at the ends and the many-colour theorem are not formalized.
+
+Statements added in this file (verbatim, generated from the file):
+
+```lean
+== RankNumbers3.lean: eighth batch (definitions in full; theorem statements up to `:=`)
+
+theorem rankNumber_pos {n i : ℕ} (hn : 0 < n) (hi1 : 1 ≤ i)
+    (hi : i ≤ n.primeFactorsList.length) : 0 < rankNumber n i
+
+theorem rankNumber_pos_iff {n i : ℕ} (hn : 0 < n) :
+    0 < rankNumber n i ↔ (i = 0 ∧ n = 1) ∨ (1 ≤ i ∧ i ≤ n.primeFactorsList.length)
+
+theorem rankNumber_intervalSupport {n : ℕ} (hn : 0 < n) :
+    SeqIntervalSupport (fun k => rankNumber n k)
+
+theorem zeta_pow_pos {r n : ℕ} (hr : 1 ≤ r) (hn : 0 < n) :
+    0 < (ArithmeticFunction.zeta ^ r : ArithmeticFunction ℕ) n
+
+theorem rankKernel_pos_iff {N k r : ℕ} (hN : 0 < N) (hr : 1 ≤ r) :
+    0 < rankKernel N k r ↔ r ≤ k ∧ k ≤ r + N.primeFactorsList.length
+
+theorem rankNumber_row_eq_kernelApply {N M : ℕ} (hN : 0 < N) (hM : Squarefree M)
+    (hNM : N.Coprime M) :
+    (fun k => rankNumber (N * M) k) =
+      kernelApply (rankKernel N) (Nat.stirlingSecond M.primeFactors.card) M.primeFactors.card
+
+theorem rankNumber_logConcave_intervalSupport_of_wy {N M : ℕ} (hN : 0 < N) (hM : Squarefree M)
+    (hM1 : M ≠ 1) (hNM : N.Coprime M) (hwy : ∀ k, 2 ≤ k → WYCondition (rankKernel N) k) :
+    SeqLogConcave (fun k => rankNumber (N * M) k) ∧
+      SeqIntervalSupport (fun k => rankNumber (N * M) k)
+
+theorem rankNumber_prime_sq_mul_logConcave_intervalSupport {p M : ℕ} (hp : p.Prime)
+    (hM : Squarefree M) (hpM : ¬ p ∣ M) :
+    SeqLogConcave (fun k => rankNumber (p ^ 2 * M) k) ∧
+      SeqIntervalSupport (fun k => rankNumber (p ^ 2 * M) k)
+
+theorem rankNumber_prime_cube_mul_logConcave_intervalSupport {p M : ℕ} (hp : p.Prime)
+    (hM : Squarefree M) (hpM : ¬ p ∣ M) :
+    SeqLogConcave (fun k => rankNumber (p ^ 3 * M) k) ∧
+      SeqIntervalSupport (fun k => rankNumber (p ^ 3 * M) k)
+
+theorem rankNumber_prime_pow_four_mul_logConcave_intervalSupport {p M : ℕ} (hp : p.Prime)
+    (hM : Squarefree M) (hM1 : M ≠ 1) (hpM : ¬ p ∣ M) :
+    SeqLogConcave (fun k => rankNumber (p ^ 4 * M) k) ∧
+      SeqIntervalSupport (fun k => rankNumber (p ^ 4 * M) k)
+
+theorem zeta_pow_prime_mul {q m r : ℕ} (hq : q.Prime) (hqm : ¬ q ∣ m) (hr : 1 ≤ r) :
+    (ArithmeticFunction.zeta ^ r : ArithmeticFunction ℕ) (q * m) =
+      r * (ArithmeticFunction.zeta ^ r : ArithmeticFunction ℕ) m
+
+theorem rankKernel_prime_mul_eq {q N : ℕ} (hq : q.Prime) (hqN : ¬ q ∣ N)
+    (k r : ℕ) (hr : 1 ≤ r) :
+    rankKernel (q * N) k r = r * rankKernel N k r + rankKernel N k (r + 1)
+
+theorem rankKernel_prime_mul {q N : ℕ} (hq : q.Prime) (hqN : ¬ q ∣ N)
+    (k r : ℕ) (hr : 1 ≤ r) :
+    rankKernel (q * N) k r = ∑ s ∈ Finset.range (k + 1), rankKernel N k s * kernelOne s r
+
+theorem kernelApply_prime_mul {q N : ℕ} (hq : q.Prime) (hqN : ¬ q ∣ N)
+    {x : ℕ → ℕ} {R : ℕ} (hx0 : x 0 = 0) (k : ℕ) :
+    kernelApply (rankKernel (q * N)) x R k =
+      kernelApply (rankKernel N) (kernelApply kernelOne x R) (R + 1) k
+
+def KernelPreserves (K : ℕ → ℕ → ℕ) : Prop :=
+  ∀ (x : ℕ → ℕ) (R : ℕ), x 0 = 0 → (∀ r, R < r → x r = 0) → SeqLogConcave x →
+    SeqIntervalSupport x →
+      kernelApply K x R 0 = 0 ∧ (∃ R', ∀ k, R' < k → kernelApply K x R k = 0) ∧
+        SeqLogConcave (kernelApply K x R) ∧ SeqIntervalSupport (kernelApply K x R)
+
+theorem kernelPreserves_prime_mul {q N : ℕ} (hq : q.Prime) (hqN : ¬ q ∣ N)
+    (h : KernelPreserves (rankKernel N)) : KernelPreserves (rankKernel (q * N))
+
+theorem kernelPreserves_mul_squarefree {N M : ℕ} (hM : Squarefree M)
+    (hNM : N.Coprime M) (h : KernelPreserves (rankKernel N)) :
+    KernelPreserves (rankKernel (N * M))
+
+theorem rankKernel_one (k r : ℕ) : rankKernel 1 k r = if k = r then 1 else 0
+
+theorem kernelPreserves_squarefree {M : ℕ} (hM : Squarefree M) :
+    KernelPreserves (rankKernel M)
+
+theorem kernelPreserves_of_wy {N : ℕ} (hN : 0 < N)
+    (hwy : ∀ k, 2 ≤ k → WYCondition (rankKernel N) k) : KernelPreserves (rankKernel N)
+
+theorem rankNumber_logConcave_intervalSupport_of_kernelPreserves {N M : ℕ} (hN : 0 < N)
+    (hM : Squarefree M) (hM1 : M ≠ 1) (hNM : N.Coprime M)
+    (h : KernelPreserves (rankKernel N)) :
+    SeqLogConcave (fun k => rankNumber (N * M) k) ∧
+      SeqIntervalSupport (fun k => rankNumber (N * M) k)
+
+def vecPartitionBox (a b k : ℕ) : Finset (ℕ × ℕ) :=
+  (Finset.range (a + 1) ×ˢ Finset.range (b + 1)).filter
+    (fun v => v ≠ (0, 0) ∧ v.1 + v.2 + (k - 1) ≤ a + b)
+
+def vecPartitionCount (a b k : ℕ) : ℕ :=
+  (((vecPartitionBox a b k).sym k).filter (fun s => s.toMultiset.sum = (a, b))).card
+
+theorem rankNumber_prime_pow_mul_prime_pow {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (a b k : ℕ) : rankNumber (p ^ a * q ^ b) k = vecPartitionCount a b k
+
+theorem rankKernel_prime_sq_mul_prime_sq {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (k s : ℕ) :
+    rankKernel (p ^ 2 * q ^ 2) k (s + 1) = if s + 1 ≤ k then
+      ∑ i ∈ Finset.range 3, ∑ j ∈ Finset.range 3, vecPartitionCount i j (k - (s + 1)) *
+        ((2 - i + s).choose (2 - i) * (2 - j + s).choose (2 - j)) else 0
+
+def kernelSqSq : ℕ → ℕ → ℕ :=
+  bandKernel 4 (fun d r => if d = 0 then r * r * (r + 1) * (r + 1)
+    else if d = 1 then 4 * (r + 1) * (r + 1) * (r + 1)
+    else if d = 2 then 8 * r * r + 20 * r + 16
+    else if d = 3 then 8 * r + 12 else 4)
+
+theorem kernelSqSq_eq {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (k r : ℕ)
+    (hr : 1 ≤ r) : kernelSqSq k r = 4 * rankKernel (p ^ 2 * q ^ 2) k r
+
+theorem kernelSqSq_wy (k : ℕ) (hk : 2 ≤ k) : WYCondition kernelSqSq k
+
+theorem rankKernel_prime_sq_mul_prime_sq_wy {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (k : ℕ) (hk : 2 ≤ k) : WYCondition (rankKernel (p ^ 2 * q ^ 2)) k
+
+theorem kernelPreserves_prime_sq_mul_prime_sq {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) : KernelPreserves (rankKernel (p ^ 2 * q ^ 2))
+
+theorem kernelPreserves_prime_pow_two_three_four {p : ℕ} (hp : p.Prime) :
+    KernelPreserves (rankKernel (p ^ 2)) ∧ KernelPreserves (rankKernel (p ^ 3)) ∧
+      KernelPreserves (rankKernel (p ^ 4))
+
+theorem rankNumber_prime_sq_mul_prime_sq_mul_logConcave_intervalSupport {p q M : ℕ}
+    (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (hM : Squarefree M) (hpM : ¬ p ∣ M)
+    (hqM : ¬ q ∣ M) :
+    SeqLogConcave (fun k => rankNumber (p ^ 2 * q ^ 2 * M) k) ∧
+      SeqIntervalSupport (fun k => rankNumber (p ^ 2 * q ^ 2 * M) k)
+```
+

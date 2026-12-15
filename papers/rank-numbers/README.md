@@ -80,3 +80,5 @@ The coordinator also ran the full verifier (`python3 verify/run_all.py --full`) 
 **Lean (added after the paper was written).** `../../lean/RankNumbers.lean` now machine-checks the definitions and a few basic statements used here (Stirling and partition cases, Proposition 2.3, a Dirichlet-convolution form of Theorem 2.4, the failure at p^4, and W_1W_3 ≤ W_2²). The paper's text still says that nothing is formalized; none of its log-concavity theorems is.
 
 `../../lean/RankNumbers2.lean` (same day) further machine-checks Lemma 3.1 (log-concavity part; the interval-support part with the band condition as a hypothesis) and the cases β = (2), (3), (4) of the certified preservation, i.e. log-concavity of (2,1^j), (3,1^j) and (4,1^j), j ≥ 1. Everything else in the paper remains unformalized.
+
+`../../lean/RankNumbers3.lean` (same day) adds the positivity part of Lemma 2.5, Theorem 4.1 (by a different, direct proof) with its KP consequences, interval support, and the kernel (2,2). Not in Lean: Proposition 4.2, the degree statement of Lemma 2.5, all other kernels, Sections on the ends of the row and on many colours.
