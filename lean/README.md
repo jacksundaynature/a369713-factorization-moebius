@@ -1590,3 +1590,51 @@ def ManyColoursStatement : Prop :=
     rankNumber N (k - 1) * rankNumber N (k + 1) ≤ rankNumber N k ^ 2
 ```
 
+## `RankNumbersMany.lean` (added 2026-12-15): Theorem 7.1 of Paper 3 is now proved
+
+A separate self-contained file (844 lines; it repeats verbatim the 33 declarations it needs from `RankNumbers4.lean`, including the definition `ManyColoursStatement`, which the coordinator checked to be identical in both files). Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, all 14 `#print axioms` list only `propext`, `Classical.choice`, `Quot.sound`. About 15 seconds, about 3 GB. No human has read it. Nothing is claimed as new.
+
+Main result: `theorem manyColours : ManyColoursStatement`, i.e. for every k ≥ 2 and every N ≠ 0 with at least ⌈max{(k+1)·ln((k+1)!), k²·ln 16}⌉ distinct prime factors, W_{k−1}(N)·W_{k+1}(N) ≤ W_k(N)². (The doc comment copied with the definition still says "not proved"; that comment is superseded by this file. The statement in `RankNumbers4.lean` remains a definition there.)
+
+**Differences from the paper:** Proposition 2.2 (the Burnside formula) is not formalized and not used; in place of (6.3) the file proves by direct counting M_{q+1} ≤ (q+1)!·W_{q+1} + (q+1)·M_q and (q+1)!·W_{q+1} ≤ M_{q+1} + (q+1)!·M_q, where M_q is the number of ordered q-tuples with product N. No gap or error in the paper's proof was found.
+
+Statements (verbatim, generated from the file):
+
+```lean
+RankNumbersMany.lean (round 10): Theorem 7.1 of paper 3 (many colours), proved without a computer.
+Copied verbatim from RankNumbers4.lean (dependency closure, 33 declarations, checked by checkcopy.py):
+  factorizations ... mem_factorizations_iff, rankNumber, zeta_pow_succ_prime_pow, ManyColoursStatement (with its doc comment).
+Notation: M_q(N) = ζ^q(N) = number of ordered q-tuples of positive integers with product N; d = ω(N) = N.primeFactors.card; W_q = rankNumber N q.
+
+ 1. tuples q N : Finset (List ℕ)                       ordered q-tuples with product N (recursive definition)
+ 2. mem_tuples        l ∈ tuples q N ↔ l.length = q ∧ l.prod = N ∧ N ≠ 0
+ 3. card_tuples       (tuples q N).card = ζ^q(N)
+ 4. pow_omega_mul_le  f, g multiplicative, α f(p^a) ≤ β g(p^a) for all prime powers (a ≥ 1)
+                      ⇒ α^ω(N) f(N) ≤ β^ω(N) g(N)   (N ≠ 0)
+ 5. choose_step       (r+1) C(a+r+1, a) = (a+r+1) C(a+r, a)
+ 6. zeta_pow_ratio    (q+1)^d ζ^q(N) ≤ q^d ζ^{q+1}(N)                      [(6.5), multiplied out; all q ≥ 0]
+ 7. zeta_pow_logconcave  ((j+2)^2)^d ζ^{j+1}(N) ζ^{j+3}(N) ≤ ((j+1)(j+3))^d ζ^{j+2}(N)^2
+                      [k = j+2: P = ∏ ρ_k(λ_i) ≤ (1 - 1/k^2)^d in (6.4)]
+ 8. eraseIdx_idxOf_one   list lemma (remove the first 1 from a list and put it back)
+ 9. card_tuples_le    M_{q+1} ≤ (q+1)! W_{q+1} + (q+1) M_q                 [replaces the lower half of (6.3)]
+10. rankNumber_le_tuples  (q+1)! W_{q+1} ≤ M_{q+1} + (q+1)! M_q            [replaces the upper half of (6.3)]
+11. one_sub_inv_pow_le_exp  1 ≤ m, m L ≤ d ⇒ (1 - 1/m)^d ≤ e^{-L}
+12. le_pow_mul_of_pow_mul_le  A^d u ≤ B^d v, B/A ≤ y ⇒ u ≤ y^d v
+13. final_inequality  the last step of the proof of Theorem 7.1 as an inequality between reals
+14. manyColours : ManyColoursStatement
+    ∀ k ≥ 2, ∀ N ≠ 0, ⌈max((k+1) ln((k+1)!), k^2 ln 16)⌉₊ ≤ ω(N) → W_{k-1}(N) W_{k+1}(N) ≤ W_k(N)^2
+
+Differences from the paper:
+ - Proposition 2.2 (slot-Burnside) is not formalized. It is not needed: items 9 and 10 are proved by direct
+   counting (list → multiset map with fibres of size ≤ q!; split into multisets with distinct entries and
+   multisets with a repeated entry x, the latter injected into q-tuples via x·x).
+ - Item 9 gives W_q/M_q ≥ (1 - q((q-1)/q)^d)/q!, slightly stronger than the paper's 1/q! - ((q-1)/q)^d.
+   Item 10 gives W_q/M_q ≤ 1/q! + ((q-1)/q)^d, the same as the paper's bound.
+ - The hypotheses used from d ≥ d₀(k): (k/(k+1))^d ≤ 1/(k+1)! and (1 - 1/k^2)^d ≤ 1/16. The other three
+   bounds of step 3 follow from the first one.
+ - The doc comment of ManyColoursStatement (copied verbatim) still says that the proof is not formalized;
+   in this file it is proved by manyColours.
+
+Full compile: exit 0, 11 s, max RSS 3,024,176 KB; every #print axioms gives [propext, Classical.choice, Quot.sound].
+```
+

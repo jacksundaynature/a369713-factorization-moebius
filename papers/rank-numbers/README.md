@@ -84,3 +84,5 @@ The coordinator also ran the full verifier (`python3 verify/run_all.py --full`) 
 `../../lean/RankNumbers3.lean` (same day) adds the positivity part of Lemma 2.5, Theorem 4.1 (by a different, direct proof) with its KP consequences, interval support, and the kernel (2,2). Not in Lean: Proposition 4.2, the degree statement of Lemma 2.5, all other kernels, Sections on the ends of the row and on many colours.
 
 `../../lean/RankNumbers4.lean` (same day) adds Proposition 4.2, Theorem 6.2 with the exact exception list at the top end (by a different proof of the W_{n−2} formula), and the kernel (5). Theorem 7.1 is transcribed there as a definition only, without proof. While formalizing, no statement of the paper was found to be false or ambiguous; this covers only the statements listed in `../../lean/README.md`.
+
+`../../lean/RankNumbersMany.lean` (same day, later) proves Theorem 7.1 in Lean (`manyColours`), by a direct counting argument in place of (6.3); this supersedes the sentence above that it is transcribed without proof.
