@@ -2330,3 +2330,66 @@ theorem lemma31c {n p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
     (hqn' : q ∣ n / p) (h1' : 1 < n / p / q) (σ : Factorization (n / p)) :
     addPrime hp hpn σ ≤ singletonCoatom hq hqn h1q ↔ σ ≤ singletonCoatom hq hqn' h1' := ...
 ```
+
+## `Automorphisms2.lean` (2026-12-16): the second half of the reduction theorem, the one-colour step, and 64
+
+Self-contained (1,493 lines); its first 1,081 lines are `Automorphisms.lean` verbatim (checked with `cmp`). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` within `[propext, Classical.choice, Quot.sound]`, about 5 s and 3.1 GB.
+
+- `aut_eq_refl_of_fix_singletonCoatoms`: the second half of Theorem 4.2 of paper 4 (after the correction by a colour permutation). If an automorphism fixes every singleton coatom {q, n/q}, and for each prime p | n every automorphism of the factorization poset of n/p that fixes all its singleton coatoms c′_q (q ≠ p) is the identity, then the automorphism is the identity. Hypothesis H1 and faithfulness at the smaller mass enter only as this "is the identity" hypothesis; H2 and the first half of the theorem (the colour permutation) are not formalized.
+- `one_colour_step`: for a prime p, an automorphism of the factorization poset of p^(k+1) that fixes the coatom {p, p^k} is the identity, provided the factorization poset of p^k has only the identity automorphism.
+- `aut64_eq_refl`: the factorization poset of 64 = 2^6 (11 elements) has only the identity automorphism — one of the base cases at mass 6. `aut128_eq_refl_of_fix` combines it with the step.
+
+Not formalized: that an automorphism must fix the coatom {p, p^k} (Theorem 5.2 of the paper, the counting argument), hence not the one-colour theorem itself; the invariant D; the multicolour base cases; the main theorems.
+
+```lean
+def restrictIic {α : Type*} [PartialOrder α] (ψ : α ≃o α) (c : α) (hc : ψ c = c) :
+    Set.Iic c ≃o Set.Iic c := ...
+
+def inducedAut {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (ψ : Factorization n ≃o Factorization n)
+    (hc : ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1) :
+    Factorization (n / p) ≃o Factorization (n / p) := ...
+
+theorem addPrime_inducedAut {n p : ℕ} (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (ψ : Factorization n ≃o Factorization n)
+    (hc : ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1) (σ : Factorization (n / p)) :
+    addPrime hp hpn (inducedAut hp hpn h1 ψ hc σ) = ψ (addPrime hp hpn σ) := ...
+
+theorem inducedAut_fix {n p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hpn : p ∣ n) (h1 : 1 < n / p) (ψ : Factorization n ≃o Factorization n)
+    (hc : ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1)
+    (hqn' : q ∣ n / p) (h1' : 1 < n / p / q)
+    (hcq : ∀ (hqn : q ∣ n) (h1q : 1 < n / q),
+      ψ (singletonCoatom hq hqn h1q) = singletonCoatom hq hqn h1q) :
+    inducedAut hp hpn h1 ψ hc (singletonCoatom hq hqn' h1') = singletonCoatom hq hqn' h1' := ...
+
+theorem aut_eq_refl_of_fix_singletonCoatoms {n : ℕ} (ψ : Factorization n ≃o Factorization n)
+    (hfix : ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+      ψ (singletonCoatom hq hqn h1) = singletonCoatom hq hqn h1)
+    (hH : ∀ p (hp : p.Prime) (hpn : p ∣ n) (h1 : 1 < n / p),
+      ∀ φ : Factorization (n / p) ≃o Factorization (n / p),
+        (∀ q (hq : q.Prime), q ≠ p → ∀ (hqn' : q ∣ n / p) (h1' : 1 < n / p / q),
+          φ (singletonCoatom hq hqn' h1') = singletonCoatom hq hqn' h1') →
+        φ = OrderIso.refl _) :
+    ψ = OrderIso.refl _ := ...
+
+theorem one_colour_step {p k : ℕ} (hp : p.Prime)
+    (ψ : Factorization (p ^ (k + 1)) ≃o Factorization (p ^ (k + 1)))
+    (hc : ∀ (hpn : p ∣ p ^ (k + 1)) (h1 : 1 < p ^ (k + 1) / p),
+      ψ (singletonCoatom hp hpn h1) = singletonCoatom hp hpn h1)
+    (hrig : ∀ φ : Factorization (p ^ k) ≃o Factorization (p ^ k), φ = OrderIso.refl _) :
+    ψ = OrderIso.refl _ := ...
+
+theorem classify64 (z : Factorization 64) :
+    (z.val.card = 1 → z = T64) ∧ (z.val.card = 2 → z = F64 ∨ z = G64 ∨ z = H64) ∧
+    (z.val.card = 3 → z = C64 ∨ z = D64 ∨ z = E64) ∧ (z.val.card = 4 → z = A64 ∨ z = B64) ∧
+    (z.val.card = 5 → z = S64) ∧ (z.val.card = 6 → z = Z64) ∧
+    1 ≤ z.val.card ∧ z.val.card ≤ 6 := ...
+
+theorem aut64_eq_refl (ψ : Factorization 64 ≃o Factorization 64) : ψ = OrderIso.refl _ := ...
+
+theorem aut128_eq_refl_of_fix (ψ : Factorization (2 ^ (6 + 1)) ≃o Factorization (2 ^ (6 + 1)))
+    (hc : ∀ (hpn : 2 ∣ 2 ^ (6 + 1)) (h1 : 1 < 2 ^ (6 + 1) / 2),
+      ψ (singletonCoatom Nat.prime_two hpn h1) = singletonCoatom Nat.prime_two hpn h1) :
+    ψ = OrderIso.refl _ := ...
+```
