@@ -1,0 +1,4 @@
+{"beta": [37], "npoly": 796, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.2}
+{"beta": [38], "npoly": 836, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.26}
+{"beta": [39], "npoly": 878, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.24}
+{"beta": [40], "npoly": 920, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.31}

@@ -1,0 +1,3 @@
+NOTE {'shape': (4,), 'n': 4, 'unimodal': True, 'lc_fail': [3], 'sec': 0.0}
+NOTE {'shape': (4, 4), 'n': 8, 'unimodal': True, 'lc_fail': [7], 'sec': 0.0}
+done 4m 53.9

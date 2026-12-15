@@ -1,0 +1,15 @@
+{"shape": [6], "n": 6, "unimodal": true, "lc_fail": [5], "sec": 0.0}
+{"shape": [6, 6], "n": 12, "unimodal": true, "lc_fail": [11], "sec": 0.0}
+{"shape": [6, 6, 6], "n": 18, "unimodal": true, "lc_fail": [], "sec": 0.01}
+{"shape": [6, 6, 6, 6], "n": 24, "unimodal": true, "lc_fail": [], "sec": 0.04}
+{"shape": [6, 6, 6, 6, 6], "n": 30, "unimodal": true, "lc_fail": [], "sec": 0.1}
+{"shape": [6, 6, 6, 6, 6, 6], "n": 36, "unimodal": true, "lc_fail": [], "sec": 0.28}
+{"shape": [6, 6, 6, 6, 6, 6, 6], "n": 42, "unimodal": true, "lc_fail": [], "sec": 0.56}
+{"shape": [6, 6, 6, 6, 6, 6, 6, 6], "n": 48, "unimodal": true, "lc_fail": [], "sec": 1.12}
+{"shape": [6, 6, 6, 6, 6, 6, 6, 6, 6], "n": 54, "unimodal": true, "lc_fail": [], "sec": 2.17}
+{"shape": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6], "n": 60, "unimodal": true, "lc_fail": [], "sec": 3.85}
+{"shape": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], "n": 66, "unimodal": true, "lc_fail": [], "sec": 6.64}
+{"shape": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], "n": 72, "unimodal": true, "lc_fail": [], "sec": 10.7}
+{"shape": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], "n": 78, "unimodal": true, "lc_fail": [], "sec": 16.83}
+{"shape": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], "n": 84, "unimodal": true, "lc_fail": [], "sec": 26.09}
+{"shape": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], "n": 90, "unimodal": true, "lc_fail": [], "sec": 39.22}

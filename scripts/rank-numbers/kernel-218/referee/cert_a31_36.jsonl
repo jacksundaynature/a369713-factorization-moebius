@@ -1,0 +1,6 @@
+{"beta": [31], "npoly": 574, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.1}
+{"beta": [32], "npoly": 608, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.12}
+{"beta": [33], "npoly": 644, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.17}
+{"beta": [34], "npoly": 680, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.16}
+{"beta": [35], "npoly": 718, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.16}
+{"beta": [36], "npoly": 756, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.24}

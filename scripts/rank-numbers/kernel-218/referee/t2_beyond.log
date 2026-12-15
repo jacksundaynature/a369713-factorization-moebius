@@ -1,0 +1,2 @@
+cores mass 13..16 (<=3 colours), j<=2 rows: 204 failures: [] sec 0.8
+cores mass 13..14 (>=4 colours, parts>=2), j=1 rows: 27 failures: [] sec 5.3

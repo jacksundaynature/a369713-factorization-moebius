@@ -1,0 +1,138 @@
+{"beta": [1], "npoly": 4, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2], "npoly": 8, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [1, 1], "npoly": 9, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3], "npoly": 14, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2, 1], "npoly": 15, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [1, 1, 1], "npoly": 15, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4], "npoly": 20, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 1], "npoly": 22, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2, 2], "npoly": 21, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2, 1, 1], "npoly": 22, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [1, 1, 1, 1], "npoly": 22, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [5], "npoly": 28, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4, 1], "npoly": 30, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 2], "npoly": 29, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 1, 1], "npoly": 30, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2, 2, 1], "npoly": 30, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2, 1, 1, 1], "npoly": 30, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [1, 1, 1, 1, 1], "npoly": 30, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [6], "npoly": 36, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [5, 1], "npoly": 39, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4, 2], "npoly": 38, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4, 1, 1], "npoly": 39, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 3], "npoly": 38, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 2, 1], "npoly": 39, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 1, 1, 1], "npoly": 39, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2, 2, 2], "npoly": 38, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2, 2, 1, 1], "npoly": 39, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [2, 1, 1, 1, 1], "npoly": 39, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [1, 1, 1, 1, 1, 1], "npoly": 39, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [7], "npoly": 46, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [6, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [5, 2], "npoly": 48, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [5, 1, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4, 3], "npoly": 48, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4, 2, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4, 1, 1, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 3, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 2, 2], "npoly": 48, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [3, 2, 1, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [3, 1, 1, 1, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [2, 2, 2, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [2, 2, 1, 1, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [2, 1, 1, 1, 1, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [1, 1, 1, 1, 1, 1, 1], "npoly": 49, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [8], "npoly": 56, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [7, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [6, 2], "npoly": 59, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [6, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 3], "npoly": 59, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [5, 2, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 1, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 4], "npoly": 58, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4, 3, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [4, 2, 2], "npoly": 59, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 2, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 1, 1, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [3, 3, 2], "npoly": 59, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [3, 3, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [3, 2, 2, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [3, 2, 1, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.03}
+{"beta": [3, 1, 1, 1, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.04}
+{"beta": [2, 2, 2, 2], "npoly": 59, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [2, 2, 2, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [2, 2, 1, 1, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.03}
+{"beta": [2, 1, 1, 1, 1, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.04}
+{"beta": [1, 1, 1, 1, 1, 1, 1, 1], "npoly": 60, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.08}
+{"beta": [9], "npoly": 68, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [8, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [7, 2], "npoly": 71, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [7, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [6, 3], "npoly": 71, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [6, 2, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [6, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 4], "npoly": 70, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [5, 3, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 2, 2], "npoly": 71, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 2, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 1, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [4, 4, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 3, 2], "npoly": 71, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 3, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 2, 2, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 2, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [4, 1, 1, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.03}
+{"beta": [3, 3, 3], "npoly": 71, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [3, 3, 2, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [3, 3, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.03}
+{"beta": [3, 2, 2, 2], "npoly": 71, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [3, 2, 2, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.04}
+{"beta": [3, 2, 1, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.05}
+{"beta": [3, 1, 1, 1, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.08}
+{"beta": [2, 2, 2, 2, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.05}
+{"beta": [2, 2, 2, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.05}
+{"beta": [2, 2, 1, 1, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.08}
+{"beta": [2, 1, 1, 1, 1, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.13}
+{"beta": [1, 1, 1, 1, 1, 1, 1, 1, 1], "npoly": 72, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.2}
+{"beta": [10], "npoly": 80, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [9, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [8, 2], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.0}
+{"beta": [8, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [7, 3], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [7, 2, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [7, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [6, 4], "npoly": 83, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [6, 3, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [6, 2, 2], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [6, 2, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [6, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [5, 5], "npoly": 83, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 4, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 3, 2], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [5, 3, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [5, 2, 2, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [5, 2, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.03}
+{"beta": [5, 1, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.05}
+{"beta": [4, 4, 2], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 4, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [4, 3, 3], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.01}
+{"beta": [4, 3, 2, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [4, 3, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.03}
+{"beta": [4, 2, 2, 2], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [4, 2, 2, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.04}
+{"beta": [4, 2, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.06}
+{"beta": [4, 1, 1, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.1}
+{"beta": [3, 3, 3, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.02}
+{"beta": [3, 3, 2, 2], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.03}
+{"beta": [3, 3, 2, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.04}
+{"beta": [3, 3, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.07}
+{"beta": [3, 2, 2, 2, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.05}
+{"beta": [3, 2, 2, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.08}
+{"beta": [3, 2, 1, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.12}
+{"beta": [3, 1, 1, 1, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.2}
+{"beta": [2, 2, 2, 2, 2], "npoly": 84, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.06}
+{"beta": [2, 2, 2, 2, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.09}
+{"beta": [2, 2, 2, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.15}
+{"beta": [2, 2, 1, 1, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.24}
+{"beta": [2, 1, 1, 1, 1, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.38}
+{"beta": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "npoly": 85, "neg_prefixes": 0, "int_fail": 0, "poly_int_mismatch": 0, "sec": 0.76}

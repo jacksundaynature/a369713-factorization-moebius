@@ -1,0 +1,2 @@
+(a,b,1^j), 4<=b<=a<=25, j<=3 rows: 759 failures: [] sec 14.2
+(a,b,c,1^j), 4<=c<=b<=a<=10, j<=2 rows: 168 failures: [] sec 12.9

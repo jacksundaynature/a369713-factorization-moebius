@@ -1,0 +1,4 @@
+all cores mass<=8, j<=6 rows: 396 failures: [] sec 0.2
+one-colour a<=12, j<=8 rows: 96 failures: [] sec 0.0
+one-colour 13<=a<=40, j<=12 rows: 336 failures: [] sec 0.1
+all cores mass 9..12, j<=3 rows: 615 failures: [] sec 29.3
