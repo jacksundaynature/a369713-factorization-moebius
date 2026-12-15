@@ -1103,3 +1103,94 @@ theorem intervalAlternating_prime_pow_summary_le_16 {p k : ℕ} (hp : p.Prime) :
     (k ≤ 16 → IntervalAlternating (p ^ k)) ∧ (20 ≤ k → ¬ IntervalAlternating (p ^ k))
 ```
 
+## `RankNumbers.lean` (added 2026-12-15)
+
+Foundations for Paper 3 (rank numbers W_k(n) = number of factorizations of n into k factors > 1). Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists only `propext`, `Classical.choice`, `Quot.sound`. No human has read it. 1,058 lines, self-contained: it repeats verbatim the 45 declarations it needs from `FactorizationOrder5.lean` (official `factorizations`, `Factorization`, …); about 10 seconds, about 3.3 GB. These are formalizations of known or elementary facts; nothing is claimed as new.
+
+Contents: definition and basic properties of `rankNumber`; for squarefree n it is the Stirling number of the second kind (Mathlib's `Nat.stirlingSecond`); for prime powers it counts partitions with k parts (Mathlib's `Nat.Partition`); the identities for adjoining a simple prime (Paper 3, Proposition 2.3 and, in a Dirichlet-convolution form of the kernel, Theorem 2.4); W(24) = (1,3,2,1); W(p^4) = (1,2,1,1) is not log-concave; W_1·W_3 ≤ W_2² for every n. **Not formalized:** the preservation lemma and every certified log-concavity statement of Paper 3, the binomial form of the kernel, the inequalities at the ends of the row other than W_1W_3 ≤ W_2², and the many-colour theorem.
+
+Statements (verbatim, generated from the file):
+
+```lean
+== RankNumbers.lean: rank-number section (definitions in full; theorem statements up to `:=`)
+
+def rankNumber (n k : ℕ) : ℕ :=
+  ((factorizations n).filter (fun x => x.card = k)).card
+
+theorem rankNumber_eq_factorizationCount (n k : ℕ) :
+    rankNumber n k = factorizationCount n k
+
+theorem rankNumber_one_right {n : ℕ} (hn : 1 < n) : rankNumber n 1 = 1
+
+theorem rankNumber_zero_right (n : ℕ) : rankNumber n 0 = if n = 1 then 1 else 0
+
+theorem rankNumber_one (k : ℕ) : rankNumber 1 k = if k = 0 then 1 else 0
+
+theorem rankNumber_eq_zero_of_lt {n k : ℕ} (hk : n.primeFactorsList.length < k) :
+    rankNumber n k = 0
+
+theorem sum_rankNumber (n : ℕ) :
+    ∑ k ∈ Finset.range (n.primeFactorsList.length + 1), rankNumber n k =
+      (factorizations n).card
+
+theorem rankNumber_simple_prime_divisors {q N k : ℕ} (hq : q.Prime) (hqn : ¬ q ∣ N)
+    (hN : 0 < N) (hk : 1 ≤ k) :
+    rankNumber (q * N) k = ∑ d ∈ N.divisors, rankNumber d (k - 1)
+
+theorem rankNumber_mul_prime {q N : ℕ} (hq : q.Prime) (hqN : ¬ q ∣ N) (k : ℕ) :
+    rankNumber (q * N) (k + 1) = rankNumber N k +
+      ∑ x ∈ (factorizations N).filter (fun x => x.card = k + 1), x.toFinset.card
+
+theorem rankNumber_mul_prime_squarefree {q N : ℕ} (hq : q.Prime) (hqN : ¬ q ∣ N)
+    (hN : Squarefree N) (k : ℕ) :
+    rankNumber (q * N) (k + 1) = rankNumber N k + (k + 1) * rankNumber N (k + 1)
+
+theorem rankNumber_squarefree {n : ℕ} (hn : Squarefree n) (k : ℕ) :
+    rankNumber n k = Nat.stirlingSecond n.primeFactors.card k
+
+theorem rankNumber_prime_pow {p : ℕ} (hp : p.Prime) (m k : ℕ) :
+    rankNumber (p ^ m) k =
+      (Finset.univ.filter (fun π : Nat.Partition m => π.parts.card = k)).card
+
+theorem rankNumber_24 :
+    rankNumber 24 1 = 1 ∧ rankNumber 24 2 = 3 ∧ rankNumber 24 3 = 2 ∧ rankNumber 24 4 = 1 ∧
+      ∀ k, 4 < k → rankNumber 24 k = 0
+
+theorem rankNumber_prime_pow_four {p : ℕ} (hp : p.Prime) :
+    rankNumber (p ^ 4) 1 = 1 ∧ rankNumber (p ^ 4) 2 = 2 ∧ rankNumber (p ^ 4) 3 = 1 ∧
+      rankNumber (p ^ 4) 4 = 1
+
+theorem rankNumber_prime_pow_four_not_logConcave {p : ℕ} (hp : p.Prime) :
+    rankNumber (p ^ 4) 3 ^ 2 < rankNumber (p ^ 4) 2 * rankNumber (p ^ 4) 4
+
+theorem rankNumber_one_right_le_one (n : ℕ) : rankNumber n 1 ≤ 1
+
+def tripleSplit (x : Multiset ℕ) : Multiset ℕ × Multiset ℕ :=
+  match x.sort with
+  | [a, b, c] => ({a, b * c}, {b, a * c})
+  | _ => (0, 0)
+
+theorem rankNumber_three_le_sq (n : ℕ) : rankNumber n 3 ≤ rankNumber n 2 ^ 2
+
+theorem rankNumber_logConcave_two (n : ℕ) :
+    rankNumber n 1 * rankNumber n 3 ≤ rankNumber n 2 ^ 2
+
+theorem rankNumber_zero_left (k : ℕ) : rankNumber 0 k = 0
+
+def rankFn (k : ℕ) : ArithmeticFunction ℕ := ⟨fun n => rankNumber n k, rankNumber_zero_left k⟩
+
+theorem rankFn_apply (k n : ℕ) : rankFn k n = rankNumber n k
+
+def rankKernel (N k r : ℕ) : ℕ :=
+  if r ≤ k then (rankFn (k - r) * ArithmeticFunction.zeta ^ r) N else 0
+
+theorem sum_divisors_stirlingSecond {M : ℕ} (hM : Squarefree M) (r : ℕ) :
+    ∑ b ∈ M.divisors, Nat.stirlingSecond b.primeFactors.card r =
+      Nat.stirlingSecond (M.primeFactors.card + 1) (r + 1)
+
+theorem rankNumber_kernel_identity {N M : ℕ} (hN : 0 < N) (hM : Squarefree M)
+    (hNM : N.Coprime M) (k : ℕ) :
+    rankNumber (N * M) k = ∑ r ∈ Finset.range (M.primeFactors.card + 1),
+      Nat.stirlingSecond M.primeFactors.card r * rankKernel N k r
+```
+
