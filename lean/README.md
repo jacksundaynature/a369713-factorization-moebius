@@ -1684,3 +1684,311 @@ theorem openInterval92_components :
 
 (Displayed for orientation; the exact text is in the file.)
 
+## `CMObstructions2.lean` (added 2026-12-15)
+
+Extends `CMObstructions.lean` (its first 648 lines are that file, unchanged) to 1,590 lines. Written by an AI instance (Claude, made by Anthropic); recompiled once by the coordinator on 2026-12-15 with `lake env lean`: exit code 0, no error, every `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound`. About 30 seconds, about 4.8 GB. No human has read it. Nothing is claimed as new.
+
+**What this is and is not.** These are the *combinatorial* statements of Paper 1 that can be said without topology. Cohen–Macaulayness, shellability and CL-shellability are not defined in Lean, so **no classification theorem of Paper 1 is machine-checked**; the predicates named `ShapeCond…` are conditions on shapes (lists of exponents), and the theorems about them say only that two ways of writing the same condition agree.
+
+Contents: the two counterexamples of Proposition 3.1 (3 elements below 2|2 in V_(4), against 4 in the product; 14 elements above a|b|ab|x in V_(2,2,1), against 15 for four independent blocks); the sizes 43, 64, 117, 57, 77 of the five intervals of Proposition 4.5 and 14 for the closed (9,2) interval; the equivalence of the "contained in a maximum" and "avoids every obstruction" forms of the shape conditions in Theorem A ((4)⇔(5)) and Theorem B ((2)⇔(3)), minimality of the listed obstructions, and the remark that (3,3,3,1^k) are exactly the shapes satisfying A but not the CL condition; the table of Section 7 for mass ≤ 10 (totals 138/111/122/111/109); the shape form of Corollary 7.1 (n ≤ 14, dual n ≤ 13) and the remark after it (`cone_apex`).
+
+Statements added in this file (verbatim, generated from the file; proofs omitted):
+
+```lean
+Round 13: declarations appended to CMObstructions.lean (lines 649-), statements verbatim from CMObstructions2.lean (proofs omitted).
+
+/-- All ways of distributing the entries of a list into two lists (position by position). -/
+def splitsL : List ℕ → List (List ℕ × List ℕ)
+  | [] => [([], [])]
+  | a :: l => (splitsL l).flatMap fun p => [(a :: p.1, p.2), (p.1, a :: p.2)]
+
+theorem splitsL_sound : ∀ (l : List ℕ) (p : List ℕ × List ℕ), p ∈ splitsL l →
+    (l : Multiset ℕ) = (p.1 : Multiset ℕ) + (p.2 : Multiset ℕ)
+
+theorem splitsL_complete : ∀ (l : List ℕ) (m1 m2 : Multiset ℕ), (l : Multiset ℕ) = m1 + m2 →
+    ∃ p ∈ splitsL l, (p.1 : Multiset ℕ) = m1 ∧ (p.2 : Multiset ℕ) = m2
+
+/-- The elements of `[u, v]` (with repetitions), for a factor list `uL` and the list `vL`
+of the blocks of `v`: send a sublist of `uL` with product `v_1` to the first block,
+coarsen it, and recurse on the rest. -/
+def intervalL (uL : List ℕ) : List ℕ → List (List ℕ)
+  | [] => if uL = [] then [[]] else []
+  | v :: vs => (splitsL uL).dedup.flatMap fun p =>
+      if p.1.prod = v then (coarseL p.1).dedup.flatMap fun c => (intervalL p.2 vs).map (c ++ ·)
+      else []
+
+theorem refines_prod {x y : Multiset ℕ} (h : Refines x y) : x.prod = y.prod := ...
+
+theorem refines_zero_right {x : Multiset ℕ} (h : Refines x 0) : x = 0 := ...
+
+theorem mem_intervalL_iff : ∀ (vL uL : List ℕ) (z : Multiset ℕ), (∀ x ∈ uL, 2 ≤ x) → 1 ∉ z →
+    ((Refines (uL : Multiset ℕ) z ∧ Refines z (vL : Multiset ℕ)) ↔
+      ∃ g ∈ intervalL uL vL, (g : Multiset ℕ) = z)
+
+/-- The closed interval `[u, v]` in the factorization poset of `N`. -/
+noncomputable def closedInterval (N : ℕ) (u v : Multiset ℕ) : Finset (Multiset ℕ) := by
+  classical
+  exact (factorizations N).filter fun z => Refines u z ∧ Refines z v
+
+/-- A closed interval equals the set of a list `E` of sorted representatives, when every
+enumerated element, once sorted, lies in `E`, and every member of `E` is enumerated. -/
+theorem closedInterval_eq (N : ℕ) (uL vL : List ℕ) (E : List (List ℕ))
+    (hu2 : ∀ x ∈ uL, 2 ≤ x) (hprod : uL.prod = N)
+    (hE : ∀ g ∈ intervalL uL vL, g.insertionSort (· ≤ ·) ∈ E)
+    (hE' : ∀ e ∈ E, (∀ x ∈ e, 2 ≤ x) ∧ ∃ g ∈ intervalL uL vL, g.insertionSort (· ≤ ·) = e) :
+    closedInterval N (uL : Multiset ℕ) (vL : Multiset ℕ) =
+      (E.map fun e : List ℕ => (e : Multiset ℕ)).toFinset := ...
+
+/-- Counting a closed interval from a duplicate-free list of representatives. -/
+theorem closedInterval_card (N : ℕ) (uL vL : List ℕ) (E : List (List ℕ))
+    (hu2 : ∀ x ∈ uL, 2 ≤ x) (hprod : uL.prod = N)
+    (hE : ∀ g ∈ intervalL uL vL, g.insertionSort (· ≤ ·) ∈ E)
+    (hE' : ∀ e ∈ E, (∀ x ∈ e, 2 ≤ x) ∧ ∃ g ∈ intervalL uL vL, g.insertionSort (· ≤ ·) = e)
+    (hnd : (E.map fun e : List ℕ => (e : Multiset ℕ)).Nodup) :
+    (closedInterval N (uL : Multiset ℕ) (vL : Multiset ℕ)).card = E.length := ...
+
+/-- Shape `(4,4)`, `N = 2^4 3^4`: the interval `[0̂, a^2b^2 | a^2b^2]` of Proposition 4.5 has 43 elements (closed size). -/
+theorem card_interval_44 :
+    (closedInterval (2 ^ 4 * 3 ^ 4) ([2, 2, 2, 2, 3, 3, 3, 3] : List ℕ) ([36, 36] : List ℕ)).card = 43 := ...
+
+/-- Shape `(4,2,2)`, `N = 2^4 3^2 5^2`: the interval `[0̂, a^2bc | a^2bc]` of Proposition 4.5 has 64 elements. -/
+theorem card_interval_422 :
+    (closedInterval (2 ^ 4 * 3 ^ 2 * 5 ^ 2) ([2, 2, 2, 2, 3, 3, 5, 5] : List ℕ) ([60, 60] : List ℕ)).card = 64 := ...
+
+/-- Shape `(2,2,2,2)`, `N = 2^2 3^2 5^2 7^2`: the interval `[0̂, abcd | abcd]` of Proposition 4.5 has 117 elements. -/
+theorem card_interval_2222 :
+    (closedInterval (2 ^ 2 * 3 ^ 2 * 5 ^ 2 * 7 ^ 2) ([2, 2, 3, 3, 5, 5, 7, 7] : List ℕ) ([210, 210] : List ℕ)).card = 117 := ...
+
+/-- Shape `(8,2)`, `N = 2^8 3^2`: the interval `[a|a|a|a|a^2|a^2|b|b, a^4b | a^4b]` of Proposition 4.5 has 57 elements. -/
+theorem card_interval_82 :
+    (closedInterval (2 ^ 8 * 3 ^ 2) ([2, 2, 2, 2, 4, 4, 3, 3] : List ℕ) ([48, 48] : List ℕ)).card = 57 := ...
+
+/-- Shape `(15)`, `N = 2^15` (a block of size `k` is the factor `2^k`): the interval `[1|1|1|2|2|2|3|3, 7|8]` of Proposition 4.5 has 77 elements. -/
+theorem card_interval_15 :
+    (closedInterval (2 ^ 15) ([2, 2, 2, 4, 4, 4, 8, 8] : List ℕ) ([128, 256] : List ℕ)).card = 77 := ...
+
+/-- The lower interval below `v` in the factorization poset of `N`. -/
+noncomputable def lowerInterval (N : ℕ) (v : Multiset ℕ) : Finset (Multiset ℕ) := by
+  classical
+  exact (factorizations N).filter fun z => Refines z v
+
+/-- The upper interval above `u` in the factorization poset of `N`. -/
+noncomputable def upperInterval (N : ℕ) (u : Multiset ℕ) : Finset (Multiset ℕ) := by
+  classical
+  exact (factorizations N).filter fun z => Refines u z
+
+/-- Below `v`, the lower interval is the closed interval from the bottom (all prime factors). -/
+theorem lowerInterval_eq_closedInterval (N : ℕ) (uL : List ℕ) (v : Multiset ℕ)
+    (hu : (uL : Multiset ℕ) = (N.primeFactorsList : Multiset ℕ)) :
+    lowerInterval N v = closedInterval N (uL : Multiset ℕ) v := ...
+
+/-- Above `u`, the upper interval is the closed interval up to the top `{N}`. -/
+theorem upperInterval_eq_closedInterval (N : ℕ) (u : Multiset ℕ) :
+    upperInterval N u = closedInterval N u {N} := ...
+
+/-- In `V_(4)` (`N = 2^4`), the elements below `2|2` are exactly `1|1|1|1`, `2|1|1` and
+`2|2`. Together with `card_V2_prod_V2` this is the paper's counterexample to
+"lower intervals are products of the partition posets of their upper blocks". -/
+theorem lowerInterval_below_2_2 :
+    lowerInterval (2 ^ 4) ({4, 4} : Multiset ℕ) =
+      {({2, 2, 2, 2} : Multiset ℕ), ({4, 2, 2} : Multiset ℕ), ({4, 4} : Multiset ℕ)} := ...
+
+/-- `V_(2)` has two elements (`1|1` and `2`), so the proposed product `V_(2) × V_(2)` has four
+elements, while the lower interval below `2|2` in `V_(4)` has three. -/
+theorem card_V2_prod_V2 :
+    (factorizations (2 ^ 2) ×ˢ factorizations (2 ^ 2)).card = 4 ∧
+      (lowerInterval (2 ^ 4) ({4, 4} : Multiset ℕ)).card = 3 := ...
+
+/-- The upper interval above `a|b|ab|x` in `V_(2,2,1)` (`N = 180`) has fourteen elements:
+the paper's counterexample to "an upper interval depends only on multiplicities of its block
+types" (four independent types would give `Π_4`, with fifteen; see `card_upper_squarefree`). -/
+theorem card_upper_ab_ab_x :
+    (upperInterval (2 ^ 2 * 3 ^ 2 * 5) ({2, 3, 6, 5} : Multiset ℕ)).card = 14 := ...
+
+/-- Four independent block types: the upper interval above `a|b|c|d` in `V_(1,1,1,1)`
+(`N = 2·3·5·7`), i.e. `Π_4`, has fifteen elements. -/
+theorem card_upper_squarefree :
+    (upperInterval (2 * 3 * 5 * 7) ({2, 3, 5, 7} : Multiset ℕ)).card = 15 := ...
+
+/-- The fifteen groupings of the four labelled initial blocks `a, b, ab, x` (`coarseL` lists
+one coarsening for each set partition of the positions) give fourteen distinct vector multisets:
+exactly the two groupings `{a,b}|{ab,x}` and `{a,b,x}|{ab}` give the same multiset `ab|abx`
+(`= 6|30`), and every other value is produced once. -/
+theorem groupings_ab_ab_x :
+    (coarseL [2, 3, 6, 5]).length = 15 ∧
+      ([2 * 3, 6 * 5] : Multiset ℕ) = ([2 * 3 * 5, 6] : Multiset ℕ) ∧
+      ∀ c ∈ coarseL [2, 3, 6, 5],
+        ((coarseL [2, 3, 6, 5]).filter fun d => decide ((d : Multiset ℕ) = c)).length =
+          if (c : Multiset ℕ) = {6, 30} then 2 else 1 := ...
+
+/-- The interval (30) for `(9,2)`, closed: twelve hexagon elements and the two endpoints. -/
+theorem card_closedInterval92 :
+    (closedInterval N92 (u92L : Multiset ℕ) (v92L : Multiset ℕ)).card = 14 := ...
+
+/-- For `n ≥ 3`, in `V_(n)` (`N = 2^n`), the element `2|1^{n-2}` (`= 4 · 2^{n-2}`) refines every
+element other than the bottom `1^n`; it is itself neither the bottom nor the top. -/
+theorem cone_apex (n : ℕ) (hn : 3 ≤ n) :
+    (4 ::ₘ Multiset.replicate (n - 2) 2) ∈ factorizations (2 ^ n) ∧
+      (4 ::ₘ Multiset.replicate (n - 2) 2) ≠ Multiset.replicate n 2 ∧
+      (4 ::ₘ Multiset.replicate (n - 2) 2) ≠ {2 ^ n} ∧
+      ∀ z ∈ factorizations (2 ^ n), z ≠ Multiset.replicate n 2 →
+        Refines (4 ::ₘ Multiset.replicate (n - 2) 2) z := ...
+
+/-- A shape: a decreasing (non-increasing) list of positive integers. -/
+def IsShape (l : List ℕ) : Prop := l.Pairwise (· ≥ ·) ∧ ∀ x ∈ l, 0 < x
+
+/-- The core `c(λ)`: delete all parts equal to one. -/
+def core (l : List ℕ) : List ℕ := l.filter (· ≠ 1)
+
+/-- Containment `μ ≼ λ`: coordinatewise `≤` after padding with zeros. (Shapes are already
+sorted, so "after sorting" is automatic for shapes.) Not dominance order. -/
+def Contained : List ℕ → List ℕ → Prop
+  | [], _ => True
+  | a :: m, [] => a = 0 ∧ Contained m []
+  | a :: m, b :: l => a ≤ b ∧ Contained m l
+
+instance decContained : ∀ m l : List ℕ, Decidable (Contained m l)
+  | [], _ => isTrue trivial
+  | a :: m, [] =>
+    have := decContained m []
+    inferInstanceAs (Decidable (a = 0 ∧ Contained m []))
+  | a :: m, b :: l =>
+    have := decContained m l
+    inferInstanceAs (Decidable (a ≤ b ∧ Contained m l))
+
+theorem contained_iff_getD : ∀ (m l : List ℕ),
+    Contained m l ↔ ∀ i, m.getD i 0 ≤ l.getD i 0
+
+theorem contained_refl (l : List ℕ) : Contained l l := ...
+
+theorem contained_trans {a b c : List ℕ} (h1 : Contained a b) (h2 : Contained b c) :
+    Contained a c := ...
+
+theorem getD_eq_of_contained_antisymm {a b : List ℕ} (h1 : Contained a b) (h2 : Contained b a)
+    (i : ℕ) : a.getD i 0 = b.getD i 0 := ...
+
+/-- On shapes (positive parts), containment is antisymmetric. -/
+theorem contained_antisymm : ∀ {a b : List ℕ}, (∀ x ∈ a, 0 < x) → (∀ x ∈ b, 0 < x) →
+    Contained a b → Contained b a → a = b
+
+theorem core_isShape {l : List ℕ} (h : IsShape l) : IsShape (core l) ∧ ∀ x ∈ core l, 2 ≤ x := ...
+
+/-- For a shape `λ` and a list `μ` with all parts at least two, `μ ≼ λ` iff `μ ≼ c(λ)`. -/
+theorem contained_core_iff : ∀ (l m : List ℕ), IsShape l → (∀ x ∈ m, 2 ≤ x) →
+    (Contained m l ↔ Contained m (core l))
+
+/-- The five obstructions (1) of Theorem A. -/
+def obstructionsA : List (List ℕ) := [[15], [8, 2], [4, 4], [4, 2, 2], [2, 2, 2, 2]]
+
+/-- The three positive maxima (14), (7,3), (3,3,3) of Theorem A (4). -/
+def maximaA : List (List ℕ) := [[14], [7, 3], [3, 3, 3]]
+
+/-- Condition (4) of Theorem A, as a condition on shapes: the core is contained in one of
+(14), (7,3), (3,3,3) (the empty core is contained in each). -/
+def ShapeCondA4 (l : List ℕ) : Prop := ∃ m ∈ maximaA, Contained (core l) m
+
+/-- Condition (5) of Theorem A, as a condition on shapes: the shape contains none of (1). -/
+def ShapeCondA5 (l : List ℕ) : Prop := ∀ m ∈ obstructionsA, ¬ Contained m l
+
+/-- Theorem A, (4) ⇔ (5), as a statement about shapes only (the case analysis of §4.5):
+the core of a shape is contained in one of (14), (7,3), (3,3,3) iff the shape contains none of
+(15), (8,2), (4,4), (4,2,2), (2,2,2,2). This is not the topological classification itself. -/
+theorem shapeCondA4_iff_shapeCondA5 (l : List ℕ) (hl : IsShape l) :
+    ShapeCondA4 l ↔ ShapeCondA5 l := ...
+
+/-- The six obstructions (2) of Theorem B. -/
+def obstructionsB : List (List ℕ) :=
+  [[15], [9, 2], [5, 4], [5, 2, 2], [4, 3, 2], [3, 2, 2, 2]]
+
+/-- The five finite positive maxima (3) of Theorem B. -/
+def maximaB : List (List ℕ) := [[14], [8, 3], [3, 3, 3], [4, 4], [4, 2, 2]]
+
+/-- Condition (2) of Theorem B, as a condition on shapes: the shape contains none of (2). -/
+def ShapeCondB2 (l : List ℕ) : Prop := ∀ m ∈ obstructionsB, ¬ Contained m l
+
+/-- Condition (3) of Theorem B, as a condition on shapes: the core is contained in one of
+(14), (8,3), (3,3,3), (4,4), (4,2,2), or is an all-twos shape `(2^m)` (the empty core
+included). -/
+def ShapeCondB3 (l : List ℕ) : Prop :=
+  (∃ m ∈ maximaB, Contained (core l) m) ∨ ∀ x ∈ core l, x = 2
+
+/-- Theorem B, (2) ⇔ (3) ("Equivalently, its core is contained in one of (3) or is an
+arbitrary all-twos shape"), as a statement about shapes only (the case analysis of §5.6).
+This is not the topological classification itself. -/
+theorem shapeCondB2_iff_shapeCondB3 (l : List ℕ) (hl : IsShape l) :
+    ShapeCondB2 l ↔ ShapeCondB3 l := ...
+
+/-- The three maxima (14), (7,3), (3,3,2) of the CL condition (4) in Theorem C. -/
+def maximaCL : List (List ℕ) := [[14], [7, 3], [3, 3, 2]]
+
+/-- Condition (4) of Theorem C, as a condition on shapes: `c(λ) ≼ (14), (7,3)` or `(3,3,2)`. -/
+def ShapeCondCL (l : List ℕ) : Prop := ∃ m ∈ maximaCL, Contained (core l) m
+
+/-- "Thus precisely the shapes `(3,3,3,1^k)` are shellable but not CL-shellable among the
+integral CM shapes", as a statement about the shape conditions only: a shape satisfies the
+condition of Theorem A but not the CL condition (4) iff its core is `(3,3,3)`. -/
+theorem shapeCondA4_and_not_CL_iff (l : List ℕ) (hl : IsShape l) :
+    ShapeCondA4 l ∧ ¬ ShapeCondCL l ↔ core l = [3, 3, 3] := ...
+
+/-- "The five obstructions are containment-minimal": each fails (5), and every shape properly
+contained in one of them satisfies (5). -/
+theorem obstructionsA_minimal : ∀ m ∈ obstructionsA, ¬ ShapeCondA5 m ∧
+    ∀ l, IsShape l → Contained l m → l ≠ m → ShapeCondA5 l := ...
+
+/-- The six obstructions of Theorem B are containment-minimal in the same sense. -/
+theorem obstructionsB_minimal : ∀ m ∈ obstructionsB, ¬ ShapeCondB2 m ∧
+    ∀ l, IsShape l → Contained l m → l ≠ m → ShapeCondB2 l := ...
+
+/-- `shapesAux f m b`: the shapes of mass `m` with all parts at most `b` (fuel `f ≥ m`). -/
+def shapesAux : ℕ → ℕ → ℕ → List (List ℕ)
+  | 0, m, _ => if m = 0 then [[]] else []
+  | f + 1, m, b => if m = 0 then [[]] else
+      (List.range (min b m)).flatMap fun j =>
+        (shapesAux f (m - (j + 1)) (j + 1)).map fun t => (j + 1) :: t
+
+/-- All shapes of mass `m`. -/
+def shapesOfMass (m : ℕ) : List (List ℕ) := shapesAux m m m
+
+theorem mem_shapesAux : ∀ (f m b : ℕ) (l : List ℕ), m ≤ f →
+    (l ∈ shapesAux f m b ↔ IsShape l ∧ (∀ x ∈ l, x ≤ b) ∧ l.sum = m)
+
+/-- `shapesOfMass m` consists exactly of the shapes of mass `m`. -/
+theorem mem_shapesOfMass (m : ℕ) (l : List ℕ) :
+    l ∈ shapesOfMass m ↔ IsShape l ∧ l.sum = m := ...
+
+/-- The five columns of the table of §7 for mass `m`: the numbers of shapes of mass `m`, and of
+those satisfying the condition of Theorem A, of Theorem B (3), of Theorem A again (Theorem C:
+shellable iff Theorem A), and the CL condition (4). -/
+def tableRow (m : ℕ) : List ℕ :=
+  let L := shapesOfMass m
+  [L.length, (L.filter fun l => decide (ShapeCondA4 l)).length,
+    (L.filter fun l => decide (ShapeCondB3 l)).length,
+    (L.filter fun l => decide (ShapeCondA4 l)).length,
+    (L.filter fun l => decide (ShapeCondCL l)).length]
+
+theorem shapesOfMass_nodup : ∀ m < 11, (shapesOfMass m).Nodup := ...
+
+/-- The table of §7 (masses 1 to 10), evaluated with the shape conditions above. -/
+theorem table_section7 : (List.range 10).map (fun i => tableRow (i + 1)) =
+    [[1, 1, 1, 1, 1], [2, 2, 2, 2, 2], [3, 3, 3, 3, 3], [5, 5, 5, 5, 5], [7, 7, 7, 7, 7],
+      [11, 11, 11, 11, 11], [15, 15, 15, 15, 15], [22, 19, 22, 19, 19], [30, 23, 26, 23, 22],
+      [42, 25, 30, 25, 24]] := ...
+
+/-- The totals row of the table of §7: 138 / 111 / 122 / 111 / 109. -/
+theorem table_section7_total :
+    ((List.range 10).map fun i => tableRow (i + 1)).foldr (List.zipWith (· + ·))
+      [0, 0, 0, 0, 0] = [138, 111, 122, 111, 109] := ...
+
+/-- The dual CL condition of §6.4 for cores with no simple colours: `c(λ) ≼ (13), (7,3)` or
+`(3,3,2)`. -/
+def ShapeCondDualCL (l : List ℕ) : Prop := ∃ m ∈ [[13], [7, 3], [3, 3, 2]], Contained (core l) m
+
+/-- Corollary 7.1 at the level of shape conditions: for `n ≥ 1` the one-part shape `(n)`
+satisfies the conditions of Theorems A, B and the CL condition (4) iff `n ≤ 14`, and the dual CL
+condition iff `n ≤ 13`. (The topological content of Corollary 7.1 is not formalized.) -/
+theorem corollary71_shapeConds (n : ℕ) (hn : 1 ≤ n) :
+    (ShapeCondA4 [n] ↔ n ≤ 14) ∧ (ShapeCondA5 [n] ↔ n ≤ 14) ∧ (ShapeCondB2 [n] ↔ n ≤ 14) ∧
+      (ShapeCondB3 [n] ↔ n ≤ 14) ∧ (ShapeCondCL [n] ↔ n ≤ 14) ∧
+      (ShapeCondDualCL [n] ↔ n ≤ 13) := ...
+```
+

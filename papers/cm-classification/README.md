@@ -66,3 +66,5 @@ searches, as explained in the paper. Last run by the coordinator on 2026-12-14 o
    in Krstic's manuscript, so it is not an observation of this paper.
 
 Nothing else was changed after the second report; in particular no theorem, proof or certificate.
+
+**Lean (added 2026-12-15, after the paper).** `../../lean/CMObstructions2.lean` machine-checks some combinatorial statements used in the paper: the two-hexagon interval for (9,2) (Proposition 5.7, combinatorial part only), the counterexamples of Proposition 3.1, the interval sizes of Proposition 4.5, the equivalence of the two forms of the shape conditions in Theorems A and B, the table of Section 7 and the shape form of Corollary 7.1. No topological statement (Cohen–Macaulay, shellable, homology) is formalized, so the classification theorems are not machine-checked. The paper's text does not mention these checks yet. While formalizing, no number or statement of the paper within this scope was found to be wrong.
