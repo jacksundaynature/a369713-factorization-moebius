@@ -84,7 +84,8 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Proposition 3.7 (local isomorphisms) | hand + finite computation | `check_R2` |
 | Corollary 3.8 (rules I₃, R3, R3G) | Lean | `theoremI3`, `ruleR3`, `ruleR3G`, `family3_iso` |
 | Theorem 4.1 (Theorem C) | hand + finite computation (base $\deg B\le6$); also Lean in full, with structural arguments for the base (modules `ClassificationC.lean`, `ClassificationCconv.lean`, added after the refereeing) | `multi_iff_XS`, `iff_two_one`, `iff_three`, `iff_four`, `iff_31`, `iff_41`, `theoremC`, `partner_two_one`, `partner_three`, `partner_four`, `partner_31`, `partner_41`, `theoremC_step`, `coatomSplit_lower_interval`, `simple_lowerCover_form`; `check_mass8`, `check_C6` |
-| Corollary 4.3 (family 1) | hand (from 4.1) + finite computation | `check_examples` |
+| Corollary 4.3 (family 1) | hand (from 4.1) + finite computation; also Lean (module `ClassificationCor.lean`, added after the refereeing) | `cor43`; `check_examples` |
+| Corollary 6.12 (Theorem W) | hand; also Lean except the last clause (colour bijections) (module `ClassificationCor.lean`, added after the refereeing) | `theoremW`, `theoremW_iff`, `theoremW_one_side` |
 | Lemma 5.1 (gluing along one atom) | hand; packing step Lean (used inside `ruleR2`) | `gluing_pack` |
 | Theorem 5.2 (rule R2) | Lean (finite part by `decide`); also finite computation | `ruleR2`, `r2Finite`; `check_R2` |
 | Lemma 5.3 (product rule) | Lean (from Corollary 2.3) + finite computation | `lower_interval_tfae`; `check_R2` |

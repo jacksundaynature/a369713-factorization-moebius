@@ -5277,3 +5277,48 @@ theorem multi_iff_XS (B : Multiset β) :
     (∃ (s : Multiset β) (x : MultisetPartition s), IsMulti x ∧
       Nonempty (Set.Iic x ≃o MultisetPartition B)) ↔ shape B ∈ XS :=
 ```
+
+## `ClassificationCor.lean` — Corollaries 6.12 (Theorem W) and 4.3
+
+283 lines; `import ClassificationCconv`. It formalizes two corollaries of `../papers/intervals/`.
+
+* `theoremW`: if no maximal block of x or of y has shape (2,1), (3), (4), (3,1), (4,1) or (5), every isomorphism between the two lower intervals is induced by a gluing from x̄ to ȳ (normal form is not assumed). `theoremW_iff`: under this hypothesis the lower intervals are isomorphic if and only if such a gluing exists. The last clause of Corollary 6.12 (the gluing is a colour bijection on maximal blocks of size at least 3) is **not** formalized.
+* `theoremW_one_side`: the hypothesis is needed on both sides (⟨a²,a²⟩ and ⟨a³⟩).
+* `cor43`: ↓⟨a², B⟩ ≅ V(B + a) if and only if B is one of a², a³, av, a²v, a³v, v² (v ≠ a).
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 5 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only.
+
+```lean
+def NoMaxXA {s : Multiset α} (x : MultisetPartition s) : Prop :=
+  ∀ B, IsMaxBlock x B → 2 ≤ B.card → shape B ∉ XA
+
+def Cor43List (a : α) (B : Multiset α) : Prop :=
+  B = {a, a} ∨ B = {a, a, a} ∨
+    ∃ v, v ≠ a ∧ (B = {a, v} ∨ B = {a, a, v} ∨ B = {a, a, a, v} ∨ B = {v, v})
+
+theorem theoremW {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hx : NoMaxXA x) (hy : NoMaxXA y) (Φ : Set.Iic x ≃o Set.Iic y) :
+    Good Φ ∧ ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α),
+      Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ ∧
+        ∀ z, nonunit (Φ z).1.blocks = (nonunit z.1.blocks).map ψ :=
+
+theorem theoremW_iff {s : Multiset α} {t : Multiset β} (x : MultisetPartition s)
+    (y : MultisetPartition t) (hx : NoMaxXA x) (hy : NoMaxXA y) :
+    Nonempty (Set.Iic x ≃o Set.Iic y) ↔
+      ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α),
+        Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ :=
+
+theorem theoremW_one_side (a : α) :
+    ∃ (s t : Multiset α) (x : MultisetPartition s) (y : MultisetPartition t),
+      nonunit x.blocks = {{a, a}, {a, a}} ∧ nonunit y.blocks = {{a, a, a}} ∧
+      NoMaxXA x ∧ (∃ B, IsMaxBlock y B ∧ 2 ≤ B.card ∧ shape B ∈ XA) ∧
+      Nonempty (Set.Iic x ≃o Set.Iic y) ∧
+      (¬ ∃ (ψ : Multiset α → Multiset α) (φ : Multiset α → Multiset α),
+        Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ) ∧
+      (¬ ∃ (ψ : Multiset α → Multiset α) (φ : Multiset α → Multiset α),
+        Gluing (nonunit y.blocks) (nonunit x.blocks) ψ φ) :=
+
+theorem cor43 (a : α) {B : Multiset α} {s : Multiset α} (x : MultisetPartition s)
+    (hx : nonunit x.blocks = {{a, a}, B}) :
+    Nonempty (Set.Iic x ≃o MultisetPartition (a ::ₘ B)) ↔ Cor43List a B :=
+```
