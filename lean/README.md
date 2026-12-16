@@ -5330,7 +5330,7 @@ theorem cor43 (a : α) {B : Multiset α} {s : Multiset α} (x : MultisetPartitio
 * `ClassificationK.lean` (1,156 lines; `import ClassificationS`): Lemma 6.13 in the form needed here. For each of the nine kinds of small components K, a finite certificate (all elements of ↓K, the twin pairs, the correcting automorphisms) is checked with `decide +kernel`. `step_kind`: an isomorphism with a bad element below K can be composed with an automorphism of the whole lower interval so that the number of bad elements decreases.
 * `ClassificationMain.lean` (101 lines): `main_backward` ("if") is unconditional; `main_forward` and `main_iff` have the hypothesis `TheoremB`.
 * `ClassificationTheorem.lean`: proves the hypothesis with `theoremB` (`ClassificationThmB.lean`) and states the theorem.
-* Not formalized: the finer Theorem 1.2 of the paper (the correcting automorphism acts only on components of the nine kinds).
+* The finer Theorem 1.2 of the paper is in `ClassificationStrong.lean`.
 
 `build_classification.sh` compiles the 14 modules in order (24,156 lines in total; the two modules `Cconv` and `Cor` are not needed for the theorem). Coordinator's run from an empty directory (2026-12-16): all exit codes 0, no errors, no `sorryAx`, every `#print axioms` gives `[propext, Classical.choice, Quot.sound]` only; 333 s, at most 5.0 GB.
 
@@ -5401,4 +5401,48 @@ theorem component_decomp {s : Multiset α} (x : MultisetPartition s) :
       (∀ i j, i ≠ j → ∀ A ∈ K i, ∀ B ∈ K j, (A ∩ B).card ≤ 1) ∧
       ∃ Θ : Set.Iic x ≃o ∀ i, Set.Iic (mkY (K i) (hK i)),
         ∀ f, nonunit (Θ.symm f).1.blocks = ∑ i, nonunit (f i).1.blocks :=
+```
+
+## `ClassificationStrong.lean` — the structure of the isomorphisms (Theorem 1.2)
+
+431 lines; `import ClassificationTheorem`.
+
+* `theorem12`: for x, y in normal form, every isomorphism Φ : [0̂, x] → [0̂, y] is Ψ ∘ α, where Ψ is induced by a gluing and α is a finite composition of automorphisms, each of which is an involution and acts only on the part below one component K of the nine kinds (`ActsOn`): z̄ is split into the blocks that divide a block of K and the rest, and the rest is fixed.
+* `nineKind_eq_or_disjoint`: two such components are equal or have no common block.
+* Difference from the paper: the paper's α has one factor for each component; here several factors may belong to the same component, and collecting them is not formalized.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors; `theorem12`, `strong_repair` and `nineKind_eq_or_disjoint` use `[propext, Classical.choice, Quot.sound]` only (checked with a separate file); 6.0 s, 3.1 GB.
+
+```lean
+noncomputable def kPart (K Z : Multiset (Multiset α)) : Multiset (Multiset α) :=
+  Z.filter (fun D => ∃ B ∈ K, D ≤ B)
+
+noncomputable def rPart (K Z : Multiset (Multiset α)) : Multiset (Multiset α) :=
+  Z.filter (fun D => ¬ ∃ B ∈ K, D ≤ B)
+
+def ActsOn {s : Multiset α} {x : MultisetPartition s} (K : Multiset (Multiset α))
+    (a : Set.Iic x ≃o Set.Iic x) : Prop :=
+  ∃ F : Multiset (Multiset α) → Multiset (Multiset α),
+    (∀ N, (∀ D ∈ N, 2 ≤ D.card) → Pack N K → (∀ D ∈ F N, 2 ≤ D.card) ∧ Pack (F N) K) ∧
+    ∀ z, nonunit (a z).1.blocks = F (kPart K (nonunit z.1.blocks)) + rPart K (nonunit z.1.blocks)
+
+def compL {P : Type*} [PartialOrder P] : List (P ≃o P) → (P ≃o P)
+  | [] => OrderIso.refl P
+  | a :: l => a.trans (compL l)
+
+theorem theorem12 (hxN : IsNormal (nonunit x.blocks)) (hyN : IsNormal (nonunit y.blocks))
+    (Φ : Set.Iic x ≃o Set.Iic y) :
+    ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α)
+      (Ψ : Set.Iic x ≃o Set.Iic y) (αs : List (Set.Iic x ≃o Set.Iic x)),
+      Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ ∧
+      (∀ z, nonunit (Ψ z).1.blocks = (nonunit z.1.blocks).map ψ) ∧
+      (∀ z, Φ z = Ψ (compL αs z)) ∧
+      (∀ a ∈ αs, (∃ K, NineKind K ∧ SplitOff (nonunit x.blocks) K ∧ ActsOn K a) ∧
+        ∀ z, a (a z) = z) ∧
+      (∀ K K', NineKind K → SplitOff (nonunit x.blocks) K → NineKind K' →
+        SplitOff (nonunit x.blocks) K' → K = K' ∨ ∀ B ∈ K, B ∉ K') :=
+
+theorem nineKind_eq_or_disjoint {Z K K' : Multiset (Multiset α)} (hK : NineKind K)
+    (hS : SplitOff Z K) (hK' : NineKind K') (hS' : SplitOff Z K') :
+    K = K' ∨ ∀ B ∈ K, B ∉ K' :=
 ```
