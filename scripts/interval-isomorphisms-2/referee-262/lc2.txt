@@ -1,0 +1,5 @@
+rank>=2 collisions, kinds (#monomials): [(1, 2)]
+classes up to recolouring of the group: 3
+  (((0, 2), (1, 1)), ((1, 2),))
+  (((2,), (2,)), ((3,),))
+  (((2,), (3,)), ((4,),))

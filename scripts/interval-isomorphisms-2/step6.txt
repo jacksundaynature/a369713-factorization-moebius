@@ -1,0 +1,11 @@
+(6,) case-A colour 0 B/q shape (5,) |V_B| = 11  candidates (D, size, iso): [((0, 0, 2), 14, False), ((0, 1, 1), 14, False), ((0, 2, 0), 14, False), ((1, 0, 1), 14, False), ((1, 1, 0), 14, False), ((2, 0, 0), 11, False)]
+(5, 1) case-A colour 1 B/q shape (5,) |V_B| = 19  candidates (D, size, iso): [((0, 0, 2), 14, False), ((0, 1, 1), 14, False), ((0, 2, 0), 14, False), ((1, 0, 1), 14, False), ((1, 1, 0), 14, False), ((2, 0, 0), 11, False)]
+(4, 2) case-A colour 0 B/q shape (3, 2) |V_B| = 29  candidates (D, size, iso): [((0, 0, 0, 2), 32, False), ((0, 0, 1, 1), 32, False), ((0, 0, 2, 0), 32, False), ((0, 1, 0, 1), 32, False), ((0, 1, 1, 0), 32, False), ((0, 2, 0, 0), 29, False), ((1, 0, 0, 1), 32, False), ((1, 0, 1, 0), 32, False), ((1, 1, 0, 0), 28, False), ((2, 0, 0, 0), 28, False)]
+(4, 1, 1) case-A colour 0 B/q shape (3, 1, 1) |V_B| = 38  candidates (D, size, iso): [((0, 0, 0, 0, 2), 42, False), ((0, 0, 0, 1, 1), 42, False), ((0, 0, 0, 2, 0), 42, False), ((0, 0, 1, 0, 1), 42, False), ((0, 0, 1, 1, 0), 42, False), ((0, 0, 2, 0, 0), 42, False), ((0, 1, 0, 0, 1), 42, False), ((0, 1, 0, 1, 0), 42, False), ((0, 1, 1, 0, 0), 39, False), ((0, 2, 0, 0, 0), 42, False), ((1, 0, 0, 0, 1), 42, False), ((1, 0, 0, 1, 0), 42, False), ((1, 0, 1, 0, 0), 38, False), ((1, 1, 0, 0, 0), 38, False), ((2, 0, 0, 0, 0), 37, False)]
+(3, 3) excluded: colours needing case A = 2
+(3, 2, 1) excluded: colours needing case A = 3
+(3, 1, 1, 1) excluded: colours needing case A = 4
+(2, 2, 2) excluded: colours needing case A = 3
+(2, 2, 1, 1) excluded: colours needing case A = 4
+(2, 1, 1, 1, 1) excluded: colours needing case A = 5
+(1, 1, 1, 1, 1, 1) excluded: colours needing case A = 6

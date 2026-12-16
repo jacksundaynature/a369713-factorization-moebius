@@ -1,0 +1,4 @@
+maximal block in X: False  |Aut| == #monomial-induced: True  count: 245  examples: []
+maximal block in X: True  |Aut| == #monomial-induced: False  count: 13  examples: [(('C', ((0, 1, 2), (1, 0, 2))), 4, 2), (('C', ((0, 2), (1, 2))), 2, 1), (('C', ((0, 2), (1, 2), (3, 1))), 2, 1), (('C', ((1, 1), (1, 2))), 2, 1), (('C', ((1, 1), (1, 3))), 2, 1), (('C', ((1, 2), (1, 2))), 4, 2)]
+maximal block in X: True  |Aut| == #monomial-induced: True  count: 188  examples: []
+time 215.1
