@@ -4397,7 +4397,7 @@ theorem ruleR2 {s s' : Multiset α} (x : MultisetPartition s) (y : MultisetParti
 
 ## `ClassificationBase.lean` — Theorem C up to a finite base
 
-Self-contained (8,456 lines). 407 of its 470 declarations are copied verbatim from `Automorphisms8.lean` (the 186 declarations needed for the reconstruction of shapes), `IntervalRigidity.lean` and `IntervalGluing.lean` (checked mechanically by the author of the file); 63 are new. It is meant as the base module for a formalization of the classification of isomorphic lower intervals (`../papers/intervals/`), which is **not finished**; later files will `import ClassificationBase`.
+Self-contained (8,456 lines). 407 of its 470 declarations are copied verbatim from `Automorphisms8.lean` (the 186 declarations needed for the reconstruction of shapes), `IntervalRigidity.lean` and `IntervalGluing.lean` (checked mechanically by the author of the file); 63 are new. It is meant as the base module for a formalization of the classification of isomorphic lower intervals (`../papers/intervals/`), which is finished in `ClassificationTheorem.lean`.
 
 * `shape_eq_of_iso`: if V_B ≅ V_B′ and |B| ≥ 3, then B and B′ have the same shape.
 * `theoremC_of_base`: if no element with two or more non-unit blocks has a lower interval isomorphic to V_B for the eight shapes (2,2), (2,1,1), (3,2), (3,1,1), (5), (5,1), (4,2), (4,1,1), then the same holds for every B whose shape is not (2,1), (3), (4), (3,1), (4,1). **The eight cases are a hypothesis of the theorem**, not proved here (on paper they are finite computations, `../papers/intervals/`, Section 4). `theoremC_card_ge_six_of_base` is the case |B| ≥ 6.
@@ -4934,7 +4934,7 @@ theorem partner_41 [DecidableEq α] [DecidableEq β] {u v : β} (huv : u ≠ v) 
 * `theoremA`: let x and y be in normal form and Φ an isomorphism between their lower intervals. If Φ maps a simple element (one non-unit block) to a non-simple one or conversely, this element lies in a twin pair of one of three types, (⟨u³⟩, ⟨u²,u²⟩), (⟨u²v⟩, ⟨u²,uv⟩), (⟨u⁴⟩, ⟨u³,u²⟩), and Φ maps the pair crosswise onto a twin pair of the same type.
 * `lemmaP` (Lemma 6.2), `lemmaR` (Lemma 6.3), `lemmaS2` (Lemma 6.4), `twins_classify`, `twins_u3`, `twins_u2v`, `twins_u4` (Lemma 3.3(iv)).
 * Differences from the paper: Lemma 6.2 is proved without the classification of automorphisms of paper 4, by induction down to eight shapes that are checked with `decide`; Theorem 6.5 does not go through Lemma 6.3; the computations for Lemma 6.4 are done with `decide`.
-* **The main theorem of the paper is not yet in Lean**: Theorem 6.10, Lemma 6.11, Lemma 6.13 and the final assembly are missing.
+* The main theorem of the paper is in `ClassificationTheorem.lean`.
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 23 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 47 s, 4.6 GB.
 
@@ -5143,7 +5143,7 @@ theorem main {α β : Type*} [DecidableEq α] [DecidableEq β] (G : Fin 2 → α
 * `Gluing Z W ψ φ`: Definition 1.0 of `../papers/intervals/` (ψ is a bijection M(Z) → M(W) with inverse φ, condition (a) on sums, condition (b) Z ↦ W). On a block of degree two ψ need not come from colours. `gluing_iff_localIso`: condition (a) is equivalent to being an isomorphism on every maximal block.
 * `lemmaS` (Lemma 6.11): for arbitrary x and y, an isomorphism Φ of lower intervals that maps simple elements to simple elements and non-simple ones to non-simple ones is induced by a gluing. `iso_of_gluing`: conversely a gluing induces an isomorphism.
 * The proof does not use the classification of automorphisms of paper 4 nor the finite check of the exceptional shapes used in the paper; it shows directly that ψ is additive (`add_main`).
-* The main theorem (Theorem 1.1) is only proposed in a comment at the end of the file, **not proved**.
+* The main theorem (Theorem 1.1) is only proposed in a comment at the end of this file; it is proved in `ClassificationTheorem.lean`.
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 10 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 6.1 s, 3.1 GB.
 
@@ -5221,7 +5221,7 @@ theorem prop69 {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
 
 ## `ClassificationThmB.lean` — Theorem B
 
-137 lines; `import ClassificationLocal3`. `theoremB` is Theorem 6.10 of `../papers/intervals/`: for x and y in normal form, every bad element of an isomorphism Φ lies in a crossed twin pair that lies below a part K of x̄ of one of the nine kinds of Theorem 1.2, and the other blocks share at most one element with the blocks of K. **The main theorem (Theorem 1.1) is not proved here**: Lemma 6.13 and the final assembly are missing.
+137 lines; `import ClassificationLocal3`. `theoremB` is Theorem 6.10 of `../papers/intervals/`: for x and y in normal form, every bad element of an isomorphism Φ lies in a crossed twin pair that lies below a part K of x̄ of one of the nine kinds of Theorem 1.2, and the other blocks share at most one element with the blocks of K. The main theorem (Theorem 1.1) is in `ClassificationTheorem.lean`.
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; `theoremB` uses `[propext, Classical.choice, Quot.sound]` only.
 
@@ -5321,4 +5321,50 @@ theorem theoremW_one_side (a : α) :
 theorem cor43 (a : α) {B : Multiset α} {s : Multiset α} (x : MultisetPartition s)
     (hx : nonunit x.blocks = {{a, a}, B}) :
     Nonempty (Set.Iic x ≃o MultisetPartition (a ::ₘ B)) ↔ Cor43List a B :=
+```
+
+## `ClassificationK.lean`, `ClassificationMain.lean`, `ClassificationTheorem.lean` — the classification of isomorphic lower intervals
+
+**`lower_intervals_iso_iff` is Theorem 1.1 of `../papers/intervals/`, without hypotheses:** for partitions x of a multiset s and y of a multiset t (arbitrary colour types), the lower intervals [0̂, x] and [0̂, y] are isomorphic if and only if there is a gluing between the normal forms of x̄ and ȳ. `lower_intervals_iso_iff_paperN` states it with the literal normal form of the paper.
+
+* `ClassificationK.lean` (1,156 lines; `import ClassificationS`): Lemma 6.13 in the form needed here. For each of the nine kinds of small components K, a finite certificate (all elements of ↓K, the twin pairs, the correcting automorphisms) is checked with `decide +kernel`. `step_kind`: an isomorphism with a bad element below K can be composed with an automorphism of the whole lower interval so that the number of bad elements decreases.
+* `ClassificationMain.lean` (101 lines): `main_backward` ("if") is unconditional; `main_forward` and `main_iff` have the hypothesis `TheoremB`.
+* `ClassificationTheorem.lean`: proves the hypothesis with `theoremB` (`ClassificationThmB.lean`) and states the theorem.
+* Not formalized: the finer Theorem 1.2 of the paper (the correcting automorphism acts only on components of the nine kinds).
+
+`build_classification.sh` compiles the 14 modules in order (24,156 lines in total; the two modules `Cconv` and `Cor` are not needed for the theorem). Coordinator's run from an empty directory (2026-12-16): all exit codes 0, no errors, no `sorryAx`, every `#print axioms` gives `[propext, Classical.choice, Quot.sound]` only; 333 s, at most 5.0 GB.
+
+```lean
+theorem local_good {pairs : List (MM n × MM n)} {auts : List (List (MM n × MM n))}
+    {ext : List (List Bool)} (hK : KindOK C pairs auts ext)
+    (hxN : IsNormal (nonunit x.blocks)) (hyN : IsNormal (nonunit y.blocks))
+    (Φ : Set.Iic x ≃o Set.Iic y) (hext : ∀ c ∈ ext, Realized Φ g pairs c → False) :
+    ∃ σ ∈ auts, ∀ N ∈ C, ∀ e e' : Set.Iic x, nonunit e.1.blocks = liftM g N →
+      nonunit e'.1.blocks = liftM g (applySw σ N) → (IsSimple e.1 ↔ IsSimple (Φ e').1) :=
+
+theorem step_kind (hxN : IsNormal (nonunit x.blocks)) (hyN : IsNormal (nonunit y.blocks))
+    (Φ : Set.Iic x ≃o Set.Iic y) {K : Multiset (Multiset α)} (hNK : NineKind K)
+    (hSK : SplitOff (nonunit x.blocks) K) (e0 : Set.Iic x) (he0 : IsBad Φ e0)
+    (he0K : Pack (nonunit e0.1.blocks) K) :
+    ∃ α' : Set.Iic x ≃o Set.Iic x,
+      {e | IsBad (α'.trans Φ) e}.ncard < {e | IsBad Φ e}.ncard :=
+
+theorem main_backward {s : Multiset α} {t : Multiset β} (x : MultisetPartition s)
+    (y : MultisetPartition t) {ψ : Multiset α → Multiset β} {φ : Multiset β → Multiset α}
+    (h : Gluing (normalForm (nonunit x.blocks)) (normalForm (nonunit y.blocks)) ψ φ) :
+    Nonempty (Set.Iic x ≃o Set.Iic y) :=
+
+theorem theoremB_holds (α β : Type*) [DecidableEq α] [DecidableEq β] : TheoremB α β :=
+
+theorem lower_intervals_iso_iff {α β : Type*} [DecidableEq α] [DecidableEq β]
+    {s : Multiset α} {t : Multiset β} (x : MultisetPartition s) (y : MultisetPartition t) :
+    Nonempty (Set.Iic x ≃o Set.Iic y) ↔
+      ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α),
+        Gluing (normalForm (nonunit x.blocks)) (normalForm (nonunit y.blocks)) ψ φ :=
+
+theorem lower_intervals_iso_iff_paperN {α β : Type*} [DecidableEq α] [DecidableEq β]
+    {s : Multiset α} {t : Multiset β} (x : MultisetPartition s) (y : MultisetPartition t) :
+    Nonempty (Set.Iic x ≃o Set.Iic y) ↔
+      ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α),
+        Gluing (paperN (nonunit x.blocks)) (paperN (nonunit y.blocks)) ψ φ :=
 ```
