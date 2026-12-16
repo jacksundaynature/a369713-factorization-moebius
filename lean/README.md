@@ -5495,3 +5495,28 @@ theorem theoremW_colour {s : Multiset α} {t : Multiset β} {x : MultisetPartiti
       (∀ B, IsMaxBlock y B → 3 ≤ B.card → ∃ τ : β → α, Set.InjOn τ {b | b ∈ B} ∧
         ∀ E, E ≤ B → 2 ≤ E.card → φ E = E.map τ) :=
 ```
+
+## `ClassificationUpper.lean` — upper intervals of free elements (Corollary 2.5) and Proposition 2.6(ii)
+
+674 lines; `import ClassificationTheorem`.
+
+* `cor25`: for x, y with free block multisets in partition posets of nonempty multisets, [x, 1̂] ≅ [y, 1̂] if and only if the block multisets have the same multiplicity type, or the types are (2) and (1,1). `cor25_not_iso`: if only one of the two is free and the types agree, the upper intervals are not isomorphic. (For the empty multiset the first statement fails; version 1 of the paper did not say this.)
+* `icc5_not_iso_lower_interval`: the interval [1|1|1|2, 5] of V_(5) is isomorphic to no lower interval of any partition poset. The proof uses the classification of twins instead of a comparison with a list.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 6.1 s, 3.1 GB.
+
+```lean
+theorem cor25 (x : MultisetPartition s) (y : MultisetPartition s') (hs : s ≠ 0) (hs' : s' ≠ 0)
+    (hx : Free x.blocks) (hy : Free y.blocks) :
+    Nonempty (Set.Ici x ≃o Set.Ici y) ↔
+      shape x.blocks = shape y.blocks ∨
+        (shape x.blocks = {2} ∧ shape y.blocks = {1, 1}) ∨
+        (shape x.blocks = {1, 1} ∧ shape y.blocks = {2}) :=
+
+theorem cor25_not_iso (x : MultisetPartition s) (y : MultisetPartition s') (hx : Free x.blocks)
+    (hy : ¬ Free y.blocks) (h : shape x.blocks = shape y.blocks) :
+    IsEmpty (Set.Ici x ≃o Set.Ici y) :=
+
+theorem icc5_not_iso_lower_interval (t : Multiset β) (z : MultisetPartition t) :
+    IsEmpty (Set.Iic z ≃o Set.Icc lo5 hi5) :=
+```
