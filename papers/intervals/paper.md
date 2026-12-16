@@ -41,7 +41,7 @@ For a multiset $s$ let $V_s$ be the poset of partitions of $s$ ordered by refine
 
 By Theorem 3.6, (a) holds if and only if, for every maximal block $B$ of $x$, $D\mapsto\psi(D)$ induces an isomorphism $V_B\to V_{\psi(B)}$, and the same holds for $\psi^{-1}$ and the maximal blocks of $y$. By Proposition 3.7 these local isomorphisms are explicit: on a block of degree two any bijection; on a block of degree $\ge3$ a colour bijection, composed on a block $u^2v$ of shape $(2,1)$ possibly with the exchange $u^2\leftrightarrow uv$. So a gluing is a bijection $M(x)\to M(y)$ that restricts to one of these local isomorphisms on every maximal block and maps $x$ onto $y$; it need not come from colour bijections (blocks of degree two, and the exchange on blocks $u^2v$).
 
-**Definition 1.0′ (normal form).** For $x\in\mathcal U$, $N(x)$ is obtained by (1) replacing every member $T=u^kv^\varepsilon$ ($k\in\lbrace3,4\rbrace$, $\varepsilon\in\lbrace0,1\rbrace$, $v\ne u$) such that every other member $C$ has $C_u\le1$, by the two members $u^2,\ u^{k-1}v^\varepsilon$ (all such members simultaneously); then (2) replacing every member $u^2v$ ($v\ne u$) that is adjacent to no other member by $u^2,\ uv$. For $x\in V_s$, $N(x):=N(\bar x)$. (Section 5: $N$ is well defined, idempotent, and $[\hat0,x]\cong\downarrow N(\bar x)$.)
+**Definition 1.0′ (normal form).** For $x\in\mathcal U$, $N(x)$ is obtained by (1) replacing every member $T=u^kv^\varepsilon$ ($k\in\lbrace3,4\rbrace$, $\varepsilon\in\lbrace0,1\rbrace$, with $v\ne u$ if $\varepsilon=1$; for $\varepsilon=0$ there is no $v$, and the rule applies to $u^3$ and $u^4$ even if $u$ is the only colour) such that every other member $C$ has $C_u\le1$, by the two members $u^2,\ u^{k-1}v^\varepsilon$ (all such members simultaneously); then (2) replacing every member $u^2v$ ($v\ne u$) that is adjacent to no other member by $u^2,\ uv$. For $x\in V_s$, $N(x):=N(\bar x)$. (Section 5: $N$ is well defined, idempotent, and $[\hat0,x]\cong\downarrow N(\bar x)$.)
 
 **Theorem 1.1 (classification of lower intervals).** For $x\in V_s$ and $y\in V_t$ (any multisets $s,t$, any colours),
 ```math
@@ -88,7 +88,7 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Lemma 5.1 (gluing along one atom) | hand; packing step Lean (used inside `ruleR2`) | `gluing_pack` |
 | Theorem 5.2 (rule R2) | Lean (finite part by `decide`); also finite computation | `ruleR2`, `r2Finite`; `check_R2` |
 | Lemma 5.3 (product rule) | Lean (from Corollary 2.3) + finite computation | `lower_interval_tfae`; `check_R2` |
-| Proposition 5.5 (normal form) | hand; also finite computation (degree $\le8$) | `check_mass8` |
+| Proposition 5.5 (normal form) | Lean (module `ClassificationNormal.lean`, added after the refereeing); also finite computation (degree $\le8$) | `normal_unique`, `normalForm_eq_paperN`, `normalForm_idem`, `iic_iso_normalForm`; `check_mass8` |
 | Lemmas 6.2, 6.3, Theorem 6.5, Propositions 6.6, 6.7 | hand (use Theorem 4.1) | — |
 | Lemma 6.4, Propositions 6.8, 6.9 | hand + finite computation | `check_local` |
 | Theorem 6.10 (Theorem B) | hand | — |

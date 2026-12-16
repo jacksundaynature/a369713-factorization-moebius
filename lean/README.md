@@ -4690,3 +4690,193 @@ theorem theoremC_card_ge_six_of_base [DecidableEq α] [DecidableEq β]
     (hHard : ∀ B : Multiset α, shape B ∈ HardS → NoMulti β B) (B : Multiset α)
     (hB : 6 ≤ B.card) : NoMulti β B :=
 ```
+
+## `ClassificationNormal.lean` — the normal form
+
+1,876 lines; `import ClassificationBase` (see the previous section for how to compile modules). It formalizes Section 5 of `../papers/intervals/` (Definition 1.0′, Proposition 5.5). Rule R2 (`ruleR2`) is copied from `IntervalGluing.lean`.
+
+* `IsNormal Z`: no block u³, u⁴, u³v, u⁴v is the only block with u-multiplicity ≥ 2, and no block u²v is isolated (shares at most one element with every other block). For the blocks u³, u⁴ no second colour is needed, so the definition is also right when there is only one colour (`not_isNormal_cube`, `not_isNormal_quartic`).
+* `NStep`: one rewriting step. `nStep_iic_iso`: a step does not change the isomorphism class of the lower interval. `exists_normal`, `nStep_diamond`, `normal_unique`: every Z reaches exactly one normal form, without renaming colours.
+* `normalForm`, `normalForm_idem`, `isNormal_iff_normalForm_eq`, `iic_iso_normalForm`; `normalForm_eq_paperN`: it agrees with the "simultaneous splitting" definition of the paper.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 26 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 10.5 s, 4.4 GB.
+
+Statements (definitions in full, theorems up to `:=`):
+
+```lean
+-- Main declarations of ClassificationNormal.lean (namespace OMA.S_oeis_a369713,
+-- variables {α : Type*} [DecidableEq α]). Definitions in full, theorems up to `:=`.
+
+def tb (u v : α) (k e : ℕ) : Multiset α := Multiset.replicate k u + Multiset.replicate e v
+
+def IsNormal (Z : Multiset (Multiset α)) : Prop :=
+  (∀ (u v : α) (k e : ℕ), (k = 3 ∨ k = 4) → e ≤ 1 → (e = 0 ∨ u ≠ v) → tb u v k e ∈ Z →
+    ∃ C ∈ Z.erase (tb u v k e), 2 ≤ C.count u) ∧
+  (∀ u v : α, u ≠ v → ({u, u, v} : Multiset α) ∈ Z →
+    ∃ C ∈ Z.erase {u, u, v}, 2 ≤ (C ∩ {u, u, v}).card)
+
+inductive NStep : Multiset (Multiset α) → Multiset (Multiset α) → Prop
+  | r2 (u v : α) (k e : ℕ) (hk : k = 3 ∨ k = 4) (he : e ≤ 1)
+      (huv : e = 0 ∨ u ≠ v) (R : Multiset (Multiset α)) (hR : ∀ C ∈ R, C.count u ≤ 1) :
+      NStep (tb u v k e ::ₘ R) ({u, u} ::ₘ tb u v (k - 1) e ::ₘ R)
+  | iso (u v : α) (huv : u ≠ v) (R : Multiset (Multiset α))
+      (hR : ∀ C ∈ R, (C ∩ {u, u, v}).card ≤ 1) :
+      NStep ({u, u, v} ::ₘ R) ({u, u} ::ₘ {u, v} ::ₘ R)
+
+def nMeasure (Z : Multiset (Multiset α)) : ℕ := (Z.map (fun D => D.card ^ 2)).sum
+
+def NAt (A a1 a2 : Multiset α) (R : Multiset (Multiset α)) : Prop :=
+  (∃ (u v : α) (k e : ℕ), (k = 3 ∨ k = 4) ∧ e ≤ 1 ∧ (e = 0 ∨ u ≠ v) ∧ A = tb u v k e ∧ a1 = {u, u} ∧
+    a2 = tb u v (k - 1) e ∧ ∀ C ∈ R, C.count u ≤ 1) ∨
+  (∃ u v : α, u ≠ v ∧ A = {u, u, v} ∧ a1 = {u, u} ∧ a2 = {u, v} ∧
+    ∀ C ∈ R, (C ∩ {u, u, v}).card ≤ 1)
+
+def candU2 : Multiset (Multiset (Multiset (Fin 2))) :=
+  let P : Multiset (Multiset (Fin 2)) :=
+    ((tb (0 : Fin 2) 1 3 1).powerset.filter (fun D => 2 ≤ D.card)).dedup
+  (({0} : Multiset (Multiset (Multiset (Fin 2)))) +
+    P.map (fun D => ({D} : Multiset (Multiset (Fin 2)))) +
+    (P ×ˢ P).map (fun p : Multiset (Fin 2) × Multiset (Fin 2) =>
+      ({p.1, p.2} : Multiset (Multiset (Fin 2))))).dedup
+
+def fU2 (N : Multiset (Multiset (Fin 2))) : Multiset (Multiset (Fin 2)) :=
+  if N = {{0, 0, 1}} then {{0, 0}, {0, 1}} else N
+
+def gU2 (N : Multiset (Multiset (Fin 2))) : Multiset (Multiset (Fin 2)) :=
+  if N = {{0, 0}, {0, 1}} then {{0, 0, 1}} else N
+
+def cXU2 : Multiset (Multiset (Multiset (Fin 2))) := candU2.filter (fun H => Pack H {{0, 0, 1}})
+
+def cYU2 : Multiset (Multiset (Multiset (Fin 2))) :=
+  candU2.filter (fun H => Pack H {{0, 0}, {0, 1}})
+
+def U2Finite : Prop :=
+  (∀ H ∈ cXU2, fU2 H ∈ cYU2 ∧ gU2 (fU2 H) = H ∧ ∀ D ∈ H, 2 ≤ D.card) ∧
+  (∀ H ∈ cYU2, gU2 H ∈ cXU2 ∧ fU2 (gU2 H) = H ∧ ∀ D ∈ H, 2 ≤ D.card) ∧
+  (∀ H ∈ cXU2, ∀ H' ∈ cXU2, (Pack H H' ↔ Pack (fU2 H) (fU2 H')))
+
+noncomputable def normalForm (Z : Multiset (Multiset α)) : Multiset (Multiset α) :=
+  Classical.choose (exists_normal Z)
+
+def NR2 (A a1 a2 : Multiset α) (R : Multiset (Multiset α)) : Prop :=
+  ∃ (u v : α) (k e : ℕ), (k = 3 ∨ k = 4) ∧ e ≤ 1 ∧ (e = 0 ∨ u ≠ v) ∧ A = tb u v k e ∧ a1 = {u, u} ∧
+    a2 = tb u v (k - 1) e ∧ ∀ C ∈ R, C.count u ≤ 1
+
+def NIso (A a1 a2 : Multiset α) (R : Multiset (Multiset α)) : Prop :=
+  ∃ u v : α, u ≠ v ∧ A = {u, u, v} ∧ a1 = {u, u} ∧ a2 = {u, v} ∧
+    ∀ C ∈ R, (C ∩ {u, u, v}).card ≤ 1
+
+open Classical in
+noncomputable def piecesOf (K : Multiset α → Multiset α → Multiset α → Multiset (Multiset α) → Prop)
+    (T : Multiset α) : Multiset (Multiset α) :=
+  if h : ∃ p : Multiset α × Multiset α, ∃ R, K T p.1 p.2 R then
+    {(Classical.choose h).1, (Classical.choose h).2} else {T}
+
+open Classical in
+noncomputable def phase (K : Multiset α → Multiset α → Multiset α → Multiset (Multiset α) → Prop)
+    (Z : Multiset (Multiset α)) : Multiset (Multiset α) :=
+  (Z.filter (fun T => ∃ a1 a2, K T a1 a2 (Z.erase T))).bind (piecesOf K) +
+    Z.filter (fun T => ¬ ∃ a1 a2, K T a1 a2 (Z.erase T))
+
+noncomputable def paperN (Z : Multiset (Multiset α)) : Multiset (Multiset α) :=
+  phase NIso (phase NR2 Z)
+
+theorem ruleR2 {s s' : Multiset α} (x : MultisetPartition s) (y : MultisetPartition s') (u v : α)
+    (huv : u ≠ v) (k e : ℕ) (hk : k = 3 ∨ k = 4) (he : e ≤ 1) (R : Multiset (Multiset α))
+    (hR : ∀ C ∈ R, C.count u ≤ 1)
+    (hx : x.blocks = tb u v k e ::ₘ R) (hy : y.blocks = {u, u} ::ₘ tb u v (k - 1) e ::ₘ R) :
+    ∃ Θ : Set.Iic x ≃o Set.Iic y, ∀ z, nonunit (Θ z).1.blocks = phiR2 u (nonunit z.1.blocks) :=
+
+theorem count_tb' {u v : α} {k e : ℕ} (huv : e = 0 ∨ u ≠ v) : (tb u v k e).count u = k :=
+
+theorem not_isNormal_cube (u : α) : ¬ IsNormal ({Multiset.replicate 3 u} : Multiset (Multiset α)) :=
+
+theorem not_isNormal_quartic (u : α) :
+    ¬ IsNormal ({Multiset.replicate 4 u} : Multiset (Multiset α)) :=
+
+theorem iic_iso_map {β : Type*} [DecidableEq β] (f : α → β) (g : β → α) (hgf : ∀ a, g (f a) = a)
+    {s : Multiset α} {t : Multiset β} (x : MultisetPartition s) (y : MultisetPartition t)
+    (hy : nonunit y.blocks = (nonunit x.blocks).map (Multiset.map f)) :
+    Nonempty (Set.Iic x ≃o Set.Iic y) :=
+
+theorem r2_zero_iic_iso (u v : α) (k : ℕ) (hk : k = 3 ∨ k = 4) (R : Multiset (Multiset α))
+    (hR : ∀ C ∈ R, C.count u ≤ 1) {s t : Multiset α} (x : MultisetPartition s)
+    (y : MultisetPartition t) (hx : nonunit x.blocks = tb u v k 0 ::ₘ R)
+    (hy : nonunit y.blocks = {u, u} ::ₘ tb u v (k - 1) 0 ::ₘ R) :
+    Nonempty (Set.Iic x ≃o Set.Iic y) :=
+
+theorem isNormal_iff_no_step (Z : Multiset (Multiset α)) :
+    IsNormal Z ↔ ∀ Z', ¬ NStep Z Z' :=
+
+theorem nStep_measure {Z Z' : Multiset (Multiset α)} (h : NStep Z Z') :
+    nMeasure Z' < nMeasure Z :=
+
+theorem exists_normal (Z : Multiset (Multiset α)) :
+    ∃ Z', Relation.ReflTransGen NStep Z Z' ∧ IsNormal Z' :=
+
+theorem nStep_two_le {Z Z' : Multiset (Multiset α)} (h : NStep Z Z')
+    (hZ : ∀ D ∈ Z, 2 ≤ D.card) : ∀ D ∈ Z', 2 ≤ D.card :=
+
+theorem nStep_diamond {Z B C : Multiset (Multiset α)} (h1 : NStep Z B) (h2 : NStep Z C) :
+    ∃ D, Relation.ReflGen NStep B D ∧ Relation.ReflTransGen NStep C D :=
+
+theorem nStep_confluent {Z B C : Multiset (Multiset α)} (hB : Relation.ReflTransGen NStep Z B)
+    (hC : Relation.ReflTransGen NStep Z C) : Relation.Join (Relation.ReflTransGen NStep) B C :=
+
+theorem normal_unique {Z B C : Multiset (Multiset α)} (hB : Relation.ReflTransGen NStep Z B)
+    (hNB : IsNormal B) (hC : Relation.ReflTransGen NStep Z C) (hNC : IsNormal C) : B = C :=
+
+theorem normalForm_spec (Z : Multiset (Multiset α)) :
+    Relation.ReflTransGen NStep Z (normalForm Z) ∧ IsNormal (normalForm Z) :=
+
+theorem normalForm_eq {Z W : Multiset (Multiset α)} (h : Relation.ReflTransGen NStep Z W)
+    (hW : IsNormal W) : normalForm Z = W :=
+
+theorem isNormal_normalForm (Z : Multiset (Multiset α)) : IsNormal (normalForm Z) :=
+
+theorem normalForm_idem (Z : Multiset (Multiset α)) :
+    normalForm (normalForm Z) = normalForm Z :=
+
+theorem isNormal_iff_normalForm_eq (Z : Multiset (Multiset α)) :
+    IsNormal Z ↔ normalForm Z = Z :=
+
+theorem normalForm_rtg {Z Z' : Multiset (Multiset α)} (h : Relation.ReflTransGen NStep Z Z') :
+    normalForm Z = normalForm Z' :=
+
+theorem normalForm_step {Z Z' : Multiset (Multiset α)} (h : NStep Z Z') :
+    normalForm Z = normalForm Z' :=
+
+theorem u2Finite : U2Finite :=
+
+theorem iic_iso_u2v {u v : α} (huv : u ≠ v) {s t : Multiset α} (x : MultisetPartition s)
+    (y : MultisetPartition t) (hx : nonunit x.blocks = {{u, u, v}})
+    (hy : nonunit y.blocks = {{u, u}, {u, v}}) : Nonempty (Set.Iic x ≃o Set.Iic y) :=
+
+theorem nStep_iic_iso {Z Z' : Multiset (Multiset α)} (h : NStep Z Z') {s t : Multiset α}
+    (x : MultisetPartition s) (y : MultisetPartition t) (hx : nonunit x.blocks = Z)
+    (hy : nonunit y.blocks = Z') : Nonempty (Set.Iic x ≃o Set.Iic y) :=
+
+theorem rtg_iic_iso {Z Z' : Multiset (Multiset α)} (h : Relation.ReflTransGen NStep Z Z')
+    {s t : Multiset α} (x : MultisetPartition s) (y : MultisetPartition t)
+    (hx : nonunit x.blocks = Z) (hy : nonunit y.blocks = Z') :
+    Nonempty (Set.Iic x ≃o Set.Iic y) :=
+
+theorem exists_normal_iic_iso {s : Multiset α} (x : MultisetPartition s) :
+    ∃ (t : Multiset α) (y : MultisetPartition t), IsNormal (nonunit y.blocks) ∧
+      Nonempty (Set.Iic x ≃o Set.Iic y) :=
+
+theorem iic_iso_normalForm {s t : Multiset α} (x : MultisetPartition s)
+    (y : MultisetPartition t) (hy : nonunit y.blocks = normalForm (nonunit x.blocks)) :
+    Nonempty (Set.Iic x ≃o Set.Iic y) :=
+
+theorem paperN_rtg (Z : Multiset (Multiset α)) : Relation.ReflTransGen NStep Z (paperN Z) :=
+
+theorem isNormal_paperN (Z : Multiset (Multiset α)) : IsNormal (paperN Z) :=
+
+theorem normalForm_eq_paperN (Z : Multiset (Multiset α)) : normalForm Z = paperN Z :=
+
+theorem paperN_idem (Z : Multiset (Multiset α)) : paperN (paperN Z) = paperN Z :=
+
+theorem iic_iso_paperN {s t : Multiset α} (x : MultisetPartition s) (y : MultisetPartition t)
+    (hy : nonunit y.blocks = paperN (nonunit x.blocks)) : Nonempty (Set.Iic x ≃o Set.Iic y) :=
+```

@@ -43,3 +43,5 @@ Also from ANS-267: the unqualified statement "every isomorphism from a small com
 | C9 | ANS-257 §3 | Unique direct product decomposition (Hashimoto 1951) was quoted to justify comparison at the factor level; we did not open the reference. | Not needed: Theorem 1.1 is proved directly for disconnected $x$. |
 
 No error that changes a statement of the sources was found while writing. The AI referee of version 1 of the paper (ANS-268) found that two summary sentences of the paper repeated B3 ("a gluing is a family of colour bijections") and omitted bijectivity; corrected in the paper.
+
+**Added 2026-12-16 15:48 JST by the coordinator (after ANS-268).** (i) Definition 1.0′ required $v\ne u$ also for $\varepsilon=0$; read literally with a one-element set of colours, $u^3$ would then be in normal form and Theorem 1.1 would fail for $\langle u^3\rangle$ and $\langle u^2,u^2\rangle$. Found while formalizing the normal form in Lean; the definition now says that for $\varepsilon=0$ no second colour is needed. (ii) Proposition 5.5 is now proved in Lean (`../../lean/ClassificationNormal.lean`); the table in Section 1.3 is updated. These edits were not refereed.
