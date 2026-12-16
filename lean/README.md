@@ -5465,3 +5465,33 @@ theorem theorem12' (hxN : IsNormal (nonunit x.blocks)) (hyN : IsNormal (nonunit 
       (∀ p ∈ L, NineKind p.1 ∧ SplitOff (nonunit x.blocks) p.1 ∧ ActsOn p.1 p.2) ∧
       (∀ p ∈ L, ∀ q ∈ L, p.1 ≠ q.1 → ∀ B ∈ p.1, B ∉ q.1) :=
 ```
+
+## `ClassificationLocalIso.lean` — local isomorphisms on one block (Proposition 3.7), last clause of Corollary 6.12
+
+750 lines; `import ClassificationCor`. Not needed for `lower_intervals_iso_iff`.
+
+* `localIso_deg2`, `localIso_deg3_iff`: Proposition 3.7 of `../papers/intervals/`. On a block of degree 2 every map to a block of degree 2 is a local isomorphism. On a block B of degree at least 3 the local isomorphisms are exactly the maps induced by an injection of the colours of B and, for B = u²v only, such a map composed with the exchange of u² and uv. The proof does not use the classification of automorphisms and differs from the one in the paper.
+* `theoremW_colour`: Corollary 6.12 with its last clause: the gluing is a colour bijection on each maximal block of degree at least 3, for x and for y.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors; `localIso_deg2`, `localIso_deg3`, `localIso_deg3_iff` and `theoremW_colour` use `[propext, Classical.choice, Quot.sound]` only (checked with a separate file); 6.3 s, 3.1 GB.
+
+```lean
+theorem localIso_deg2 (ψ : Multiset α → Multiset β) {B : Multiset α} (hB : B.card = 2) :
+    LocalIso ψ B ↔ (ψ B).card = 2 :=
+
+theorem localIso_deg3_iff (ψ : Multiset α → Multiset β) {B : Multiset α} (h3 : 3 ≤ B.card) :
+    LocalIso ψ B ↔
+      ((∃ σ : α → β, Set.InjOn σ {a | a ∈ B} ∧ ∀ D, D ≤ B → 2 ≤ D.card → ψ D = D.map σ) ∨
+      (∃ u v : α, ∃ a b : β, u ≠ v ∧ a ≠ b ∧ B = {u, u, v} ∧
+        ψ {u, u} = {a, b} ∧ ψ {u, v} = {a, a} ∧ ψ B = {a, a, b})) :=
+
+theorem theoremW_colour {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hx : NoMaxXA x) (hy : NoMaxXA y) (Φ : Set.Iic x ≃o Set.Iic y) :
+    Good Φ ∧ ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α),
+      Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ ∧
+      (∀ z, nonunit (Φ z).1.blocks = (nonunit z.1.blocks).map ψ) ∧
+      (∀ B, IsMaxBlock x B → 3 ≤ B.card → ∃ σ : α → β, Set.InjOn σ {a | a ∈ B} ∧
+        ∀ D, D ≤ B → 2 ≤ D.card → ψ D = D.map σ) ∧
+      (∀ B, IsMaxBlock y B → 3 ≤ B.card → ∃ τ : β → α, Set.InjOn τ {b | b ∈ B} ∧
+        ∀ E, E ≤ B → 2 ≤ E.card → φ E = E.map τ) :=
+```
