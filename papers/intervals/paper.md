@@ -9,7 +9,7 @@ Produced by AI systems (Anthropic Claude as author of this manuscript and of the
 > Replay: `python3 verify/run_all.py` from this folder: OVERALL PASS, 6 of 6 checks, about 30 s, peak about 150 MB (Python 3.9.6, one laptop, 2026-12-16 JST; `verification_summary.txt`). Lean: compile the three files named above in a Mathlib project, and the main theorem with `../../lean/build_classification.sh` (about 7 minutes, 5 GB); the coordinator's recompilations are recorded in `../../lean/README.md`.  
 > Status: AI-produced; **no human has verified any proof, computation or formalization.** The source reports were refereed by AI only (Anthropic Claude, the same model family as the author, and, for the final classification report, OpenAI Codex, a different system); the text of this manuscript had one AI referee report (ANS-268, Anthropic Claude, the same model family as the author, so not an independent review), whose replacements are applied; the applied edits were not refereed again. No novelty is claimed beyond "not found in what we could access" (Section 1.4); we have not obtained the full text of Ziegler's 1986 paper on the poset of partitions of an integer.
 
-2026-12-16 (version 2: the main theorem is now also proved in Lean; Sections 1.1, 1.3, 8 and the header updated; Theorem 2.7 and Proposition 2.8 are new in version 2; the rest of the mathematics is that of version 1, with one hypothesis added in Corollary 2.5. The changes of version 2 were not refereed.)
+2026-12-16 (version 2: the main theorem is now also proved in Lean; Sections 1.1, 1.3, 8 and the header updated; Theorems 2.7, 2.9 and Proposition 2.8 are new in version 2; the rest of the mathematics is that of version 1, with one hypothesis added in Corollary 2.5. The changes of version 2 were not refereed.)
 
 ## Abstract
 
@@ -75,6 +75,7 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Theorem 2.4 (upper intervals, freeness) | Lean | `upper_interval_tfae`, `card_Ici_le`, `iccIsoOfFree` |
 | Corollary 2.5 | hand (uses [P4, 1.2]); also Lean (module `ClassificationUpper.lean`, version 2) | `cor25`, `cor25_not_iso`, `upper_interval_iso_of_free_of_rename` |
 | Theorem 2.7 (upper intervals isomorphic to some $V_\nu$) | Lean (module `ClassificationUpper2.lean`); also hand (from Theorem 4.1); version 2 | `free_of_ici_iso`, `ici_not_iso_of_free_of_not_free` |
+| Theorem 2.9 (partial converse of 2.8) | Lean (module `ClassificationUpper3.lean`); also hand; version 2 | `rigid`, `rigid_cor`, `h5_core` |
 | Proposition 2.8 and the second example after it | Lean (module `ClassificationUpperR.lean`); also hand; version 2 | `upper_iso_of_rel`, `upper_iso_example`, `card_upper_example`, `not_rel_example` |
 | Proposition 2.6 (intervals that are not lower intervals) | Lean (for $V_{(5)}$: module `ClassificationUpper.lean`, version 2) | `icc221_not_iso_lower_interval`, `icc5_not_iso_lower_interval`; `check_examples` |
 | Lemma 3.1 (covers) | Lean in $V_s$; the form in $\mathcal U$ by hand | `covBy_iff_split`, `covBy_iff_card` |
@@ -152,7 +153,7 @@ Let $W$ be the multiset of blocks of $x\in V_s$ (units included). Regard the dis
 
 **Corollary 2.5 [Lean: `cor25`, `cor25_not_iso`; also by hand from [P4, Theorem 1.2]].** Let $x\in V_s$ and $y\in V_t$ with $s,t$ nonempty. If $x$ and $y$ have free block multisets, $[x,\hat1]\cong[y,\hat1]$ if and only if $\mu(x)=\mu(y)$ or $\lbrace\mu(x),\mu(y)\rbrace=\lbrace(2),(1,1)\rbrace$. If $W(x)$ is free and $W(y)$ is not but $\mu(x)=\mu(y)$, the upper intervals are not isomorphic (`upper_interval_not_iso_of_rename`; the example of [P1]: $a\mid b\mid c\mid ab\in V_{(2,2,1)}$, 14 elements against 15, `upper_interval_not_determined_by_type`; the numbers 14, 15 by `check_examples`).
 
-Isomorphisms between upper intervals of non-free $x$ are not classified; partial results are Theorem 2.7 and Proposition 2.8 at the end of Section 2.3.
+Isomorphisms between upper intervals of non-free $x$ are not classified; partial results are Theorem 2.7, Proposition 2.8 and Theorem 2.9 at the end of Section 2.3.
 
 ### 2.3. General intervals
 
@@ -181,6 +182,24 @@ By [P1, Proposition 3.1], $[x,y]$ is the lower interval $[W,y]$ of the coarsenin
 *Proof.* The order on values is induced by refinement of partitions, and any preimage of the smaller element may be used. So it suffices that $\varphi(A)=\varphi(A')$ implies $\varphi'(A)=\varphi'(A')$, and conversely. Match the groups of $A$ and $A'$ with equal sums. For matched groups $g,h$ subtract $\min(g,h)$ from both. If the result $g',h'$ has $g'+h'\ne m$, then it is trivial or in $R(W)$, and the sums are equal for $W'$. If $g'+h'=m$, then $g$ and $h$ are complementary, the other groups of $A$ partition $h$ and those of $A'$ partition $g$. If there is one other group, $A=A'$. Otherwise every other matched pair is of the first kind, and adding up gives $\sigma'(g)=\sigma'(h)$. $\square$
 
 The converse fails for $\lbrace u,u\rbrace,\lbrace u,v\rbrace$ and for $\lbrace x,y^2,y,y\rbrace,\lbrace x,xy,y,y\rbrace$ (10 elements each; Lean `upper_iso_example`, `not_rel_example`). No other failure exists for $k\le6$ (finite computation in `../../scripts/upper-intervals-nonfree/`; repeated with a second program for $k\le5$ only). The general case is open (Section 7.4).
+
+**Theorem 2.9 (a partial converse) [Lean: `rigid`, `rigid_cor`; added in version 2].** Let the $k\ge3$ blocks in $W$ be pairwise distinct, and assume that no block is the sum of two different blocks. If $[x,\hat1]\cong[y,\hat1]$, there is a bijection $\pi$ from the blocks of $x$ to those of $y$ that carries $R(W)$ to $R(W')$. If $k\ge4$, the blocks of $y$ are again distinct and none of them is the sum of two others.
+
+With Proposition 2.8 this is an equivalence for such $x$. (For $k=3$ the last sentence fails: $\lbrace a,b,c\rbrace$ and $\lbrace a,b,ab\rbrace$ are both free.)
+
+*Proof.* Let $\Phi$ be the isomorphism. The number of atoms shows that $W'$ has $k$ distinct blocks (proof of Theorem 2.7). If $W$ is free, so is $W'$, and both relation sets are empty. Let $W$ be non-free. A relation involves at least four blocks, because sums of two blocks are not blocks, and leaves one out, so $k\ge5$.
+
+*Rank 2.* A partition of rank 2 merges either three blocks $a,b,c$ or two disjoint pairs. Under the assumption on $W$, $\varphi$ is injective on these: comparing multisets, every coincidence would give a block that is the sum of two others. So an element of rank 2 has three atoms below it exactly when it merges a triple, and they form a triangle in the complete graph on the blocks. For an atom $e=\lbrace a,b\rbrace$ the interval $[e,\hat1]$ is the upper interval for $W-a-b+(a+b)$; it has $\binom{k-1}2$ atoms if $a+b\notin W$ and $\binom{k-2}2+1$ otherwise, and these differ for $k\ge4$. So $W'$ also has no block that is the sum of two others. Hence $\Phi$ acts on the edges of the complete graph and maps triangles to triangles; as $k\ge5$, it is induced by a bijection $\pi$ of the blocks (stars are the only sets of $k-1$ pairwise adjacent edges). Identify the blocks along $\pi$.
+
+*Claim.* Let $A$ be a partition of $W$ of rank $\rho\ge2$ and $y_0$ an element of rank $\rho$ with $\varphi(B)\le y_0$ for every $B$ covered by $A$. Then $y_0=\varphi(A)$. Suppose not, and let $D\ne0$ be the difference of the multisets $\varphi(A)$ and $y_0$, with positive part $D^+\subseteq\varphi(A)$ and negative part $D^-$. If $B$ splits a group with sum $s$ into parts with sums $a,b$, then $y_0$ arises from $\varphi(B)$ by adding two members $t_1,t_2$, so $D=[t_1]+[t_2]+[s]-[t_1+t_2]-[a]-[b]$. Either nothing cancels and $|D^-|=3$ with $a,b\in D^-$; or exactly one pair cancels, $|D^-|=2$, and $D^-$ contains $a$ or $b$. The size of $D^-$ does not depend on $B$. (The order and positivity arguments below use degrees, or a generic positive weight on the colours.)
+
+If $|D^-|=3$: a group $G$ with $|G|\ge3$ gives $g\in D^-$ and $\sum(G-g)\in D^-$ for all $g\in G$, so $D^-=G=\lbrace g_1,g_2,g_3\rbrace$, $g_2+g_3=g_1$ and $g_1+g_3=g_2$, impossible. If all groups have at most two blocks, there are two pairs and four distinct blocks in $D^-$, impossible.
+
+If $|D^-|=2$ and $|G|\ge3$: for every $g\in G$, $D^-$ contains $g$ or $\sum(G-g)$, and these are different for different $g$; three elements do not fit. If all groups have at most two blocks, take two pairs $\lbrace g,h\rbrace$, $\lbrace g',h'\rbrace$. Since $D^-$ meets $\lbrace g,h\rbrace$ and $\lbrace g',h'\rbrace$, we may assume $D=[\tau]+[g+h]-[g+\tau]-[h]=[\tau']+[g'+h']-[g'+\tau']-[h']$. Then $h=g'+\tau'$ and $h'=g+\tau$, and $D^+$ gives $\tau=\tau'$ (otherwise $\tau'=g+h$ and $h=g'+g+h$). Now $\tau\in D^+\subseteq\varphi(A)$ is the sum of a group $H$. If $H$ is one block $w$, then $h=g'+w$ contradicts the assumption on $W$. If $H$ is one of the two pairs, $h=g'+g+h$ or $h'=g+g'+h'$. If $H$ is a third pair, splitting it puts one of its blocks into $D^-=\lbrace h,h'\rbrace$. All cases are impossible.
+
+*End.* By induction on the rank, $\Phi(\varphi(A))=\varphi'(A)$ for all $A$: for rank at least 2 apply the claim, for $W'$, to $\Phi(\varphi(A))$. So $\varphi$ and $\varphi'$ identify the same partitions. For disjoint nonempty $S,T$ and a block $r$ outside, $\lbrace S,T\cup r\rbrace$ and $\lbrace S\cup r,T\rbrace$ have the same image if and only if $\sum S=\sum T$. $\square$
+
+(The Lean proof applies the claim only to $W$ and gets the statement about $W'$ at the end.)
 
 ## 3. Lower covers, rigidity, Theorem I and Theorem G
 
@@ -424,7 +443,7 @@ The gluing here is a simultaneous colour exchange in two members (R3G). The sour
 ### 7.4. Open problems
 
 1. **General intervals.** Classify $[x,y]$ up to isomorphism. By [P1, Proposition 3.1] and Theorem 2.4 the free case reduces to lower intervals of $V_\mu$; Proposition 2.6 shows that general intervals are not lower intervals, and from mass 5 on there are interval classes that are not lower interval classes.
-2. **Upper intervals of non-free elements.** When are $[x,\hat1]$ and $[y,\hat1]$ isomorphic if the block multisets are not free? By Theorem 2.7 both are then non-free. Conjecture: apart from the two exceptional pairs after Proposition 2.8, exactly when a multiplicity-preserving bijection of the distinct blocks carries $R(W)$ to $R(W')$.
+2. **Upper intervals of non-free elements.** When are $[x,\hat1]$ and $[y,\hat1]$ isomorphic if the block multisets are not free? By Theorem 2.7 both are then non-free. Conjecture: apart from the two exceptional pairs after Proposition 2.8, exactly when a multiplicity-preserving bijection of the distinct blocks carries $R(W)$ to $R(W')$. "If" is Proposition 2.8; "only if" is proved when the blocks are distinct and none is the sum of two others (Theorem 2.9).
 3. **Formalization.** Theorem 1.1 and the steps of its proof are in Lean since version 2 (Section 1.3). So are Theorem 1.2, Corollary 2.5, Propositions 2.6 and 3.7 and Corollary 6.12. What is left are remarks, the counts of Section 7.3 and the numerical examples.
 4. **Counting.** Is there a formula or a generating function for the number of isomorphism classes of lower intervals of degree $\le m$ (Table 7.2)?
 5. **Automorphism groups.** Corollary (2) of Section 1.2 describes $\operatorname{Aut}[\hat0,x]$ as generated by gluings and small-component automorphisms; determine its structure explicitly. An answer, proved by hand and, for the main statements, in Lean (`../../lean/ClassificationAut.lean`, `ClassificationAut2.lean`, `ClassificationAut3.lean`), is in `../../reviews/ANS-268-claude-interval-automorphism-groups.md`: the group is the semidirect product of the automorphisms that fix all atoms (an elementary abelian 2-group that comes only from the nine small components) and the gluings. A closed formula for the number of gluings is open.

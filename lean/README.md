@@ -5674,3 +5674,29 @@ theorem upper_iso_of_rel (x : MultisetPartition s) (y : MultisetPartition t)
 
 theorem upper_iso_example : Nonempty (Set.Ici xE1 ≃o Set.Ici xE2) :=
 ```
+
+## `ClassificationUpper3.lean` — a partial converse: the upper interval determines the relations (Theorem 2.9)
+
+1,941 lines; `import ClassificationUpper2`.
+
+* `rigid`: let the blocks of x be pairwise distinct (at least three), none of them the sum of two different blocks. If [x, 1̂] ≅ [y, 1̂], there is a bijection π of the blocks that carries the relations ΣS = ΣT (S + T a proper sub-multiset) to each other. `rigid_cor`: for at least four blocks, y has the same two properties.
+* `h5_core`: the key step (the "claim" in the proof of Theorem 2.9). `whitney`: a bijection of the edges of a complete graph on at least five vertices that respects adjacency comes from the vertices (stated in the form needed here; we did not find the line-graph theorem in Mathlib).
+* `ici_iso_of_rel`: a version of Proposition 2.8; `upper_iso_of_rel` in `ClassificationUpperR.lean` has weaker hypotheses.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 7 theorems printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 8.8 s, 3.2 GB.
+
+```lean
+def No21 (W : Multiset (Multiset α)) : Prop :=
+  ∀ a ∈ W, ∀ b ∈ W, ∀ c ∈ W, a ≠ b → a + b ≠ c
+
+theorem rigid (x : MultisetPartition s) (y : MultisetPartition t) (hn : x.blocks.Nodup)
+    (h21 : No21 x.blocks) (hk : 3 ≤ x.blocks.card) (hΦ : Nonempty (Set.Ici x ≃o Set.Ici y)) :
+    ∃ π : Multiset α → Multiset β, (∀ a ∈ x.blocks, ∀ b ∈ x.blocks, π a = π b → a = b) ∧
+      x.blocks.map π = y.blocks ∧
+      ∀ S T : Multiset (Multiset α), S + T ≤ x.blocks → S ≠ 0 → T ≠ 0 → S + T ≠ x.blocks →
+        (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum) :=
+
+theorem rigid_cor (x : MultisetPartition s) (y : MultisetPartition t) (hn : x.blocks.Nodup)
+    (h21 : No21 x.blocks) (hk : 4 ≤ x.blocks.card) (hΦ : Nonempty (Set.Ici x ≃o Set.Ici y)) :
+    y.blocks.Nodup ∧ No21 y.blocks :=
+```
