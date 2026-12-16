@@ -3746,3 +3746,295 @@ theorem upper_interval_not_determined_by_type :
 theorem upper_interval_card_lt :
     Nat.card (Set.Ici lo221) < Nat.card (Set.Ici (botP s1111)) :=
 ```
+
+## `IntervalRigidity.lean` — lower covers, rigidity and isomorphisms of lower intervals
+
+Self-contained (3,573 lines); its first 1,986 lines are `Intervals.lean` verbatim (checked with `cmp`). It formalizes parts of `../reviews/ANS-259-claude-interval-isomorphisms.md` and `../reviews/ANS-261-claude-interval-isomorphisms-2.md`. "Non-unit block" = block with at least two elements; "simple" = exactly one non-unit block.
+
+* **Covers.** `covBy_iff_split`, `covBy_iff_card`: z ⋖ w iff w arises from z by merging two blocks, iff z ≤ w and z has one block more.
+* **Lemma LC.** `eq_of_lowerCovers_eq`: two elements of V_s with at least two non-unit blocks each and the same lower covers are equal. The hypothesis is needed (`lowerCovers_eq_simple_counterexample`: a³|a and a²|a² in V_(4)).
+* **Rigidity.** `iic_iso_ext_of_simple`: two isomorphisms [0̂, x] ≃o [0̂, y] that agree on simple elements are equal; `iic_aut_eq_refl`: an automorphism of [0̂, x] fixing the simple elements is the identity; `iic_iso_nonunit_eq` is the version for different ground multisets used in Theorem W.
+* **Theorem I.** `theoremI`, `theoremI_converse`: a bijection ψ of the non-unit monomials below the blocks induces an isomorphism of lower intervals if and only if it respects the relations "sum of a family ≤ monomial" and maps the non-unit blocks of x onto those of y. Corollaries: `theoremI3` (blocks of size ≤ 3), `ruleR3`.
+* **Family 3.** `family3_iso`: [0̂, {b²}^j + {ab}^k + {ab²}^l] ≅ [0̂, {ab}^j + {b²}^k + {ab²}^l] for all j, k and l ≥ 1.
+* **Ingredients of Theorem C.** `simple_lowerCover_form`, `simple_lowerCover_unique`, `coatomSplit_lower_interval`.
+
+Not formalized: Theorems C and W themselves (they use the classification of automorphisms, the reconstruction of shapes and finite computations), rule R2, and everything in ANS-263 (the counterexample to Conjecture A′ and the gluing theorem).
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; all 51 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 6.3 s, 3.2 GB.
+
+Statements of the new main declarations (definitions in full, theorems up to `:=`):
+
+```lean
+-- New main declarations of IntervalRigidity.lean (namespace OMA.S_oeis_a369713), verbatim.
+-- Definitions in full; theorems up to and including `:=`.
+
+/-- The non-unit blocks (blocks with at least two elements). -/
+def nonunit (B : Multiset (Multiset α)) : Multiset (Multiset α) :=
+  B.filter (fun D => 2 ≤ D.card)
+
+/-- `w` is simple: it has exactly one non-unit block. -/
+def IsSimple {s : Multiset α} (w : MultisetPartition s) : Prop :=
+  (nonunit w.blocks).card = 1
+
+/-- `w` has at least two non-unit blocks ("not simple" in lemma LC of ANS-261). -/
+def IsMulti {s : Multiset α} (w : MultisetPartition s) : Prop :=
+  2 ≤ (nonunit w.blocks).card
+
+/-- `Pack Z W`: the elements of `Z` can be distributed into the elements of `W`, each `E ∈ W`
+receiving a (possibly empty) group with sum `≤ E`. -/
+def Pack (Z W : Multiset (Multiset α)) : Prop :=
+  ∃ c : Multiset (Multiset (Multiset α)), c.sum = Z ∧ Multiset.Rel (fun G E => G.sum ≤ E) c W
+
+/-- `D ∈ M(x)`: a non-unit multiset contained in a block of `x`. -/
+def InM {s : Multiset α} (x : MultisetPartition s) (D : Multiset α) : Prop :=
+  2 ≤ D.card ∧ ∃ B ∈ x.blocks, D ≤ B
+
+/-- A partition of `s'` with prescribed non-unit blocks. -/
+def ofNonunit [DecidableEq β] (s' : Multiset β) (N : Multiset (Multiset β))
+    (hN : ∀ E ∈ N, 2 ≤ E.card) (hs : N.sum ≤ s') : MultisetPartition s' :=
+  ⟨N + singletons (s' - N.sum), by rw [Multiset.sum_add, sum_singletons, add_tsub_cancel_of_le hs],
+    by
+      intro B hB
+      rcases Multiset.mem_add.mp hB with h | h
+      · intro h0
+        have := hN B h
+        rw [h0] at this
+        simp at this
+      · exact singletons_ne_zero _ B h⟩
+
+/-- The map on lower intervals induced by a map `ψ` on monomials (one direction of theorem I). -/
+noncomputable def monoMap [DecidableEq α] [DecidableEq β] {s : Multiset α} {s' : Multiset β}
+    (x : MultisetPartition s) (y : MultisetPartition s') (ψ : Multiset α → Multiset β)
+    (hψ : ∀ D, InM x D → InM y (ψ D))
+    (ha : ∀ T, InM x T → ∀ G : Multiset (Multiset α), (∀ D ∈ G, InM x D) → G.sum ≤ T →
+      (G.map ψ).sum ≤ ψ T)
+    (hb : (nonunit x.blocks).map ψ = nonunit y.blocks) (z : Set.Iic x) : Set.Iic y :=
+  ⟨ofNonunit s' ((nonunit z.1.blocks).map ψ) (monoMap_card x y ψ hψ ha hb z)
+      (monoMap_sum x y ψ hψ ha hb z), by
+    show ofNonunit s' _ (monoMap_card x y ψ hψ ha hb z) (monoMap_sum x y ψ hψ ha hb z) ≤ y
+    rw [le_iff_pack, nonunit_ofNonunit]
+    exact monoMap_pack x y ψ hψ ha hb z⟩
+
+/-- Swapping the colours `u` and `v` in a monomial. -/
+def sw (u v : α) (D : Multiset α) : Multiset α := D.map (Equiv.swap u v)
+
+/-- The one-block element `1̂` of `V_t`. -/
+def oneBlock (t : Multiset α) (ht : t ≠ 0) : MultisetPartition t :=
+  ⟨{t}, by simp, by simpa using ht⟩
+
+/-- The coatom `{q, B/q}` of `V_B` that splits off one element `q`. -/
+def coatomSplit [DecidableEq α] (B : Multiset α) (q : α) (hq : q ∈ B) (h2 : 2 ≤ B.card) :
+    MultisetPartition B :=
+  ⟨{{q}, B.erase q}, by simp [Multiset.singleton_add, Multiset.cons_erase hq], by
+    intro D hD
+    simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hD
+    rcases hD with rfl | rfl
+    · exact Multiset.singleton_ne_zero q
+    · intro h0
+      have := Multiset.card_erase_of_mem hq
+      rw [h0] at this
+      simp at this
+      omega⟩
+
+/-- The monomial `b²`. -/
+def mbb : Multiset (Fin 2) := {1, 1}
+
+/-- The monomial `ab`. -/
+def mab : Multiset (Fin 2) := {0, 1}
+
+/-- The monomial `ab²`. -/
+def mabb : Multiset (Fin 2) := {0, 1, 1}
+
+/-- The three monomials `b², ab, ab²`. -/
+def S3 : Multiset (Multiset (Fin 2)) := {mbb, mab, mabb}
+
+/-- The swap `b² ↔ ab` (identity on other monomials). -/
+def swap3 (D : Multiset (Fin 2)) : Multiset (Fin 2) :=
+  if D = mbb then mab else if D = mab then mbb else D
+
+/-- The partition of `B.sum` with blocks `B`. -/
+def ofBlocks {α : Type*} (B : Multiset (Multiset α)) (h : ∀ D ∈ B, D ≠ 0) :
+    MultisetPartition B.sum :=
+  ⟨B, rfl, h⟩
+
+/-- Blocks `{b²}^j + {ab}^k + {ab²}^l`. -/
+def fam3Blocks (j k l : ℕ) : Multiset (Multiset (Fin 2)) :=
+  Multiset.replicate j mbb + Multiset.replicate k mab + Multiset.replicate l mabb
+
+/-- Blocks `{ab}^j + {b²}^k + {ab²}^l`. -/
+def fam3Blocks' (j k l : ℕ) : Multiset (Multiset (Fin 2)) :=
+  Multiset.replicate j mab + Multiset.replicate k mbb + Multiset.replicate l mabb
+
+/-- `{b²}^j + {ab}^k + {ab²}^l` as an element of `V_s`. -/
+def fam3x (j k l : ℕ) : MultisetPartition (fam3Blocks j k l).sum :=
+  ofBlocks _ (fun D hD => S3_ne_zero D (mem_fam3Blocks hD))
+
+/-- `{ab}^j + {b²}^k + {ab²}^l` as an element of `V_s`. -/
+def fam3y (j k l : ℕ) : MultisetPartition (fam3Blocks' j k l).sum :=
+  ofBlocks _ (fun D hD => S3_ne_zero D (mem_fam3Blocks' hD))
+
+/-- The multiset `a⁴` (one colour). -/
+def s4 : Multiset (Fin 1) := {0, 0, 0, 0}
+
+/-- `a³|a`. -/
+def w31 : MultisetPartition s4 := ⟨{{0, 0, 0}, {0}}, by decide, by decide⟩
+
+/-- `a²|a²`. -/
+def w22 : MultisetPartition s4 := ⟨{{0, 0}, {0, 0}}, by decide, by decide⟩
+
+/-- Characterisation of covers in `V_s`: `z ⋖ w` iff `w` arises from `z` by merging two blocks. -/
+theorem covBy_iff_split {s : Multiset α} (z w : MultisetPartition s) :
+    z ⋖ w ↔ ∃ P Q R, P ≠ 0 ∧ Q ≠ 0 ∧ z.blocks = P ::ₘ Q ::ₘ R ∧ w.blocks = (P + Q) ::ₘ R := by
+
+/-- Covers in `V_s` are exactly the relations `z ≤ w` with one block more. -/
+theorem covBy_iff_card {s : Multiset α} (z w : MultisetPartition s) :
+    z ⋖ w ↔ z ≤ w ∧ z.blocks.card = w.blocks.card + 1 := by
+
+/-- **Lemma LC** (ANS-261): two elements of `V_s` with at least two non-unit blocks each and the
+same lower covers are equal. -/
+theorem eq_of_lowerCovers_eq {s : Multiset α} {w w' : MultisetPartition s} (hw : IsMulti w)
+    (hw' : IsMulti w') (h : ∀ z, z ⋖ w ↔ z ⋖ w') : w = w' := by
+
+/-- Lemma LC in terms of the sets of lower covers. -/
+theorem eq_of_lowerCoverSet_eq {s : Multiset α} {w w' : MultisetPartition s} (hw : IsMulti w)
+    (hw' : IsMulti w') (h : {z | z ⋖ w} = {z | z ⋖ w'}) : w = w' :=
+
+/-- **Rigidity** (from lemma LC): an isomorphism `[0̂,x] ≅ [0̂,y]` of lower intervals of `V_s` that
+fixes every simple element, in both directions, fixes every element. -/
+theorem iic_iso_val_eq {s : Multiset α} {x y : MultisetPartition s} (Θ : Set.Iic x ≃o Set.Iic y)
+    (h1 : ∀ z : Set.Iic x, IsSimple z.1 → (Θ z).1 = z.1)
+    (h2 : ∀ z : Set.Iic y, IsSimple z.1 → (Θ.symm z).1 = z.1) :
+    ∀ z : Set.Iic x, (Θ z).1 = z.1 := by
+
+/-- Under the hypotheses of `iic_iso_val_eq`, the two lower intervals coincide: `x = y`. -/
+theorem eq_of_iic_iso_fix_simple {s : Multiset α} {x y : MultisetPartition s}
+    (Θ : Set.Iic x ≃o Set.Iic y)
+    (h1 : ∀ z : Set.Iic x, IsSimple z.1 → (Θ z).1 = z.1)
+    (h2 : ∀ z : Set.Iic y, IsSimple z.1 → (Θ.symm z).1 = z.1) : x = y := by
+
+/-- **Rigidity, automorphism form** (L2): an automorphism of a lower interval `[0̂,x]` of `V_s`
+that fixes every simple element is the identity. -/
+theorem iic_aut_eq_refl {s : Multiset α} {x : MultisetPartition s} (Θ : Set.Iic x ≃o Set.Iic x)
+    (h : ∀ z : Set.Iic x, IsSimple z.1 → Θ z = z) : Θ = OrderIso.refl _ := by
+
+/-- Two isomorphisms of lower intervals that agree on all simple elements are equal. -/
+theorem iic_iso_ext_of_simple {s : Multiset α} {x y : MultisetPartition s}
+    (Φ Ψ : Set.Iic x ≃o Set.Iic y) (h : ∀ z : Set.Iic x, IsSimple z.1 → Φ z = Ψ z) : Φ = Ψ := by
+
+/-- (L3) If `x` has at least two non-unit blocks and `z ⋖ x` is simple, then `x` has exactly two
+non-unit blocks `D, G` with `|D| = 2`, and `z` is obtained by splitting `D` into singletons. -/
+theorem simple_lowerCover_form {s : Multiset α} {x z : MultisetPartition s} (hx : IsMulti x)
+    (hz : IsSimple z) (hzx : z ⋖ x) :
+    ∃ D G R, D.card = 2 ∧ 2 ≤ G.card ∧ (∀ B ∈ R, B.card = 1) ∧
+      x.blocks = D ::ₘ G ::ₘ R ∧ z.blocks = singletons D + G ::ₘ R := by
+
+/-- (L3) Uniqueness: if a simple lower cover `z` of `x` (with at least two non-unit blocks) has a
+block with at least three elements, it is the only simple lower cover of `x`. -/
+theorem simple_lowerCover_unique {s : Multiset α} {x z z' : MultisetPartition s} (hx : IsMulti x)
+    (hz : IsSimple z) (hz' : IsSimple z') (hzx : z ⋖ x) (hz'x : z' ⋖ x)
+    (h3 : ∃ G ∈ z.blocks, 3 ≤ G.card) : z = z' := by
+
+/-- (Step of theorem C, ANS-261) `↓{q, B/q} ≅ V_{B/q}` when `|B| ≥ 3`. -/
+theorem coatomSplit_lower_interval [DecidableEq α] (B : Multiset α) (q : α) (hq : q ∈ B)
+    (h3 : 3 ≤ B.card) :
+    Nonempty (Set.Iic (coatomSplit B q hq (by omega)) ≃o
+      MultisetPartition (B.erase q)) := by
+
+/-- **Lemma 1 of ANS-259** (non-unit model): `z ≤ z'` iff the non-unit blocks of `z` pack into the
+non-unit blocks of `z'`. -/
+theorem le_iff_pack [DecidableEq α] {s : Multiset α} (z z' : MultisetPartition s) :
+    z ≤ z' ↔ Pack (nonunit z.blocks) (nonunit z'.blocks) := by
+
+/-- Two elements of `V_s` with the same non-unit blocks are equal. -/
+theorem eq_of_nonunit_eq [DecidableEq α] {s : Multiset α} {z z' : MultisetPartition s}
+    (h : nonunit z.blocks = nonunit z'.blocks) : z = z' := by
+
+/-- An element of `V_s` is its non-unit blocks plus singletons. -/
+theorem nonunit_add_units [DecidableEq α] {s : Multiset α} (z : MultisetPartition s) :
+    z.blocks = nonunit z.blocks + singletons (s - (nonunit z.blocks).sum) := by
+
+/-- **Theorem I of ANS-259** (sufficiency): a bijection `ψ : M(x) → M(y)` (with inverse `φ`)
+satisfying the sum condition (a) and mapping the non-unit blocks of `x` onto those of `y` (b)
+induces an isomorphism `[0̂,x] ≅ [0̂,y]`, acting on non-unit blocks by `ψ`. -/
+theorem theoremI [DecidableEq α] [DecidableEq β] {s : Multiset α} {s' : Multiset β}
+    (x : MultisetPartition s) (y : MultisetPartition s')
+    (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α)
+    (hψ : ∀ D, InM x D → InM y (ψ D)) (hφ : ∀ E, InM y E → InM x (φ E))
+    (hφψ : ∀ D, InM x D → φ (ψ D) = D) (hψφ : ∀ E, InM y E → ψ (φ E) = E)
+    (ha : ∀ T, InM x T → ∀ G : Multiset (Multiset α), (∀ D ∈ G, InM x D) →
+      (G.sum ≤ T ↔ (G.map ψ).sum ≤ ψ T))
+    (hb : (nonunit x.blocks).map ψ = nonunit y.blocks) :
+    ∃ Θ : Set.Iic x ≃o Set.Iic y, ∀ z, nonunit (Θ z).1.blocks = (nonunit z.1.blocks).map ψ := by
+
+/-- **Theorem I, necessity** (ANS-259): if an isomorphism `[0̂,x] ≅ [0̂,y]` acts on non-unit blocks
+by a map `ψ` that is injective on `M(x)`, then `ψ` satisfies the sum condition (a) and (b). -/
+theorem theoremI_converse [DecidableEq α] [DecidableEq β] {s : Multiset α} {s' : Multiset β}
+    (x : MultisetPartition s) (y : MultisetPartition s') (ψ : Multiset α → Multiset β)
+    (hψ : ∀ D, InM x D → InM y (ψ D)) (hinj : Set.InjOn ψ {D | InM x D})
+    (Θ : Set.Iic x ≃o Set.Iic y)
+    (hΘ : ∀ z, nonunit (Θ z).1.blocks = (nonunit z.1.blocks).map ψ) :
+    (∀ T, InM x T → ∀ G : Multiset (Multiset α), (∀ D ∈ G, InM x D) →
+      (G.sum ≤ T ↔ (G.map ψ).sum ≤ ψ T)) ∧ (nonunit x.blocks).map ψ = nonunit y.blocks := by
+
+/-- **Corollary I₃ of ANS-259**: when all blocks of `x` and `y` have at most three elements, the
+sum condition (a) reduces to `D ≤ T ↔ ψ D ≤ ψ T`. -/
+theorem condA_of_card_le_three {s : Multiset α} {s' : Multiset β}
+    (x : MultisetPartition s) (y : MultisetPartition s') (ψ : Multiset α → Multiset β)
+    (hψ : ∀ D, InM x D → InM y (ψ D))
+    (hx3 : ∀ T, InM x T → T.card ≤ 3) (hy3 : ∀ T, InM y T → T.card ≤ 3)
+    (hle : ∀ D T, InM x D → InM x T → (D ≤ T ↔ ψ D ≤ ψ T)) :
+    ∀ T, InM x T → ∀ G : Multiset (Multiset α), (∀ D ∈ G, InM x D) →
+      (G.sum ≤ T ↔ (G.map ψ).sum ≤ ψ T) := by
+
+/-- **Corollary I₃ of ANS-259**: when all blocks of `x` and `y` have at most three elements, an
+isomorphism of the labelled divisibility posets `M(x) → M(y)` (a bijection preserving and
+reflecting `≤`, mapping the non-unit blocks of `x` onto those of `y`) induces `[0̂,x] ≅ [0̂,y]`. -/
+theorem theoremI3 [DecidableEq α] [DecidableEq β] {s : Multiset α} {s' : Multiset β}
+    (x : MultisetPartition s) (y : MultisetPartition s')
+    (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α)
+    (hψ : ∀ D, InM x D → InM y (ψ D)) (hφ : ∀ E, InM y E → InM x (φ E))
+    (hφψ : ∀ D, InM x D → φ (ψ D) = D) (hψφ : ∀ E, InM y E → ψ (φ E) = E)
+    (hx3 : ∀ T, InM x T → T.card ≤ 3) (hy3 : ∀ T, InM y T → T.card ≤ 3)
+    (hle : ∀ D T, InM x D → InM x T → (D ≤ T ↔ ψ D ≤ ψ T))
+    (hb : (nonunit x.blocks).map ψ = nonunit y.blocks) :
+    ∃ Θ : Set.Iic x ≃o Set.Iic y, ∀ z, nonunit (Θ z).1.blocks = (nonunit z.1.blocks).map ψ :=
+
+/-- The lower interval depends only on the non-unit blocks (lemma 1 of ANS-259): elements of
+`V_s`, `V_{s'}` with the same non-unit blocks have isomorphic lower intervals, by an isomorphism
+keeping the non-unit blocks. -/
+theorem iic_iso_of_nonunit_eq [DecidableEq α] {s s' : Multiset α} (x : MultisetPartition s)
+    (y : MultisetPartition s') (h : nonunit x.blocks = nonunit y.blocks) :
+    ∃ Θ : Set.Iic x ≃o Set.Iic y, ∀ z, nonunit (Θ z).1.blocks = nonunit z.1.blocks := by
+
+/-- **Rigidity across different `s`** (step 3 of theorem W, ANS-261): an isomorphism
+`[0̂,x] ≅ [0̂,y]` (`x ∈ V_s`, `y ∈ V_{s'}`) that keeps the non-unit blocks of every simple element,
+in both directions, keeps the non-unit blocks of every element; and `x̄ = ȳ`. -/
+theorem iic_iso_nonunit_eq [DecidableEq α] {s s' : Multiset α} {x : MultisetPartition s}
+    {y : MultisetPartition s'} (Θ : Set.Iic x ≃o Set.Iic y)
+    (h1 : ∀ z : Set.Iic x, IsSimple z.1 → nonunit (Θ z).1.blocks = nonunit z.1.blocks)
+    (h2 : ∀ z : Set.Iic y, IsSimple z.1 → nonunit (Θ.symm z).1.blocks = nonunit z.1.blocks) :
+    (∀ z, nonunit (Θ z).1.blocks = nonunit z.1.blocks) ∧ nonunit x.blocks = nonunit y.blocks := by
+
+/-- **Rule R3 of ANS-259**: `x = {T} + R`, `y = {sw T} + R` with `sw` the swap of the colours
+`u, v` inside `T`. If the non-unit monomials dividing both `T` and a block of `R` are the same as
+for `sw T` (`hS`) and are invariant under the swap (`hinv`), then `[0̂,x] ≅ [0̂,y]`. -/
+theorem ruleR3 {s s' : Multiset α} (x : MultisetPartition s) (y : MultisetPartition s') (u v : α)
+    (T : Multiset α) (R : Multiset (Multiset α))
+    (hx : x.blocks = T ::ₘ R) (hy : y.blocks = sw u v T ::ₘ R)
+    (hS : ∀ D, 2 ≤ D.card → (∃ C ∈ R, D ≤ C) → (D ≤ T ↔ D ≤ sw u v T))
+    (hinv : ∀ D, 2 ≤ D.card → (∃ C ∈ R, D ≤ C) → D ≤ T → sw u v D = D) :
+    Nonempty (Set.Iic x ≃o Set.Iic y) := by
+
+/-- **Family 3** (ANS-259, all exponents): for `l ≥ 1`,
+`[0̂, {b²}^j + {ab}^k + {ab²}^l] ≅ [0̂, {ab}^j + {b²}^k + {ab²}^l]`. -/
+theorem family3_iso (j k l : ℕ) (hl : 1 ≤ l) :
+    Nonempty (Set.Iic (fam3x j k l) ≃o Set.Iic (fam3y j k l)) := by
+
+/-- **Family 3, the case of the request** (L4): `{b²}^k + {ab²} ≅ {ab}^k + {ab²}` for every `k`. -/
+theorem family3_iso_k (k : ℕ) : Nonempty (Set.Iic (fam3x k 0 1) ≃o Set.Iic (fam3y k 0 1)) :=
+
+/-- **Lemma LC needs both elements to be non-simple**: in `V_{a⁴}`, the simple element `a³|a` and
+the element `a²|a²` are different but have the same lower covers. -/
+theorem lowerCovers_eq_simple_counterexample :
+    IsSimple w31 ∧ IsMulti w22 ∧ w31 ≠ w22 ∧ ∀ z, z ⋖ w31 ↔ z ⋖ w22 := by
+```
