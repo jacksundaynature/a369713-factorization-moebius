@@ -1,0 +1,16 @@
+m=(6,): 1 traces, reps so far 1, 0s
+m=(5, 1): 5 traces, reps so far 5, 0s
+m=(4, 2): 6 traces, reps so far 11, 0s
+m=(4, 1, 1): 28 traces, reps so far 32, 0s
+m=(3, 3): 4 traces, reps so far 36, 0s
+m=(3, 2, 1): 87 traces, reps so far 105, 0s
+m=(3, 1, 1, 1): 260 traces, reps so far 289, 1s
+m=(2, 2, 2): 18 traces, reps so far 307, 1s
+m=(2, 2, 1, 1): 644 traces, reps so far 780, 2s
+m=(2, 1, 1, 1, 1): 4759 traces, reps so far 3882, 18s
+m=(1, 1, 1, 1, 1, 1): 17461 traces, reps so far 13516, 272s
+B=6: 23273 realizable traces, 13516 distinct inv_prop
+13516 isomorphism classes of C(W), 300s
+classes with both free and non-free W: 0
+|W| 6 classes, inv_prop, free classes, nonfree classes: [13516, 13516, 11, 13505]
+EXIT 0 TIME 358s MAXRSS_KB 1293488 

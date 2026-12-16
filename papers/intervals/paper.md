@@ -9,7 +9,7 @@ Produced by AI systems (Anthropic Claude as author of this manuscript and of the
 > Replay: `python3 verify/run_all.py` from this folder: OVERALL PASS, 6 of 6 checks, about 30 s, peak about 150 MB (Python 3.9.6, one laptop, 2026-12-16 JST; `verification_summary.txt`). Lean: compile the three files named above in a Mathlib project, and the main theorem with `../../lean/build_classification.sh` (about 7 minutes, 5 GB); the coordinator's recompilations are recorded in `../../lean/README.md`.  
 > Status: AI-produced; **no human has verified any proof, computation or formalization.** The source reports were refereed by AI only (Anthropic Claude, the same model family as the author, and, for the final classification report, OpenAI Codex, a different system); the text of this manuscript had one AI referee report (ANS-268, Anthropic Claude, the same model family as the author, so not an independent review), whose replacements are applied; the applied edits were not refereed again. No novelty is claimed beyond "not found in what we could access" (Section 1.4); we have not obtained the full text of Ziegler's 1986 paper on the poset of partitions of an integer.
 
-2026-12-16 (version 2: the main theorem is now also proved in Lean; Sections 1.1, 1.3, 8 and the header updated; the mathematics of the text is that of version 1. The changes of version 2 were not refereed.)
+2026-12-16 (version 2: the main theorem is now also proved in Lean; Sections 1.1, 1.3, 8 and the header updated; Theorem 2.7 and Proposition 2.8 are new in version 2; the rest of the mathematics is that of version 1, with one hypothesis added in Corollary 2.5. The changes of version 2 were not refereed.)
 
 ## Abstract
 
@@ -74,6 +74,8 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Corollary 2.3 (product criterion) | Lean | `lower_interval_tfae`, `two_block_lower_interval_tfae` |
 | Theorem 2.4 (upper intervals, freeness) | Lean | `upper_interval_tfae`, `card_Ici_le`, `iccIsoOfFree` |
 | Corollary 2.5 | hand (uses [P4, 1.2]); also Lean (module `ClassificationUpper.lean`, version 2) | `cor25`, `cor25_not_iso`, `upper_interval_iso_of_free_of_rename` |
+| Theorem 2.7 (upper intervals isomorphic to some $V_\nu$) | Lean (module `ClassificationUpper2.lean`); also hand (from Theorem 4.1); version 2 | `free_of_ici_iso`, `ici_not_iso_of_free_of_not_free` |
+| Proposition 2.8 | hand; version 2 | — |
 | Proposition 2.6 (intervals that are not lower intervals) | Lean (for $V_{(5)}$: module `ClassificationUpper.lean`, version 2) | `icc221_not_iso_lower_interval`, `icc5_not_iso_lower_interval`; `check_examples` |
 | Lemma 3.1 (covers) | Lean in $V_s$; the form in $\mathcal U$ by hand | `covBy_iff_split`, `covBy_iff_card` |
 | Lemma 3.2 (Lemma LC) | Lean | `eq_of_lowerCovers_eq`, `lowerCovers_eq_simple_counterexample` |
@@ -150,7 +152,7 @@ Let $W$ be the multiset of blocks of $x\in V_s$ (units included). Regard the dis
 
 **Corollary 2.5 [Lean: `cor25`, `cor25_not_iso`; also by hand from [P4, Theorem 1.2]].** Let $x\in V_s$ and $y\in V_t$ with $s,t$ nonempty. If $x$ and $y$ have free block multisets, $[x,\hat1]\cong[y,\hat1]$ if and only if $\mu(x)=\mu(y)$ or $\lbrace\mu(x),\mu(y)\rbrace=\lbrace(2),(1,1)\rbrace$. If $W(x)$ is free and $W(y)$ is not but $\mu(x)=\mu(y)$, the upper intervals are not isomorphic (`upper_interval_not_iso_of_rename`; the example of [P1]: $a\mid b\mid c\mid ab\in V_{(2,2,1)}$, 14 elements against 15, `upper_interval_not_determined_by_type`; the numbers 14, 15 by `check_examples`).
 
-Isomorphisms between upper intervals of non-free $x$ are not classified (Section 7.4).
+Isomorphisms between upper intervals of non-free $x$ are not classified; partial results are Theorem 2.7 and Proposition 2.8 at the end of Section 2.3.
 
 ### 2.3. General intervals
 
@@ -159,6 +161,26 @@ Isomorphisms between upper intervals of non-free $x$ are not classified (Section
 *Proof of (i).* A lower interval of rank 2 is $\downarrow w$ with $w$ a single monomial of degree 3 (shapes $(3),(2,1),(1,1,1)$: 1, 2, 3 middle elements) or two monomials of degree 2 (at most 2 middle elements). $\square$ *(ii):* compared with all 44 lower intervals of rank 3 (all $w$ of rank 3, up to renaming colours, have degree $\le6$).
 
 By [P1, Proposition 3.1], $[x,y]$ is the lower interval $[W,y]$ of the coarsening poset of $W$; by Theorem 2.4 it is a lower interval of $V_\mu$ when $W$ is free, and Proposition 2.6 shows that this reduction fails in general. Over all shapes of mass $\le7$, the source ANS-257 (not replayed here) counted the interval classes that are not lower interval classes (e.g. 0 for every shape of mass $\le4$, 1 for $(5)$, 12 for $(7)$, with the caveat that classes of rank $\ge5$ were compared only with lower intervals of degree $\le9$).
+
+**Theorem 2.7 [Lean: `free_of_ici_iso`, `ici_not_iso_of_free_of_not_free`; added in version 2].** If $[x,\hat1]\cong V_\nu$ for some $\nu$, then the block multiset $W$ of $x$ is free. Consequently an upper interval of a free element is never isomorphic to an upper interval of a non-free element, whatever their types.
+
+(Theorem 2.4 is the case $\nu=\mu(x)$.)
+
+*Proof.* Let $k=|W|$. If $k\le2$, $W$ is free. Let $k\ge3$ and $\mu=\mu(W)$. Write $c_b(\lambda)$ for the number of parts $\ge b$ of $\lambda$. Comparing ranks, $|\nu|=k$.
+
+*Atoms.* The atoms of $[x,\hat1]$ correspond to the pairs of blocks that are merged, up to equality of blocks: if merging $\lbrace a,b\rbrace$ and $\lbrace c,d\rbrace$ gives the same multiset, then $\lbrace a,b,c+d\rbrace=\lbrace c,d,a+b\rbrace$, and since $a+b\ne a,b$ this forces $\lbrace a,b\rbrace=\lbrace c,d\rbrace$. So there are $\binom{c_1}2+c_2$ atoms, for $\mu$ and for $\nu$. As $0\le c_2\le c_1$ and $k\ge3$, this number determines $c_1$ and $c_2$: the only possible coincidence, $(c_1,c_2)=(r,r)$ and $(r+1,0)$, needs $k\ge2r$ and $k=r+1$, so $k\le2$.
+
+*Elements above one atom.* Let $y\in[x,\hat1]$ have exactly one atom below it. Every partition of $W$ with value $y$ then merges only copies of one block, or only pairs $\lbrace a,b\rbrace$ with fixed $a\ne b$. On such partitions $\varphi$ is injective, so $y$ has only one preimage $z$ and $[x,y]\cong\downarrow z$ in $V_\mu$. Hence for every poset $Q$ with exactly one atom the number $N_Q$ of elements whose lower interval is isomorphic to $Q$ satisfies $N_Q([x,\hat1])\le N_Q(V_\mu)$. If $[x,\hat1]\cong V_\nu$, then $N_Q(V_\nu)\le N_Q(V_\mu)$.
+
+*Counting in $V_\lambda$.* By Theorem 4.1 (whose proof does not use this section) the elements of $V_\lambda$ with lower interval $V_{(b)}$ are: for $b\ge5$, $\langle u^b\rangle$; for $b=4$, $\langle u^4\rangle$ and $\langle u^3,u^2\rangle$; for $b=3$, $\langle u^3\rangle$, $\langle u^2,u^2\rangle$ and $\langle uv,uv\rangle$. Their numbers are $c_b$, $c_4+c_5$ and $c_3+c_4+\binom{c_2}2$. The elements whose lower interval is a chain with four elements are $\langle u^2,u^2,u^2\rangle$ and $\langle uv,uv,uv\rangle$; their number is $c_6+\binom{c_3}2$.
+
+*Conclusion.* So $c_b(\nu)\le c_b(\mu)$ for $b\ge5$ and $(c_3+c_4)(\nu)\le(c_3+c_4)(\mu)$. The sum $(c_3+c_4)+\sum_{b\ge5}c_b=k-c_1-c_2$ is the same for $\mu$ and $\nu$, so all these inequalities are equalities. Then $c_6$ agrees, and the count of four-element chains gives $\binom{c_3(\nu)}2\le\binom{c_3(\mu)}2$. The case $b=4$ gives $c_4(\nu)\le c_4(\mu)$, that is, $c_4(\nu)=c_4(\mu)-a$ and $c_3(\nu)=c_3(\mu)+a$ with $a\ge0$. If $a\ge1$, then $\nu$ has at least $2a$ parts equal to 3, so $c_3(\nu)\ge2$ and $\binom{c_3(\nu)}2>\binom{c_3(\mu)}2$, a contradiction. So $\nu=\mu$, and $W$ is free by Theorem 2.4. $\square$
+
+**Proposition 2.8 [hand; not in Lean; added in version 2].** Let $t_1,\ldots,t_r$ be the distinct blocks in $W$, $m_i$ their multiplicities and $\sigma(a)=\sum a_it_i$. Let $R(W)$ be the set of pairs $(a,b)$ of nonzero vectors with disjoint supports, $a+b\le m$, $a+b\ne m$ and $\sigma(a)=\sigma(b)$. If a bijection of the distinct blocks that preserves multiplicities carries $R(W)$ to $R(W')$, then the two upper intervals are isomorphic.
+
+*Proof.* The order on values is induced by refinement of partitions, and any preimage of the smaller element may be used. So it suffices that $\varphi(A)=\varphi(A')$ implies $\varphi'(A)=\varphi'(A')$, and conversely. Match the groups of $A$ and $A'$ with equal sums. For matched groups $g,h$ subtract $\min(g,h)$ from both. If the result $g',h'$ has $g'+h'\ne m$, then it is trivial or in $R(W)$, and the sums are equal for $W'$. If $g'+h'=m$, then $g$ and $h$ are complementary, the other groups of $A$ partition $h$ and those of $A'$ partition $g$. If there is one other group, $A=A'$. Otherwise every other matched pair is of the first kind, and adding up gives $\sigma'(g)=\sigma'(h)$. $\square$
+
+The converse fails for $\lbrace u,u\rbrace,\lbrace u,v\rbrace$ and for $\lbrace x,y^2,y,y\rbrace,\lbrace x,xy,y,y\rbrace$ (10 elements each). No other failure exists for $k\le6$ (finite computation in `../../scripts/upper-intervals-nonfree/`; repeated with a second program for $k\le5$ only). The general case is open (Section 7.4).
 
 ## 3. Lower covers, rigidity, Theorem I and Theorem G
 
@@ -402,7 +424,7 @@ The gluing here is a simultaneous colour exchange in two members (R3G). The sour
 ### 7.4. Open problems
 
 1. **General intervals.** Classify $[x,y]$ up to isomorphism. By [P1, Proposition 3.1] and Theorem 2.4 the free case reduces to lower intervals of $V_\mu$; Proposition 2.6 shows that general intervals are not lower intervals, and from mass 5 on there are interval classes that are not lower interval classes.
-2. **Upper intervals of non-free elements.** When are $[x,\hat1]$ and $[y,\hat1]$ isomorphic if the block multisets are not free?
+2. **Upper intervals of non-free elements.** When are $[x,\hat1]$ and $[y,\hat1]$ isomorphic if the block multisets are not free? By Theorem 2.7 both are then non-free. Conjecture: apart from the two exceptional pairs after Proposition 2.8, exactly when a multiplicity-preserving bijection of the distinct blocks carries $R(W)$ to $R(W')$.
 3. **Formalization.** Theorem 1.1 and the steps of its proof are in Lean since version 2 (Section 1.3). So are Theorem 1.2, Corollary 2.5, Propositions 2.6 and 3.7 and Corollary 6.12. What is left are remarks, the counts of Section 7.3 and the numerical examples.
 4. **Counting.** Is there a formula or a generating function for the number of isomorphism classes of lower intervals of degree $\le m$ (Table 7.2)?
 5. **Automorphism groups.** Corollary (2) of Section 1.2 describes $\operatorname{Aut}[\hat0,x]$ as generated by gluings and small-component automorphisms; determine its structure (e.g. when it is a semidirect product, and its order) explicitly.

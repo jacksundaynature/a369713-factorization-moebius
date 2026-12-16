@@ -5522,3 +5522,22 @@ theorem icc5_not_iso_lower_interval (t : Multiset β) (z : MultisetPartition t) 
 ```
 
 **Full build of all 19 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-16 18:32 JST): 26,488 lines, 394 s, at most 5.0 GB, no errors; all 160 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
+
+## `ClassificationUpper2.lean` — an upper interval isomorphic to a partition poset comes from a free element (Theorem 2.7)
+
+1,622 lines; `import ClassificationUpper`.
+
+* `free_of_ici_iso`: if [x, 1̂] is isomorphic to the partition poset of any multiset, the block multiset of x is free. With `upper_interval_tfae` (`Intervals.lean`) this is an equivalence.
+* `ici_not_iso_of_free_of_not_free`: if x is free and y is not, then [x, 1̂] and [y, 1̂] are not isomorphic (no assumption on the types).
+* `card_le_of_oneAtom`, `chain_count`: the counting lemmas of the proof.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 7.7 s, 3.2 GB.
+
+```lean
+theorem free_of_ici_iso (x : MultisetPartition s) (t : Multiset β)
+    (hΦ : Nonempty (Set.Ici x ≃o MultisetPartition t)) : Free x.blocks :=
+
+theorem ici_not_iso_of_free_of_not_free {s' : Multiset β} (x : MultisetPartition s)
+    (y : MultisetPartition s') (hx : Free x.blocks) (hy : ¬ Free y.blocks) :
+    IsEmpty (Set.Ici x ≃o Set.Ici y) :=
+```
