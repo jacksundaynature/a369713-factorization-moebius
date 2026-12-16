@@ -2909,3 +2909,156 @@ theorem expMultiset_eq_of_iso {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
     (h3 : 3 ≤ n.primeFactorsList.length) (e : Factorization n ≃o Factorization m) :
     expMultiset n = expMultiset m :=
 ```
+
+## `Automorphisms7.lean` (2026-12-16): the complete classification of the exceptions
+
+Self-contained (8,599 lines); its first 7,528 lines are `Automorphisms6.lean` verbatim (checked with `cmp`). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` within `[propext, Classical.choice, Quot.sound]`, about 15 s and 3.7 GB.
+
+- `autFromPrimes_iff`: **for every n ≥ 2, every automorphism of the factorization poset of n comes from a permutation of the primes if and only if n is not of the form p²r, p³r, p⁴ or p⁵** (p ≠ r primes). The "only if" direction (`not_autFromPrimes_sq_mul`, `_cube_mul`, `_pow_four`, `_pow_five`) is for all primes, not only for examples.
+- `card_aut_exceptions`: the automorphism groups of the factorization posets of 12, 24, 16 have order 2 and that of 32 has order 4 (shown for these n, one for each exceptional shape).
+- `iso_iff_small`: for n, m ≥ 2 with Ω ≤ 2, the factorization posets are isomorphic iff Ω(n) = Ω(m); in particular `iso_pq_sq`: those of p·q and r² are isomorphic. With `expMultiset_eq_of_iso` (Ω ≥ 3) this settles the reconstruction question for all n, m ≥ 2.
+
+In the language of paper 4: the shapes of mass ≥ 1 for which the automorphism group is larger than the image of the colour permutations are exactly (2,1), (3,1), (4), (5); the shape (1,1), also listed as an exception in the paper, satisfies `AutFromPrimes` because there the colour swap acts as the identity (the action is not faithful).
+
+```lean
+Automorphisms7.lean: main new declarations (lines 7529-), statements verbatim; proofs elided as ':= …'.
+All listed declarations: #print axioms within [propext, Classical.choice, Quot.sound].
+
+theorem refl_of_autFromPrimes_pow {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k)
+    (hA : AutFromPrimes (p ^ k)) (ψ : Factorization (p ^ k) ≃o Factorization (p ^ k)) :
+    ψ = OrderIso.refl _ := …
+
+theorem refl_of_autFromPrimes_pr {p r a b : ℕ} (hp : p.Prime) (hr : r.Prime) (hpr : p ≠ r)
+    (ha : 1 ≤ a) (hb : 1 ≤ b) (hab : a ≠ b) (hA : AutFromPrimes (p ^ a * r ^ b))
+    (ψ : Factorization (p ^ a * r ^ b) ≃o Factorization (p ^ a * r ^ b)) :
+    ψ = OrderIso.refl _ := …
+
+theorem swap_aut {N : ℕ} (hN : 0 < N) (b : List ℕ) (hb : Nat.primeFactorsList N = b)
+    (l1 l2 : List ℕ) (h1 : l1.prod = N) (h12 : ∀ x ∈ l1, 2 ≤ x) (h2 : l2.prod = N)
+    (h22 : ∀ x ∈ l2, 2 ≤ x)
+    (hinc : (¬ ∃ w ∈ coarseL l1, (w : Multiset ℕ) = (l2 : Multiset ℕ)) ∧
+      (¬ ∃ w ∈ coarseL l2, (w : Multiset ℕ) = (l1 : Multiset ℕ)))
+    (hfacts : ∀ y ∈ coarseL b, (y : Multiset ℕ) ≠ (l1 : Multiset ℕ) →
+      (y : Multiset ℕ) ≠ (l2 : Multiset ℕ) →
+      (((∃ w ∈ coarseL y, (w : Multiset ℕ) = (l1 : Multiset ℕ)) ↔
+        (∃ w ∈ coarseL y, (w : Multiset ℕ) = (l2 : Multiset ℕ))) ∧
+       ((∃ w ∈ coarseL l1, (w : Multiset ℕ) = (y : Multiset ℕ)) ↔
+        (∃ w ∈ coarseL l2, (w : Multiset ℕ) = (y : Multiset ℕ))))) :
+    ∃ ψ : Factorization N ≃o Factorization N, ψ (facOfList l1 h1 h12) = facOfList l2 h2 h22 ∧
+      ψ (facOfList l2 h2 h22) = facOfList l1 h1 h12 ∧
+      ∀ z, z ≠ facOfList l1 h1 h12 → z ≠ facOfList l2 h2 h22 → ψ z = z := …
+
+theorem aut12 : ∃ ψ : Factorization 12 ≃o Factorization 12,
+    ψ (facOfList [4, 3] (by norm_num) (by decide)) = facOfList [2, 6] (by norm_num) (by decide) ∧
+    ψ (facOfList [2, 6] (by norm_num) (by decide)) = facOfList [4, 3] (by norm_num) (by decide) ∧
+    ∀ z, z ≠ facOfList [4, 3] (by norm_num) (by decide) →
+      z ≠ facOfList [2, 6] (by norm_num) (by decide) → ψ z = z := …
+
+theorem aut24 : ∃ ψ : Factorization 24 ≃o Factorization 24,
+    ψ (facOfList [2, 12] (by norm_num) (by decide)) = facOfList [4, 6] (by norm_num) (by decide) ∧
+    ψ (facOfList [4, 6] (by norm_num) (by decide)) = facOfList [2, 12] (by norm_num) (by decide) ∧
+    ∀ z, z ≠ facOfList [2, 12] (by norm_num) (by decide) →
+      z ≠ facOfList [4, 6] (by norm_num) (by decide) → ψ z = z := …
+
+theorem aut32a : ∃ ψ : Factorization 32 ≃o Factorization 32,
+    ψ (facOfList [2, 16] (by norm_num) (by decide)) = facOfList [4, 8] (by norm_num) (by decide) ∧
+    ψ (facOfList [4, 8] (by norm_num) (by decide)) = facOfList [2, 16] (by norm_num) (by decide) ∧
+    ∀ z, z ≠ facOfList [2, 16] (by norm_num) (by decide) →
+      z ≠ facOfList [4, 8] (by norm_num) (by decide) → ψ z = z := …
+
+theorem aut32b : ∃ ψ : Factorization 32 ≃o Factorization 32,
+    ψ (facOfList [2, 2, 8] (by norm_num) (by decide)) =
+      facOfList [2, 4, 4] (by norm_num) (by decide) ∧
+    ψ (facOfList [2, 4, 4] (by norm_num) (by decide)) =
+      facOfList [2, 2, 8] (by norm_num) (by decide) ∧
+    ∀ z, z ≠ facOfList [2, 2, 8] (by norm_num) (by decide) →
+      z ≠ facOfList [2, 4, 4] (by norm_num) (by decide) → ψ z = z := …
+
+theorem not_autFromPrimes_12 : ¬ AutFromPrimes 12 := …
+
+theorem not_autFromPrimes_24 : ¬ AutFromPrimes 24 := …
+
+theorem not_autFromPrimes_16 : ¬ AutFromPrimes 16 := …
+
+theorem not_autFromPrimes_32 : ¬ AutFromPrimes 32 := …
+
+theorem not_autFromPrimes_sq_mul {p r : ℕ} (hp : p.Prime) (hr : r.Prime) (hpr : p ≠ r) :
+    ¬ AutFromPrimes (p * p * r) := …
+
+theorem not_autFromPrimes_cube_mul {p r : ℕ} (hp : p.Prime) (hr : r.Prime) (hpr : p ≠ r) :
+    ¬ AutFromPrimes (p ^ 3 * r) := …
+
+theorem not_autFromPrimes_pow_four {p : ℕ} (hp : p.Prime) : ¬ AutFromPrimes (p ^ 4) := …
+
+theorem not_autFromPrimes_pow_five {p : ℕ} (hp : p.Prime) : ¬ AutFromPrimes (p ^ 5) := …
+
+theorem rigid_pow_small {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hk3 : k ≤ 3)
+    (ψ : Factorization (p ^ k) ≃o Factorization (p ^ k)) : ψ = OrderIso.refl _ := …
+
+theorem autFromPrimes_pow_small {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (hk3 : k ≤ 3) :
+    AutFromPrimes (p ^ k) := …
+
+def ExceptionalShape (n : ℕ) : Prop :=
+  (∃ p r, p.Prime ∧ r.Prime ∧ p ≠ r ∧ (n = p * p * r ∨ n = p ^ 3 * r)) ∨
+    ∃ p, p.Prime ∧ (n = p ^ 4 ∨ n = p ^ 5)
+
+theorem autFromPrimes_iff {n : ℕ} (hn : 2 ≤ n) : AutFromPrimes n ↔ ¬ ExceptionalShape n := …
+
+theorem autFromPrimes_small_table :
+    AutFromPrimes 2 ∧ AutFromPrimes 4 ∧ AutFromPrimes 6 ∧ AutFromPrimes 8 ∧
+    ¬ AutFromPrimes 12 ∧ ¬ AutFromPrimes 16 ∧ ¬ AutFromPrimes 24 ∧ ¬ AutFromPrimes 32 := …
+
+theorem card_two {σ : α ≃o α} {u v : α} (huv : u ≠ v) (hσu : σ u = v) (hσv : σ v = u)
+    (hσ : ∀ z, z ≠ u → z ≠ v → σ z = z)
+    (hall : ∀ ψ : α ≃o α, ∀ z, z ≠ u → z ≠ v → ψ z = z) : Nat.card (α ≃o α) = 2 := …
+
+theorem card_four {σ τ : α ≃o α} {u v s t : α} (huv : u ≠ v) (hst : s ≠ t)
+    (hus : u ≠ s) (hut : u ≠ t) (hvs : v ≠ s) (hvt : v ≠ t)
+    (hσu : σ u = v) (hσv : σ v = u) (hσ : ∀ z, z ≠ u → z ≠ v → σ z = z)
+    (hτs : τ s = t) (hτt : τ t = s) (hτ : ∀ z, z ≠ s → z ≠ t → τ z = z)
+    (hall : ∀ ψ : α ≃o α, (∀ z, z ≠ u → z ≠ v → z ≠ s → z ≠ t → ψ z = z) ∧
+      (ψ u = u ∨ ψ u = v) ∧ (ψ v = u ∨ ψ v = v) ∧ (ψ s = s ∨ ψ s = t) ∧
+      (ψ t = s ∨ ψ t = t)) :
+    Nat.card (α ≃o α) = 4 := …
+
+theorem class_cert {N : ℕ} (hN : 0 < N) (b : List ℕ) (hb : Nat.primeFactorsList N = b)
+    (cls : List (List (Multiset ℕ)))
+    (hcov : ∀ y ∈ coarseL b, ∃ c ∈ cls, (y : Multiset ℕ) ∈ c)
+    (hsep : ∀ c ∈ cls, ∀ c' ∈ cls, ∀ m ∈ c, ∀ m' ∈ c', Multiset.card m = Multiset.card m' →
+      c = c')
+    (ψ : Factorization N ≃o Factorization N) (x : Factorization N) :
+    ∃ c ∈ cls, x.val ∈ c ∧ (ψ x).val ∈ c := …
+
+theorem card_aut12 : Nat.card (Factorization 12 ≃o Factorization 12) = 2 := …
+
+theorem card_aut16 : Nat.card (Factorization 16 ≃o Factorization 16) = 2 := …
+
+theorem card_aut32 : Nat.card (Factorization 32 ≃o Factorization 32) = 4 := …
+
+theorem card_aut24 : Nat.card (Factorization 24 ≃o Factorization 24) = 2 := …
+
+theorem card_aut_exceptions :
+    Nat.card (Factorization 12 ≃o Factorization 12) = 2 ∧
+    Nat.card (Factorization 24 ≃o Factorization 24) = 2 ∧
+    Nat.card (Factorization 16 ≃o Factorization 16) = 2 ∧
+    Nat.card (Factorization 32 ≃o Factorization 32) = 4 := …
+
+theorem two_point_iso {α β : Type*} [PartialOrder α] [PartialOrder β] (a0 a1 : α) (b0 b1 : β)
+    (ha : ∀ x, x = a0 ∨ x = a1) (hb : ∀ y, y = b0 ∨ y = b1) (hal : a0 ≤ a1) (hbl : b0 ≤ b1)
+    (he : a0 = a1 ↔ b0 = b1) : Nonempty (α ≃o β) := …
+
+theorem top_or_bot {n : ℕ} (hn : 2 ≤ n) (hΩ : n.primeFactorsList.length ≤ 2)
+    (x : Factorization n) : x = factorizationBottom (by omega) ∨ x = topF hn := …
+
+theorem iso_iff_small {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    (hΩn : n.primeFactorsList.length ≤ 2) (hΩm : m.primeFactorsList.length ≤ 2) :
+    Nonempty (Factorization n ≃o Factorization m) ↔
+      n.primeFactorsList.length = m.primeFactorsList.length := …
+
+theorem iso_pq_sq {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) :
+    Nonempty (Factorization (p * q) ≃o Factorization (r ^ 2)) := …
+
+theorem not_iso_prime_two {p m : ℕ} (hp : p.Prime) (hm : 2 ≤ m)
+    (hΩm : m.primeFactorsList.length = 2) :
+    IsEmpty (Factorization p ≃o Factorization m) := …
+```
