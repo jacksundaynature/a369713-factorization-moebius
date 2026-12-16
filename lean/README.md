@@ -5521,7 +5521,7 @@ theorem icc5_not_iso_lower_interval (t : Multiset β) (z : MultisetPartition t) 
     IsEmpty (Set.Iic z ≃o Set.Icc lo5 hi5) :=
 ```
 
-**Full build of all 19 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-16 18:32 JST): 26,488 lines, 394 s, at most 5.0 GB, no errors; all 160 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
+**Full build of all 28 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-16 22:32 JST): 35,179 lines, 476 s, at most 5.0 GB, no errors; all 199 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
 
 ## `ClassificationUpper2.lean` — an upper interval isomorphic to a partition poset comes from a free element (Theorem 2.7)
 

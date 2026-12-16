@@ -2,7 +2,7 @@
 # Compiles the modules of the classification theorem (paper 5, Theorem 1.1) in order.
 # Usage, from a Lake project that provides Mathlib:
 #   sh /path/to/lean/build_classification.sh /path/to/lean /path/to/empty/output/dir
-# Needs about 6 GB of memory and about 7 minutes; prints the axioms of the main theorem.
+# Needs about 6 GB of memory and about 8 minutes; prints the axioms of the main theorem.
 set -e
 SRC=$1; OUT=$2
 mkdir -p "$OUT"
