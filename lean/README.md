@@ -3062,3 +3062,91 @@ theorem not_iso_prime_two {p m : ℕ} (hp : p.Prime) (hm : 2 ≤ m)
     (hΩm : m.primeFactorsList.length = 2) :
     IsEmpty (Factorization p ≃o Factorization m) := …
 ```
+
+## `Automorphisms8.lean` (2026-12-16): the identification with the paper's V_λ, and the theorems in terms of permutations
+
+Self-contained (9,354 lines); its first 8,599 lines are `Automorphisms7.lean` verbatim (checked with `cmp`). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` within `[propext, Classical.choice, Quot.sound]`, about 16 s and 3.7 GB.
+
+- **The poset is the paper's V_λ.** `MultisetPartition s` is the type of partitions of a multiset `s` (multisets of non-empty blocks with sum `s`), ordered by refinement: P ≤ Q iff the blocks of P can be grouped so that the sums of the groups are the blocks of Q. `factorizationPartitionIso`: for n > 0, `Factorization n ≃o MultisetPartition (primeFactorsList n)`, sending a factor d to the multiset of its prime factors. `multisetPartition_iso_factorization`: for every multiset `s` over any type of colours there are an n and an injective colouring by primes with `MultisetPartition s ≃o Factorization n`. So the theorems on `Factorization n` are theorems on V_λ for every shape λ.
+- **Permutations, literally.** `AutFromPrimes` only asserts the existence of mutually inverse multiplicative maps; `perm_of_autFromPrimes_data` proves that such a map permutes the prime factors of n and preserves exponents. `AutFromPrimePerm n` states this directly (every automorphism is x ↦ x.map (primeMap σ) for a permutation σ of the primes of n preserving exponents), `autFromPrimes_iff_perm` is the equivalence, and `autFromPrimePerm_iff` the classification: for n ≥ 2, `AutFromPrimePerm n` iff n is not p²r, p³r, p⁴, p⁵.
+- **As groups.** `ExpPerm n` is the subgroup of exponent-preserving permutations of the primes of n, `expPermAut` its action; it is multiplicative (`expPermAut_mul`, `expPermAut_one`), injective when n is neither a prime nor a product of two primes (`expPermAut_injective`), surjective when n ≥ 2 is not exceptional, hence bijective for non-exceptional n with Ω ≥ 3 (`expPermAut_bijective`). It is stated as "bijective and multiplicative" rather than as a `MulEquiv` because Mathlib has no group structure on `α ≃o α`.
+
+```lean
+Automorphisms8.lean: main new declarations (lines 8600-), statements verbatim; proofs elided as '…'.
+All: #print axioms within [propext, Classical.choice, Quot.sound].
+
+def PRefines {α : Type*} (P Q : Multiset (Multiset α)) : Prop :=
+  ∃ blocks : Multiset (Multiset (Multiset α)), blocks.sum = P ∧ blocks.map Multiset.sum = Q
+
+@[ext] structure MultisetPartition {α : Type*} (s : Multiset α) where
+  /-- The blocks. -/
+  blocks : Multiset (Multiset α)
+  sum_blocks : blocks.sum = s
+  blocks_ne_zero : ∀ B ∈ blocks, B ≠ 0
+
+instance multisetPartitionOrder (s : Multiset α) : PartialOrder (MultisetPartition s) where
+  le P Q := PRefines P.blocks Q.blocks
+  lt P Q := PRefines P.blocks Q.blocks ∧ ¬ PRefines Q.blocks P.blocks
+  …
+
+theorem multisetPartition_le_iff {s : Multiset α} (P Q : MultisetPartition s) :
+    P ≤ Q ↔ PRefines P.blocks Q.blocks := …
+
+theorem multisetPartition_map_iso {β : Type*} [Nonempty α] (s : Multiset α) (f : α → β)
+    (hf : Set.InjOn f {a | a ∈ s}) :
+    Nonempty (MultisetPartition s ≃o MultisetPartition (s.map f)) := …
+
+def factorizationPartitionIso {n : ℕ} (hn : 0 < n) :
+    Factorization n ≃o MultisetPartition (n.primeFactorsList : Multiset ℕ) where …  (toFun x := x.val.map pfm, invFun P := P.blocks.map Multiset.prod)
+
+theorem factorizationPartitionIso_apply {n : ℕ} (hn : 0 < n) (x : Factorization n) :
+    (factorizationPartitionIso hn x).blocks = x.val.map (fun d => (d.primeFactorsList : Multiset ℕ)) := …
+
+theorem multisetPartition_iso_factorization {α : Type*} [DecidableEq α] (s : Multiset α) :
+    ∃ ι : α → ℕ, Set.InjOn ι {a | a ∈ s} ∧ (∀ a, (ι a).Prime) ∧
+      ∃ n, 0 < n ∧ (n.primeFactorsList : Multiset ℕ) = s.map ι ∧
+        Nonempty (MultisetPartition s ≃o Factorization n) := …
+
+theorem perm_of_autFromPrimes_data {n : ℕ} (hn0 : n ≠ 0) {f g : ℕ → ℕ}
+    (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    (hgf : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn : primeMap f n = n) :
+    ∀ p ∈ n.primeFactors, f p ∈ n.primeFactors ∧ g (f p) = p ∧
+      n.factorization (f p) = n.factorization p := …
+
+def AutFromPrimePerm (n : ℕ) : Prop :=
+  ∀ ψ : Factorization n ≃o Factorization n, ∃ σ : Equiv.Perm ℕ,
+    (∀ p ∈ n.primeFactors, σ p ∈ n.primeFactors ∧ n.factorization (σ p) = n.factorization p) ∧
+    (∀ q, q ∉ n.primeFactors → σ q = q) ∧
+    ∀ x : Factorization n, (ψ x).val = x.val.map (primeMap σ)
+
+theorem autFromPrimes_iff_perm {n : ℕ} (hn0 : n ≠ 0) : AutFromPrimes n ↔ AutFromPrimePerm n := …
+
+theorem autFromPrimePerm_iff {n : ℕ} (hn : 2 ≤ n) :
+    AutFromPrimePerm n ↔ ¬ ExceptionalShape n := …
+
+def ExpPerm (n : ℕ) : Subgroup (Equiv.Perm ℕ) where
+  carrier := {σ | (∀ p ∈ n.primeFactors, σ p ∈ n.primeFactors ∧
+      n.factorization (σ p) = n.factorization p) ∧ ∀ q, q ∉ n.primeFactors → σ q = q}
+  …
+
+def expPermAut {n : ℕ} (hn0 : n ≠ 0) (σ : ExpPerm n) : Factorization n ≃o Factorization n := …
+
+theorem expPermAut_val {n : ℕ} (hn0 : n ≠ 0) (σ : ExpPerm n) (x : Factorization n) :
+    (expPermAut hn0 σ x).val = x.val.map (primeMap (σ : Equiv.Perm ℕ)) := …
+
+theorem expPermAut_one {n : ℕ} (hn0 : n ≠ 0) : expPermAut hn0 1 = OrderIso.refl _ := …
+
+theorem expPermAut_mul {n : ℕ} (hn0 : n ≠ 0) (σ τ : ExpPerm n) :
+    expPermAut hn0 (σ * τ) = (expPermAut hn0 τ).trans (expPermAut hn0 σ) := …
+
+theorem expPermAut_surjective {n : ℕ} (hn : 2 ≤ n) (hE : ¬ ExceptionalShape n) :
+    Function.Surjective (expPermAut (n := n) (by omega)) := …
+
+theorem expPermAut_injective {n : ℕ} (hn0 : n ≠ 0) (hnp : ¬ n.Prime)
+    (h2 : ∀ t t', t.Prime → t'.Prime → n ≠ t * t') :
+    Function.Injective (expPermAut (n := n) hn0) := …
+
+theorem expPermAut_bijective {n : ℕ} (hn : 2 ≤ n) (hE : ¬ ExceptionalShape n)
+    (h3 : 3 ≤ n.primeFactorsList.length) :
+    Function.Bijective (expPermAut (n := n) (by omega)) := …
+```
