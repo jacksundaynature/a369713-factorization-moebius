@@ -1,0 +1,50 @@
+Prop 1: |[0,x]| = 136  |[0,y]| = 136
+  phi maps into [0,y]: True  injective: True
+  all ordered pairs checked: 18496  relations z<=w: 2421  mismatches: 0
+  refines() agrees with closure of covers: True
+  Hasse-diagram isomorphism test (independent search): True
+  canon(x) != canon(y): True
+  orbit of x under R2 (both ways), R3 (incl. a fresh colour), product (both ways): 1 element(s); I3 ever applicable: False
+  orbit of y under R2 (both ways), R3 (incl. a fresh colour), product (both ways): 1 element(s); I3 ever applicable: False
+  connected: True True
+ex2 (4 colours, mass 11) : sizes 172 172  isomorphic: True  monomial-induced psi: True  orbits: 1 1  I3: False  distinct: True
+ex1 (mass 13) : sizes 968 968  isomorphic: True  monomial-induced psi: True  orbits: 1 2  I3: False  distinct: True
+psi for Prop 1 found by search: [{(1, 0, 1): (1, 1, 0), (1, 1, 0): (1, 0, 1)}]
+local automorphisms (all / monomial-induced):
+   (2, 1) |V| = 4  Aut = 2  monomial = 2
+   (3, 1) |V| = 7  Aut = 2  monomial = 1
+   (4,) |V| = 5  Aut = 2  monomial = 1
+   (5,) |V| = 7  Aut = 4  monomial = 1
+   (2, 2) |V| = 9  Aut = 2  monomial = 2
+   (3,) |V| = 3  Aut = 1  monomial = 1
+   (1, 1, 1) |V| = 5  Aut = 6  monomial = 6
+   (4, 1) |V| = 12  Aut = 1  monomial = 1
+   (2, 1, 1) |V| = 11  Aut = 2  monomial = 2
+   [(0, 1, 2), (1, 0, 2)] |V| = 15  Aut = 4  monomial = 2
+   [(0, 2), (1, 2)] |V| = 7  Aut = 2  monomial = 1
+   [(1, 1), (1, 3)] |V| = 12  Aut = 2  monomial = 1
+   [(0, 2), (1, 2), (3, 1)] |V| = 45  Aut = 2  monomial = 1
+0.9s
+(1) mass-11 pairs
+  sizes 172 172 iso True psi True orbits 1 1 joined by rules False mass 11
+  sizes 174 174 iso True psi True orbits 1 1 joined by rules False mass 11
+  sizes 172 172 iso True psi True orbits 1 1 joined by rules False mass 11
+  sizes 172 172 iso True psi True orbits 1 1 joined by rules False mass 11
+  sizes 136 136 iso True psi True orbits 1 1 joined by rules False mass 11
+  sizes 244 244 iso True psi True orbits 1 1 joined by rules False mass 11
+  pairwise isomorphic between different pairs: []
+(2) 4 rules at mass <= 8
+  factors 274 rule classes 255 actual classes 255 rule-joined but non-iso pairs 0 iso but not rule-joined pairs 0
+  factors with |[0,x]| = 4: [((1, 1), (1, 1), (1, 1)), ((1, 2),), ((2,), (2,), (2,))]
+(3) automorphisms of section-4 examples
+   [(0, 1, 2), (1, 0, 2)] moves 0 []
+   [(0, 1, 2), (1, 0, 2)] moves 8 [((0, 0, 2), (1, 0, 2)), ((0, 0, 2), (0, 1, 2)), ((1, 0, 2),), ((0, 0, 2), (0, 1, 1)), ((0, 0, 2), (1, 0, 1)), ((0, 1, 2),), ((1, 0, 1),), ((0, 1, 1),)]
+   [(0, 1, 2), (1, 0, 2)] moves 6 [((0, 1, 1), (1, 0, 2)), ((0, 1, 2), (1, 0, 1)), ((1, 0, 2),), ((0, 0, 2), (0, 1, 1)), ((0, 0, 2), (1, 0, 1)), ((0, 1, 2),)]
+   [(0, 1, 2), (1, 0, 2)] moves 10 [((0, 1, 1), (1, 0, 2)), ((0, 0, 2), (1, 0, 2)), ((0, 1, 2), (1, 0, 1)), ((0, 0, 2), (0, 1, 2)), ((1, 0, 2),), ((0, 0, 2), (0, 1, 1)), ((0, 0, 2), (1, 0, 1)), ((0, 1, 2),), ((1, 0, 1),), ((0, 1, 1),)]
+   [(0, 2), (1, 2)] moves 0 []
+   [(0, 2), (1, 2)] moves 2 [((1, 2),), ((0, 2), (1, 1))]
+   [(1, 1), (1, 3)] moves 0 []
+   [(1, 1), (1, 3)] moves 8 [((1, 3),), ((1, 1), (1, 2)), ((0, 2), (1, 1), (1, 1)), ((0, 3), (1, 1)), ((0, 3),), ((1, 1), (1, 1)), ((1, 1),), ((0, 2),)]
+   [(0, 2), (1, 2), (3, 1)] moves 0 []
+   [(0, 2), (1, 2), (3, 1)] moves 36 [((1, 2), (3, 1)), ((0, 2), (1, 1), (3, 1)), ((0, 2), (0, 2), (3, 1)), ((0, 2), (1, 2), (3, 0)), ((0, 2), (1, 2), (2, 1)), ((0, 2), (1, 1), (1, 2), (2, 0)), ((1, 1), (3, 1)), ((0, 2), (3, 1)), ((1, 2), (3, 0)), ((1, 1), (1, 2), (2, 0)), ((0, 2), (1, 1), (3, 0)), ((0, 2), (1, 1), (2, 1)), ((0, 2), (0, 2), (2, 1)), ((0, 2), (0, 2), (1, 1), (2, 0)), ((0, 2), (1, 2), (2, 0)), ((0, 2), (1, 1), (1, 2)), ((3, 1),), ((1, 1), (3, 0)), ((1, 1), (2, 1)), ((1, 1), (1, 1), (2, 0)), ((0, 2), (3, 0)), ((0, 2), (2, 1)), ((1, 2), (2, 0)), ((1, 1), (1, 2)), ((0, 2), (1, 1), (1, 1)), ((0, 2), (0, 2), (2, 0)), ((0, 2), (0, 2), (1, 1)), ((0, 2), (1, 2)), ((3, 0),), ((2, 1),), ((1, 1), (2, 0)), ((0, 2), (1, 1)), ((1, 2),), ((0, 2), (0, 2)), ((2, 0),), ((0, 2),)]
+1.3s

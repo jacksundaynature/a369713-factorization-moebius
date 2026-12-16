@@ -1,0 +1,2 @@
+multisets 292824 with >= 2 splittable blocks 12528
+two colours in one block: 0  one colour in two blocks: 0  split changes others: 0  N(one R2 step) != N(x): 0  N not stable: 0 11.4s

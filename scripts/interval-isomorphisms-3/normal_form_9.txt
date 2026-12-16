@@ -1,0 +1,4 @@
+factors 672 changed by N: 31 376.7s
+actual classes 637 nontrivial 31
+isomorphic pairs whose normal forms are NOT monomial-isomorphic: 0
+377.7s
