@@ -1,0 +1,36 @@
+4 (3, 1) 7 candidates [(((2, 1), (1, 0)), ((2, 0), (1, 1)))] AUT-EXISTS 0.0
+5 (4, 1) 12 candidates [] none 0.0
+5 (3, 2) 16 candidates [] none 0.0
+5 (3, 1, 1) 21 candidates [] none 0.0
+6 (5, 1) 19 candidates [] none 0.0
+6 (4, 2) 29 candidates [] none 0.0
+6 (4, 1, 1) 38 candidates [] none 0.0
+6 (3, 3) 31 candidates [] none 0.0
+6 (3, 2, 1) 52 candidates [] none 0.0
+6 (3, 1, 1, 1) 74 candidates [] none 0.0
+7 (6, 1) 30 candidates [] none 0.0
+7 (5, 2) 47 candidates [] none 0.0
+7 (5, 1, 1) 64 candidates [] none 0.0
+7 (4, 3) 57 candidates [] none 0.0
+7 (4, 2, 1) 98 candidates [] none 0.0
+7 (4, 1, 1, 1) 141 candidates [] none 0.0
+7 (3, 3, 1) 109 candidates [] none 0.0
+7 (3, 2, 2) 137 candidates [] none 0.0
+7 (3, 2, 1, 1) 198 candidates [] none 0.0
+7 (3, 1, 1, 1, 1) 296 candidates [] none 0.0
+8 (7, 1) 45 candidates [] none 0.0
+8 (6, 2) 77 candidates [] none 0.0
+8 (6, 1, 1) 105 candidates [] none 0.0
+8 (5, 3) 97 candidates [] none 0.0
+8 (5, 2, 1) 171 candidates [] none 0.0
+8 (5, 1, 1, 1) 250 candidates [] none 0.0
+8 (4, 4) 109 candidates [] none 0.0
+8 (4, 3, 1) 212 candidates [] none 0.0
+8 (4, 2, 2) 269 candidates [] none 0.0
+8 (4, 2, 1, 1) 392 candidates [] none 0.0
+8 (4, 1, 1, 1, 1) 592 candidates [] none 0.0
+8 (3, 3, 2) 300 candidates [] none 0.0
+8 (3, 3, 1, 1) 444 candidates [] none 0.0
+8 (3, 2, 2, 1) 560 candidates [] none 0.0
+8 (3, 2, 1, 1, 1) 850 candidates [] none 0.0
+8 (3, 1, 1, 1, 1, 1) 1315 candidates [] none 0.0

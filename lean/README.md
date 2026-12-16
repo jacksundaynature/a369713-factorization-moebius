@@ -2747,3 +2747,165 @@ theorem cardFactors_eq_of_iso {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
     (e : Factorization n ≃o Factorization m) :
     n.primeFactorsList.length = m.primeFactorsList.length :=
 ```
+
+## `Automorphisms6.lean` (2026-12-16): the main theorems of paper 4, machine-checked
+
+Self-contained (7,528 lines); its first 5,532 lines are `Automorphisms5.lean` verbatim (checked with `cmp`). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` (in particular those of `scp_general`, `autFromPrimes_of_six`, `expMultiset_eq_of_iso`) within `[propext, Classical.choice, Quot.sound]`, about 14 s and 3.6 GB. No `native_decide`, no computation outside Lean.
+
+**Main theorems.**
+
+- `autFromPrimes_of_six`: for n ≠ 0 with Ω(n) ≥ 6, `AutFromPrimes n` — every order automorphism of the factorization poset of n is induced by a permutation of the prime factors of n (a multiplicative map fixing n, hence preserving exponents). This is Theorem 1.1(a) of paper 4 (Aut(V_λ) = G_λ for mass ≥ 6); faithfulness is `primeMapIso_faithful` of `Automorphisms5.lean`.
+- `autFromPrimes_multi`: the same for every n with at least two distinct primes, except n = a²b and n = p³r (the shapes (2,1) and (3,1), where it is false). No hypothesis on Ω.
+- `expMultiset_eq_of_iso`: if the factorization posets of n and m are isomorphic and Ω(n) ≥ 3, then n and m have the same multiset of exponents. This is Theorem 1.2 of paper 4 (the shape can be recovered from the poset); the only coincidence, (2) and (1,1), has Ω = 2.
+- `scp_general`: condition (C) — automorphisms map singleton coatoms to singleton coatoms — for every n with at least two distinct primes and n ≠ p³r.
+
+**The proof is not the paper's.** Paper 4 proves (C) through the invariant D and a finite computation over 778 pairs, and the one-colour case through a counting inequality and a computation for n ≤ 26. The Lean proof uses only local quantities preserved by automorphisms: a coatom is *universal* if it has a common lower cover with every other coatom (`universal_form`: universal coatoms are of the form {p^k, n/p^k}); two coatoms are *doubly adjacent* if they have two distinct common lower covers (`common_lower_eq`, `two_common_generic`); the number of lower covers of {p^k, n/p^k} is maximal at k = 1 (`lowerCount_pk`, `L_ineq`); and the equality cases are separated by a further quantity, *TwoThin* (having two lower covers each with at most two upper covers). The paper-level outline of the first three steps is `reviews/ANS-255-claude-condition-C-local.md` (AI-written, not refereed; the formalizing agent reported no error in it and replaced its treatment of the equality cases). The paper text has not yet been revised to this proof.
+
+Not formalized: Lean counterexamples for the excluded shapes; Theorem 1.1(b) (the exact groups of the five small exceptions) beyond the example for 16; the statements for Ω ≤ 2 of Theorem 1.2.
+
+```lean
+def TwoCommon {n : ℕ} (c c' : Factorization n) : Prop :=
+  ∃ x x', x ≠ x' ∧ Cov x c ∧ Cov x c' ∧ Cov x' c ∧ Cov x' c'
+
+noncomputable def lowerCount {n : ℕ} (c : Factorization n) : ℕ :=
+  Nat.card {x : Factorization n // Cov x c}
+
+def AtMostTwoUp {n : ℕ} (x : Factorization n) : Prop :=
+  ∀ y1 y2 y3 : Factorization n, Cov x y1 → Cov x y2 → Cov x y3 → y1 = y2 ∨ y1 = y3 ∨ y2 = y3
+
+def TwoThin {n : ℕ} (c : Factorization n) : Prop :=
+  ∃ x x', x ≠ x' ∧ Cov x c ∧ Cov x' c ∧ AtMostTwoUp x ∧ AtMostTwoUp x'
+
+def coatSet (x : ℕ) : Finset ℕ := x.divisors.filter (fun d => 2 ≤ d ∧ d * d ≤ x)
+
+def expCount (n t : ℕ) : ℕ := (n.primeFactors.filter (fun p => t ≤ n.factorization p)).card
+
+def expMultiset (n : ℕ) : Multiset ℕ := n.primeFactors.val.map n.factorization
+
+def TwoAtoms {n : ℕ} (hn : 0 < n) : Prop :=
+  ∃ a1 a2 : Factorization n, a1 ≠ a2 ∧ Cov (factorizationBottom hn) a1 ∧
+    Cov (factorizationBottom hn) a2
+
+theorem not_universal_of_quad {n : ℕ} (c : Factorization n) {a b : ℕ}
+    (hc : c.val = a ::ₘ b ::ₘ 0) (u v : ℕ) (huv : u * v = n)
+    (h1 : ¬ u ∣ a) (h2 : ¬ u ∣ b) (h3 : ¬ a ∣ u) (h4 : ¬ b ∣ u) : ¬ UniversalCoatom c :=
+
+theorem universal_primePow {n : ℕ} (c : Factorization n) {a b : ℕ}
+    (hc : c.val = a ::ₘ b ::ₘ 0) (hU : UniversalCoatom c) :
+    ∃ p k, p.Prime ∧ (a = p ^ k ∨ b = p ^ k) :=
+
+theorem universal_form {n : ℕ} (c : Factorization n) (hU : UniversalCoatom c) :
+    ∃ p k, p.Prime ∧ 1 ≤ k ∧ p ^ k ∣ n ∧ c.val = p ^ k ::ₘ (n / p ^ k) ::ₘ 0 ∧
+      (k = 1 ∨ p ∣ n / p ^ k) :=
+
+theorem common_lower_eq {n q r j : ℕ} (hq : q.Prime) (hr : r.Prime) (hqr : q ≠ r)
+    (hqn : q ∣ n) (h1 : 1 < n / q) (d : Factorization n)
+    (hd : d.val = r ^ j ::ₘ (n / r ^ j) ::ₘ 0) (hne : d ≠ singletonCoatom hq hqn h1)
+    {x : Factorization n} (hx1 : Cov x (singletonCoatom hq hqn h1)) (hx2 : Cov x d) :
+    x.val = q ::ₘ r ^ j ::ₘ (n / (q * r ^ j)) ::ₘ 0 :=
+
+theorem two_common_generic {n p A m' : ℕ} (hp : p.Prime) (hA : 2 ≤ A) (hm' : 2 ≤ m')
+    (hne : m' ≠ A) (hn : p * A * (p * m') = n) (hpn : p ∣ n) (h1 : 1 < n / p)
+    (c : Factorization n) (hc : c.val = (p * A) ::ₘ (p * m') ::ₘ 0) :
+    TwoCommon (singletonCoatom hp hpn h1) c :=
+
+theorem lowerCount_map {n : ℕ} (ψ : Factorization n ≃o Factorization n) (c : Factorization n) :
+    lowerCount (ψ c) = lowerCount c :=
+
+theorem lowerCount_pair {n : ℕ} (c : Factorization n) {a b : ℕ}
+    (hc : c.val = a ::ₘ b ::ₘ 0) (hab : a ≠ b) :
+    lowerCount c = (coatSet a).card + (coatSet b).card :=
+
+theorem coat_formula {x : ℕ} (hx : 2 ≤ x) : (coatSet x).card = (x.divisors.card - 1) / 2 :=
+
+theorem tau_sq_odd {y : ℕ} (hy : y ≠ 0) : (y * y).divisors.card % 2 = 1 :=
+
+theorem lowerCount_pk {n p r k : ℕ} (hn : n ≠ 0) (hp : p.Prime) (hr : r.Prime) (hrn : r ∣ n)
+    (hrp : r ≠ p) (hk : 1 ≤ k) (hke : k ≤ n.factorization p) (c : Factorization n)
+    (hc : c.val = p ^ k ::ₘ (n / p ^ k) ::ₘ 0) :
+    lowerCount c = k / 2 + ((n.factorization p - k + 1) *
+      (n / p ^ n.factorization p).divisors.card - 1) / 2 :=
+
+theorem L_ineq {e k T : ℕ} (hk : 2 ≤ k) (hke : k + 1 ≤ e) (hT : 2 ≤ T) :
+    k / 2 + ((e - k + 1) * T - 1) / 2 ≤ (e * T - 1) / 2 ∧
+    (k / 2 + ((e - k + 1) * T - 1) / 2 = (e * T - 1) / 2 →
+      k = 2 ∧ (T = 2 ∨ (T = 3 ∧ e % 2 = 0))) :=
+
+theorem twoThin_p2 {n p r : ℕ} (hp : p.Prime) (hr : r.Prime) (hrp : r ≠ p) (h4 : p ^ 4 ∣ n)
+    (hrw : r ∣ n / p ^ 4) (hn : n ≠ 0) (c : Factorization n)
+    (hc : c.val = p ^ 2 ::ₘ (n / p ^ 2) ::ₘ 0) : TwoThin c :=
+
+theorem not_twoThin_singleton {n q : ℕ} (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q)
+    (hsq : ¬ ∃ y, n / q = y * y) : ¬ TwoThin (singletonCoatom hq hqn h1) :=
+
+theorem scp_general {n : ℕ} (hn : n ≠ 0)
+    (htwo : ∃ a b, a.Prime ∧ b.Prime ∧ a ≠ b ∧ a ∣ n ∧ b ∣ n)
+    (h31 : ∀ p r, p.Prime → r.Prime → p ≠ r → n ≠ p ^ 3 * r) :
+    SingletonCoatomsPreserved n :=
+
+theorem autFromPrimes_multi {n : ℕ} (hn : n ≠ 0)
+    (htwo : ∃ a b, a.Prime ∧ b.Prime ∧ a ≠ b ∧ a ∣ n ∧ b ∣ n)
+    (hshape : ∀ a b, a.Prime → b.Prime → a ≠ b → n ≠ a * a * b)
+    (h31 : ∀ p r, p.Prime → r.Prime → p ≠ r → n ≠ p ^ 3 * r) : AutFromPrimes n :=
+
+theorem autFromPrimes_of_six {n : ℕ} (hn : n ≠ 0) (h6 : 6 ≤ n.primeFactorsList.length) :
+    AutFromPrimes n :=
+
+theorem iso_card {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m) (e : Factorization n ≃o Factorization m)
+    (x : Factorization n) : (e x).val.card = x.val.card :=
+
+theorem scp_iso {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    (htwo : ∃ a b, a.Prime ∧ b.Prime ∧ a ≠ b ∧ a ∣ n ∧ b ∣ n)
+    (htwo' : ∃ a b, a.Prime ∧ b.Prime ∧ a ≠ b ∧ a ∣ m ∧ b ∣ m)
+    (h31 : ∀ p r, p.Prime → r.Prime → p ≠ r → m ≠ p ^ 3 * r)
+    (ψ : Factorization n ≃o Factorization m) (q : ℕ) (hq : q.Prime) (hqn : q ∣ n)
+    (h1 : 1 < n / q) :
+    ∃ q', q'.Prime ∧ q' ∣ m ∧ (ψ (singletonCoatom hq hqn h1)).val = {q', m / q'} :=
+
+noncomputable def quotIso {n m q q' : ℕ} (e : Factorization n ≃o Factorization m)
+    (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q) (hq' : q'.Prime) (hq'm : q' ∣ m)
+    (h1' : 1 < m / q') (he : e (singletonCoatom hq hqn h1) = singletonCoatom hq' hq'm h1') :
+    Factorization (n / q) ≃o Factorization (m / q') :=
+
+theorem count_step {P : Finset ℕ} (hP : 2 ≤ P.card) (a b : ℕ → ℕ) (ha : ∀ i ∈ P, 1 ≤ a i)
+    (hb : ∀ i ∈ P, 1 ≤ b i)
+    (H : ∀ i ∈ P, ∀ t, 1 ≤ t → (P.filter (fun j => t ≤ a j)).card + (if b i = t then 1 else 0) =
+      (P.filter (fun j => t ≤ b j)).card + (if a i = t then 1 else 0))
+    (t : ℕ) (ht : 1 ≤ t) :
+    (P.filter (fun j => t ≤ a j)).card = (P.filter (fun j => t ≤ b j)).card :=
+
+theorem twoAtoms_multi {n p r : ℕ} (hn : 0 < n) (hp : p.Prime) (hr : r.Prime) (hpr : p ≠ r)
+    (hpn : p ∣ n) (hrn : r ∣ n) (h3 : 3 ≤ n.primeFactorsList.length) : TwoAtoms hn :=
+
+theorem not_twoAtoms_pow {p k : ℕ} (hp : p.Prime) (hpos : 0 < p ^ k) : ¬ TwoAtoms hpos :=
+
+theorem no_iso_cube {n m a b : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    (htn : ∃ a b, a.Prime ∧ b.Prime ∧ a ≠ b ∧ a ∣ n ∧ b ∣ n)
+    (h31n : ∀ p r, p.Prime → r.Prime → p ≠ r → n ≠ p ^ 3 * r)
+    (ha : a.Prime) (hb : b.Prime) (hab : a ≠ b) (hmab : m = a ^ 3 * b)
+    (e : Factorization n ≃o Factorization m) : False :=
+
+theorem sigma_exists {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    (htn : ∃ a b, a.Prime ∧ b.Prime ∧ a ≠ b ∧ a ∣ n ∧ b ∣ n)
+    (htm : ∃ a b, a.Prime ∧ b.Prime ∧ a ≠ b ∧ a ∣ m ∧ b ∣ m)
+    (h31n : ∀ p r, p.Prime → r.Prime → p ≠ r → n ≠ p ^ 3 * r)
+    (h31m : ∀ p r, p.Prime → r.Prime → p ≠ r → m ≠ p ^ 3 * r)
+    (h3n : 3 ≤ n.primeFactorsList.length) (h3m : 3 ≤ m.primeFactorsList.length)
+    (e : Factorization n ≃o Factorization m) :
+    ∃ σ : ℕ → ℕ, (∀ q ∈ n.primeFactors, σ q ∈ m.primeFactors) ∧
+      (∀ q ∈ n.primeFactors, ∀ q2 ∈ n.primeFactors, σ q = σ q2 → q = q2) ∧
+      (∀ q' ∈ m.primeFactors, ∃ q ∈ n.primeFactors, σ q = q') ∧
+      ∀ q ∈ n.primeFactors, ∀ (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+        (e (singletonCoatom hq hqn h1)).val = {σ q, m / σ q} :=
+
+theorem shape_aux (N : ℕ) : ∀ n m : ℕ, n.primeFactorsList.length = N → 3 ≤ N → 2 ≤ n →
+    2 ≤ m → (Factorization n ≃o Factorization m) → ∀ t, 1 ≤ t → expCount n t = expCount m t :=
+
+theorem expCount_eq_of_iso {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    (h3 : 3 ≤ n.primeFactorsList.length) (e : Factorization n ≃o Factorization m) (t : ℕ) :
+    expCount n t = expCount m t :=
+
+theorem expMultiset_eq_of_iso {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    (h3 : 3 ≤ n.primeFactorsList.length) (e : Factorization n ≃o Factorization m) :
+    expMultiset n = expMultiset m :=
+```
