@@ -3158,3 +3158,591 @@ theorem expPermMulEquiv_apply {n : ℕ} (hn : 2 ≤ n) (hE : ¬ ExceptionalShape
     (h3 : 3 ≤ n.primeFactorsList.length) (σ : ExpPerm n) (x : Factorization n) :
     (expPermMulEquiv hn hE h3 σ x).val = x.val.map (primeMap (σ : Equiv.Perm ℕ)) := …
 ```
+
+## `Intervals.lean` — intervals of the multiset-partition posets
+
+Self-contained (1,986 lines). The definition of `MultisetPartition s` and its order is copied verbatim from `Automorphisms8.lean` (a contiguous block, compared line by line by the coordinator); the rest is new. It formalizes Theorem 1, the corollary of Theorem 2 and Proposition 3 of `../reviews/ANS-257-claude-intervals.md`, for an arbitrary colour type.
+
+* **Upper intervals.** `upper_interval_tfae`: for x in V_s the following are equivalent: the block multiset of x is free (`Free`: no two nonempty sub-multisets without a common element have equal sums, unless together they are the whole multiset); the standard map V(x.blocks) → [x, 1̂] is injective; V(x.blocks) and [x, 1̂] are order isomorphic (by any map). `card_Ici_le`: |[x, 1̂]| ≤ |V(x.blocks)|, with equality exactly in the free case. `iccIsoOfFree`: if x is free, every [x, y] is a lower interval of V(x.blocks).
+* **Lower intervals.** `lower_interval_tfae`: for x with blocks B 0, …, B (k−1), the following are equivalent: any two different blocks share at most one unit; the standard map ∏ V(B i) → [0̂, x] is injective; ∏ V(B i) and [0̂, x] are order isomorphic. `two_block_lower_interval_tfae` is the case k = 2. `splitIso`: one splitting step of Theorem 2.
+* **General intervals.** `icc221_not_iso_lower_interval`: the six-element interval [a|b|c|ab, ab|abc] of V_(2,2,1) is not order isomorphic to a lower interval of any V_t, for any colour type.
+* **Multiplicities do not determine upper intervals.** `upper_interval_not_iso_of_rename`, `upper_interval_not_determined_by_type`, `upper_interval_card_lt`.
+
+Not formalized: the full decomposition of Theorem 2 over connected components (only one step), the corollary of Theorem 1 that uses the reconstruction of the shape, the actual cardinalities 14 and 15 of the example (only the strict inequality), and Conjecture A, which is unproved.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; all 28 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 5.6 s, 3.1 GB.
+
+Statements (definitions in full, theorems up to `:=`):
+
+```lean
+-- New declarations of Intervals.lean (namespace OMA.S_oeis_a369713), verbatim.
+-- Definitions and instances in full; theorems up to `:=`.
+
+theorem sum_ne_zero_of_ne_zero {P : Multiset (Multiset α)} (hP : ∀ B ∈ P, B ≠ 0) (hne : P ≠ 0) :
+    P.sum ≠ 0 :=
+
+theorem eq_zero_of_sum_eq_zero {P : Multiset (Multiset α)} (hP : ∀ B ∈ P, B ≠ 0)
+    (h : P.sum = 0) : P = 0 :=
+
+theorem le_of_mem_blocks {s : Multiset α} (P : MultisetPartition s) {B : Multiset α}
+    (hB : B ∈ P.blocks) : B ≤ s :=
+
+theorem card_le_card_sum {P : Multiset (Multiset α)} (hP : ∀ B ∈ P, B ≠ 0) :
+    P.card ≤ P.sum.card :=
+
+/-- `V_s` is finite. -/
+instance multisetPartition_finite (s : Multiset α) : Finite (MultisetPartition s) := by
+  classical
+  let M : Multiset (Multiset α) := s.card • s.powerset
+  have hle : ∀ P : MultisetPartition s, P.blocks ∈ M.powerset := by
+    intro P
+    rw [Multiset.mem_powerset, Multiset.le_iff_count]
+    intro B
+    by_cases hB : B ∈ P.blocks
+    · have h1 : P.blocks.count B ≤ P.blocks.card := Multiset.count_le_card B P.blocks
+      have h2 : P.blocks.card ≤ s.card := by
+        have := card_le_card_sum P.blocks_ne_zero
+        rwa [P.sum_blocks] at this
+      have h3 : 0 < s.powerset.count B :=
+        Multiset.count_pos.mpr (Multiset.mem_powerset.mpr (le_of_mem_blocks P hB))
+      simp only [M, Multiset.count_nsmul]
+      nlinarith
+    · rw [Multiset.count_eq_zero.mpr hB]
+      exact Nat.zero_le _
+  have hfin : Finite {b : Multiset (Multiset α) | b ∈ M.powerset} :=
+    (Multiset.finite_toSet _).to_subtype
+  exact Finite.of_injective
+    (fun P : MultisetPartition s =>
+      (⟨P.blocks, hle P⟩ : {b : Multiset (Multiset α) | b ∈ M.powerset}))
+    (fun P Q h => MultisetPartition.ext (congrArg Subtype.val h))
+
+/-- The standard map `V(x.blocks) → [x, 1̂]`: a partition of the blocks of `x` (the blocks are the
+colours) is sent to the partition whose blocks are the unions of the groups. -/
+def upFun {s : Multiset α} (x : MultisetPartition s) (P : MultisetPartition x.blocks) :
+    MultisetPartition s where
+  blocks := P.blocks.map Multiset.sum
+  sum_blocks := by rw [← sum_sum_gen, P.sum_blocks, x.sum_blocks]
+  blocks_ne_zero := by
+    intro B hB
+    obtain ⟨C, hC, rfl⟩ := Multiset.mem_map.mp hB
+    refine sum_ne_zero_of_ne_zero (fun D hD => x.blocks_ne_zero D ?_) (P.blocks_ne_zero C hC)
+    rw [← P.sum_blocks]
+    exact mem_sum_of_mem hC hD
+
+theorem le_upFun {s : Multiset α} (x : MultisetPartition s) (P : MultisetPartition x.blocks) :
+    x ≤ upFun x P :=
+
+/-- (I1) The standard map `V(x.blocks) →o [x, 1̂]`. -/
+def upMap {s : Multiset α} (x : MultisetPartition s) : MultisetPartition x.blocks →o Set.Ici x where
+  toFun P := ⟨upFun x P, le_upFun x P⟩
+  monotone' := by
+    intro P Q h
+    obtain ⟨b, hb, hb'⟩ := h
+    show PRefines (P.blocks.map Multiset.sum) (Q.blocks.map Multiset.sum)
+    refine ⟨b.map (Multiset.map Multiset.sum), ?_, ?_⟩
+    · rw [psum_map_map, hb]
+    · rw [← hb', Multiset.map_map, Multiset.map_map]
+      apply Multiset.map_congr rfl
+      intro D _
+      exact (sum_sum_gen D).symm
+
+theorem upMap_blocks {s : Multiset α} (x : MultisetPartition s) (P : MultisetPartition x.blocks) :
+    (upMap x P).1.blocks = P.blocks.map Multiset.sum := rfl
+
+/-- (I1) The standard map is surjective. -/
+theorem upMap_surjective {s : Multiset α} (x : MultisetPartition s) :
+    Function.Surjective (upMap x) :=
+
+theorem lift_grouping {β γ : Type*} (f : β → γ) (c : Multiset (Multiset γ)) :
+    ∀ (P : Multiset β), P.map f = c.sum →
+      ∃ d : Multiset (Multiset β), d.sum = P ∧ d.map (Multiset.map f) = c :=
+
+/-- If the standard map is injective, it reflects the order. -/
+theorem upMap_le_of_injective {s : Multiset α} (x : MultisetPartition s)
+    (hinj : Function.Injective (upMap x)) {P Q : MultisetPartition x.blocks}
+    (h : upMap x P ≤ upMap x Q) : P ≤ Q :=
+
+/-- If the standard map is injective, it is an order isomorphism `V(x.blocks) ≃o [x, 1̂]`. -/
+noncomputable def upIsoOfInjective {s : Multiset α} (x : MultisetPartition s)
+    (hinj : Function.Injective (upMap x)) : MultisetPartition x.blocks ≃o Set.Ici x :=
+  { Equiv.ofBijective (upMap x) ⟨hinj, upMap_surjective x⟩ with
+    map_rel_iff' := fun {_ _} =>
+      ⟨upMap_le_of_injective x hinj, fun h => (upMap x).monotone h⟩ }
+
+/-- ANS-257 §1: the multiset `W` of blocks is *free* if there are no nonempty sub-multisets
+`S, T ≤ W` without a common element, with equal sums, and with `S + T ≠ W`. -/
+def Free (W : Multiset (Multiset α)) : Prop :=
+  ∀ S T : Multiset (Multiset α), S ≤ W → T ≤ W → (∀ B ∈ S, B ∉ T) → S ≠ 0 → T ≠ 0 →
+    S.sum = T.sum → S + T = W
+
+theorem add_le_of_disjoint {β : Type*} {S T W : Multiset β} (hS : S ≤ W) (hT : T ≤ W)
+    (hd : ∀ B ∈ S, B ∉ T) : S + T ≤ W :=
+
+/-- `¬ free ⇒` the standard map is not injective. -/
+theorem not_injective_of_not_free {s : Multiset α} (x : MultisetPartition s)
+    (h : ¬ Free x.blocks) : ¬ Function.Injective (upMap x) :=
+
+theorem eq_of_map_eq_of_pairs {β γ : Type*} (f : β → γ) (P : Multiset β) :
+    ∀ Q : Multiset β, (∀ a ∈ P, ∀ b ∈ Q, f a = f b → a = b) → P.map f = Q.map f → P = Q :=
+
+/-- The key step of theorem 1: in a free `W` of nonzero blocks, two different sub-multisets with
+equal sums are complementary and have no common element. -/
+theorem free_pair {W A B : Multiset (Multiset α)} (hW : Free W) (hW0 : ∀ D ∈ W, D ≠ 0)
+    (hA : A ≤ W) (hB : B ≤ W) (hAB : A ≠ B) (hs : A.sum = B.sum) :
+    W = A + B ∧ ∀ D ∈ A, D ∉ B :=
+
+/-- Free `⇒` the standard map is injective. -/
+theorem upMap_injective_of_free {s : Multiset α} (x : MultisetPartition s) (hx : Free x.blocks) :
+    Function.Injective (upMap x) :=
+
+/-- (I2) Theorem 1 of ANS-257: for `x ∈ V_s`, the following are equivalent:
+the blocks of `x` are free; the standard map `V(x.blocks) → [x, 1̂]` is injective;
+`V(x.blocks)` and `[x, 1̂]` are (abstractly) order isomorphic. -/
+theorem upper_interval_tfae {s : Multiset α} (x : MultisetPartition s) :
+    List.TFAE [Free x.blocks, Function.Injective (upMap x),
+      Nonempty (MultisetPartition x.blocks ≃o Set.Ici x)] :=
+
+/-- (I2) For free blocks, `V(x.blocks) ≃o [x, 1̂]` by the standard map. -/
+noncomputable def upIso {s : Multiset α} (x : MultisetPartition s) (hx : Free x.blocks) :
+    MultisetPartition x.blocks ≃o Set.Ici x :=
+  upIsoOfInjective x (upMap_injective_of_free x hx)
+
+theorem upIso_apply {s : Multiset α} (x : MultisetPartition s) (hx : Free x.blocks)
+    (P : MultisetPartition x.blocks) : (upIso x hx P).1.blocks = P.blocks.map Multiset.sum := rfl
+
+theorem card_lt_of_surjective_not_injective {β γ : Type*} [Finite β] (f : β → γ)
+    (hs : Function.Surjective f) (hi : ¬ Function.Injective f) : Nat.card γ < Nat.card β :=
+
+/-- `|[x, 1̂]| ≤ |V(x.blocks)|`, with equality exactly when the blocks of `x` are free. -/
+theorem card_Ici_le {s : Multiset α} (x : MultisetPartition s) :
+    Nat.card (Set.Ici x) ≤ Nat.card (MultisetPartition x.blocks) ∧
+      (Nat.card (Set.Ici x) = Nat.card (MultisetPartition x.blocks) ↔ Free x.blocks) :=
+
+/-- For free blocks every interval `[x, y]` is a lower interval of `V(x.blocks)`:
+`[x, y] ≃o [0̂, P]` with `P` the preimage of `y` under the standard map. -/
+noncomputable def iccIsoOfFree {s : Multiset α} (x : MultisetPartition s) (hx : Free x.blocks)
+    (y : MultisetPartition s) (hy : y ∈ Set.Ici x) :
+    Set.Icc x y ≃o Set.Iic ((upIso x hx).symm ⟨y, hy⟩) where
+  toFun r := ⟨(upIso x hx).symm ⟨r.1, r.2.1⟩, (upIso x hx).symm.monotone r.2.2⟩
+  invFun q := ⟨(upIso x hx q.1).1, (upIso x hx q.1).2, by
+    have h := (upIso x hx).monotone q.2
+    rw [OrderIso.apply_symm_apply] at h
+    exact h⟩
+  left_inv r := by
+    apply Subtype.ext
+    simp
+  right_inv q := by
+    apply Subtype.ext
+    exact (congrArg (upIso x hx).symm (Subtype.coe_eta _ _)).trans
+      ((upIso x hx).symm_apply_apply q.1)
+  map_rel_iff' := by
+    intro r r'
+    change (upIso x hx).symm ⟨r.1, r.2.1⟩ ≤ (upIso x hx).symm ⟨r'.1, r'.2.1⟩ ↔ r ≤ r'
+    rw [OrderIso.le_iff_le]
+    rfl
+
+/-- The standard map `V_A × V_B → [0̂, x]` for `x = {A, B}`: `(P, Q) ↦ P ⊎ Q`. -/
+def downFun {s A B : Multiset α} (x : MultisetPartition s) (hx : x.blocks = {A, B})
+    (p : MultisetPartition A × MultisetPartition B) : MultisetPartition s where
+  blocks := p.1.blocks + p.2.blocks
+  sum_blocks := by
+    rw [Multiset.sum_add, p.1.sum_blocks, p.2.sum_blocks, ← x.sum_blocks, hx]
+    simp
+  blocks_ne_zero := by
+    intro D hD
+    rcases Multiset.mem_add.mp hD with h | h
+    · exact p.1.blocks_ne_zero D h
+    · exact p.2.blocks_ne_zero D h
+
+theorem downFun_le {s A B : Multiset α} (x : MultisetPartition s) (hx : x.blocks = {A, B})
+    (p : MultisetPartition A × MultisetPartition B) : downFun x hx p ≤ x :=
+
+/-- (I3) The standard map `V_A × V_B →o [0̂, x]`. -/
+def downMap {s A B : Multiset α} (x : MultisetPartition s) (hx : x.blocks = {A, B}) :
+    MultisetPartition A × MultisetPartition B →o Set.Iic x where
+  toFun p := ⟨downFun x hx p, downFun_le x hx p⟩
+  monotone' := by
+    rintro ⟨P, Q⟩ ⟨P', Q'⟩ ⟨h1, h2⟩
+    obtain ⟨b1, hb1, hb1'⟩ := h1
+    obtain ⟨b2, hb2, hb2'⟩ := h2
+    show PRefines (P.blocks + Q.blocks) (P'.blocks + Q'.blocks)
+    exact ⟨b1 + b2, by rw [Multiset.sum_add, hb1, hb2], by rw [Multiset.map_add, hb1', hb2']⟩
+
+theorem downMap_blocks {s A B : Multiset α} (x : MultisetPartition s) (hx : x.blocks = {A, B})
+    (p : MultisetPartition A × MultisetPartition B) :
+    (downMap x hx p).1.blocks = p.1.blocks + p.2.blocks := rfl
+
+/-- (I3) The standard map onto a lower interval is surjective (no condition on `A, B`). -/
+theorem downMap_surjective {s A B : Multiset α} (x : MultisetPartition s) (hx : x.blocks = {A, B}) :
+    Function.Surjective (downMap x hx) :=
+
+/-- The counting lemma behind (I3): if `|A ∩ B| ≤ 1`, the blocks inside `A` are determined by the
+union `P + Q` together with their total. -/
+theorem split_unique [DecidableEq α] {A B : Multiset α} (hAB : (A ∩ B).card ≤ 1)
+    {P Q U V : Multiset (Multiset α)} (hP : ∀ E ∈ P, E ≤ A) (hU : ∀ E ∈ U, E ≤ A)
+    (hQ : ∀ E ∈ Q, E ≤ B) (hV : ∀ E ∈ V, E ≤ B) (hP0 : ∀ E ∈ P, E ≠ 0)
+    (hU0 : ∀ E ∈ U, E ≠ 0) (h : U + V = P + Q) (hs : U.sum = P.sum) : U = P :=
+
+/-- (I3) If `|A ∩ B| ≤ 1`, the standard map is injective. -/
+theorem downMap_injective [DecidableEq α] {s A B : Multiset α} (x : MultisetPartition s)
+    (hx : x.blocks = {A, B}) (hAB : (A ∩ B).card ≤ 1) : Function.Injective (downMap x hx) :=
+
+/-- (I3) If `|A ∩ B| ≤ 1`, the standard map reflects the order. -/
+theorem downMap_le_of_inter [DecidableEq α] {s A B : Multiset α} (x : MultisetPartition s)
+    (hx : x.blocks = {A, B}) (hAB : (A ∩ B).card ≤ 1)
+    {p p' : MultisetPartition A × MultisetPartition B} (h : downMap x hx p ≤ downMap x hx p') :
+    p ≤ p' :=
+
+/-- (I3) If `|A ∩ B| ≤ 1`, then `V_A × V_B ≃o [0̂, x]` by the standard map. -/
+noncomputable def downIso [DecidableEq α] {s A B : Multiset α} (x : MultisetPartition s)
+    (hx : x.blocks = {A, B}) (hAB : (A ∩ B).card ≤ 1) :
+    MultisetPartition A × MultisetPartition B ≃o Set.Iic x :=
+  { Equiv.ofBijective (downMap x hx) ⟨downMap_injective x hx hAB, downMap_surjective x hx⟩ with
+    map_rel_iff' := fun {_ _} =>
+      ⟨downMap_le_of_inter x hx hAB, fun h => (downMap x hx).monotone h⟩ }
+
+/-- The partition of a multiset into singletons. -/
+def singletons {β : Type*} (M : Multiset β) : Multiset (Multiset β) := M.map (fun a => {a})
+
+theorem sum_singletons {β : Type*} (M : Multiset β) : (singletons M).sum = M :=
+
+theorem singletons_ne_zero {β : Type*} (M : Multiset β) : ∀ E ∈ singletons M, E ≠ 0 :=
+
+/-- (I3, converse) If `|A ∩ B| ≥ 2`, the standard map is not injective. -/
+theorem downMap_not_injective [DecidableEq α] {s A B : Multiset α} (x : MultisetPartition s)
+    (hx : x.blocks = {A, B}) (hAB : 2 ≤ (A ∩ B).card) : ¬ Function.Injective (downMap x hx) :=
+
+/-- (I3) The two-block case of the corollary of theorem 2: for `x = {A, B}`, the following are
+equivalent: `|A ∩ B| ≤ 1`; the standard map `V_A × V_B → [0̂, x]` is injective;
+`V_A × V_B` and `[0̂, x]` are (abstractly) order isomorphic. -/
+theorem two_block_lower_interval_tfae [DecidableEq α] {s A B : Multiset α}
+    (x : MultisetPartition s) (hx : x.blocks = {A, B}) :
+    List.TFAE [(A ∩ B).card ≤ 1, Function.Injective (downMap x hx),
+      Nonempty (MultisetPartition A × MultisetPartition B ≃o Set.Iic x)] :=
+
+/-- The bottom element `0̂` of `V_t`: all blocks are singletons. -/
+def botP (t : Multiset α) : MultisetPartition t :=
+  ⟨singletons t, sum_singletons t, singletons_ne_zero t⟩
+
+theorem botP_le {t : Multiset α} (y : MultisetPartition t) : botP t ≤ y :=
+
+theorem card_blocks_le {t : Multiset α} (y : MultisetPartition t) : y.blocks.card ≤ t.card :=
+
+theorem card_le_of_le {t : Multiset α} {y y' : MultisetPartition t} (h : y ≤ y') :
+    y'.blocks.card ≤ y.blocks.card :=
+
+theorem card_lt_of_lt {t : Multiset α} {y y' : MultisetPartition t} (h : y < y') :
+    y'.blocks.card < y.blocks.card :=
+
+theorem eq_botP_of_card {t : Multiset α} (y : MultisetPartition t) (h : y.blocks.card = t.card) :
+    y = botP t :=
+
+theorem card_sum_of_card_one {P : Multiset (Multiset α)} (h : ∀ B ∈ P, B.card = 1) :
+    P.sum.card = P.card :=
+
+theorem eq_singletons_of_card_one {P : Multiset (Multiset α)} (h : ∀ B ∈ P, B.card = 1) :
+    P = singletons P.sum :=
+
+theorem sum_card_pred {P : Multiset (Multiset α)} (h : ∀ B ∈ P, B ≠ 0) :
+    (P.map (fun D => D.card - 1)).sum + P.card = P.sum.card :=
+
+/-- A non-bottom element has a block of size at least two. -/
+theorem exists_big_block {t : Multiset α} (y : MultisetPartition t) (hy : y ≠ botP t) :
+    ∃ D ∈ y.blocks, 2 ≤ D.card :=
+
+/-- Splitting one element off a block: every non-bottom `y` covers some `y'` with one more block. -/
+theorem exists_split {t : Multiset α} (y : MultisetPartition t) (hy : y ≠ botP t) :
+    ∃ y' : MultisetPartition t, y' < y ∧ y'.blocks.card = y.blocks.card + 1 :=
+
+/-- An element with one block fewer than `0̂` has one block of size two and singletons. -/
+theorem atom_form [DecidableEq α] {t : Multiset α} (w : MultisetPartition t) (hw : w.blocks.card + 1 = t.card) :
+    ∃ E, E.card = 2 ∧ w.blocks = E ::ₘ singletons (t - E) :=
+
+/-- The obstruction: a lower interval `[0̂, z]` without chains of length 3 has at most 3 elements
+strictly between `0̂` and `z`. -/
+theorem lower_interval_obstruction {t : Multiset α} (z : MultisetPartition t)
+    (hchain : ∀ a b c d : MultisetPartition t, a < b → b < c → c < d → d ≤ z → False)
+    (w : Fin 4 → MultisetPartition t) (hw : Function.Injective w)
+    (hlo : ∀ i, botP t < w i) (hhi : ∀ i, w i < z) : False :=
+
+theorem sum_fsum {M : Type*} [AddCommMonoid M] {k : ℕ} (G : Fin k → Multiset M) :
+    (∑ i, G i).sum = ∑ i, (G i).sum :=
+
+theorem map_fsum {β γ : Type*} (f : β → γ) {k : ℕ} (G : Fin k → Multiset β) :
+    (∑ i, G i).map f = ∑ i, (G i).map f :=
+
+/-- Splitting a multiset along a decomposition of its image as a sum of a family. -/
+theorem exists_family {β γ : Type*} (f : β → γ) :
+    ∀ {k : ℕ} (g : Multiset β) (Q : Fin k → Multiset γ), g.map f = ∑ i, Q i →
+      ∃ G : Fin k → Multiset β, g = ∑ i, G i ∧ ∀ i, (G i).map f = Q i :=
+
+/-- If two multisets of blocks have the same blocks of size `≠ 1` and the same union, they are
+equal (the singleton blocks are determined by the union). -/
+theorem eq_of_big_eq_of_sum_eq [DecidableEq α] {U P : Multiset (Multiset α)}
+    (h : ∀ E : Multiset α, E.card ≠ 1 → U.count E = P.count E) (hs : U.sum = P.sum) : U = P :=
+
+/-- The counting lemma behind (I3, general): if the blocks `B i` pairwise share at most one
+colour, a family of partitions `U i` of the `B i` is determined by the union of the family. -/
+theorem family_unique [DecidableEq α] {k : ℕ} {B : Fin k → Multiset α}
+    (hB : ∀ i j, i ≠ j → (B i ∩ B j).card ≤ 1) {U P : Fin k → Multiset (Multiset α)}
+    (hU : ∀ i, ∀ E ∈ U i, E ≤ B i) (hP : ∀ i, ∀ E ∈ P i, E ≤ B i)
+    (hU0 : ∀ i, ∀ E ∈ U i, E ≠ 0) (hP0 : ∀ i, ∀ E ∈ P i, E ≠ 0)
+    (h : ∑ i, U i = ∑ i, P i) (hs : ∀ i, (U i).sum = (P i).sum) : ∀ i, U i = P i :=
+
+/-- The standard map `∏ V_{B i} → [0̂, x]` for `x = {B 0, …, B (k-1)}`: `p ↦ ⊎ p i`. -/
+def downFunN {s : Multiset α} (x : MultisetPartition s) {k : ℕ} (B : Fin k → Multiset α)
+    (hx : x.blocks = ∑ i, {B i}) (p : (i : Fin k) → MultisetPartition (B i)) :
+    MultisetPartition s where
+  blocks := ∑ i, (p i).blocks
+  sum_blocks := by
+    rw [sum_fsum, ← x.sum_blocks, hx, sum_fsum]
+    simp [MultisetPartition.sum_blocks]
+  blocks_ne_zero := by
+    intro D hD
+    obtain ⟨i, _, hi⟩ := Multiset.mem_sum.mp hD
+    exact (p i).blocks_ne_zero D hi
+
+theorem downFunN_le {s : Multiset α} (x : MultisetPartition s) {k : ℕ} (B : Fin k → Multiset α)
+    (hx : x.blocks = ∑ i, {B i}) (p : (i : Fin k) → MultisetPartition (B i)) :
+    downFunN x B hx p ≤ x :=
+
+/-- (I3, general) The standard map `∏ V_{B i} →o [0̂, x]`. -/
+def downMapN {s : Multiset α} (x : MultisetPartition s) {k : ℕ} (B : Fin k → Multiset α)
+    (hx : x.blocks = ∑ i, {B i}) :
+    ((i : Fin k) → MultisetPartition (B i)) →o Set.Iic x where
+  toFun p := ⟨downFunN x B hx p, downFunN_le x B hx p⟩
+  monotone' := by
+    intro p q hpq
+    have h' : ∀ i, PRefines (p i).blocks (q i).blocks := fun i => hpq i
+    choose b hb hb' using h'
+    show PRefines (∑ i, (p i).blocks) (∑ i, (q i).blocks)
+    refine ⟨∑ i, b i, ?_, ?_⟩
+    · rw [sum_fsum]
+      exact Finset.sum_congr rfl (fun i _ => hb i)
+    · rw [map_fsum]
+      exact Finset.sum_congr rfl (fun i _ => hb' i)
+
+theorem downMapN_blocks {s : Multiset α} (x : MultisetPartition s) {k : ℕ}
+    (B : Fin k → Multiset α) (hx : x.blocks = ∑ i, {B i}) (p : (i : Fin k) → MultisetPartition (B i)) :
+    (downMapN x B hx p).1.blocks = ∑ i, (p i).blocks := rfl
+
+/-- (I3, general) The standard map onto a lower interval is surjective. -/
+theorem downMapN_surjective {s : Multiset α} (x : MultisetPartition s) {k : ℕ}
+    (B : Fin k → Multiset α) (hx : x.blocks = ∑ i, {B i}) :
+    Function.Surjective (downMapN x B hx) :=
+
+/-- (I3, general) If the blocks pairwise share at most one colour, the standard map is
+injective. -/
+theorem downMapN_injective [DecidableEq α] {s : Multiset α} (x : MultisetPartition s) {k : ℕ}
+    (B : Fin k → Multiset α) (hx : x.blocks = ∑ i, {B i})
+    (hB : ∀ i j, i ≠ j → (B i ∩ B j).card ≤ 1) : Function.Injective (downMapN x B hx) :=
+
+/-- (I3, general) If the blocks pairwise share at most one colour, the standard map reflects the
+order. -/
+theorem downMapN_le_of_inter [DecidableEq α] {s : Multiset α} (x : MultisetPartition s) {k : ℕ}
+    (B : Fin k → Multiset α) (hx : x.blocks = ∑ i, {B i})
+    (hB : ∀ i j, i ≠ j → (B i ∩ B j).card ≤ 1) {p q : (i : Fin k) → MultisetPartition (B i)}
+    (h : downMapN x B hx p ≤ downMapN x B hx q) : p ≤ q :=
+
+/-- (I3, general) If the blocks pairwise share at most one colour, `∏ V_{B i} ≃o [0̂, x]`. -/
+noncomputable def downIsoN [DecidableEq α] {s : Multiset α} (x : MultisetPartition s) {k : ℕ}
+    (B : Fin k → Multiset α) (hx : x.blocks = ∑ i, {B i})
+    (hB : ∀ i j, i ≠ j → (B i ∩ B j).card ≤ 1) :
+    ((i : Fin k) → MultisetPartition (B i)) ≃o Set.Iic x :=
+  { Equiv.ofBijective (downMapN x B hx)
+      ⟨downMapN_injective x B hx hB, downMapN_surjective x B hx⟩ with
+    map_rel_iff' := fun {_ _} =>
+      ⟨downMapN_le_of_inter x B hx hB, fun h => (downMapN x B hx).monotone h⟩ }
+
+theorem fsum_update_add {M : Type*} [AddCommMonoid M] {k : ℕ} (g : Fin k → M) (i : Fin k)
+    (X : M) : (∑ l, Function.update g i X l) + g i = (∑ l, g l) + X :=
+
+/-- (I3, general, converse) If two different blocks share at least two colours, the standard map
+is not injective. -/
+theorem downMapN_not_injective [DecidableEq α] {s : Multiset α} (x : MultisetPartition s) {k : ℕ}
+    (B : Fin k → Multiset α) (hx : x.blocks = ∑ i, {B i}) {i j : Fin k} (hij : i ≠ j)
+    (hB : 2 ≤ (B i ∩ B j).card) : ¬ Function.Injective (downMapN x B hx) :=
+
+/-- (I3, general) The corollary of theorem 2: for `x = {B 0, …, B (k-1)}`, the following are
+equivalent: any two different blocks share at most one colour (`|B i ∩ B j| ≤ 1`); the standard
+map `∏ V_{B i} → [0̂, x]` is injective; `∏ V_{B i}` and `[0̂, x]` are order isomorphic. -/
+theorem lower_interval_tfae [DecidableEq α] {s : Multiset α} (x : MultisetPartition s) {k : ℕ}
+    (B : Fin k → Multiset α) (hx : x.blocks = ∑ i, {B i}) :
+    List.TFAE [∀ i j, i ≠ j → (B i ∩ B j).card ≤ 1, Function.Injective (downMapN x B hx),
+      Nonempty (((i : Fin k) → MultisetPartition (B i)) ≃o Set.Iic x)] :=
+
+theorem split_unique_pred [DecidableEq α] (PX PY : Multiset α → Prop)
+    (hXY : ∀ E : Multiset α, 2 ≤ E.card → PX E → PY E → False)
+    {U V P Q : Multiset (Multiset α)} (hU : ∀ E ∈ U, PX E) (hP : ∀ E ∈ P, PX E)
+    (hV : ∀ E ∈ V, PY E) (hQ : ∀ E ∈ Q, PY E) (hU0 : ∀ E ∈ U, E ≠ 0) (hP0 : ∀ E ∈ P, E ≠ 0)
+    (h : U + V = P + Q) (hs : U.sum = P.sum) : U = P :=
+
+theorem under_of_le {t : Multiset α} {u y : MultisetPartition t} (h : u ≤ y) :
+    ∀ E ∈ u.blocks, ∃ A ∈ y.blocks, E ≤ A :=
+
+/-- The map `[0̂, xX] × [0̂, xY] → [0̂, x]`, `(u, v) ↦ u ⊎ v`. -/
+def splitFun {s sX sY : Multiset α} (x : MultisetPartition s) (xX : MultisetPartition sX)
+    (xY : MultisetPartition sY) (hxy : x.blocks = xX.blocks + xY.blocks)
+    (p : Set.Iic xX × Set.Iic xY) : MultisetPartition s where
+  blocks := p.1.1.blocks + p.2.1.blocks
+  sum_blocks := by
+    rw [Multiset.sum_add, p.1.1.sum_blocks, p.2.1.sum_blocks, ← xX.sum_blocks, ← xY.sum_blocks,
+      ← Multiset.sum_add, ← hxy, x.sum_blocks]
+  blocks_ne_zero := by
+    intro D hD
+    rcases Multiset.mem_add.mp hD with h | h
+    · exact p.1.1.blocks_ne_zero D h
+    · exact p.2.1.blocks_ne_zero D h
+
+/-- (I3, splitting) The map `[0̂, xX] × [0̂, xY] →o [0̂, x]`. -/
+def splitMap {s sX sY : Multiset α} (x : MultisetPartition s) (xX : MultisetPartition sX)
+    (xY : MultisetPartition sY) (hxy : x.blocks = xX.blocks + xY.blocks) :
+    Set.Iic xX × Set.Iic xY →o Set.Iic x where
+  toFun p := ⟨splitFun x xX xY hxy p, by
+    obtain ⟨⟨u, hu⟩, ⟨v, hv⟩⟩ := p
+    have hu' : PRefines u.blocks xX.blocks := hu
+    have hv' : PRefines v.blocks xY.blocks := hv
+    obtain ⟨b1, hb1, hb1'⟩ := hu'
+    obtain ⟨b2, hb2, hb2'⟩ := hv'
+    show PRefines (u.blocks + v.blocks) x.blocks
+    exact ⟨b1 + b2, by rw [Multiset.sum_add, hb1, hb2],
+      by rw [Multiset.map_add, hb1', hb2', hxy]⟩⟩
+  monotone' := by
+    rintro ⟨⟨u, _⟩, ⟨v, _⟩⟩ ⟨⟨u', _⟩, ⟨v', _⟩⟩ ⟨h1, h2⟩
+    have h1' : PRefines u.blocks u'.blocks := h1
+    have h2' : PRefines v.blocks v'.blocks := h2
+    obtain ⟨b1, hb1, hb1'⟩ := h1'
+    obtain ⟨b2, hb2, hb2'⟩ := h2'
+    show PRefines (u.blocks + v.blocks) (u'.blocks + v'.blocks)
+    exact ⟨b1 + b2, by rw [Multiset.sum_add, hb1, hb2], by rw [Multiset.map_add, hb1', hb2']⟩
+
+theorem splitMap_blocks {s sX sY : Multiset α} (x : MultisetPartition s) (xX : MultisetPartition sX)
+    (xY : MultisetPartition sY) (hxy : x.blocks = xX.blocks + xY.blocks)
+    (p : Set.Iic xX × Set.Iic xY) :
+    (splitMap x xX xY hxy p).1.blocks = p.1.1.blocks + p.2.1.blocks := rfl
+
+theorem splitMap_surjective {s sX sY : Multiset α} (x : MultisetPartition s)
+    (xX : MultisetPartition sX) (xY : MultisetPartition sY)
+    (hxy : x.blocks = xX.blocks + xY.blocks) : Function.Surjective (splitMap x xX xY hxy) :=
+
+theorem splitMap_le_of_inter [DecidableEq α] {s sX sY : Multiset α} (x : MultisetPartition s)
+    (xX : MultisetPartition sX) (xY : MultisetPartition sY)
+    (hxy : x.blocks = xX.blocks + xY.blocks)
+    (hXY : ∀ A ∈ xX.blocks, ∀ B ∈ xY.blocks, (A ∩ B).card ≤ 1)
+    {p q : Set.Iic xX × Set.Iic xY} (h : splitMap x xX xY hxy p ≤ splitMap x xX xY hxy q) :
+    p ≤ q :=
+
+/-- (I3, splitting) One step of theorem 2: if every block of `xX` shares at most one colour with
+every block of `xY` and `x = xX ⊎ xY`, then `[0̂, xX] × [0̂, xY] ≃o [0̂, x]`. -/
+noncomputable def splitIso [DecidableEq α] {s sX sY : Multiset α} (x : MultisetPartition s)
+    (xX : MultisetPartition sX) (xY : MultisetPartition sY)
+    (hxy : x.blocks = xX.blocks + xY.blocks)
+    (hXY : ∀ A ∈ xX.blocks, ∀ B ∈ xY.blocks, (A ∩ B).card ≤ 1) :
+    Set.Iic xX × Set.Iic xY ≃o Set.Iic x :=
+  { Equiv.ofBijective (splitMap x xX xY hxy)
+      ⟨fun _ _ h => le_antisymm (splitMap_le_of_inter x xX xY hxy hXY h.le)
+        (splitMap_le_of_inter x xX xY hxy hXY h.ge), splitMap_surjective x xX xY hxy⟩ with
+    map_rel_iff' := fun {_ _} =>
+      ⟨splitMap_le_of_inter x xX xY hxy hXY, fun h => (splitMap x xX xY hxy).monotone h⟩ }
+
+/-- The bottom element has free blocks. -/
+theorem free_botP (t : Multiset α) : Free (botP t).blocks :=
+
+/-- Corollary of theorem 1 (the easy direction): if `x` and `y` have free blocks and the blocks of
+`y` are those of `x` renamed by a map injective on them (same multiplicity type), then
+`[x, 1̂] ≃o [y, 1̂]`. -/
+theorem upper_interval_iso_of_free_of_rename {β : Type*} {s : Multiset α} {s' : Multiset β}
+    (x : MultisetPartition s) (y : MultisetPartition s') (hx : Free x.blocks) (hy : Free y.blocks)
+    (f : Multiset α → Multiset β) (hf : Set.InjOn f {B | B ∈ x.blocks})
+    (hxy : x.blocks.map f = y.blocks) : Nonempty (Set.Ici x ≃o Set.Ici y) :=
+
+/-- Upper intervals are not determined by the multiplicity type: if the blocks of `y` are those of
+`x` renamed by a map injective on them, `x` has free blocks and `y` does not, then
+`[x, 1̂]` and `[y, 1̂]` are not order isomorphic. -/
+theorem upper_interval_not_iso_of_rename {β : Type*} {s : Multiset α} {s' : Multiset β}
+    (x : MultisetPartition s) (y : MultisetPartition s') (hx : Free x.blocks)
+    (hy : ¬ Free y.blocks) (f : Multiset α → Multiset β) (hf : Set.InjOn f {B | B ∈ x.blocks})
+    (hxy : x.blocks.map f = y.blocks) : IsEmpty (Set.Ici x ≃o Set.Ici y) :=
+
+/-- `a²b²c`. -/
+def s221 : Multiset (Fin 3) := {0, 0, 1, 1, 2}
+
+/-- `a|b|c|ab`. -/
+def lo221 : MultisetPartition s221 := ⟨{{0}, {1}, {2}, {0, 1}}, by decide, by decide⟩
+
+/-- `ab|abc`. -/
+def hi221 : MultisetPartition s221 := ⟨{{0, 1}, {0, 1, 2}}, by decide, by decide⟩
+
+/-- The blocks of the four middle elements `ab|ab|c`, `ac|b|ab`, `a|bc|ab`, `a|b|abc`. -/
+def midBlocks221 : Fin 4 → Multiset (Multiset (Fin 3)) :=
+  ![{{0, 1}, {0, 1}, {2}}, {{0, 2}, {1}, {0, 1}}, {{0}, {1, 2}, {0, 1}}, {{0}, {1}, {0, 1, 2}}]
+
+theorem midBlocks221_sum : ∀ i, (midBlocks221 i).sum = s221 :=
+
+theorem midBlocks221_ne_zero : ∀ i, ∀ B ∈ midBlocks221 i, B ≠ 0 :=
+
+/-- The four middle elements. -/
+def mid221 (i : Fin 4) : MultisetPartition s221 :=
+  ⟨midBlocks221 i, midBlocks221_sum i, midBlocks221_ne_zero i⟩
+
+theorem midBlocks221_injective : Function.Injective midBlocks221 :=
+
+theorem mid221_injective : Function.Injective mid221 :=
+
+theorem lo221_le_mid221 : ∀ i, lo221 ≤ mid221 i :=
+
+theorem mid221_le_hi221 : ∀ i, mid221 i ≤ hi221 :=
+
+theorem lo221_lt_mid221 (i : Fin 4) : lo221 < mid221 i :=
+
+theorem mid221_lt_hi221 (i : Fin 4) : mid221 i < hi221 :=
+
+/-- `[a|b|c|ab, ab|abc]` has no chain of length 3. -/
+theorem icc221_no_chain3 (a b c d : MultisetPartition s221) (ha : lo221 ≤ a) (hab : a < b)
+    (hbc : b < c) (hcd : c < d) (hd : d ≤ hi221) : False :=
+
+/-- (I4) Proposition 3 of ANS-257: the interval `[a|b|c|ab, ab|abc]` of `V_(2,2,1)` has rank 2
+(no chain of length 3, and the chains `a|b|c|ab < m < ab|abc`) with the four distinct middle
+elements `mid221 i`. -/
+theorem icc221_facts :
+    (∀ i, lo221 < mid221 i ∧ mid221 i < hi221) ∧ Function.Injective mid221 ∧
+      ∀ a b c d : MultisetPartition s221, lo221 ≤ a → a < b → b < c → c < d → d ≤ hi221 → False :=
+
+/-- (I4) The interval `[a|b|c|ab, ab|abc]` consists of its ends and the four middle elements. -/
+theorem icc221_cases (w : MultisetPartition s221) (h1 : lo221 ≤ w) (h2 : w ≤ hi221) :
+    w = lo221 ∨ w = hi221 ∨ ∃ i, w = mid221 i :=
+
+/-- (I4) `[a|b|c|ab, ab|abc]` has exactly six elements. -/
+theorem icc221_card : Nat.card (Set.Icc lo221 hi221) = 6 :=
+
+/-- (I4) Proposition 3 of ANS-257: `[a|b|c|ab, ab|abc] ⊆ V_(2,2,1)` is not order isomorphic to any
+lower interval `[0̂, z]` of any `V_t` (any colour type, any multiset `t`). -/
+theorem icc221_not_iso_lower_interval {β : Type*} (t : Multiset β) (z : MultisetPartition t) :
+    IsEmpty (Set.Iic z ≃o Set.Icc lo221 hi221) :=
+
+/-- The colours `0, 1, 2, 3`. -/
+def s1111 : Multiset (Fin 4) := {0, 1, 2, 3}
+
+/-- The renaming `{0} ↦ a, {1} ↦ b, {2} ↦ c, {3} ↦ ab` of the blocks. -/
+def rename1111 (B : Multiset (Fin 4)) : Multiset (Fin 3) :=
+  if B = {0} then {0} else if B = {1} then {1} else if B = {2} then {2} else {0, 1}
+
+theorem lo221_not_free : ¬ Free lo221.blocks :=
+
+theorem rename1111_injOn : Set.InjOn rename1111 {B | B ∈ (botP s1111).blocks} :=
+
+theorem rename1111_map : (botP s1111).blocks.map rename1111 = lo221.blocks :=
+
+/-- (I5) Same multiplicity type (four distinct blocks, `V(x.blocks) ≃o V(y.blocks)`), but
+`[x, 1̂]` and `[y, 1̂]` are not order isomorphic. -/
+theorem upper_interval_not_determined_by_type :
+    lo221.blocks.Nodup ∧ (botP s1111).blocks.Nodup ∧
+      Nonempty (MultisetPartition (botP s1111).blocks ≃o MultisetPartition lo221.blocks) ∧
+      IsEmpty (Set.Ici (botP s1111) ≃o Set.Ici lo221) ∧
+      IsEmpty (Set.Ici lo221 ≃o Set.Ici (botP s1111)) :=
+
+/-- (I5, sizes) `|[x, 1̂]| < |[y, 1̂]|` for the example `x = a|b|c|ab ∈ V_(2,2,1)`,
+`y = 0̂ ∈ V_(1,1,1,1)` (the counts 14 and 15 of paper 1 are not computed here). -/
+theorem upper_interval_card_lt :
+    Nat.card (Set.Ici lo221) < Nat.card (Set.Ici (botP s1111)) :=
+```
