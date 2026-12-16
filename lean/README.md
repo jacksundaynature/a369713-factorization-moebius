@@ -5675,12 +5675,12 @@ theorem upper_iso_of_rel (x : MultisetPartition s) (y : MultisetPartition t)
 theorem upper_iso_example : Nonempty (Set.Ici xE1 ≃o Set.Ici xE2) :=
 ```
 
-## `ClassificationUpper3.lean` — a partial converse: the upper interval determines the relations (Theorem 2.9)
+## `ClassificationUpper3.lean` — a special case of Theorem 2.9, and lemmas used for the general case
 
 1,941 lines; `import ClassificationUpper2`.
 
 * `rigid`: let the blocks of x be pairwise distinct (at least three), none of them the sum of two different blocks. If [x, 1̂] ≅ [y, 1̂], there is a bijection π of the blocks that carries the relations ΣS = ΣT (S + T a proper sub-multiset) to each other. `rigid_cor`: for at least four blocks, y has the same two properties.
-* `h5_core`: the key step (the "claim" in the proof of Theorem 2.9). `whitney`: a bijection of the edges of a complete graph on at least five vertices that respects adjacency comes from the vertices (stated in the form needed here; we did not find the line-graph theorem in Mathlib).
+* `h5_core`: the key step (a special case of the "claim" in the proof of Theorem 2.9). `whitney`: a bijection of the edges of a complete graph on at least five vertices that respects adjacency comes from the vertices (stated in the form needed here; we did not find the line-graph theorem in Mathlib).
 * `ici_iso_of_rel`: a version of Proposition 2.8; `upper_iso_of_rel` in `ClassificationUpperR.lean` has weaker hypotheses.
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 7 theorems printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 8.8 s, 3.2 GB.
@@ -5703,9 +5703,9 @@ theorem rigid_cor (x : MultisetPartition s) (y : MultisetPartition t) (hn : x.bl
 
 ## `ClassificationUpper4.lean` — distinct blocks, without the assumption on sums of two blocks
 
-700 lines; `import ClassificationUpper3`. A step towards Theorem 2.9 for all x with pairwise distinct blocks.
+700 lines; `import ClassificationUpper3`. Used for Theorem 2.9 in `ClassificationDistinct.lean`.
 
-* `transfer`, `transfer_rel`: let x and y have pairwise distinct blocks, let Φ : [x, 1̂] → [y, 1̂] be an isomorphism, and let π map the blocks of x onto those of y such that Φ sends the atom merging a, b to the atom merging π(a), π(b). Then Φ is induced by π on the whole interval, and π carries the relations ΣS = ΣT to each other. **The existence of such a π is a hypothesis here**; it is proved in `ClassificationUpper3.lean` only when no block is the sum of two others.
+* `transfer`, `transfer_rel`: let x and y have pairwise distinct blocks, let Φ : [x, 1̂] → [y, 1̂] be an isomorphism, and let π map the blocks of x onto those of y such that Φ sends the atom merging a, b to the atom merging π(a), π(b). Then Φ is induced by π on the whole interval, and π carries the relations ΣS = ΣT to each other. **The existence of such a π is a hypothesis here**; it is proved in `ClassificationUpperD.lean`.
 * `h5_free`, `h5_ex`: the key step `h5_core` without that assumption. It holds except for one explicit shape in rank 2.
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 5 theorems printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 6.5 s, 3.1 GB.
@@ -5723,4 +5723,30 @@ theorem transfer_rel (x : MultisetPartition s) (y : MultisetPartition t) (hn : x
     (compat : ∀ (e : Set.Ici x) (a b : Multiset α), IsAt x e.1 a b → IsAt y (Φ e).1 (π a) (π b)) :
     ∀ S T : Multiset (Multiset α), S + T ≤ x.blocks → S ≠ 0 → T ≠ 0 → S + T ≠ x.blocks →
       (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum) :=
+```
+
+## `ClassificationUpperD.lean`, `ClassificationDistinct.lean` — upper intervals with pairwise distinct blocks (Theorem 2.9)
+
+1,032 and 88 lines; `ClassificationUpperD` imports `ClassificationUpper4`, `ClassificationDistinct` imports `ClassificationUpperD`.
+
+* `upper_iso_iff_distinct`: let the blocks of x be pairwise distinct, at least three. Then [x, 1̂] ≅ [y, 1̂] if and only if some bijection of the blocks carries the relations ΣS = ΣT (S + T a proper sub-multiset of the blocks) to each other.
+* `iso_induced`: if there are at least four blocks, every isomorphism is induced by a bijection of the blocks.
+* `thm_distinct`: the statement for atoms (the bijection π is constructed from the two largest blocks).
+
+Coordinator's recompilation (2026-12-16): exit codes 0, no errors, no `sorryAx`; `thm_distinct`, `iso_induced` and `upper_iso_iff_distinct` use `[propext, Classical.choice, Quot.sound]` only; 7.8 s and 5.7 s, at most 3.2 GB.
+
+```lean
+theorem upper_iso_iff_distinct (x : MultisetPartition s) (y : MultisetPartition t)
+    (hx : x.blocks.Nodup) (h3 : 3 ≤ x.blocks.card) :
+    Nonempty (Set.Ici x ≃o Set.Ici y) ↔
+      ∃ π : Multiset α → Multiset β,
+        (∀ a ∈ x.blocks, ∀ b ∈ x.blocks, π a = π b → a = b) ∧
+        x.blocks.map π = y.blocks ∧
+        ∀ S T : Multiset (Multiset α), S + T ≤ x.blocks → S ≠ 0 → T ≠ 0 → S + T ≠ x.blocks →
+          (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum) :=
+
+theorem iso_induced (x : MultisetPartition s) (y : MultisetPartition t)
+    (hx : x.blocks.Nodup) (h4 : 4 ≤ x.blocks.card) (Φ : Set.Ici x ≃o Set.Ici y) :
+    ∃ (π : Multiset α → Multiset β) (hπ : x.blocks.map π = y.blocks),
+      ∀ A : MultisetPartition x.blocks, Φ (upMap x A) = upMap y (ren π hπ A) :=
 ```
