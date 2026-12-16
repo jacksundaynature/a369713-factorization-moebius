@@ -5030,3 +5030,48 @@ theorem theoremA {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
       TwinOf k (nonunit (Φ q).1.blocks) (nonunit (Φ p).1.blocks) ∧
       Twins p.1 q.1 ∧ Twins (Φ q).1 (Φ p).1 :=
 ```
+
+## `ClassificationB.lean` — crossings of types (3) and (4)
+
+946 lines; `import ClassificationA`. It formalizes Propositions 6.6 and 6.7 of `../papers/intervals/`.
+
+* `prop66`: if Φ (between normal forms) crosses at (⟨u³⟩, ⟨u²,u²⟩), then u³ lies in a component ⟨u⁵⟩, ⟨u³,u²⟩ or ⟨u³,u³⟩. "Component" is expressed by `SplitOff`: the remaining blocks share at most one element with the blocks of K.
+* `prop67`: if Φ crosses at (⟨u⁴⟩, ⟨u³,u²⟩), then u⁴ lies in a component ⟨u⁵⟩ or ⟨u⁴,u²⟩, or x has blocks u⁴ and u²c and Φ also crosses at (⟨u²c⟩, ⟨u²,uc⟩). The last case is excluded in the paper by Proposition 6.9, which is not in this file.
+* The proof of `prop67` differs from the paper: it uses no colour bijection on the block C₁; it bounds the multiplicity of w in Φ⟨C₁⟩ instead, and treats all shapes of C₁ together. `NineKind` lists the nine kinds of Theorem 1.2.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 8 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 7.3 s, 3.1 GB.
+
+```lean
+def SplitOff (Z K : Multiset (Multiset α)) : Prop :=
+  ∃ R : Multiset (Multiset α), Z = K + R ∧ ∀ A ∈ R, ∀ B ∈ K, (A ∩ B).card ≤ 1
+
+def NineKind (K : Multiset (Multiset α)) : Prop :=
+  (∃ u, K = {{u, u, u, u, u}}) ∨ (∃ u, K = {{u, u, u}, {u, u}}) ∨
+  (∃ u, K = {{u, u, u}, {u, u, u}}) ∨ (∃ u, K = {{u, u, u, u}, {u, u}}) ∨
+  (∃ u v, u ≠ v ∧ K = {{u, u, v}, {u, u}}) ∨ (∃ u v, u ≠ v ∧ K = {{u, u, v}, {u, v}}) ∨
+  (∃ u v, u ≠ v ∧ K = {{u, u, v}, {u, v, v}}) ∨
+  (∃ u v w, u ≠ v ∧ u ≠ w ∧ v ≠ w ∧ K = {{u, u, v}, {u, u, w}}) ∨
+  (∃ u v, u ≠ v ∧ K = {{u, u, v}, {u, u, v}})
+
+theorem prop66 {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hxN : IsNormal (nonunit x.blocks))
+    (hyN : IsNormal (nonunit y.blocks)) (Φ : Set.Iic x ≃o Set.Iic y) (p q : Set.Iic x) {u : α}
+    (hp : nonunit p.1.blocks = {{u, u, u}}) (hq : nonunit q.1.blocks = {{u, u}, {u, u}})
+    (hcr : TwinOf 0 (nonunit (Φ q).1.blocks) (nonunit (Φ p).1.blocks)) :
+    ∃ K : Multiset (Multiset α),
+      (K = {{u, u, u, u, u}} ∨ K = {{u, u, u}, {u, u}} ∨ K = {{u, u, u}, {u, u, u}}) ∧
+      SplitOff (nonunit x.blocks) K :=
+
+theorem prop67 {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hxN : IsNormal (nonunit x.blocks))
+    (hyN : IsNormal (nonunit y.blocks)) (Φ : Set.Iic x ≃o Set.Iic y) (p q : Set.Iic x) {u : α}
+    (hp : nonunit p.1.blocks = {{u, u, u, u}}) (hq : nonunit q.1.blocks = {{u, u, u}, {u, u}})
+    (hcr : TwinOf 2 (nonunit (Φ q).1.blocks) (nonunit (Φ p).1.blocks)) :
+    (∃ K : Multiset (Multiset α), (K = {{u, u, u, u, u}} ∨ K = {{u, u, u, u}, {u, u}}) ∧
+      SplitOff (nonunit x.blocks) K) ∨
+    (∃ c, c ≠ u ∧ ({u, u, u, u} : Multiset α) ∈ nonunit x.blocks ∧
+      ({u, u, c} : Multiset α) ∈ nonunit x.blocks ∧
+      ∃ p' q' : Set.Iic x, nonunit p'.1.blocks = {{u, u, c}} ∧
+        nonunit q'.1.blocks = {{u, u}, {u, c}} ∧
+        TwinOf 1 (nonunit (Φ q').1.blocks) (nonunit (Φ p').1.blocks)) :=
+```

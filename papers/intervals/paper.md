@@ -90,7 +90,7 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Lemma 5.3 (product rule) | Lean (from Corollary 2.3) + finite computation | `lower_interval_tfae`; `check_R2` |
 | Proposition 5.5 (normal form) | Lean (module `ClassificationNormal.lean`, added after the refereeing); also finite computation (degree $\le8$) | `normal_unique`, `normalForm_eq_paperN`, `normalForm_idem`, `iic_iso_normalForm`; `check_mass8` |
 | Lemmas 6.2, 6.3, 6.4, Theorem 6.5 (and Lemma 3.3(iv)) | hand (use Theorem 4.1) and finite computation; also Lean (module `ClassificationA.lean`, added after the refereeing) | `lemmaP`, `lemmaR`, `lemmaS2`, `theoremA`, `twins_classify` |
-| Propositions 6.6, 6.7 | hand (use Theorem 4.1) | — |
+| Propositions 6.6, 6.7 | hand (use Theorem 4.1); also Lean, with a different proof of 6.7 (module `ClassificationB.lean`, added after the refereeing) | `prop66`, `prop67` |
 | Lemma 6.4, Propositions 6.8, 6.9 | hand + finite computation | `check_local` |
 | Theorem 6.10 (Theorem B) | hand | — |
 | Lemma 6.11 (Lemma S) | hand + finite computation | `check_local` |
