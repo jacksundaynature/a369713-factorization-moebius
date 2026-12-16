@@ -5075,3 +5075,63 @@ theorem prop67 {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
         nonunit q'.1.blocks = {{u, u}, {u, c}} ∧
         TwinOf 1 (nonunit (Φ q').1.blocks) (nonunit (Φ p').1.blocks)) :=
 ```
+
+## `ClassificationLocal2.lean` — the 23 local cases of Proposition 6.9
+
+4,215 lines; `import ClassificationA`. It replaces the finite computation used in Proposition 6.9 of `../papers/intervals/` by Lean theorems.
+
+* `Src01.main`, …, `Src23.main`: for each of the 23 small elements t that contain the block u²v (list below; colour 0 is u, colour 1 is v, distinct numbers are distinct colours), **every** isomorphism from ↓t onto any lower interval sends ⟨u²v⟩ to a simple element. Nothing is assumed about the target. The 23 statements are identical except for t and the number of colours; the coordinator checked by program that the list equals the list in the proof of Proposition 6.9.
+* `chain_sound`: the general method. A maximal chain through ⟨u²v⟩ is followed upwards; the possible images at each level are listed and verified with `decide`, until none is left.
+* **Proposition 6.9 itself (the conclusion about components) is not in this file.**
+
+Sources t:
+
+```
+[{0, 0, 0}, {0, 0, 1}]
+[{0, 0, 1}, {0, 1, 2}]
+[{0, 0, 1}, {0, 0, 2, 2}]
+[{0, 0, 1}, {0, 1, 1, 1}]
+[{0, 0, 1}, {0, 0, 2, 3}]
+[{0, 0}, {0, 0}, {0, 0, 1}]
+[{0, 0}, {0, 0, 1}, {0, 1}]
+[{0, 0}, {0, 0, 1}, {0, 1, 1}]
+[{0, 0}, {0, 0, 1}, {0, 0, 2}]
+[{0, 0}, {0, 0, 1}, {0, 0, 1}]
+[{0, 0, 1}, {0, 1}, {0, 1}]
+[{0, 0, 1}, {0, 1}, {0, 1, 1}]
+[{0, 0, 1}, {0, 0, 2}, {0, 1}]
+[{0, 0, 1}, {0, 0, 1}, {0, 1}]
+[{0, 0, 1}, {0, 1, 1}, {0, 1, 1}]
+[{0, 0, 1}, {0, 0, 2}, {0, 1, 1}]
+[{0, 0, 1}, {0, 0, 1}, {0, 1, 1}]
+[{0, 0, 1}, {0, 0, 2}, {0, 0, 2}]
+[{0, 0, 1}, {0, 0, 1}, {0, 0, 2}]
+[{0, 0, 1}, {0, 0, 1}, {0, 0, 1}]
+[{0, 0, 1}, {0, 0, 2}, {0, 0, 3}]
+[{0, 0, 1}, {0, 1, 1}, {1, 1}]
+[{0, 0, 1}, {0, 0, 2}, {0, 2}]
+```
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 24 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 224 s, 5.0 GB.
+
+```lean
+theorem chain_sound [NeZero K] (T : List (Multiset (Fin m)))
+    (Cs : List (List (Multiset (Fin m)))) (pidx r : ℕ) (Ss : List (List (St K)))
+    (hfacts : ChainFacts T Cs pidx r) (hK : 2 ≤ K) (hS0 : Ss.getD 0 [] = [([[]], 0)])
+    (hlev : ∀ j < r, LevelOK Cs pidx j (Ss.getD j []) (Ss.getD (j + 1) []))
+    (hSr : Ss.getD r [] = [])
+    (G : Fin m → α) (g : α → Fin m) (hg : ∀ a, g (G a) = a) {s : Multiset α}
+    (x : MultisetPartition s)
+    (hx : nonunit x.blocks = (T : Multiset (Multiset (Fin m))).map (Multiset.map G))
+    {t : Multiset β} (y : MultisetPartition t) (Φ : Set.Iic x ≃o Set.Iic y) (z : Set.Iic x)
+    (hz : nonunit z.1.blocks =
+      (Cs.getD pidx [] : Multiset (Multiset (Fin m))).map (Multiset.map G)) :
+    IsSimple (Φ z).1 :=
+
+-- inside each namespace Src01 … Src23, with the corresponding T and number of colours:
+theorem main {α β : Type*} [DecidableEq α] [DecidableEq β] (G : Fin 2 → α)
+    (hG : Function.Injective G) {s : Multiset α} (x : MultisetPartition s)
+    (hx : nonunit x.blocks = (T : Multiset (Multiset (Fin 2))).map (Multiset.map G))
+    {t : Multiset β} (y : MultisetPartition t) (Φ : Set.Iic x ≃o Set.Iic y) (z : Set.Iic x)
+    (hz : nonunit z.1.blocks = {{G 0, G 0, G 1}}) : IsSimple (Φ z).1 :=
+```

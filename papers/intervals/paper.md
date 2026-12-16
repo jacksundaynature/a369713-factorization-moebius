@@ -91,7 +91,7 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Proposition 5.5 (normal form) | Lean (module `ClassificationNormal.lean`, added after the refereeing); also finite computation (degree $\le8$) | `normal_unique`, `normalForm_eq_paperN`, `normalForm_idem`, `iic_iso_normalForm`; `check_mass8` |
 | Lemmas 6.2, 6.3, 6.4, Theorem 6.5 (and Lemma 3.3(iv)) | hand (use Theorem 4.1) and finite computation; also Lean (module `ClassificationA.lean`, added after the refereeing) | `lemmaP`, `lemmaR`, `lemmaS2`, `theoremA`, `twins_classify` |
 | Propositions 6.6, 6.7 | hand (use Theorem 4.1); also Lean, with a different proof of 6.7 (module `ClassificationB.lean`, added after the refereeing) | `prop66`, `prop67` |
-| Lemma 6.4, Propositions 6.8, 6.9 | hand + finite computation | `check_local` |
+| Lemma 6.4, Propositions 6.8, 6.9 | hand + finite computation; the 23 local cases of 6.9 also Lean (module `ClassificationLocal2.lean`, added after the refereeing) | `check_local`; `Src01.main`, …, `Src23.main` |
 | Theorem 6.10 (Theorem B) | hand | — |
 | Lemma 6.11 (Lemma S) | hand + finite computation | `check_local` |
 | Lemma 6.13 (small components) | finite computation | `check_local` |
