@@ -1,0 +1,2 @@
+multisets (<=4 colors, mass<=7): 247
+R3 applications with y != x up to color perm: 663 iso: 663

@@ -1,0 +1,65 @@
+Lemma1: factors checked 109 (size<=300), pairs 429219, failures 0, 1.1s
+R2 base (3, 0) sizes 3 3 isos 1 s-equivariant 1
+R2 base (4, 0) sizes 5 5 isos 2 s-equivariant 2
+R2 base (3, 1) sizes 7 7 isos 2 s-equivariant 1
+R2 base (4, 1) sizes 12 12 isos 1 s-equivariant 1
+    [(((1, 1), (3, 0)), ((1, 1), (2, 0), (2, 0))), (((2, 0), (2, 0)), ((3, 0),)), (((2, 0), (2, 1)), ((3, 1),)), (((3, 0),), ((2, 0), (2, 0))), (((3, 1),), ((2, 0), (2, 1))), (((4, 0),), ((2, 0), (3, 0))), (((4, 1),), ((2, 0), (3, 1)))]
+F1 cases with equal size (|B|<=6):
+   B = (2, 0) a = color 0 size 3 iso True
+   B = (2, 0) a = color 1 size 4 iso True
+   B = (1, 1, 0) a = color 0 size 4 iso True
+   B = (3, 0) a = color 0 size 5 iso True
+   B = (2, 1, 0) a = color 0 size 7 iso True
+   B = (3, 1, 0) a = color 0 size 12 iso True
+   B = (2, 2, 0) a = color 0 size 16 iso False
+   B = (5, 0) a = color 0 size 11 iso False
+family 3:
+   j=0 k=1 l=1 sizes 7,7 iso True
+   j=0 k=2 l=1 sizes 10,10 iso True
+   j=0 k=3 l=1 sizes 13,13 iso True
+   j=0 k=4 l=1 sizes 16,16 iso True
+   j=1 k=0 l=1 sizes 7,7 iso True
+   j=1 k=2 l=1 sizes 17,17 iso True
+   j=1 k=3 l=1 sizes 22,22 iso True
+   j=1 k=4 l=1 sizes 27,27 iso True
+   j=2 k=0 l=1 sizes 10,10 iso True
+   j=2 k=1 l=1 sizes 17,17 iso True
+   j=2 k=3 l=1 sizes 31,31 iso True
+   j=3 k=0 l=1 sizes 13,13 iso True
+   j=3 k=1 l=1 sizes 22,22 iso True
+   j=3 k=2 l=1 sizes 31,31 iso True
+   j=4 k=0 l=1 sizes 16,16 iso True
+   j=4 k=1 l=1 sizes 27,27 iso True
+   j=0 k=1 l=2 sizes 16,16 iso True
+   j=0 k=2 l=2 sizes 22,22 iso True
+   j=0 k=3 l=2 sizes 28,28 iso True
+   j=0 k=4 l=2 sizes 34,34 iso True
+   j=1 k=0 l=2 sizes 16,16 iso True
+   j=1 k=2 l=2 sizes 34,34 iso True
+   j=1 k=3 l=2 sizes 43,43 iso True
+   j=1 k=4 l=2 sizes 52,52 iso True
+   j=2 k=0 l=2 sizes 22,22 iso True
+   j=2 k=1 l=2 sizes 34,34 iso True
+   j=2 k=3 l=2 sizes 58,58 iso True
+   j=3 k=0 l=2 sizes 28,28 iso True
+   j=3 k=1 l=2 sizes 43,43 iso True
+   j=3 k=2 l=2 sizes 58,58 iso True
+   j=4 k=0 l=2 sizes 34,34 iso True
+   j=4 k=1 l=2 sizes 52,52 iso True
+W family:
+   h,i,k,l,m=(0, 0, 0, 1, 1) sizes 15,15 iso True
+   h,i,k,l,m=(0, 0, 0, 1, 2) sizes 36,36 iso True
+   h,i,k,l,m=(0, 0, 0, 2, 1) sizes 36,36 iso True
+   h,i,k,l,m=(0, 0, 0, 2, 2) sizes 84,84 iso True
+   h,i,k,l,m=(0, 0, 1, 1, 1) sizes 24,24 iso True
+   h,i,k,l,m=(0, 0, 1, 1, 2) sizes 54,54 iso True
+   h,i,k,l,m=(0, 0, 1, 2, 1) sizes 54,54 iso True
+   h,i,k,l,m=(0, 1, 0, 1, 1) sizes 26,26 iso True
+   h,i,k,l,m=(0, 1, 0, 1, 2) sizes 62,62 iso True
+   h,i,k,l,m=(0, 1, 0, 2, 1) sizes 57,57 iso True
+   h,i,k,l,m=(0, 1, 1, 1, 1) sizes 41,41 iso True
+   h,i,k,l,m=(1, 0, 0, 1, 1) sizes 26,26 iso True
+   h,i,k,l,m=(1, 0, 0, 1, 2) sizes 57,57 iso True
+   h,i,k,l,m=(1, 0, 0, 2, 1) sizes 62,62 iso True
+   h,i,k,l,m=(1, 0, 1, 1, 1) sizes 41,41 iso True
+   h,i,k,l,m=(1, 1, 0, 1, 1) sizes 45,45 iso True

@@ -1,0 +1,21 @@
+multisets (<=4 colors, mass<=7): 247
+R3 applications iso 1257 non-iso 0 | one-sided (S strictly grows) cases 377 of which non-iso 377
+R2 sharpness (k, eps, cond, iso): count
+    ('>=5', 0, False, False) 1
+    ('>=5', 0, True, False) 4
+    (2, 0, False, True) 47
+    (2, 0, True, True) 75
+    (2, 1, False, False) 20
+    (2, 1, True, False) 14
+    (2, 1, True, True) 48
+    (3, 0, False, False) 12
+    (3, 0, True, True) 29
+    (3, 1, False, False) 4
+    (3, 1, True, True) 17
+    (4, 0, False, False) 3
+    (4, 0, True, True) 9
+    (4, 1, False, False) 1
+    (4, 1, True, True) 7
+F1 element-count formula checked 104 fails 0
+coatom formula fails (|B|<=7): 0
+enumeration mismatches (|B|<=12): []
