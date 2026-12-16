@@ -5368,3 +5368,37 @@ theorem lower_intervals_iso_iff_paperN {α β : Type*} [DecidableEq α] [Decidab
       ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α),
         Gluing (paperN (nonunit x.blocks)) (paperN (nonunit y.blocks)) ψ φ :=
 ```
+
+## `ClassificationDecomp.lean` — decomposition into components (Theorem 2.2)
+
+205 lines; `import ClassificationCor`. Not needed for `lower_intervals_iso_iff`.
+
+* `prod_decomp`: if x̄ is a sum of parts ȳᵢ such that blocks of different parts share at most one element, then (zᵢ) ↦ Σ zᵢ is an order isomorphism from the product of the lower intervals [0̂, yᵢ] onto [0̂, x].
+* `component_decomp`: Theorem 2.2 of `../papers/intervals/`, for the connected components. `Conn K` says that K is non-empty and cannot be split into two non-empty parts whose blocks share at most one element; this is connectedness for the relation "share at least two elements". `exists_components`: every multiset of blocks is a sum of such parts.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 5.2 s, 3.0 GB.
+
+```lean
+def Conn (K : Multiset (Multiset α)) : Prop :=
+  K ≠ 0 ∧ ∀ X Y : Multiset (Multiset α), K = X + Y →
+    (∀ A ∈ X, ∀ B ∈ Y, (A ∩ B).card ≤ 1) → X = 0 ∨ Y = 0
+
+theorem prod_decomp : ∀ (m : ℕ) {s : Multiset α} (x : MultisetPartition s)
+    (t : Fin m → Multiset α) (y : ∀ i, MultisetPartition (t i)),
+    nonunit x.blocks = ∑ i, nonunit (y i).blocks →
+    (∀ i j, i ≠ j → ∀ A ∈ nonunit (y i).blocks, ∀ B ∈ nonunit (y j).blocks,
+      (A ∩ B).card ≤ 1) →
+    ∃ Θ : Set.Iic x ≃o ∀ i, Set.Iic (y i),
+      ∀ f, nonunit (Θ.symm f).1.blocks = ∑ i, nonunit (f i).1.blocks :=
+
+theorem exists_components : ∀ (n : ℕ) (Z : Multiset (Multiset α)), Z.card = n →
+    ∃ (m : ℕ) (K : Fin m → Multiset (Multiset α)), Z = ∑ i, K i ∧ (∀ i, Conn (K i)) ∧
+      ∀ i j, i ≠ j → ∀ A ∈ K i, ∀ B ∈ K j, (A ∩ B).card ≤ 1 :=
+
+theorem component_decomp {s : Multiset α} (x : MultisetPartition s) :
+    ∃ (m : ℕ) (K : Fin m → Multiset (Multiset α)) (hK : ∀ i, ∀ D ∈ K i, 2 ≤ D.card),
+      nonunit x.blocks = ∑ i, K i ∧ (∀ i, Conn (K i)) ∧
+      (∀ i j, i ≠ j → ∀ A ∈ K i, ∀ B ∈ K j, (A ∩ B).card ≤ 1) ∧
+      ∃ Θ : Set.Iic x ≃o ∀ i, Set.Iic (mkY (K i) (hK i)),
+        ∀ f, nonunit (Θ.symm f).1.blocks = ∑ i, nonunit (f i).1.blocks :=
+```
