@@ -10,6 +10,7 @@ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 import Mathlib.Data.Finset.Interval
 import Mathlib.Order.Preorder.Chain
+import Mathlib.Algebra.Order.Group.End
 
 -- Declarations below, up to the section "Automorphisms paper", are copied verbatim from FactorizationHall.lean.
 
@@ -9352,3 +9353,27 @@ end OMA.S_oeis_a369713
 #print axioms OMA.S_oeis_a369713.expPermAut_surjective
 #print axioms OMA.S_oeis_a369713.expPermAut_injective
 #print axioms OMA.S_oeis_a369713.expPermAut_bijective
+
+namespace OMA.S_oeis_a369713
+
+/-- **Theorem 1.1 as an isomorphism of groups.** For `n ≥ 2` not of the shape `p^2 r`, `p^3 r`,
+`p^4`, `p^5` and with `Ω(n) ≥ 3`, the group of exponent-preserving permutations of the primes of
+`n` is isomorphic to the automorphism group of the factorization poset of `n` (with Mathlib's
+group structure on order automorphisms, `(ψ * φ) x = ψ (φ x)`). -/
+noncomputable def expPermMulEquiv {n : ℕ} (hn : 2 ≤ n) (hE : ¬ ExceptionalShape n)
+    (h3 : 3 ≤ n.primeFactorsList.length) :
+    ExpPerm n ≃* (Factorization n ≃o Factorization n) :=
+  MulEquiv.ofBijective
+    (MonoidHom.mk' (expPermAut (n := n) (by omega)) (fun σ τ => by
+      rw [expPermAut_mul]; rfl))
+    (expPermAut_bijective hn hE h3)
+
+theorem expPermMulEquiv_apply {n : ℕ} (hn : 2 ≤ n) (hE : ¬ ExceptionalShape n)
+    (h3 : 3 ≤ n.primeFactorsList.length) (σ : ExpPerm n) (x : Factorization n) :
+    (expPermMulEquiv hn hE h3 σ x).val = x.val.map (primeMap (σ : Equiv.Perm ℕ)) :=
+  expPermAut_val (by omega) σ x
+
+end OMA.S_oeis_a369713
+
+#print axioms OMA.S_oeis_a369713.expPermMulEquiv
+#print axioms OMA.S_oeis_a369713.expPermMulEquiv_apply

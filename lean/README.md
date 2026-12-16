@@ -3065,11 +3065,11 @@ theorem not_iso_prime_two {p m : ℕ} (hp : p.Prime) (hm : 2 ≤ m)
 
 ## `Automorphisms8.lean` (2026-12-16): the identification with the paper's V_λ, and the theorems in terms of permutations
 
-Self-contained (9,354 lines); its first 8,599 lines are `Automorphisms7.lean` verbatim (checked with `cmp`). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` within `[propext, Classical.choice, Quot.sound]`, about 16 s and 3.7 GB.
+Self-contained (9,379 lines); apart from one added import (`Mathlib.Algebra.Order.Group.End`), it begins with the 8,599 lines of `Automorphisms7.lean` verbatim (checked with `cmp` before the import was added). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` within `[propext, Classical.choice, Quot.sound]`, about 16 s and 3.7 GB.
 
 - **The poset is the paper's V_λ.** `MultisetPartition s` is the type of partitions of a multiset `s` (multisets of non-empty blocks with sum `s`), ordered by refinement: P ≤ Q iff the blocks of P can be grouped so that the sums of the groups are the blocks of Q. `factorizationPartitionIso`: for n > 0, `Factorization n ≃o MultisetPartition (primeFactorsList n)`, sending a factor d to the multiset of its prime factors. `multisetPartition_iso_factorization`: for every multiset `s` over any type of colours there are an n and an injective colouring by primes with `MultisetPartition s ≃o Factorization n`. So the theorems on `Factorization n` are theorems on V_λ for every shape λ.
 - **Permutations, literally.** `AutFromPrimes` only asserts the existence of mutually inverse multiplicative maps; `perm_of_autFromPrimes_data` proves that such a map permutes the prime factors of n and preserves exponents. `AutFromPrimePerm n` states this directly (every automorphism is x ↦ x.map (primeMap σ) for a permutation σ of the primes of n preserving exponents), `autFromPrimes_iff_perm` is the equivalence, and `autFromPrimePerm_iff` the classification: for n ≥ 2, `AutFromPrimePerm n` iff n is not p²r, p³r, p⁴, p⁵.
-- **As groups.** `ExpPerm n` is the subgroup of exponent-preserving permutations of the primes of n, `expPermAut` its action; it is multiplicative (`expPermAut_mul`, `expPermAut_one`), injective when n is neither a prime nor a product of two primes (`expPermAut_injective`), surjective when n ≥ 2 is not exceptional, hence bijective for non-exceptional n with Ω ≥ 3 (`expPermAut_bijective`). It is stated as "bijective and multiplicative" rather than as a `MulEquiv` because Mathlib has no group structure on `α ≃o α`.
+- **As groups.** `ExpPerm n` is the subgroup of exponent-preserving permutations of the primes of n, `expPermAut` its action; it is multiplicative (`expPermAut_mul`, `expPermAut_one`), injective when n is neither a prime nor a product of two primes (`expPermAut_injective`), surjective when n ≥ 2 is not exceptional, hence bijective for non-exceptional n with Ω ≥ 3 (`expPermAut_bijective`). `expPermMulEquiv` packages this as an isomorphism of groups, `ExpPerm n ≃* (Factorization n ≃o Factorization n)`, for non-exceptional n with Ω(n) ≥ 3 (Theorem 1.1 of the paper as Aut(V_λ) ≅ G_λ). (Correction: an earlier version of this file said that Mathlib has no group structure on order automorphisms; it does, and only the import was missing.)
 
 ```lean
 Automorphisms8.lean: main new declarations (lines 8600-), statements verbatim; proofs elided as '…'.
@@ -3149,4 +3149,12 @@ theorem expPermAut_injective {n : ℕ} (hn0 : n ≠ 0) (hnp : ¬ n.Prime)
 theorem expPermAut_bijective {n : ℕ} (hn : 2 ≤ n) (hE : ¬ ExceptionalShape n)
     (h3 : 3 ≤ n.primeFactorsList.length) :
     Function.Bijective (expPermAut (n := n) (by omega)) := …
+
+noncomputable def expPermMulEquiv {n : ℕ} (hn : 2 ≤ n) (hE : ¬ ExceptionalShape n)
+    (h3 : 3 ≤ n.primeFactorsList.length) :
+    ExpPerm n ≃* (Factorization n ≃o Factorization n) := …
+
+theorem expPermMulEquiv_apply {n : ℕ} (hn : 2 ≤ n) (hE : ¬ ExceptionalShape n)
+    (h3 : 3 ≤ n.primeFactorsList.length) (σ : ExpPerm n) (x : Factorization n) :
+    (expPermMulEquiv hn hE h3 σ x).val = x.val.map (primeMap (σ : Equiv.Perm ℕ)) := …
 ```
