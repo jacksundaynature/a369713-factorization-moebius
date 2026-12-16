@@ -5218,3 +5218,21 @@ theorem prop69 {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
       (∃ c, c ≠ u ∧ c ≠ v ∧ A = {u, u, c}) ∨ A = {u, u, v}) ∧
       SplitOff (nonunit x.blocks) {{u, u, v}, A} :=
 ```
+
+## `ClassificationThmB.lean` — Theorem B
+
+137 lines; `import ClassificationLocal3`. `theoremB` is Theorem 6.10 of `../papers/intervals/`: for x and y in normal form, every bad element of an isomorphism Φ lies in a crossed twin pair that lies below a part K of x̄ of one of the nine kinds of Theorem 1.2, and the other blocks share at most one element with the blocks of K. **The main theorem (Theorem 1.1) is not proved here**: Lemma 6.13 and the final assembly are missing.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; `theoremB` uses `[propext, Classical.choice, Quot.sound]` only.
+
+```lean
+theorem theoremB {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hxN : IsNormal (nonunit x.blocks))
+    (hyN : IsNormal (nonunit y.blocks)) (Φ : Set.Iic x ≃o Set.Iic y) (e : Set.Iic x)
+    (hbad : IsBad Φ e) :
+    ∃ (p q : Set.Iic x) (k : ℕ), (e = p ∨ e = q) ∧
+      TwinOf k (nonunit p.1.blocks) (nonunit q.1.blocks) ∧
+      TwinOf k (nonunit (Φ q).1.blocks) (nonunit (Φ p).1.blocks) ∧
+      ∃ K : Multiset (Multiset α), NineKind K ∧ SplitOff (nonunit x.blocks) K ∧
+        Pack (nonunit p.1.blocks) K ∧ Pack (nonunit q.1.blocks) K :=
+```

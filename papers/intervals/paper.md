@@ -92,7 +92,7 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Lemmas 6.2, 6.3, 6.4, Theorem 6.5 (and Lemma 3.3(iv)) | hand (use Theorem 4.1) and finite computation; also Lean (module `ClassificationA.lean`, added after the refereeing) | `lemmaP`, `lemmaR`, `lemmaS2`, `theoremA`, `twins_classify` |
 | Propositions 6.6, 6.7 | hand (use Theorem 4.1); also Lean, with a different proof of 6.7 (module `ClassificationB.lean`, added after the refereeing) | `prop66`, `prop67` |
 | Lemma 6.4, Propositions 6.8, 6.9 | hand + finite computation; also Lean (modules `ClassificationA.lean`, `ClassificationLocal2.lean`, `ClassificationLocal3.lean`, added after the refereeing) | `lemmaS2`, `prop68`, `prop69`; `check_local` |
-| Theorem 6.10 (Theorem B) | hand | — |
+| Theorem 6.10 (Theorem B) | hand; also Lean (module `ClassificationThmB.lean`, added after the refereeing) | `theoremB` |
 | Lemma 6.11 (Lemma S) | hand + finite computation; also Lean, with a different proof without the finite computation (module `ClassificationS.lean`, added after the refereeing) | `lemmaS`, `iso_of_gluing`; `check_local` |
 | Lemma 6.13 (small components) | finite computation | `check_local` |
 | Theorems 1.1, 1.2 | hand (from the above) | `check_mass8` replays Theorem 1.1 for degree $\le8$ |
