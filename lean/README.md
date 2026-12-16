@@ -5190,3 +5190,31 @@ theorem gluing_iff_localIso {ψ : Multiset α → Multiset β} {φ : Multiset β
       ((∀ B, IsMaxBlock x B → 2 ≤ B.card → LocalIso ψ B) ∧
         (∀ B, IsMaxBlock y B → 2 ≤ B.card → LocalIso φ B)) :=
 ```
+
+## `ClassificationLocal3.lean` — Propositions 6.8 and 6.9
+
+619 lines; `import ClassificationLocal2` and `import ClassificationB`. It formalizes Propositions 6.8 and 6.9 of `../papers/intervals/`.
+
+* `prop68`: if x is in normal form and an isomorphism Φ from its lower interval crosses at (⟨u²v⟩, ⟨u²,uv⟩), then no block is divisible by u³v, u²v is a block, and no block is a proper multiple of it.
+* `prop69`: then the component of u²v is ⟨u²v, A⟩ with A one of u², uv, uv², u²c, u²v (c different from u and v).
+* Only x is assumed to be in normal form (the paper assumes it for x and y). The existence of a neighbour of u²v is derived from the normal form instead of from the twin ⟨u²,uv⟩.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 6.2 s, 3.1 GB.
+
+```lean
+theorem prop68 {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hxN : IsNormal (nonunit x.blocks)) (Φ : Set.Iic x ≃o Set.Iic y)
+    (p q : Set.Iic x) {u v : α} (huv : u ≠ v) (hp : nonunit p.1.blocks = {{u, u, v}})
+    (hcr : TwinOf 1 (nonunit (Φ q).1.blocks) (nonunit (Φ p).1.blocks)) :
+    (∀ B ∈ nonunit x.blocks, ¬ ({u, u, u, v} : Multiset α) ≤ B) ∧
+    ({u, u, v} : Multiset α) ∈ nonunit x.blocks ∧
+    ∀ B ∈ nonunit x.blocks, ({u, u, v} : Multiset α) ≤ B → B = {u, u, v} :=
+
+theorem prop69 {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hxN : IsNormal (nonunit x.blocks)) (Φ : Set.Iic x ≃o Set.Iic y)
+    (p q : Set.Iic x) {u v : α} (huv : u ≠ v) (hp : nonunit p.1.blocks = {{u, u, v}})
+    (hcr : TwinOf 1 (nonunit (Φ q).1.blocks) (nonunit (Φ p).1.blocks)) :
+    ∃ A : Multiset α, (A = {u, u} ∨ A = {u, v} ∨ A = {u, v, v} ∨
+      (∃ c, c ≠ u ∧ c ≠ v ∧ A = {u, u, c}) ∨ A = {u, u, v}) ∧
+      SplitOff (nonunit x.blocks) {{u, u, v}, A} :=
+```
