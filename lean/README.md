@@ -5541,3 +5541,39 @@ theorem ici_not_iso_of_free_of_not_free {s' : Multiset β} (x : MultisetPartitio
     (y : MultisetPartition s') (hx : Free x.blocks) (hy : ¬ Free y.blocks) :
     IsEmpty (Set.Ici x ≃o Set.Ici y) :=
 ```
+
+## `ClassificationAut.lean` — automorphisms of lower intervals (reviews/ANS-268, part of Theorem B)
+
+583 lines; `import ClassificationStrong2`, `import ClassificationLocalIso`. Let x be in normal form.
+
+* `aut_decomp_exists`, `aut_decomp_unique`: every automorphism of [0̂, x] is Ψ ∘ γ with Ψ induced by a gluing and γ fixing all atoms, in exactly one way. (Since the automorphisms fixing all atoms are a normal subgroup, this is the semidirect product of ANS-268.)
+* `aut_eq_of_atoms`: if x has no component of the nine small kinds, an automorphism is determined by its action on the atoms.
+* `gluing_fix_atoms_eq_refl`: for every x, an automorphism that maps simple elements to simple elements and back and fixes all atoms is the identity.
+* Not in Lean: the structure and the order 4^a 2^b of the group fixing all atoms, the wreath products (Theorem A).
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 theorems use `[propext, Classical.choice, Quot.sound]` only; 6.4 s, 3.1 GB.
+
+```lean
+def IsAtomZ {s : Multiset α} (z : MultisetPartition s) : Prop :=
+  ∃ D, nonunit z.blocks = {D} ∧ D.card = 2
+
+theorem gluing_fix_atoms_eq_refl {s : Multiset α} {x : MultisetPartition s}
+    (Φ : Set.Iic x ≃o Set.Iic x) (hg : Good Φ)
+    (hat : ∀ z : Set.Iic x, IsAtomZ z.1 → Φ z = z) : Φ = OrderIso.refl _ :=
+
+theorem aut_eq_of_atoms {s : Multiset α} {x : MultisetPartition s}
+    (hxN : IsNormal (nonunit x.blocks))
+    (hno : ∀ K, NineKind K → ¬ SplitOff (nonunit x.blocks) K)
+    (Φ Φ' : Set.Iic x ≃o Set.Iic x) (hag : ∀ z : Set.Iic x, IsAtomZ z.1 → Φ z = Φ' z) :
+    Φ = Φ' :=
+
+theorem aut_decomp_exists (hxN : IsNormal (nonunit x.blocks)) (Φ : Set.Iic x ≃o Set.Iic x) :
+    ∃ (Ψ γ : Set.Iic x ≃o Set.Iic x) (ψ φ : Multiset α → Multiset α),
+      Gluing (nonunit x.blocks) (nonunit x.blocks) ψ φ ∧
+      (∀ z, nonunit (Ψ z).1.blocks = (nonunit z.1.blocks).map ψ) ∧
+      (∀ z : Set.Iic x, IsAtomZ z.1 → γ z = z) ∧ Φ = γ.trans Ψ :=
+
+theorem aut_decomp_unique (Ψ Ψ' γ γ' : Set.Iic x ≃o Set.Iic x) (hg : Good Ψ) (hg' : Good Ψ')
+    (hγ : ∀ z : Set.Iic x, IsAtomZ z.1 → γ z = z) (hγ' : ∀ z : Set.Iic x, IsAtomZ z.1 → γ' z = z)
+    (h : γ.trans Ψ = γ'.trans Ψ') : Ψ = Ψ' ∧ γ = γ' :=
+```
