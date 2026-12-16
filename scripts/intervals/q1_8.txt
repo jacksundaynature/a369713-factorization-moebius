@@ -1,0 +1,3 @@
+Counter({(True, True, True): 19475, (False, False, False): 654, (False, True, True): 119})
+bad []
+time 22.932755947113037

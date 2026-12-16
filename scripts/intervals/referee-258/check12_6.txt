@@ -1,0 +1,4 @@
+N = 6 elements 984
+T1 (free, bij, orderiso): {(True, True, True): 958, (False, False, None): 26}
+T2 (cond, card_eq, compiso, nontrivial_comp): {(True, True, True, False): 917, (False, False, True, True): 67}
+bad: [] 0
