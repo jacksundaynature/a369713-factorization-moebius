@@ -1,6 +1,6 @@
 # ANS-268 (claude): 下側区間 [0̂, x] の自己同型群(論文 5 の 7.4 節、問題 5)
 
-日付: 2026-12-16 19:57 JST。著者は Claude 系の AI(証明と最初の計算は担当の AI、点検と 2 つめのプログラムは別の Claude)。別系統の AI による査読はまだ無い。人は確認していない。文献の検索はしていない(自分の公開リポジトリには既出の記述が無いことだけを見た)。定理 B のうち、一意な分解(Aut = C ⋊ G)と「小さい成分が無ければ原子への作用で決まる」は Lean で証明済み(`../lean/ClassificationAut.lean` の `aut_decomp_exists`、`aut_decomp_unique`、`aut_eq_of_atoms`)。定理 A と、C の構造・位数は Lean に無い。
+日付: 2026-12-16 19:57 JST。著者は Claude 系の AI(証明と最初の計算は担当の AI、点検と 2 つめのプログラムは別の Claude)。別系統の AI による査読はまだ無い。人は確認していない。文献の検索はしていない(自分の公開リポジトリには既出の記述が無いことだけを見た)。定理 B の 1 と 2 のうち、一意な分解(Aut = C ⋊ G)、「小さい成分が無ければ原子への作用で決まる」、C が初等可換 2 群で個数が 4^a·2^b であることは Lean で証明済み(`../lean/ClassificationAut.lean` の `aut_decomp_exists`、`aut_decomp_unique`、`aut_eq_of_atoms`、`../lean/ClassificationAut2.lean` の `atomFix_invol`、`atomFix_comm`、`card_atomFix`)。定理 A、定理 B の 3、|Aut| を |G| で表す式の文面は Lean に無い。
 記号と前提は論文 5(`../papers/intervals/paper.md`)に従う。使うもの: 定理 1.1、定理 1.2(Lean `theorem12'`)、定理 2.2(`component_decomp`)、命題 3.7(`localIso_deg2`、`localIso_deg3_iff`)、補題 6.11(`lemmaS`)。
 
 x は正規形、K_1, …, K_r をその連結成分とする。「小さい成分」は定理 1.2 の 9 種のもの。A_K = Aut ↓K、G_K = K の自己貼り合わせから来る自己同型の群、C_K = ↓K の原子を全部固定する自己同型の群。

@@ -5549,7 +5549,7 @@ theorem ici_not_iso_of_free_of_not_free {s' : Multiset β} (x : MultisetPartitio
 * `aut_decomp_exists`, `aut_decomp_unique`: every automorphism of [0̂, x] is Ψ ∘ γ with Ψ induced by a gluing and γ fixing all atoms, in exactly one way. (Since the automorphisms fixing all atoms are a normal subgroup, this is the semidirect product of ANS-268.)
 * `aut_eq_of_atoms`: if x has no component of the nine small kinds, an automorphism is determined by its action on the atoms.
 * `gluing_fix_atoms_eq_refl`: for every x, an automorphism that maps simple elements to simple elements and back and fixes all atoms is the identity.
-* Not in Lean: the structure and the order 4^a 2^b of the group fixing all atoms, the wreath products (Theorem A).
+* The structure and the order of the group fixing all atoms are in `ClassificationAut2.lean`. Not in Lean: the wreath products (Theorem A).
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 theorems use `[propext, Classical.choice, Quot.sound]` only; 6.4 s, 3.1 GB.
 
@@ -5576,4 +5576,39 @@ theorem aut_decomp_exists (hxN : IsNormal (nonunit x.blocks)) (Φ : Set.Iic x �
 theorem aut_decomp_unique (Ψ Ψ' γ γ' : Set.Iic x ≃o Set.Iic x) (hg : Good Ψ) (hg' : Good Ψ')
     (hγ : ∀ z : Set.Iic x, IsAtomZ z.1 → γ z = z) (hγ' : ∀ z : Set.Iic x, IsAtomZ z.1 → γ' z = z)
     (h : γ.trans Ψ = γ'.trans Ψ') : Ψ = Ψ' ∧ γ = γ' :=
+```
+
+## `ClassificationAut2.lean` — the automorphisms fixing all atoms (reviews/ANS-268, Theorem B(1))
+
+1,489 lines; `import ClassificationAut`. Let x be in normal form.
+
+* `atomFix_invol`, `atomFix_comm`: the automorphisms of [0̂, x] that fix all atoms are involutions and commute, so they form an elementary abelian 2-group.
+* `card_atomFix`: their number is 4^a · 2^(m−a), where m is the number of components of the nine small kinds and a the number of those of the form ⟨u⁵⟩. The components are given as an injective family that contains all of them; two equal components cannot occur, because equal blocks lie in the same component.
+* `atomFix_generated`: each of them is a composition of involutions acting on one small component each.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 6 theorems printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 11.6 s, 3.4 GB.
+
+```lean
+abbrev AtomFix (x : MultisetPartition s) :=
+  {γ : Set.Iic x ≃o Set.Iic x // ∀ z : Set.Iic x, IsAtomZ z.1 → γ z = z}
+
+theorem atomFix_generated (hxN : IsNormal (nonunit x.blocks)) (γ : Set.Iic x ≃o Set.Iic x)
+    (hγ : ∀ z : Set.Iic x, IsAtomZ z.1 → γ z = z) :
+    ∃ αs : List (Set.Iic x ≃o Set.Iic x), γ = compL αs ∧ ∀ a ∈ αs, AFactor x a :=
+
+theorem atomFix_invol (hxN : IsNormal (nonunit x.blocks)) (γ : Set.Iic x ≃o Set.Iic x)
+    (hγ : ∀ z : Set.Iic x, IsAtomZ z.1 → γ z = z) : ∀ z, γ (γ z) = z :=
+
+theorem atomFix_comm (hxN : IsNormal (nonunit x.blocks)) (γ γ' : Set.Iic x ≃o Set.Iic x)
+    (hγ : ∀ z : Set.Iic x, IsAtomZ z.1 → γ z = z)
+    (hγ' : ∀ z : Set.Iic x, IsAtomZ z.1 → γ' z = z) : γ.trans γ' = γ'.trans γ :=
+
+theorem card_atomFix (hxN : IsNormal (nonunit x.blocks)) {m : ℕ}
+    (Ks : Fin m → Multiset (Multiset α))
+    (hK : ∀ i, NineKind (Ks i) ∧ SplitOff (nonunit x.blocks) (Ks i))
+    (hinj : Function.Injective Ks)
+    (hall : ∀ K, NineKind K → SplitOff (nonunit x.blocks) K → ∃ i, Ks i = K) :
+    Nat.card (AtomFix x) =
+      4 ^ (Finset.univ.filter (fun i => ∃ u, Ks i = {{u, u, u, u, u}})).card *
+        2 ^ (m - (Finset.univ.filter (fun i => ∃ u, Ks i = {{u, u, u, u, u}})).card) :=
 ```
