@@ -5409,7 +5409,7 @@ theorem component_decomp {s : Multiset α} (x : MultisetPartition s) :
 
 * `theorem12`: for x, y in normal form, every isomorphism Φ : [0̂, x] → [0̂, y] is Ψ ∘ α, where Ψ is induced by a gluing and α is a finite composition of automorphisms, each of which is an involution and acts only on the part below one component K of the nine kinds (`ActsOn`): z̄ is split into the blocks that divide a block of K and the rest, and the rest is fixed.
 * `nineKind_eq_or_disjoint`: two such components are equal or have no common block.
-* Difference from the paper: the paper's α has one factor for each component; here several factors may belong to the same component, and collecting them is not formalized.
+* Difference from the paper: the paper's α has one factor for each component; here several factors may belong to the same component, they are collected in `ClassificationStrong2.lean`.
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors; `theorem12`, `strong_repair` and `nineKind_eq_or_disjoint` use `[propext, Classical.choice, Quot.sound]` only (checked with a separate file); 6.0 s, 3.1 GB.
 
@@ -5445,4 +5445,23 @@ theorem theorem12 (hxN : IsNormal (nonunit x.blocks)) (hyN : IsNormal (nonunit y
 theorem nineKind_eq_or_disjoint {Z K K' : Multiset (Multiset α)} (hK : NineKind K)
     (hS : SplitOff Z K) (hK' : NineKind K') (hS' : SplitOff Z K') :
     K = K' ∨ ∀ B ∈ K, B ∉ K' :=
+```
+
+## `ClassificationStrong2.lean` — Theorem 1.2 with one factor per component
+
+272 lines; `import ClassificationStrong`. `theorem12'` is Theorem 1.2 of `../papers/intervals/` in the form of the paper: α is a composition of automorphisms a₁, …, a_r belonging to distinct components K₁, …, K_r of the nine kinds, each acting only on the part below its component (`ActsOn`). `actsOn_trans` and `actsOn_comm`: two automorphisms acting on the same component compose to one acting on it; automorphisms acting on different components commute.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 5.2 s, 3.0 GB.
+
+```lean
+theorem theorem12' (hxN : IsNormal (nonunit x.blocks)) (hyN : IsNormal (nonunit y.blocks))
+    (Φ : Set.Iic x ≃o Set.Iic y) :
+    ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α)
+      (Ψ : Set.Iic x ≃o Set.Iic y) (L : List (Multiset (Multiset α) × (Set.Iic x ≃o Set.Iic x))),
+      Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ ∧
+      (∀ z, nonunit (Ψ z).1.blocks = (nonunit z.1.blocks).map ψ) ∧
+      (∀ z, Φ z = Ψ (compL (L.map Prod.snd) z)) ∧
+      (L.map Prod.fst).Nodup ∧
+      (∀ p ∈ L, NineKind p.1 ∧ SplitOff (nonunit x.blocks) p.1 ∧ ActsOn p.1 p.2) ∧
+      (∀ p ∈ L, ∀ q ∈ L, p.1 ≠ q.1 → ∀ B ∈ p.1, B ∉ q.1) :=
 ```
