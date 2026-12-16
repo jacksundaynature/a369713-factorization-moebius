@@ -1,0 +1,13 @@
+BATCH 4 2 ['u3v,u2']
+atom graphs 1 2
+atom graphs 2 5
+u3v,u2 {'partner': '{v2,uv3}', 'vertices': 12, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u3v,u2 {'partner': '{uv4}', 'vertices': 12, 'isomorphisms': 1, 'bad_simple': ['{u3v}', '{u3}'], 'eligible': 0, 'fixable': 0, 'fixable_eligible': 0}
+BATCH_DONE 4 2 candidates 30 within_size_limit 30
+BATCH 5 2 ['u4v,u2']
+atom graphs 1 2
+atom graphs 2 5
+u4v,u2 {'partner': '{v2,uv4}', 'vertices': 20, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+BATCH_DONE 5 2 candidates 54 within_size_limit 51
+RESULT {"u3v,u2": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,uv3}", "vertices": 12}, {"bad_simple": ["{u3v}", "{u3}"], "eligible": 0, "fixable": 0, "fixable_eligible": 0, "isomorphisms": 1, "partner": "{uv4}", "vertices": 12}], "u4v,u2": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,uv4}", "vertices": 20}]}
+DONE seconds 0.012 maxrss 12042240

@@ -1,0 +1,22 @@
+LOCAL_PACKING 34 targets 21792 ordered pairs PASS
+MASS 2 raw 2 types 2
+MASS 3 raw 3 types 3
+MASS 4 raw 14 types 12
+MASS 5 raw 39 types 23
+MASS 6 raw 167 types 84
+MASS 7 raw 640 types 204
+MASS 8 raw 2946 types 682
+MASS_MODEL {0: 1, 2: 2, 3: 3, 4: 12, 5: 23, 6: 84, 7: 204, 8: 682} max_normal_form_mass 10 C_base_multiblock 260 PASS
+LOCAL_GOOD u2v 2 2 2
+LOCAL_GOOD u3v 2 1 1
+LOCAL_GOOD u4 2 1 1
+LOCAL_GOOD u5 4 1 1
+SUMMARY s2 sources 2 partners 3 isos 3 eligible 2 fixable 2 eligible_fixable 2
+SUMMARY p44 sources 23 partners 44 isos 59 eligible 51 fixable 51 eligible_fixable 51
+SUMMARY tiny sources 9 partners 16 isos 44 eligible 38 fixable 38 eligible_fixable 38
+DONE seconds 14.567 maxrss 30949376
+R2_BASE u3 u2,u2 1 1
+R2_BASE u3v u2,u2v 2 1
+R2_BASE u4 u2,u3 2 2
+R2_BASE u4v u2,u3v 1 1
+FINAL_DONE seconds 14.567 maxrss 30949376

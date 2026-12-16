@@ -1,0 +1,16 @@
+== a-excluded
+t={u2v,u3} |down|=11 partners=1 isos=1 cross(u2v->nonsimple)=0 [] 0.0s
+t={u2v,uvc} |down|=19 partners=1 isos=2 cross(u2v->nonsimple)=0 [] 0.1s
+== a-allowed
+t={u2v,u2} |down|=7 partners=3 isos=6 cross(u2v->nonsimple)=3 [('{v2,uv2}', 1), ('{uv3}', 1), ('{uv,uv2}', 1)] 0.0s
+t={u2v,uv} |down|=7 partners=3 isos=6 cross(u2v->nonsimple)=3 [('{v2,uv2}', 1), ('{uv3}', 1), ('{uv,uv2}', 1)] 0.0s
+t={u2v,uv2} |down|=15 partners=2 isos=8 cross(u2v->nonsimple)=4 [('{vc2,uc2}', 2), ('{uv2,u2v}', 2)] 0.0s
+t={u2v,u2c} |down|=15 partners=2 isos=8 cross(u2v->nonsimple)=4 [('{vc2,uc2}', 2), ('{uv2,u2v}', 2)] 0.0s
+t={u2v,u2v} |down|=10 partners=1 isos=4 cross(u2v->nonsimple)=2 [('{uv2,uv2}', 2)] 0.0s
+== b
+t={u2v,u2c2} |down|=34 partners=1 isos=1 cross(u2v->nonsimple)=0 [] 0.4s
+t={u2v,uv3} |down|=26 partners=3 isos=3 cross(u2v->nonsimple)=0 [] 0.1s
+t={u2v,u2cd} |down|=42 partners=1 isos=2 cross(u2v->nonsimple)=0 [] 12.4s
+== d
+t={u2v,uv2,v2} |down|=26 partners=3 isos=3 cross(u2v->nonsimple)=0 [] 0.1s
+t={u2v,u2c,uc} |down|=26 partners=3 isos=3 cross(u2v->nonsimple)=0 [] 0.1s

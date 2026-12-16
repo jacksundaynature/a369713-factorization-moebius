@@ -1,0 +1,5 @@
+objects (mass<=8): 1010 0.3s
+classes 364 nontrivial 121 2.0s
+N computed; one-pass N differs from iterated N for 0 objects
+same-class distinct-N pairs (star) 522 violations (no psi between N) 0 [] 3.1s
+converse: candidate non-iso pairs tested 49 violations 0 3.2s

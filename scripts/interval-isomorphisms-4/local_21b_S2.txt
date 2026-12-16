@@ -1,0 +1,2 @@
+S2 uv2+v2 |[0,t]| = 26 no crossing [] 0s
+S2 u2c+uc |[0,t]| = 26 no crossing [] 0s

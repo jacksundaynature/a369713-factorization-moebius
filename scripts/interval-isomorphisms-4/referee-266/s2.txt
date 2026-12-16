@@ -1,0 +1,21 @@
+t = {u2,u3v} |down| = 12 rank 4 atoms 2 colours<= 4
+  partners: ['{uv4}', '{v2,uv3}']
+  partner {uv4} #isos 1
+     iso with bad elements: [('{u2,u3v}', '{uv4}'), ('{u2,u2v}', '{uv3}'), ('{u2,u3}', '{v4}'), ('{u3v}', '{v2,uv2}'), ('{u2,u2}', '{v3}'), ('{u3}', '{v2,v2}')]
+     watch u3v : #isos sending it to non-simple = 1
+     watch u2v : #isos sending it to non-simple = 0
+     watch u3 : #isos sending it to non-simple = 1
+  partner {v2,uv3} #isos 1
+     watch u3v : #isos sending it to non-simple = 0
+     watch u2v : #isos sending it to non-simple = 0
+     watch u3 : #isos sending it to non-simple = 0
+  time 0.0s
+t = {u2,u4v} |down| = 20 rank 5 atoms 2 colours<= 4
+  partners: ['{v2,uv4}']
+  partner {v2,uv4} #isos 1
+     watch u4v : #isos sending it to non-simple = 0
+     watch u3v : #isos sending it to non-simple = 0
+     watch u2v : #isos sending it to non-simple = 0
+     watch u4 : #isos sending it to non-simple = 0
+     watch u3 : #isos sending it to non-simple = 0
+  time 0.0s

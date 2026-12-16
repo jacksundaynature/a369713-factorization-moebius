@@ -1,0 +1,17 @@
+== c
+t={u2v,u2,u2} |down|=10 partners=2 isos=2 cross(u2v->nonsimple)=0 [] 0.0s
+t={u2v,u2,uv} |down|=12 partners=2 isos=4 cross(u2v->nonsimple)=0 [] 0.0s
+t={u2v,u2,uv2} |down|=26 partners=3 isos=3 cross(u2v->nonsimple)=0 [] 0.1s
+t={u2v,u2,u2c} |down|=24 partners=2 isos=4 cross(u2v->nonsimple)=0 [] 0.1s
+t={u2v,u2,u2v} |down|=16 partners=2 isos=2 cross(u2v->nonsimple)=0 [] 0.0s
+t={u2v,uv,uv} |down|=10 partners=2 isos=2 cross(u2v->nonsimple)=0 [] 0.0s
+t={u2v,uv,uv2} |down|=24 partners=2 isos=4 cross(u2v->nonsimple)=0 [] 0.1s
+t={u2v,uv,u2c} |down|=26 partners=3 isos=3 cross(u2v->nonsimple)=0 [] 0.1s
+t={u2v,uv,u2v} |down|=16 partners=2 isos=2 cross(u2v->nonsimple)=0 [] 0.0s
+t={u2v,uv2,uv2} |down|=36 partners=2 isos=2 cross(u2v->nonsimple)=0 [] 0.3s
+t={u2v,uv2,u2c} |down|=56 partners=1 isos=2 cross(u2v->nonsimple)=0 [] 2.5s
+t={u2v,uv2,u2v} |down|=36 partners=2 isos=2 cross(u2v->nonsimple)=0 [] 0.3s
+t={u2v,u2c,u2c} |down|=36 partners=2 isos=2 cross(u2v->nonsimple)=0 [] 0.3s
+t={u2v,u2c,u2v} |down|=36 partners=2 isos=2 cross(u2v->nonsimple)=0 [] 0.3s
+t={u2v,u2v,u2v} |down|=20 partners=1 isos=2 cross(u2v->nonsimple)=0 [] 0.0s
+t={u2v,u2c,u2d} |down|=54 partners=1 isos=6 cross(u2v->nonsimple)=0 [] 2.4s

@@ -1,0 +1,7 @@
+T = (1, 1) |[0,t]| = 7 rank 3 atoms 2  crossing possible [((0, 2), (1, 2)), ((1, 3),), ((1, 1), (1, 2))] 0s
+T = (2, 0) |[0,t]| = 7 rank 3 atoms 2  crossing possible [((0, 2), (1, 2)), ((1, 3),), ((1, 1), (1, 2))] 0s
+T = (1, 1, 1) |[0,t]| = 19 rank 4 atoms 4  no crossing [] 1s
+T = (1, 2) |[0,t]| = 15 rank 4 atoms 3  crossing possible [((0, 1, 2), (1, 0, 2)), ((1, 2), (2, 1))] 1s
+T = (2, 0, 1) |[0,t]| = 15 rank 4 atoms 3  crossing possible [((0, 1, 2), (1, 0, 2)), ((1, 2), (2, 1))] 1s
+T = (2, 1) |[0,t]| = 10 rank 4 atoms 2  crossing possible [((1, 2), (1, 2))] 1s
+T = (3, 0) |[0,t]| = 11 rank 4 atoms 2  no crossing [] 1s

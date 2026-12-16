@@ -1,0 +1,2 @@
+{'x': 6034, 'auts': 9041, 'capped': 0, 'good auts': 9027, 'bad auts': 14, 'bad simple (3,) rank 2': 4, 'bad auts whose twin-rule psi is a monomial-induced automorphism': 14, 'bad simple (4,) rank 3': 3, 'bad simple (2, 1) rank 2': 12} 81.0s
+python3 aut_twins.py 300 5000 q1.pkl q2.pkl q3.pkl q4.pkl q5.pkl p5_5.pkl  80.63s user 0.35s system 99% cpu 1:20.99 total

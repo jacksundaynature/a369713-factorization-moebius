@@ -1,0 +1,5 @@
+TINY [(2, 1), (2, 0)] twin pairs [[((1, 1), (2, 0)), ((2, 1),)]] patterns(all isos) [(False,), (True,)] patterns(Aut) [(False,), (True,)] OK
+TINY [(2, 1), (1, 1)] twin pairs [[((1, 1), (2, 0)), ((2, 1),)]] patterns(all isos) [(False,), (True,)] patterns(Aut) [(False,), (True,)] OK
+TINY [(2, 1), (1, 2)] twin pairs [[((0, 2), (1, 1)), ((1, 2),)], [((1, 1), (2, 0)), ((2, 1),)]] patterns(all isos) [(False, False), (True, True)] patterns(Aut) [(False, False), (True, True)] OK
+TINY [(2, 1, 0), (2, 0, 1)] twin pairs [[((1, 0, 1), (2, 0, 0)), ((2, 0, 1),)], [((1, 1, 0), (2, 0, 0)), ((2, 1, 0),)]] patterns(all isos) [(False, False), (True, True)] patterns(Aut) [(False, False), (True, True)] OK
+TINY [(2, 1), (2, 1)] twin pairs [[((1, 1), (2, 0)), ((2, 1),)]] patterns(all isos) [(False,), (True,)] patterns(Aut) [(False,), (True,)] OK

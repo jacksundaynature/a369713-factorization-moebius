@@ -1,0 +1,4 @@
+V (2, 1) |Aut| 2 good 2 good&induced 2
+V (3, 1) |Aut| 2 good 1 good&induced 1
+V (4, 0) |Aut| 2 good 1 good&induced 1
+V (5, 0) |Aut| 4 good 1 good&induced 1

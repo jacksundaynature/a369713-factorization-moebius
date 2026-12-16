@@ -1,0 +1,5 @@
+1 brute force 2 atom_sets 2
+2 brute force 5 atom_sets 5
+3 brute force 14 atom_sets 14
+4 brute force 38 atom_sets 38
+5 extensions of the a=4 list 107 atom_sets 107

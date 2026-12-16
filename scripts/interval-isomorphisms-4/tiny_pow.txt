@@ -1,0 +1,4 @@
+[(5,)] partners 1 pairs [[((2,), (2,)), ((3,),)], [((2,), (3,)), ((4,),)]] all [(False, False), (False, True), (True, False), (True, True)] Aut [(False, False), (False, True), (True, False), (True, True)] OK
+[(3,), (2,)] partners 2 pairs [[((2,), (2,)), ((3,),)]] all [(False,), (True,)] Aut [(False,), (True,)] OK
+[(3,), (3,)] partners 1 pairs [[((2,), (2,)), ((3,),)]] all [(False,), (True,)] Aut [(False,), (True,)] OK
+[(4,), (2,)] partners 1 pairs [[((2,), (2,)), ((3,),)], [((2,), (3,)), ((4,),)]] all [(False, False), (False, True)] Aut [(False, False), (False, True)] OK

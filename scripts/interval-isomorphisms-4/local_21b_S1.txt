@@ -1,0 +1,17 @@
+S1 u2+u2 |[0,t]| = 10 no crossing [] 0s
+S1 u2+uv |[0,t]| = 12 no crossing [] 0s
+S1 u2+uv2 |[0,t]| = 26 no crossing [] 0s
+S1 u2+u2c |[0,t]| = 24 no crossing [] 0s
+S1 u2+u2v |[0,t]| = 16 no crossing [] 0s
+S1 uv+uv |[0,t]| = 10 no crossing [] 0s
+S1 uv+uv2 |[0,t]| = 24 no crossing [] 0s
+S1 uv+u2c |[0,t]| = 26 no crossing [] 0s
+S1 uv+u2v |[0,t]| = 16 no crossing [] 0s
+S1 uv2+uv2 |[0,t]| = 36 no crossing [] 1s
+S1 uv2+u2c |[0,t]| = 56 no crossing [] 4s
+S1 uv2+u2v |[0,t]| = 36 no crossing [] 4s
+S1 u2c+u2c |[0,t]| = 36 no crossing [] 5s
+S1 u2c+u2v |[0,t]| = 36 no crossing [] 5s
+S1 u2v+u2v |[0,t]| = 20 no crossing [] 5s
+S1 u2c+u2d |[0,t]| = 54 no crossing [] 6s
+done

@@ -1,0 +1,6 @@
+pool 4850
+WL groups 1694 nontrivial 390 15.5s
+classes 4379 nontrivial 372 nontrivial with an X maximal block 316 pairs 634
+isomorphic pairs violating the criterion: 0
+59.1s
+python3 check.py p1.pkl p2_13.pkl p3_13.pkl p4_5.pkl p4_13.pkl p5_5.pkl  58.84s user 0.26s system 99% cpu 59.143 total

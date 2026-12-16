@@ -1,0 +1,11 @@
+C 1 NB 7 mass 2 14 kept 132 of 132 0.0s
+C 2 NB 6 mass 2 14 kept 1965 of 3132 0.5s
+C 3 NB 5 mass 2 14 kept 3136 of 18838 6.5s
+C 4 NB 5 mass 2 13 kept 1068 of 13998 16.5s
+C 5 NB 4 mass 2 13 kept 101 of 11808 80.1s
+pool 6402
+WL groups 1981 nontrivial 411 22.7s
+classes 5753 nontrivial 514 nontrivial with an X maximal block 429 pairs 872
+isomorphic pairs violating the criterion: 0
+108.3s
+python3 check.py q1.pkl q2.pkl q3.pkl q4.pkl q5.pkl p5_5.pkl  107.85s user 0.47s system 99% cpu 1:48.33 total

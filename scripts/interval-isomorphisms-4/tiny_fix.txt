@@ -1,0 +1,10 @@
+[(5,)] |[0,K]| = 7 |Aut| = 4 isos 4 bad 3 fixed by Aut 3 OK
+[(3,), (2,)] |[0,K]| = 5 |Aut| = 2 isos 4 bad 1 fixed by Aut 1 OK
+[(3,), (3,)] |[0,K]| = 6 |Aut| = 2 isos 2 bad 1 fixed by Aut 1 OK
+[(4,), (2,)] |[0,K]| = 8 |Aut| = 2 isos 2 bad 1 fixed by Aut 1 OK
+[(2, 1), (2, 0)] |[0,K]| = 7 |Aut| = 2 isos 6 bad 2 fixed by Aut 2 OK
+[(2, 1), (1, 1)] |[0,K]| = 7 |Aut| = 2 isos 6 bad 2 fixed by Aut 2 OK
+[(2, 1), (1, 2)] |[0,K]| = 15 |Aut| = 4 isos 8 bad 4 fixed by Aut 4 OK
+[(2, 1, 0), (2, 0, 1)] |[0,K]| = 15 |Aut| = 4 isos 8 bad 4 fixed by Aut 4 OK
+[(2, 1), (2, 1)] |[0,K]| = 10 |Aut| = 4 isos 4 bad 2 fixed by Aut 2 OK
+all OK

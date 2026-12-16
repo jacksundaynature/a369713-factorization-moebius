@@ -1,0 +1,93 @@
+BATCH 4 2 ['u2v,u3', 'u2v,u2,u2', 'u2v,u2,uv', 'u2v,uv,uv']
+atom graphs 1 2
+atom graphs 2 5
+u2v,u2,u2 {'partner': '{v2,v2,uv2}', 'vertices': 10, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv,uv {'partner': '{v2,v2,uv2}', 'vertices': 10, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2,uv {'partner': '{v2,uv,uv2}', 'vertices': 12, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+u2v,u2,u2 {'partner': '{uv,uv,uv2}', 'vertices': 10, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv,uv {'partner': '{uv,uv,uv2}', 'vertices': 10, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2,uv {'partner': '{uv,uv3}', 'vertices': 12, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 0, 'fixable': 0, 'fixable_eligible': 0}
+u2v,u3 {'partner': '{v3,uv2}', 'vertices': 11, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+BATCH_DONE 4 2 candidates 30 within_size_limit 30
+BATCH 4 4 ['u2v,uvw']
+atom graphs 1 2
+atom graphs 2 5
+atom graphs 3 14
+atom graphs 4 38
+u2v,uvw {'partner': '{vw2,uvw}', 'vertices': 19, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+BATCH_DONE 4 4 candidates 82 within_size_limit 78
+BATCH 5 4 ['u2v,u2w2']
+atom graphs 1 2
+atom graphs 2 5
+atom graphs 3 14
+atom graphs 4 38
+u2v,u2w2 {'partner': '{v2w2,uw2}', 'vertices': 34, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+BATCH_DONE 5 4 candidates 331 within_size_limit 321
+BATCH 5 3 ['u2v,uv3', 'u2v,u2,uv2', 'u2v,u2,u2w', 'u2v,uv,uv2', 'u2v,uv,u2w', 'u2v,uv2,v2', 'u2v,u2w,uw']
+atom graphs 1 2
+atom graphs 2 5
+atom graphs 3 14
+u2v,u2,u2w {'partner': '{w2,vw2,uw2}', 'vertices': 24, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+u2v,uv,uv2 {'partner': '{w2,vw2,uw2}', 'vertices': 24, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+u2v,uv3 {'partner': '{vw,vw2,uw2}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': ['{uv3}', '{v3}'], 'eligible': 0, 'fixable': 0, 'fixable_eligible': 0}
+u2v,u2,uv2 {'partner': '{vw,vw2,uw2}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv,u2w {'partner': '{vw,vw2,uw2}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv2,v2 {'partner': '{vw,vw2,uw2}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2w,uw {'partner': '{vw,vw2,uw2}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv3 {'partner': '{v2,uv2,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': ['{uv3}', '{v3}'], 'eligible': 0, 'fixable': 0, 'fixable_eligible': 0}
+u2v,u2,uv2 {'partner': '{v2,uv2,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv,u2w {'partner': '{v2,uv2,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv2,v2 {'partner': '{v2,uv2,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2w,uw {'partner': '{v2,uv2,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2,u2w {'partner': '{uv,uv2,u2v}', 'vertices': 24, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+u2v,uv,uv2 {'partner': '{uv,uv2,u2v}', 'vertices': 24, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+u2v,uv3 {'partner': '{uv3,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2,uv2 {'partner': '{uv3,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 0, 'fixable': 0, 'fixable_eligible': 0}
+u2v,uv,u2w {'partner': '{uv3,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 0, 'fixable': 0, 'fixable_eligible': 0}
+u2v,uv2,v2 {'partner': '{uv3,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 0, 'fixable': 0, 'fixable_eligible': 0}
+u2v,u2w,uw {'partner': '{uv3,u2v}', 'vertices': 26, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 0, 'fixable': 0, 'fixable_eligible': 0}
+BATCH_DONE 5 3 candidates 185 within_size_limit 176
+BATCH 5 5 ['u2v,u2wa']
+atom graphs 1 2
+atom graphs 2 5
+atom graphs 3 14
+atom graphs 4 38
+atom graphs 5 107
+u2v,u2wa {'partner': '{vwa2,ua2}', 'vertices': 42, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+BATCH_DONE 5 5 candidates 354 within_size_limit 348
+BATCH 5 2 ['u2v,u2,u2v', 'u2v,uv,u2v']
+atom graphs 1 2
+atom graphs 2 5
+u2v,u2,u2v {'partner': '{v2,uv2,uv2}', 'vertices': 16, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv,u2v {'partner': '{v2,uv2,uv2}', 'vertices': 16, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2,u2v {'partner': '{uv,uv2,uv2}', 'vertices': 16, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv,u2v {'partner': '{uv,uv2,uv2}', 'vertices': 16, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+BATCH_DONE 5 2 candidates 54 within_size_limit 41
+BATCH 6 3 ['u2v,uv2,uv2', 'u2v,uv2,u2v', 'u2v,u2w,u2w', 'u2v,u2w,u2v']
+atom graphs 1 2
+atom graphs 2 5
+atom graphs 3 14
+u2v,uv2,uv2 {'partner': '{vw2,vw2,uw2}', 'vertices': 36, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv2,u2v {'partner': '{vw2,vw2,uw2}', 'vertices': 36, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2w,u2w {'partner': '{vw2,vw2,uw2}', 'vertices': 36, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2w,u2v {'partner': '{vw2,vw2,uw2}', 'vertices': 36, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv2,uv2 {'partner': '{uv2,uv2,u2v}', 'vertices': 36, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,uv2,u2v {'partner': '{uv2,uv2,u2v}', 'vertices': 36, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2w,u2w {'partner': '{uv2,uv2,u2v}', 'vertices': 36, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+u2v,u2w,u2v {'partner': '{uv2,uv2,u2v}', 'vertices': 36, 'isomorphisms': 1, 'bad_simple': [], 'eligible': 1, 'fixable': 1, 'fixable_eligible': 1}
+BATCH_DONE 6 3 candidates 439 within_size_limit 359
+BATCH 6 4 ['u2v,uv2,u2w', 'u2v,u2w,u2a']
+atom graphs 1 2
+atom graphs 2 5
+atom graphs 3 14
+atom graphs 4 38
+u2v,u2w,u2a {'partner': '{wa2,va2,ua2}', 'vertices': 54, 'isomorphisms': 6, 'bad_simple': [], 'eligible': 6, 'fixable': 6, 'fixable_eligible': 6}
+u2v,uv2,u2w {'partner': '{vw2,v2w,uw2}', 'vertices': 56, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+BATCH_DONE 6 4 candidates 1096 within_size_limit 1044
+BATCH 6 2 ['u2v,u2v,u2v']
+atom graphs 1 2
+atom graphs 2 5
+u2v,u2v,u2v {'partner': '{uv2,uv2,uv2}', 'vertices': 20, 'isomorphisms': 2, 'bad_simple': [], 'eligible': 2, 'fixable': 2, 'fixable_eligible': 2}
+BATCH_DONE 6 2 candidates 100 within_size_limit 41
+RESULT {"u2v,u2,u2": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,v2,uv2}", "vertices": 10}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv,uv,uv2}", "vertices": 10}], "u2v,u2,u2v": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,uv2,uv2}", "vertices": 16}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv,uv2,uv2}", "vertices": 16}], "u2v,u2,u2w": [{"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{w2,vw2,uw2}", "vertices": 24}, {"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{uv,uv2,u2v}", "vertices": 24}], "u2v,u2,uv": [{"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{v2,uv,uv2}", "vertices": 12}, {"bad_simple": [], "eligible": 0, "fixable": 0, "fixable_eligible": 0, "isomorphisms": 2, "partner": "{uv,uv3}", "vertices": 12}], "u2v,u2,uv2": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{vw,vw2,uw2}", "vertices": 26}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,uv2,u2v}", "vertices": 26}, {"bad_simple": [], "eligible": 0, "fixable": 0, "fixable_eligible": 0, "isomorphisms": 1, "partner": "{uv3,u2v}", "vertices": 26}], "u2v,u2v,u2v": [{"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{uv2,uv2,uv2}", "vertices": 20}], "u2v,u2w,u2a": [{"bad_simple": [], "eligible": 6, "fixable": 6, "fixable_eligible": 6, "isomorphisms": 6, "partner": "{wa2,va2,ua2}", "vertices": 54}], "u2v,u2w,u2v": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{vw2,vw2,uw2}", "vertices": 36}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv2,uv2,u2v}", "vertices": 36}], "u2v,u2w,u2w": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{vw2,vw2,uw2}", "vertices": 36}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv2,uv2,u2v}", "vertices": 36}], "u2v,u2w,uw": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{vw,vw2,uw2}", "vertices": 26}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,uv2,u2v}", "vertices": 26}, {"bad_simple": [], "eligible": 0, "fixable": 0, "fixable_eligible": 0, "isomorphisms": 1, "partner": "{uv3,u2v}", "vertices": 26}], "u2v,u2w2": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2w2,uw2}", "vertices": 34}], "u2v,u2wa": [{"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{vwa2,ua2}", "vertices": 42}], "u2v,u3": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v3,uv2}", "vertices": 11}], "u2v,uv,u2v": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,uv2,uv2}", "vertices": 16}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv,uv2,uv2}", "vertices": 16}], "u2v,uv,u2w": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{vw,vw2,uw2}", "vertices": 26}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,uv2,u2v}", "vertices": 26}, {"bad_simple": [], "eligible": 0, "fixable": 0, "fixable_eligible": 0, "isomorphisms": 1, "partner": "{uv3,u2v}", "vertices": 26}], "u2v,uv,uv": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,v2,uv2}", "vertices": 10}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv,uv,uv2}", "vertices": 10}], "u2v,uv,uv2": [{"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{w2,vw2,uw2}", "vertices": 24}, {"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{uv,uv2,u2v}", "vertices": 24}], "u2v,uv2,u2v": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{vw2,vw2,uw2}", "vertices": 36}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv2,uv2,u2v}", "vertices": 36}], "u2v,uv2,u2w": [{"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{vw2,v2w,uw2}", "vertices": 56}], "u2v,uv2,uv2": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{vw2,vw2,uw2}", "vertices": 36}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv2,uv2,u2v}", "vertices": 36}], "u2v,uv2,v2": [{"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{vw,vw2,uw2}", "vertices": 26}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{v2,uv2,u2v}", "vertices": 26}, {"bad_simple": [], "eligible": 0, "fixable": 0, "fixable_eligible": 0, "isomorphisms": 1, "partner": "{uv3,u2v}", "vertices": 26}], "u2v,uv3": [{"bad_simple": ["{uv3}", "{v3}"], "eligible": 0, "fixable": 0, "fixable_eligible": 0, "isomorphisms": 1, "partner": "{vw,vw2,uw2}", "vertices": 26}, {"bad_simple": ["{uv3}", "{v3}"], "eligible": 0, "fixable": 0, "fixable_eligible": 0, "isomorphisms": 1, "partner": "{v2,uv2,u2v}", "vertices": 26}, {"bad_simple": [], "eligible": 1, "fixable": 1, "fixable_eligible": 1, "isomorphisms": 1, "partner": "{uv3,u2v}", "vertices": 26}], "u2v,uvw": [{"bad_simple": [], "eligible": 2, "fixable": 2, "fixable_eligible": 2, "isomorphisms": 2, "partner": "{vw2,uvw}", "vertices": 19}]}
+DONE seconds 11.96 maxrss 150978560

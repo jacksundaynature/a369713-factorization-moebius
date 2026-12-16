@@ -1,0 +1,2 @@
+{'x': 688, 'skipped': 8, 'isos': 98195, 'bad': 698, 'fixed': 698, 'fail': 0, 'withsmall': 55, 'toomany': 0} 179.2s
+finished

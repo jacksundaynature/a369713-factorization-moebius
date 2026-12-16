@@ -1,0 +1,9 @@
+K={u5} |down|=7 |Aut|=4 twins=['{u2,u2}', '{u2,u3}', '{u3}', '{u4}'] partners=['{u5}'] isos=4 fixable=4 bad-outside-twins=0 badsets=[(), ('{u2,u2}', '{u2,u3}', '{u3}', '{u4}'), ('{u2,u2}', '{u3}'), ('{u2,u3}', '{u4}')] 0.0s
+K={u2,u3} |down|=5 |Aut|=2 twins=['{u2,u2}', '{u3}'] partners=['{u2,u3}', '{u4}'] isos=4 fixable=2 bad-outside-twins=2 badsets=[(), ('{u2,u2}', '{u2,u3}', '{u3}'), ('{u2,u2}', '{u3}'), ('{u2,u3}',)] 0.0s
+K={u3,u3} |down|=6 |Aut|=2 twins=['{u2,u2}', '{u3}'] partners=['{u3,u3}'] isos=2 fixable=2 bad-outside-twins=0 badsets=[(), ('{u2,u2}', '{u3}')] 0.0s
+K={u2,u4} |down|=8 |Aut|=2 twins=['{u2,u2}', '{u2,u3}', '{u3}', '{u4}'] partners=['{u2,u4}'] isos=2 fixable=2 bad-outside-twins=0 badsets=[(), ('{u2,u3}', '{u4}')] 0.0s
+K={u2,u2v} |down|=7 |Aut|=2 twins=['{u2v}', '{uv,u2}'] partners=['{v2,uv2}', '{uv3}', '{uv,uv2}'] isos=6 fixable=4 bad-outside-twins=2 badsets=[(), ('{u2,u2v}', '{u2,u2}'), ('{u2,u2v}', '{u2,u2}', '{u2v}', '{uv,u2}'), ('{u2v}', '{uv,u2}')] 0.0s
+K={uv,u2v} |down|=7 |Aut|=2 twins=['{u2v}', '{uv,u2}'] partners=['{v2,uv2}', '{uv3}', '{uv,uv2}'] isos=6 fixable=4 bad-outside-twins=2 badsets=[(), ('{u2v}', '{uv,u2v}', '{uv,u2}', '{uv,uv}'), ('{u2v}', '{uv,u2}'), ('{uv,u2v}', '{uv,uv}')] 0.0s
+K={uv2,u2v} |down|=15 |Aut|=4 twins=['{u2v}', '{uv,u2}', '{uv2}', '{v2,uv}'] partners=['{vc2,uc2}', '{uv2,u2v}'] isos=8 fixable=8 bad-outside-twins=0 badsets=[(), ('{u2v}', '{uv,u2}', '{uv2}', '{v2,uv}')] 0.0s
+K={u2c,u2v} |down|=15 |Aut|=4 twins=['{u2c}', '{u2v}', '{uc,u2}', '{uv,u2}'] partners=['{vc2,uc2}', '{uv2,u2v}'] isos=8 fixable=8 bad-outside-twins=0 badsets=[(), ('{u2c}', '{u2v}', '{uc,u2}', '{uv,u2}')] 0.0s
+K={u2v,u2v} |down|=10 |Aut|=4 twins=['{u2v}', '{uv,u2}'] partners=['{uv2,uv2}'] isos=4 fixable=4 bad-outside-twins=0 badsets=[(), ('{u2v}', '{uv,u2}')] 0.0s

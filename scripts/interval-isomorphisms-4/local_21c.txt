@@ -1,0 +1,3 @@
+T = (2, 0, 2) |[0,t]| = 34 rank 5 atoms 4 partners 1 no crossing [] 1s
+T = (1, 3) |[0,t]| = 26 rank 5 atoms 3 partners 3 no crossing [] 1s
+T = (2, 0, 1, 1) |[0,t]| = 42 rank 5 atoms 5 partners 1 no crossing [] 84s
