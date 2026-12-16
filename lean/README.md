@@ -5549,7 +5549,7 @@ theorem ici_not_iso_of_free_of_not_free {s' : Multiset β} (x : MultisetPartitio
 * `aut_decomp_exists`, `aut_decomp_unique`: every automorphism of [0̂, x] is Ψ ∘ γ with Ψ induced by a gluing and γ fixing all atoms, in exactly one way. (Since the automorphisms fixing all atoms are a normal subgroup, this is the semidirect product of ANS-268.)
 * `aut_eq_of_atoms`: if x has no component of the nine small kinds, an automorphism is determined by its action on the atoms.
 * `gluing_fix_atoms_eq_refl`: for every x, an automorphism that maps simple elements to simple elements and back and fixes all atoms is the identity.
-* The structure and the order of the group fixing all atoms are in `ClassificationAut2.lean`. Not in Lean: the wreath products (Theorem A).
+* The structure and the order of the group fixing all atoms are in `ClassificationAut2.lean`; Theorem A is in `ClassificationAut3.lean`.
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 theorems use `[propext, Classical.choice, Quot.sound]` only; 6.4 s, 3.1 GB.
 
@@ -5611,4 +5611,46 @@ theorem card_atomFix (hxN : IsNormal (nonunit x.blocks)) {m : ℕ}
     Nat.card (AtomFix x) =
       4 ^ (Finset.univ.filter (fun i => ∃ u, Ks i = {{u, u, u, u, u}})).card *
         2 ^ (m - (Finset.univ.filter (fun i => ∃ u, Ks i = {{u, u, u, u, u}})).card) :=
+```
+
+## `ClassificationAut3.lean` — automorphisms and components (reviews/ANS-268, Theorem A)
+
+613 lines; `import ClassificationAut2`, `import ClassificationDecomp`. Let x be in normal form with connected components K₁, …, K_m.
+
+* `aut_permutes_components`, `aut_of_components`: through the isomorphism of [0̂, x] with the product of the lower intervals of the components, the automorphisms are exactly the maps given by a permutation π of the components and isomorphisms ↓K_i → ↓K_{π(i)}. This is Theorem A without the language of wreath products.
+* `card_aut_components`: the number of automorphisms is the sum over π of the products of the numbers of isomorphisms ↓K_i → ↓K_{π(i)}.
+* `card_aut_eq`: it is also the number of automorphisms fixing all atoms (`card_atomFix`) times the number of those induced by gluings.
+
+The decomposition Θ is a hypothesis; `component_decomp` provides it.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 4 theorems use `[propext, Classical.choice, Quot.sound]` only; 5.4 s, 3.1 GB.
+
+```lean
+theorem card_aut_eq (hxN : IsNormal (nonunit x.blocks)) :
+    Nat.card (Set.Iic x ≃o Set.Iic x) =
+      Nat.card (AtomFix x) * Nat.card {Ψ : Set.Iic x ≃o Set.Iic x // Good Ψ} :=
+
+theorem aut_permutes_components (hxN : IsNormal (nonunit x.blocks))
+    (hx : nonunit x.blocks = ∑ i, K i) (hc : ∀ i, Conn (K i))
+    (hcross : ∀ i j, i ≠ j → ∀ A ∈ K i, ∀ B ∈ K j, (A ∩ B).card ≤ 1)
+    (Θ : Set.Iic x ≃o ∀ i, Set.Iic (mkY (K i) (hK2 i)))
+    (hΘ : ∀ f, nonunit (Θ.symm f).1.blocks = ∑ i, nonunit (f i).1.blocks)
+    (Φ : Set.Iic x ≃o Set.Iic x) :
+    ∃ (π : Equiv.Perm (Fin m))
+      (Φi : ∀ i, Set.Iic (mkY (K i) (hK2 i)) ≃o Set.Iic (mkY (K (π i)) (hK2 (π i)))),
+      ∀ f i, Θ (Φ (Θ.symm f)) (π i) = Φi i (f i) :=
+
+theorem aut_of_components (Θ : Set.Iic x ≃o ∀ i, Set.Iic (mkY (K i) (hK2 i)))
+    (π : Equiv.Perm (Fin m))
+    (Φi : ∀ i, Set.Iic (mkY (K i) (hK2 i)) ≃o Set.Iic (mkY (K (π i)) (hK2 (π i)))) :
+    ∃ Φ : Set.Iic x ≃o Set.Iic x, ∀ f i, Θ (Φ (Θ.symm f)) (π i) = Φi i (f i) :=
+
+theorem card_aut_components (hxN : IsNormal (nonunit x.blocks))
+    (hx : nonunit x.blocks = ∑ i, K i) (hc : ∀ i, Conn (K i))
+    (hcross : ∀ i j, i ≠ j → ∀ A ∈ K i, ∀ B ∈ K j, (A ∩ B).card ≤ 1)
+    (Θ : Set.Iic x ≃o ∀ i, Set.Iic (mkY (K i) (hK2 i)))
+    (hΘ : ∀ f, nonunit (Θ.symm f).1.blocks = ∑ i, nonunit (f i).1.blocks) :
+    Nat.card (Set.Iic x ≃o Set.Iic x) =
+      ∑ π : Equiv.Perm (Fin m), ∏ i,
+        Nat.card (Set.Iic (mkY (K i) (hK2 i)) ≃o Set.Iic (mkY (K (π i)) (hK2 (π i)))) :=
 ```
