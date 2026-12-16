@@ -4880,3 +4880,49 @@ theorem paperN_idem (Z : Multiset (Multiset α)) : paperN (paperN Z) = paperN Z 
 theorem iic_iso_paperN {s t : Multiset α} (x : MultisetPartition s) (y : MultisetPartition t)
     (hy : nonunit y.blocks = paperN (nonunit x.blocks)) : Nonempty (Set.Iic x ≃o Set.Iic y) :=
 ```
+
+## `ClassificationC.lean` — Theorem C without hypotheses
+
+2,511 lines; `import ClassificationBase`. It proves the eight small shapes that were a hypothesis of `theoremC_of_base`.
+
+* `theoremC`: if the shape of B is not (2,1), (3), (4), (3,1), (4,1), then V_B is not isomorphic to the lower interval of an element with two or more non-unit blocks (`NoMulti`).
+* `partner_two_one`, `partner_three`, `partner_four`, `partner_31`, `partner_41`: for the five exceptional shapes, an element with two or more non-unit blocks whose lower interval is V_B must have the blocks listed in Theorem 4.1 of `../papers/intervals/`. **Only this direction is proved here**; that the listed elements do occur is not in this file.
+* The paper uses an exhaustive finite computation for these small shapes; here they are excluded by structural arguments (ranks, coatoms and the elements below them).
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 15 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 7.3 s, 3.5 GB.
+
+Main statements:
+
+```lean
+theorem hardS_noMulti [DecidableEq α] [DecidableEq β] (B : Multiset β) (hB : shape B ∈ HardS) :
+    NoMulti α B :=
+
+theorem theoremC [DecidableEq α] [DecidableEq β] :
+    ∀ B : Multiset α, shape B ∉ XS → NoMulti β B :=
+
+theorem partner_two_one [DecidableEq α] [DecidableEq β] {a b : β} (hab : a ≠ b) {s : Multiset α}
+    (x : MultisetPartition s) (hx : IsMulti x)
+    (Φ : Set.Iic x ≃o MultisetPartition ({a, a, b} : Multiset β)) :
+    ∃ E1 E2 : Multiset α, E1.card = 2 ∧ E2.card = 2 ∧ E1 ≠ E2 ∧ nonunit x.blocks = {E1, E2} :=
+
+theorem partner_three [DecidableEq α] [DecidableEq β] (u : β) {s : Multiset α}
+    (x : MultisetPartition s) (hx : IsMulti x)
+    (Φ : Set.Iic x ≃o MultisetPartition (Multiset.replicate 3 u)) :
+    ∃ E : Multiset α, E.card = 2 ∧ nonunit x.blocks = {E, E} :=
+
+theorem partner_four [DecidableEq α] [DecidableEq β] (u : β) {s : Multiset α}
+    (x : MultisetPartition s) (hx : IsMulti x)
+    (Φ : Set.Iic x ≃o MultisetPartition (Multiset.replicate 4 u)) :
+    ∃ g : α, nonunit x.blocks = {Multiset.replicate 2 g, Multiset.replicate 3 g} :=
+
+theorem partner_31 [DecidableEq α] [DecidableEq β] {u v : β} (huv : u ≠ v) {s : Multiset α}
+    (x : MultisetPartition s) (hx : IsMulti x)
+    (Φ : Set.Iic x ≃o MultisetPartition (({0, 1, 1, 1} : Multiset (Fin 2)).map ![u, v])) :
+    ∃ p q : α, p ≠ q ∧ (nonunit x.blocks = {{q, q}, {p, q, q}} ∨
+      nonunit x.blocks = {{p, q}, {p, q, q}}) :=
+
+theorem partner_41 [DecidableEq α] [DecidableEq β] {u v : β} (huv : u ≠ v) {s : Multiset α}
+    (x : MultisetPartition s) (hx : IsMulti x)
+    (Φ : Set.Iic x ≃o MultisetPartition (({0, 1, 1, 1, 1} : Multiset (Fin 2)).map ![u, v])) :
+    ∃ p q : α, p ≠ q ∧ nonunit x.blocks = {{q, q}, {p, q, q, q}} :=
+```

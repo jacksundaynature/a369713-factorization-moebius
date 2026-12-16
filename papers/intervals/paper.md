@@ -83,7 +83,7 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Theorem 3.6 (Theorem G) | Lean | `theoremG` |
 | Proposition 3.7 (local isomorphisms) | hand + finite computation | `check_R2` |
 | Corollary 3.8 (rules I₃, R3, R3G) | Lean | `theoremI3`, `ruleR3`, `ruleR3G`, `family3_iso` |
-| Theorem 4.1 (Theorem C) | hand + finite computation (base $\deg B\le6$); one step Lean | `theoremC_step`, `coatomSplit_lower_interval`, `simple_lowerCover_form`; `check_mass8`, `check_C6` |
+| Theorem 4.1 (Theorem C) | hand + finite computation (base $\deg B\le6$); the "only if" direction and the completeness of the partner lists also Lean (module `ClassificationC.lean`, added after the refereeing) | `theoremC`, `partner_two_one`, `partner_three`, `partner_four`, `partner_31`, `partner_41`, `theoremC_step`, `coatomSplit_lower_interval`, `simple_lowerCover_form`; `check_mass8`, `check_C6` |
 | Corollary 4.3 (family 1) | hand (from 4.1) + finite computation | `check_examples` |
 | Lemma 5.1 (gluing along one atom) | hand; packing step Lean (used inside `ruleR2`) | `gluing_pack` |
 | Theorem 5.2 (rule R2) | Lean (finite part by `decide`); also finite computation | `ruleR2`, `r2Finite`; `check_R2` |
