@@ -93,7 +93,7 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Propositions 6.6, 6.7 | hand (use Theorem 4.1); also Lean, with a different proof of 6.7 (module `ClassificationB.lean`, added after the refereeing) | `prop66`, `prop67` |
 | Lemma 6.4, Propositions 6.8, 6.9 | hand + finite computation; the 23 local cases of 6.9 also Lean (module `ClassificationLocal2.lean`, added after the refereeing) | `check_local`; `Src01.main`, …, `Src23.main` |
 | Theorem 6.10 (Theorem B) | hand | — |
-| Lemma 6.11 (Lemma S) | hand + finite computation | `check_local` |
+| Lemma 6.11 (Lemma S) | hand + finite computation; also Lean, with a different proof without the finite computation (module `ClassificationS.lean`, added after the refereeing) | `lemmaS`, `iso_of_gluing`; `check_local` |
 | Lemma 6.13 (small components) | finite computation | `check_local` |
 | Theorems 1.1, 1.2 | hand (from the above) | `check_mass8` replays Theorem 1.1 for degree $\le8$ |
 | Proposition 7.1 (four rules do not suffice) | Lean | `cex_iso`, `cex_not_ruleEquiv` |

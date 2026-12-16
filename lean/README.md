@@ -5135,3 +5135,58 @@ theorem main {α β : Type*} [DecidableEq α] [DecidableEq β] (G : Fin 2 → α
     {t : Multiset β} (y : MultisetPartition t) (Φ : Set.Iic x ≃o Set.Iic y) (z : Set.Iic x)
     (hz : nonunit z.1.blocks = {{G 0, G 0, G 1}}) : IsSimple (Φ z).1 :=
 ```
+
+## `ClassificationS.lean` — gluings and Lemma 6.11
+
+630 lines; `import ClassificationB`.
+
+* `Gluing Z W ψ φ`: Definition 1.0 of `../papers/intervals/` (ψ is a bijection M(Z) → M(W) with inverse φ, condition (a) on sums, condition (b) Z ↦ W). On a block of degree two ψ need not come from colours. `gluing_iff_localIso`: condition (a) is equivalent to being an isomorphism on every maximal block.
+* `lemmaS` (Lemma 6.11): for arbitrary x and y, an isomorphism Φ of lower intervals that maps simple elements to simple elements and non-simple ones to non-simple ones is induced by a gluing. `iso_of_gluing`: conversely a gluing induces an isomorphism.
+* The proof does not use the classification of automorphisms of paper 4 nor the finite check of the exceptional shapes used in the paper; it shows directly that ψ is additive (`add_main`).
+* The main theorem (Theorem 1.1) is only proposed in a comment at the end of the file, **not proved**.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 10 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 6.1 s, 3.1 GB.
+
+```lean
+def InZ (Z : Multiset (Multiset α)) (D : Multiset α) : Prop :=
+  2 ≤ D.card ∧ ∃ B ∈ Z, D ≤ B
+
+def Gluing (Z : Multiset (Multiset α)) (W : Multiset (Multiset β)) (ψ : Multiset α → Multiset β)
+    (φ : Multiset β → Multiset α) : Prop :=
+  (∀ D, InZ Z D → InZ W (ψ D)) ∧ (∀ E, InZ W E → InZ Z (φ E)) ∧
+  (∀ D, InZ Z D → φ (ψ D) = D) ∧ (∀ E, InZ W E → ψ (φ E) = E) ∧
+  (∀ T, InZ Z T → ∀ G : Multiset (Multiset α), (∀ D ∈ G, InZ Z D) →
+    (G.sum ≤ T ↔ (G.map ψ).sum ≤ ψ T)) ∧
+  Z.map ψ = W
+
+def Good {s : Multiset α} {t : Multiset β} {x : MultisetPartition s} {y : MultisetPartition t}
+    (Φ : Set.Iic x ≃o Set.Iic y) : Prop :=
+  ∀ z : Set.Iic x, IsSimple z.1 ↔ IsSimple (Φ z).1
+
+theorem good_iff_noBad (Φ : Set.Iic x ≃o Set.Iic y) : Good Φ ↔ ∀ e, ¬ IsBad Φ e :=
+
+theorem add_main {Φ : Set.Iic x ≃o Set.Iic y} (hg : Good Φ) : ∀ (n : ℕ) (P Q : Multiset α),
+    P.card + Q.card = n → 2 ≤ P.card → 2 ≤ Q.card → InM x (P + Q) →
+    ∀ v : Set.Iic x, nonunit v.1.blocks = {P, Q} →
+      nonunit (Φ v).1.blocks = {psiOf Φ P, psiOf Φ Q} ∧
+        psiOf Φ (P + Q) = psiOf Φ P + psiOf Φ Q :=
+
+theorem lemmaS (Φ : Set.Iic x ≃o Set.Iic y) (hg : Good Φ) :
+    ∃ (ψ : Multiset α → Multiset β) (φ : Multiset β → Multiset α),
+      Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ ∧
+        ∀ z, nonunit (Φ z).1.blocks = (nonunit z.1.blocks).map ψ :=
+
+theorem iso_of_gluing {ψ : Multiset α → Multiset β} {φ : Multiset β → Multiset α}
+    (hgl : Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ) :
+    ∃ Θ : Set.Iic x ≃o Set.Iic y, ∀ z, nonunit (Θ z).1.blocks = (nonunit z.1.blocks).map ψ :=
+
+theorem gluing_iff_localIso {ψ : Multiset α → Multiset β} {φ : Multiset β → Multiset α}
+    (h1 : ∀ D, InZ (nonunit x.blocks) D → InZ (nonunit y.blocks) (ψ D))
+    (h2 : ∀ E, InZ (nonunit y.blocks) E → InZ (nonunit x.blocks) (φ E))
+    (h3 : ∀ D, InZ (nonunit x.blocks) D → φ (ψ D) = D)
+    (h4 : ∀ E, InZ (nonunit y.blocks) E → ψ (φ E) = E)
+    (hb : (nonunit x.blocks).map ψ = nonunit y.blocks) :
+    Gluing (nonunit x.blocks) (nonunit y.blocks) ψ φ ↔
+      ((∀ B, IsMaxBlock x B → 2 ≤ B.card → LocalIso ψ B) ∧
+        (∀ B, IsMaxBlock y B → 2 ≤ B.card → LocalIso φ B)) :=
+```
