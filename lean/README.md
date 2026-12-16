@@ -5700,3 +5700,27 @@ theorem rigid_cor (x : MultisetPartition s) (y : MultisetPartition t) (hn : x.bl
     (h21 : No21 x.blocks) (hk : 4 ≤ x.blocks.card) (hΦ : Nonempty (Set.Ici x ≃o Set.Ici y)) :
     y.blocks.Nodup ∧ No21 y.blocks :=
 ```
+
+## `ClassificationUpper4.lean` — distinct blocks, without the assumption on sums of two blocks
+
+700 lines; `import ClassificationUpper3`. A step towards Theorem 2.9 for all x with pairwise distinct blocks.
+
+* `transfer`, `transfer_rel`: let x and y have pairwise distinct blocks, let Φ : [x, 1̂] → [y, 1̂] be an isomorphism, and let π map the blocks of x onto those of y such that Φ sends the atom merging a, b to the atom merging π(a), π(b). Then Φ is induced by π on the whole interval, and π carries the relations ΣS = ΣT to each other. **The existence of such a π is a hypothesis here**; it is proved in `ClassificationUpper3.lean` only when no block is the sum of two others.
+* `h5_free`, `h5_ex`: the key step `h5_core` without that assumption. It holds except for one explicit shape in rank 2.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 5 theorems printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 6.5 s, 3.1 GB.
+
+```lean
+theorem transfer (x : MultisetPartition s) (y : MultisetPartition t) (hn : x.blocks.Nodup)
+    (hny : y.blocks.Nodup) (Φ : Set.Ici x ≃o Set.Ici y) (π : Multiset α → Multiset β)
+    (hmapπ : x.blocks.map π = y.blocks)
+    (compat : ∀ (e : Set.Ici x) (a b : Multiset α), IsAt x e.1 a b → IsAt y (Φ e).1 (π a) (π b)) :
+    ∀ A : MultisetPartition x.blocks, Φ (upMap x A) = upMap y (ren π hmapπ A) :=
+
+theorem transfer_rel (x : MultisetPartition s) (y : MultisetPartition t) (hn : x.blocks.Nodup)
+    (hny : y.blocks.Nodup) (Φ : Set.Ici x ≃o Set.Ici y) (π : Multiset α → Multiset β)
+    (hmapπ : x.blocks.map π = y.blocks)
+    (compat : ∀ (e : Set.Ici x) (a b : Multiset α), IsAt x e.1 a b → IsAt y (Φ e).1 (π a) (π b)) :
+    ∀ S T : Multiset (Multiset α), S + T ≤ x.blocks → S ≠ 0 → T ≠ 0 → S + T ≠ x.blocks →
+      (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum) :=
+```

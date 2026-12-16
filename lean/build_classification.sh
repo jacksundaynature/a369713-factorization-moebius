@@ -6,7 +6,7 @@
 set -e
 SRC=$1; OUT=$2
 mkdir -p "$OUT"
-for m in Base Normal C A B S Local2 Local3 ThmB Cconv Cor Decomp LocalIso K Main Theorem Strong Strong2 Upper Upper2 UpperR Upper3 Aut Aut2 Aut3; do
+for m in Base Normal C A B S Local2 Local3 ThmB Cconv Cor Decomp LocalIso K Main Theorem Strong Strong2 Upper Upper2 UpperR Upper3 Upper4 Aut Aut2 Aut3; do
   cp "$SRC/Classification$m.lean" "$OUT/"
   echo "== Classification$m"
   lake env sh -c "LEAN_PATH=\$LEAN_PATH:$OUT lean -R $OUT -o $OUT/Classification$m.olean $OUT/Classification$m.lean" > "$OUT/$m.log" 2>&1 || { cat "$OUT/$m.log"; exit 1; }
