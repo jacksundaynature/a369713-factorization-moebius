@@ -4394,3 +4394,299 @@ theorem ruleR2 {s s' : Multiset α} (x : MultisetPartition s) (y : MultisetParti
     (hx : x.blocks = tb u v k e ::ₘ R) (hy : y.blocks = {u, u} ::ₘ tb u v (k - 1) e ::ₘ R) :
     ∃ Θ : Set.Iic x ≃o Set.Iic y, ∀ z, nonunit (Θ z).1.blocks = phiR2 u (nonunit z.1.blocks) := by
 ```
+
+## `ClassificationBase.lean` — Theorem C up to a finite base
+
+Self-contained (8,456 lines). 407 of its 470 declarations are copied verbatim from `Automorphisms8.lean` (the 186 declarations needed for the reconstruction of shapes), `IntervalRigidity.lean` and `IntervalGluing.lean` (checked mechanically by the author of the file); 63 are new. It is meant as the base module for a formalization of the classification of isomorphic lower intervals (`../papers/intervals/`), which is **not finished**; later files will `import ClassificationBase`.
+
+* `shape_eq_of_iso`: if V_B ≅ V_B′ and |B| ≥ 3, then B and B′ have the same shape.
+* `theoremC_of_base`: if no element with two or more non-unit blocks has a lower interval isomorphic to V_B for the eight shapes (2,2), (2,1,1), (3,2), (3,1,1), (5), (5,1), (4,2), (4,1,1), then the same holds for every B whose shape is not (2,1), (3), (4), (3,1), (4,1). **The eight cases are a hypothesis of the theorem**, not proved here (on paper they are finite computations, `../papers/intervals/`, Section 4). `theoremC_card_ge_six_of_base` is the case |B| ≥ 6.
+* The one-colour step uses numbers of coatoms and of lower covers (`monoExcluded_odd`, `monoExcluded_even`) instead of the inequality for partition numbers used on paper.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 15 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 11.8 s, 3.7 GB. To use it as a module outside a Lake package: `lean -R <dir> -o <dir>/ClassificationBase.olean <dir>/ClassificationBase.lean` inside `lake env`, then add `<dir>` to `LEAN_PATH`.
+
+Statements of the new declarations (definitions in full, theorems up to `:=`):
+
+```lean
+-- New declarations of ShapeC.lean (namespace OMA.S_oeis_a369713), verbatim.
+-- Definitions and instances in full; theorems up to and including `:=`.
+
+/-- The shape of `B`: the multiset of the multiplicities of its colours. -/
+def shape [DecidableEq α] (B : Multiset α) : Multiset ℕ := B.dedup.map (fun a => B.count a)
+
+theorem dedup_map_of_injOn [DecidableEq α] [DecidableEq β] (f : α → β) (s : Multiset α)
+    (hf : Set.InjOn f {x | x ∈ s}) : (s.map f).dedup = s.dedup.map f := by
+
+theorem expMultiset_eq_shape [DecidableEq α] (B : Multiset α) (ι : α → ℕ)
+    (hι : Set.InjOn ι {a | a ∈ B}) (n : ℕ) (hn : (n.primeFactorsList : Multiset ℕ) = B.map ι) :
+    expMultiset n = shape B := by
+
+theorem card_eq_sum_shape [DecidableEq α] (B : Multiset α) : (shape B).sum = B.card := by
+
+/-- **Shape recovery** (theorem 1.2 of paper 4, in the form of `Automorphisms8.lean`): if
+`V_B ≅ V_{B'}` and `|B| ≥ 3`, then `B` and `B'` have the same shape. -/
+theorem shape_eq_of_iso [DecidableEq α] [DecidableEq β] (B : Multiset α) (B' : Multiset β)
+    (h3 : 3 ≤ B.card) (e : MultisetPartition B ≃o MultisetPartition B') : shape B = shape B' := by
+
+/-- No element with two non-unit blocks has lower interval `≅ V_B`. -/
+def NoMulti (β : Type*) (B : Multiset α) : Prop :=
+  ∀ (s : Multiset β) (x : MultisetPartition s), IsMulti x →
+    (Set.Iic x ≃o MultisetPartition B) → False
+
+theorem card_dedup_replicate_le [DecidableEq α] (u : α) (m : ℕ) :
+    (Multiset.replicate m u).dedup.card ≤ 1 := by
+
+theorem eq_replicate_of_card_dedup [DecidableEq α] {G : Multiset α} (h : G.dedup.card ≤ 1)
+    {g : α} (hg : g ∈ G) : G = Multiset.replicate G.card g := by
+
+/-- A multiset with the shape of `u^m` is a power of one colour. -/
+theorem eq_replicate_of_shape [DecidableEq α] [DecidableEq β] (u : α) {m : ℕ} (hm : 1 ≤ m)
+    {G : Multiset β} (h : shape (Multiset.replicate m u) = shape G) :
+    ∃ g, G = Multiset.replicate m g := by
+
+/-- An order isomorphism `[0̂, x] ≅ V_B` sends `0̂` to `0̂`. -/
+theorem iso_botP {s : Multiset β} {x : MultisetPartition s} {B : Multiset α}
+    (Φ : Set.Iic x ≃o MultisetPartition B) : Φ ⟨botP s, botP_le x⟩ = botP B := by
+
+/-- `a` is an atom above the given bottom `b`. -/
+def IsAtomAbove {P : Type*} [PartialOrder P] (b a : P) : Prop := a ≠ b ∧ ∀ z ≤ a, z = b ∨ z = a
+
+theorem isAtomAbove_map {P Q : Type*} [PartialOrder P] [PartialOrder Q] (Φ : P ≃o Q) {b a : P}
+    (h : IsAtomAbove b a) : IsAtomAbove (Φ b) (Φ a) := by
+
+theorem pack_single_of_le [DecidableEq α] {D E : Multiset α} {W : Multiset (Multiset α)}
+    (hE : E ∈ W) (hDE : D ≤ E) : Pack {D} W := by
+
+theorem nonunit_botP (t : Multiset α) : nonunit (botP t).blocks = 0 := by
+
+/-- An element whose only non-unit block has two elements is an atom. -/
+theorem isAtomAbove_of_single [DecidableEq α] {s : Multiset α} (z : MultisetPartition s)
+    {D : Multiset α} (hD : D.card = 2) (hz : nonunit z.blocks = {D}) :
+    IsAtomAbove (botP s) z := by
+
+/-- In `V(u^n)` all atoms are equal (to `{u²}`). -/
+theorem atom_replicate [DecidableEq α] (u : α) (n : ℕ) (z : MultisetPartition (Multiset.replicate n u))
+    (hz : IsAtomAbove (botP _) z) : nonunit z.blocks = {{u, u}} := by
+
+theorem card_erase_add_one' [DecidableEq α] {B : Multiset α} {q : α} (hq : q ∈ B) :
+    (B.erase q).card + 1 = B.card := by
+
+/-- The image of the singleton coatom `{q, B/q}` under `V_B ≅ [0̂, x]` (`x` with two non-unit
+blocks) when `B/q` is not the lower interval of an element with two non-unit blocks: it is a simple
+lower cover of `x`, obtained by splitting a block `D` of degree 2, and `V_G ≅ V_{B/q}` for its
+non-unit block `G`. -/
+theorem coatom_image [DecidableEq α] [DecidableEq β] {B : Multiset α} {q : α} (hq : q ∈ B)
+    (hB3 : 3 ≤ B.card) {s : Multiset β} (x : MultisetPartition s) (hx : IsMulti x)
+    (Φ : MultisetPartition B ≃o Set.Iic x) (hnm : NoMulti β (B.erase q)) :
+    ∃ D G R, D.card = 2 ∧ 2 ≤ G.card ∧ (∀ C ∈ R, C.card = 1) ∧ x.blocks = D ::ₘ G ::ₘ R ∧
+      (Φ (coatomSplit B q hq (by omega))).1.blocks = singletons D + G ::ₘ R ∧
+      IsSimple (Φ (coatomSplit B q hq (by omega))).1 ∧
+      (Φ (coatomSplit B q hq (by omega))).1 ⋖ x ∧
+      Nonempty (MultisetPartition (B.erase q) ≃o MultisetPartition G) := by
+
+/-- **Theorem C, step for two colours** (ANS-261): if `|B| ≥ 4` and two different colours
+`q₁, q₂` of `B` have `NoMulti (B/qᵢ)`, then `NoMulti B`. No shape hypothesis is needed. -/
+theorem noMulti_two_colours [DecidableEq α] [DecidableEq β] {B : Multiset α} {q1 q2 : α}
+    (hq1 : q1 ∈ B) (hq2 : q2 ∈ B) (hq : q1 ≠ q2) (hB4 : 4 ≤ B.card)
+    (h1 : NoMulti β (B.erase q1)) (h2 : NoMulti β (B.erase q2)) : NoMulti β B := by
+
+/-- The exceptional partner of `V(u^n)`: `x̄ = {w², w^{n-1}}` (ANS-261, the case `D = w²`). -/
+def MonoExcluded (β : Type*) (α : Type*) (n : ℕ) : Prop :=
+  ∀ (u : α) (s : Multiset β) (x : MultisetPartition s) (g : β),
+    nonunit x.blocks = {{g, g}, Multiset.replicate (n - 1) g} →
+    (Set.Iic x ≃o MultisetPartition (Multiset.replicate n u)) → False
+
+/-- **Theorem C, step for one colour** (ANS-261): if `NoMulti (u^{n-1})` (`n ≥ 5`), then
+`V(u^n)` is not the lower interval of an element with two non-unit blocks, except possibly for
+`x̄ = {w², w^{n-1}}`. In the other case `x̄ = {D, w^{n-1}}` with `D ∤ w^{n-1}`, the interval has two
+atoms while `V(u^n)` has one. -/
+theorem noMulti_one_colour [DecidableEq α] [DecidableEq β] (u : α) {n : ℕ} (hn : 5 ≤ n)
+    (hIH : NoMulti β (Multiset.replicate (n - 1) u)) (hmono : MonoExcluded β α n) :
+    NoMulti β (Multiset.replicate n u) := by
+
+/-- **Theorem C for `|B| ≥ 6`** (ANS-261), from the case `|B| = 6` and the exceptional partners
+`{w², w^{n-1}}` of `V(u^n)`, `n ≥ 7`: no element with two non-unit blocks has a lower interval
+`≅ V_B` with `|B| ≥ 6`. -/
+theorem noMulti_of_ge_six [DecidableEq α] [DecidableEq β]
+    (h6 : ∀ B : Multiset α, B.card = 6 → NoMulti β B)
+    (hmono : ∀ n, 7 ≤ n → MonoExcluded β α n) :
+    ∀ B : Multiset α, 6 ≤ B.card → NoMulti β B := by
+
+/-- In `V_B` with `|B| ≤ 2` there is only one element besides `0̂`. -/
+theorem eq_of_ne_botP_card_le_two [DecidableEq α] {B : Multiset α} (hB : B.card ≤ 2)
+    (P : MultisetPartition B) (hP : P ≠ botP B) : P.blocks = {B} := by
+
+/-- **Theorem C, `|B| ≤ 2`**: `V_B` is a chain of length `≤ 1`. -/
+theorem noMulti_card_le_two [DecidableEq α] [DecidableEq β] {B : Multiset α} (hB : B.card ≤ 2) :
+    NoMulti β B := by
+
+theorem coatomSplit_ne [DecidableEq α] {B : Multiset α} {q1 q2 : α} (hq1 : q1 ∈ B) (hq2 : q2 ∈ B)
+    (hq : q1 ≠ q2) (hB3 : 3 ≤ B.card) :
+    coatomSplit B q1 hq1 (by omega) ≠ coatomSplit B q2 hq2 (by omega) := by
+
+/-- **Theorem C, shape `(1,1,1)`**: three different colours give three different simple lower
+covers of `x`, but `x` (with exactly two non-unit blocks) has at most two. -/
+theorem noMulti_three_colours [DecidableEq α] [DecidableEq β] {a b c : α} (hab : a ≠ b)
+    (hac : a ≠ c) (hbc : b ≠ c) : NoMulti β ({a, b, c} : Multiset α) := by
+
+theorem shape_eq_cons [DecidableEq α] {B : Multiset α} {q : α} (hq : q ∈ B) :
+    shape B = B.count q ::ₘ (B.dedup.erase q).map (fun a => B.count a) := by
+
+/-- Removing one element of colour `q` lowers the multiplicity of `q` by one. -/
+theorem shape_erase [DecidableEq α] {B : Multiset α} {q : α} (hq : q ∈ B) :
+    shape (B.erase q) = (shape B).erase (B.count q) +
+      (if 2 ≤ B.count q then {B.count q - 1} else 0) := by
+
+/-- The shapes allowed by theorem C (the set `X'`). -/
+def XS : Multiset (Multiset ℕ) := {{2, 1}, {3}, {4}, {3, 1}, {4, 1}}
+
+/-- The shapes left to the finite base of theorem C (ANS-261: base `|B| ≤ 6`; the shape `(6)` is
+reduced to `(5)` here). -/
+def HardS : Multiset (Multiset ℕ) :=
+  {{2, 2}, {2, 1, 1}, {3, 2}, {3, 1, 1}, {5}, {5, 1}, {4, 2}, {4, 1, 1}}
+
+/-- The shape after removing one element of a colour of multiplicity `c`. -/
+def decS (l : Multiset ℕ) (c : ℕ) : Multiset ℕ := l.erase c + (if 2 ≤ c then {c - 1} else 0)
+
+/-- Two colours (counted with multiplicity in the shape) whose removal leaves a shape outside
+`X'`. -/
+def GoodS (l : Multiset ℕ) : Prop := 2 ≤ (l.filter (fun c => decS l c ∉ XS)).card
+
+instance (l : Multiset ℕ) : Decidable (GoodS l) := inferInstanceAs (Decidable (2 ≤ _))
+
+/-- The shapes of total `≤ 6` written by multiplicities. -/
+def shapeOf (m1 m2 m3 m4 m5 m6 : ℕ) : Multiset ℕ :=
+  Multiset.replicate m1 1 + Multiset.replicate m2 2 + Multiset.replicate m3 3 +
+    Multiset.replicate m4 4 + Multiset.replicate m5 5 + Multiset.replicate m6 6
+
+/-- The finite statement checked for each shape of total `≤ 6`. -/
+def SmallOK (l : Multiset ℕ) : Prop :=
+  (l.sum = 3 → l ∉ XS → l = {1, 1, 1}) ∧
+    (4 ≤ l.sum → l.sum ≤ 6 → l ∉ XS → l ∉ HardS → 2 ≤ l.card → GoodS l)
+
+instance (l : Multiset ℕ) : Decidable (SmallOK l) := by unfold SmallOK; infer_instance
+
+/-- The finite part of the reduction (partitions of `3, …, 6`). -/
+theorem shapes_small : ∀ m1 < 7, ∀ m2 < 4, ∀ m3 < 3, ∀ m4 < 2, ∀ m5 < 2, ∀ m6 < 2,
+    SmallOK (shapeOf m1 m2 m3 m4 m5 m6) := by
+
+theorem count_mul_le_sum (l : Multiset ℕ) (i : ℕ) : l.count i * i ≤ l.sum := by
+
+theorem eq_shapeOf (l : Multiset ℕ) (h1 : ∀ a ∈ l, 1 ≤ a ∧ a ≤ 6) :
+    l = shapeOf (l.count 1) (l.count 2) (l.count 3) (l.count 4) (l.count 5) (l.count 6) := by
+
+theorem shapes_small' (l : Multiset ℕ) (hb : ∀ a ∈ l, 1 ≤ a ∧ a ≤ 6) (hs : l.sum ≤ 6) :
+    (l.sum = 3 → l ∉ XS → l = {1, 1, 1}) ∧
+    (4 ≤ l.sum → l ∉ XS → l ∉ HardS → 2 ≤ l.card → GoodS l) := by
+
+theorem mem_shape [DecidableEq α] {B : Multiset α} {c : ℕ} (hc : c ∈ shape B) :
+    ∃ a ∈ B, B.count a = c := by
+
+theorem shape_bounds [DecidableEq α] (B : Multiset α) : ∀ c ∈ shape B, 1 ≤ c ∧ c ≤ B.card := by
+
+theorem sum_decS {l : Multiset ℕ} {c : ℕ} (hc : c ∈ l) (h1 : 1 ≤ c) : (decS l c).sum + 1 = l.sum := by
+
+theorem xs_sum : ∀ X ∈ XS, X.sum ≤ 5 := by
+
+/-- Two colours with removal outside `X'` give two different colours of `B`. -/
+theorem colours_of_good [DecidableEq α] {B : Multiset α} (h : GoodS (shape B)) :
+    ∃ q1 ∈ B, ∃ q2 ∈ B, q1 ≠ q2 ∧ shape (B.erase q1) ∉ XS ∧ shape (B.erase q2) ∉ XS := by
+
+theorem two_le_card_shape [DecidableEq α] {B : Multiset α} {q1 q2 : α} (hq1 : q1 ∈ B)
+    (hq2 : q2 ∈ B) (hq : q1 ≠ q2) : 2 ≤ (shape B).card := by
+
+theorem shape_replicate' [DecidableEq α] (u : α) {n : ℕ} (hn : 1 ≤ n) :
+    shape (Multiset.replicate n u) = {n} := by
+
+/-- **Theorem C of ANS-261, reduced to its finite base.** Every `V_B` whose shape is not in
+`X' = {(2,1), (3), (4), (3,1), (4,1)}` is not the lower interval of an element with two non-unit
+blocks, provided this holds for the eight shapes of `HardS` (the base, ANS-261) and the
+exceptional partners `{w², w^{n-1}}` of `V(u^n)` are excluded for `n ≥ 6`. The cases `|B| ≤ 3`,
+the shapes `(1,1,1,1)`, `(2,2,1)`, `(2,1,1,1)`, `(1⁵)`, all shapes of size 6, and all `|B| ≥ 7`,
+are reduced here. -/
+theorem theoremC_reduction [DecidableEq α] [DecidableEq β]
+    (hHard : ∀ B : Multiset α, shape B ∈ HardS → NoMulti β B)
+    (hmono : ∀ n, 6 ≤ n → MonoExcluded β α n) :
+    ∀ B : Multiset α, shape B ∉ XS → NoMulti β B := by
+
+/-- **Theorem C, `|B| ≥ 6`** (the form asked for), from the same base: for `|B| ≥ 6`, `V_B` is
+never the lower interval of an element with two non-unit blocks. -/
+theorem theoremC_card_ge_six [DecidableEq α] [DecidableEq β]
+    (hHard : ∀ B : Multiset α, shape B ∈ HardS → NoMulti β B)
+    (hmono : ∀ n, 6 ≤ n → MonoExcluded β α n) (B : Multiset α) (hB : 6 ≤ B.card) :
+    NoMulti β B := by
+
+theorem eq_replicate_of_le_replicate {u : α} {n : ℕ} {P : Multiset α}
+    (h : P ≤ Multiset.replicate n u) : P = Multiset.replicate P.card u :=
+
+/-- The coatoms of `V(u^n)`: `{u^k, u^{n-k}}` with `1 ≤ k ≤ n/2`. -/
+theorem coatom_replicate [DecidableEq α] (u : α) {n : ℕ} (h0 : Multiset.replicate n u ≠ 0)
+    (z : MultisetPartition (Multiset.replicate n u)) (hz : z ⋖ oneBlock _ h0) :
+    ∃ k, 1 ≤ k ∧ 2 * k ≤ n ∧
+      z.blocks = Multiset.replicate k u ::ₘ Multiset.replicate (n - k) u ::ₘ 0 := by
+
+theorem iso_top {s : Multiset β} {x : MultisetPartition s} {B : Multiset α} (hB : B ≠ 0)
+    (Φ : Set.Iic x ≃o MultisetPartition B) :
+    Φ ⟨x, Set.mem_Iic.mpr le_rfl⟩ = oneBlock B hB := by
+
+/-- **The exceptional partner for odd `n`** (coatom count): `↓{w², w^{n-1}}` has
+`1 + (n-1)/2` coatoms, `V(u^n)` has `(n-1)/2`. -/
+theorem monoExcluded_odd [DecidableEq α] [DecidableEq β] {n : ℕ} (hn : 7 ≤ n) (hodd : n % 2 = 1) :
+    MonoExcluded β α n := by
+
+/-- **Theorem C, reduced to its finite base and the even exceptional partners.** -/
+theorem theoremC_reduction_even [DecidableEq α] [DecidableEq β]
+    (hHard : ∀ B : Multiset α, shape B ∈ HardS → NoMulti β B)
+    (hmono : ∀ n, 6 ≤ n → n % 2 = 0 → MonoExcluded β α n) :
+    ∀ B : Multiset α, shape B ∉ XS → NoMulti β B := by
+
+theorem pair_cancel {a b a' b' : ℕ} {X : Multiset ℕ} (h : a ::ₘ b ::ₘ X = a' ::ₘ b' ::ₘ X) :
+    (a ::ₘ b ::ₘ 0 : Multiset ℕ) = a' ::ₘ b' ::ₘ 0 := by
+
+theorem eq_of_pair_eq {a b a' b' : ℕ} (h : (a ::ₘ b ::ₘ 0 : Multiset ℕ) = a' ::ₘ b' ::ₘ 0)
+    (hab : a ≤ b) (hab' : a' ≤ b') : a = a' := by
+
+/-- Splitting the block `w^q` of `w` into `w^{c+1}, w^{q-c-1}` gives lower covers of `w`. -/
+theorem split_family [DecidableEq β] {s : Multiset β} (g : β) (w : MultisetPartition s) (q : ℕ)
+    (T : Multiset (Multiset β)) (hw : w.blocks = Multiset.replicate q g ::ₘ T) (hq : 2 ≤ q) :
+    ∃ f : ℕ → MultisetPartition s, ∀ c, 2 * (c + 1) ≤ q → f c ⋖ w ∧
+      (f c).blocks.map Multiset.card = (c + 1) ::ₘ (q - (c + 1)) ::ₘ T.map Multiset.card := by
+
+/-- Splitting the block `w²` of `w`. -/
+theorem split_two [DecidableEq β] {s : Multiset β} (g : β) (w : MultisetPartition s) (q : ℕ)
+    (T : Multiset (Multiset β))
+    (hw : w.blocks = Multiset.replicate q g ::ₘ ({g, g} : Multiset β) ::ₘ T) :
+    ∃ z : MultisetPartition s, z ⋖ w ∧
+      z.blocks.map Multiset.card = q ::ₘ 1 ::ₘ 1 ::ₘ T.map Multiset.card := by
+
+/-- Pigeonhole for lower covers: an order isomorphism cannot send an element with `N` distinct
+lower covers to one whose lower covers are indexed by `1, …, M` with `M < N`. -/
+theorem pigeon_covers {P Q : Type*} [PartialOrder P] [PartialOrder Q] (Φ : P ≃o Q) (t : P)
+    (N M : ℕ) (f : ℕ → P) (hf : ∀ c < N, f c ⋖ t)
+    (hinj : ∀ c < N, ∀ d < N, f c = f d → c = d) (Rel : Q → ℕ → Prop)
+    (hR : ∀ z, z ⋖ Φ t → ∃ j, 1 ≤ j ∧ j ≤ M ∧ Rel z j)
+    (huniq : ∀ z z' j, Rel z j → Rel z' j → z = z') : N ≤ M := by
+
+/-- The lower covers of `{u^m, u^m}` in `V(u^{2m})`. -/
+theorem covers_sym [DecidableEq α] (u : α) (m : ℕ) (z c : MultisetPartition (Multiset.replicate (2 * m) u))
+    (hc : c.blocks = Multiset.replicate m u ::ₘ Multiset.replicate m u ::ₘ 0) (hz : z ⋖ c) :
+    ∃ j, 1 ≤ j ∧ j ≤ m / 2 ∧ z.blocks = Multiset.replicate j u ::ₘ
+      Multiset.replicate (m - j) u ::ₘ Multiset.replicate m u ::ₘ 0 := by
+
+/-- **The exceptional partner for even `n`**: in `V(u^{2m})` the coatom `{u^m, u^m}` has `⌊m/2⌋`
+lower covers, while every coatom of `↓{w², w^{2m-1}}` has at least `⌊m/2⌋ + 1`. -/
+theorem monoExcluded_even [DecidableEq α] [DecidableEq β] {n : ℕ} (hn : 6 ≤ n) (heven : n % 2 = 0) :
+    MonoExcluded β α n := by
+
+/-- **Theorem C, reduced to its finite base** (no hypothesis on the exceptional partners): every
+`V_B` whose shape is not in `X'` is not the lower interval of an element with two non-unit blocks,
+provided this holds for the eight shapes of `HardS` (`|B| ≤ 6`). -/
+theorem theoremC_of_base [DecidableEq α] [DecidableEq β]
+    (hHard : ∀ B : Multiset α, shape B ∈ HardS → NoMulti β B) :
+    ∀ B : Multiset α, shape B ∉ XS → NoMulti β B :=
+
+/-- **Theorem C for `|B| ≥ 6`**, from the base `HardS` alone. -/
+theorem theoremC_card_ge_six_of_base [DecidableEq α] [DecidableEq β]
+    (hHard : ∀ B : Multiset α, shape B ∈ HardS → NoMulti β B) (B : Multiset α)
+    (hB : 6 ≤ B.card) : NoMulti β B :=
+```
