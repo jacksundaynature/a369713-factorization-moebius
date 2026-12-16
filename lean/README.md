@@ -4886,7 +4886,7 @@ theorem iic_iso_paperN {s t : Multiset α} (x : MultisetPartition s) (y : Multis
 2,511 lines; `import ClassificationBase`. It proves the eight small shapes that were a hypothesis of `theoremC_of_base`.
 
 * `theoremC`: if the shape of B is not (2,1), (3), (4), (3,1), (4,1), then V_B is not isomorphic to the lower interval of an element with two or more non-unit blocks (`NoMulti`).
-* `partner_two_one`, `partner_three`, `partner_four`, `partner_31`, `partner_41`: for the five exceptional shapes, an element with two or more non-unit blocks whose lower interval is V_B must have the blocks listed in Theorem 4.1 of `../papers/intervals/`. **Only this direction is proved here**; that the listed elements do occur is not in this file.
+* `partner_two_one`, `partner_three`, `partner_four`, `partner_31`, `partner_41`: for the five exceptional shapes, an element with two or more non-unit blocks whose lower interval is V_B must have the blocks listed in Theorem 4.1 of `../papers/intervals/`. **Only this direction is proved here**; that the listed elements do occur is proved in `ClassificationCconv.lean`.
 * The paper uses an exhaustive finite computation for these small shapes; here they are excluded by structural arguments (ranks, coatoms and the elements below them).
 
 Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 15 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 7.3 s, 3.5 GB.
@@ -5235,4 +5235,45 @@ theorem theoremB {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
       TwinOf k (nonunit (Φ q).1.blocks) (nonunit (Φ p).1.blocks) ∧
       ∃ K : Multiset (Multiset α), NineKind K ∧ SplitOff (nonunit x.blocks) K ∧
         Pack (nonunit p.1.blocks) K ∧ Pack (nonunit q.1.blocks) K :=
+```
+
+## `ClassificationCconv.lean` — Theorem C as an equivalence
+
+468 lines; `import ClassificationS`. With `ClassificationC.lean` it gives Theorem 4.1 of `../papers/intervals/` in full.
+
+* `multi_iff_XS`: V_B is isomorphic to the lower interval of some element with two or more non-unit blocks if and only if the shape of B is (2,1), (3), (4), (3,1) or (4,1).
+* `iff_two_one`, `iff_three`, `iff_four`, `iff_31`, `iff_41`: for each of the five shapes, the list of these elements x as an equivalence.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 12 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 5.5 s, 3.0 GB.
+
+```lean
+theorem iff_three (u : β) {s : Multiset α} (x : MultisetPartition s) (hx : IsMulti x) :
+    Nonempty (Set.Iic x ≃o MultisetPartition (Multiset.replicate 3 u)) ↔
+      ∃ E : Multiset α, E.card = 2 ∧ nonunit x.blocks = {E, E} :=
+
+theorem iff_two_one {a b : β} (hab : a ≠ b) {s : Multiset α} (x : MultisetPartition s)
+    (hx : IsMulti x) :
+    Nonempty (Set.Iic x ≃o MultisetPartition ({a, a, b} : Multiset β)) ↔
+      ∃ E1 E2 : Multiset α, E1.card = 2 ∧ E2.card = 2 ∧ E1 ≠ E2 ∧
+        nonunit x.blocks = {E1, E2} :=
+
+theorem iff_four (u : β) {s : Multiset α} (x : MultisetPartition s) (hx : IsMulti x) :
+    Nonempty (Set.Iic x ≃o MultisetPartition (Multiset.replicate 4 u)) ↔
+      ∃ g : α, nonunit x.blocks = {Multiset.replicate 2 g, Multiset.replicate 3 g} :=
+
+theorem iff_31 {u v : β} (huv : u ≠ v) {s : Multiset α} (x : MultisetPartition s)
+    (hx : IsMulti x) :
+    Nonempty (Set.Iic x ≃o MultisetPartition (({0, 1, 1, 1} : Multiset (Fin 2)).map ![u, v])) ↔
+      ∃ p q : α, p ≠ q ∧ (nonunit x.blocks = {{q, q}, {p, q, q}} ∨
+        nonunit x.blocks = {{p, q}, {p, q, q}}) :=
+
+theorem iff_41 {u v : β} (huv : u ≠ v) {s : Multiset α} (x : MultisetPartition s)
+    (hx : IsMulti x) :
+    Nonempty (Set.Iic x ≃o
+      MultisetPartition (({0, 1, 1, 1, 1} : Multiset (Fin 2)).map ![u, v])) ↔
+      ∃ p q : α, p ≠ q ∧ nonunit x.blocks = {{q, q}, {p, q, q, q}} :=
+
+theorem multi_iff_XS (B : Multiset β) :
+    (∃ (s : Multiset β) (x : MultisetPartition s), IsMulti x ∧
+      Nonempty (Set.Iic x ≃o MultisetPartition B)) ↔ shape B ∈ XS :=
 ```
