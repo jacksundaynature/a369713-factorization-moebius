@@ -4926,3 +4926,107 @@ theorem partner_41 [DecidableEq α] [DecidableEq β] {u v : β} (huv : u ≠ v) 
     (Φ : Set.Iic x ≃o MultisetPartition (({0, 1, 1, 1, 1} : Multiset (Fin 2)).map ![u, v])) :
     ∃ p q : α, p ≠ q ∧ nonunit x.blocks = {{q, q}, {p, q, q, q}} :=
 ```
+
+## `ClassificationA.lean` — Theorem A
+
+2,716 lines; `import ClassificationC` and `import ClassificationNormal`. It formalizes Lemmas 3.3(iv), 6.2, 6.3, 6.4 and Theorem 6.5 of `../papers/intervals/`.
+
+* `theoremA`: let x and y be in normal form and Φ an isomorphism between their lower intervals. If Φ maps a simple element (one non-unit block) to a non-simple one or conversely, this element lies in a twin pair of one of three types, (⟨u³⟩, ⟨u²,u²⟩), (⟨u²v⟩, ⟨u²,uv⟩), (⟨u⁴⟩, ⟨u³,u²⟩), and Φ maps the pair crosswise onto a twin pair of the same type.
+* `lemmaP` (Lemma 6.2), `lemmaR` (Lemma 6.3), `lemmaS2` (Lemma 6.4), `twins_classify`, `twins_u3`, `twins_u2v`, `twins_u4` (Lemma 3.3(iv)).
+* Differences from the paper: Lemma 6.2 is proved without the classification of automorphisms of paper 4, by induction down to eight shapes that are checked with `decide`; Theorem 6.5 does not go through Lemma 6.3; the computations for Lemma 6.4 are done with `decide`.
+* **The main theorem of the paper is not yet in Lean**: Theorem 6.10, Lemma 6.11, Lemma 6.13 and the final assembly are missing.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 23 declarations printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 47 s, 4.6 GB.
+
+Main definitions and statements (`rk` is in `ClassificationC.lean`):
+
+```lean
+def rk {s : Multiset α} (z : MultisetPartition s) : ℕ := s.card - z.blocks.card
+
+def IsBad {s : Multiset α} {t : Multiset β} {x : MultisetPartition s} {y : MultisetPartition t}
+    (Φ : Set.Iic x ≃o Set.Iic y) (e : Set.Iic x) : Prop :=
+  ¬ (IsSimple e.1 ↔ IsSimple (Φ e).1)
+
+def Twins {s : Multiset α} (p q : MultisetPartition s) : Prop :=
+  p ≠ q ∧ 2 ≤ rk p ∧ 2 ≤ rk q ∧ ∀ w, w ⋖ p ↔ w ⋖ q
+
+def TwinOf {γ : Type*} (k : ℕ) (P Q : Multiset (Multiset γ)) : Prop :=
+  (k = 0 ∧ ∃ u, P = {{u, u, u}} ∧ Q = {{u, u}, {u, u}}) ∨
+  (k = 1 ∧ ∃ u v, u ≠ v ∧ P = {{u, u, v}} ∧ Q = {{u, u}, {u, v}}) ∨
+  (k = 2 ∧ ∃ u, P = {{u, u, u, u}} ∧ Q = {{u, u, u}, {u, u}})
+
+def XA : Multiset (Multiset ℕ) := {{2, 1}, {3}, {4}, {3, 1}, {4, 1}, {5}}
+
+theorem twins_classify {s : Multiset α} {p q : MultisetPartition s} (h : Twins p q)
+    (hp : IsSimple p) : ∃ u v : α,
+      (nonunit p.blocks = {{u, u, u}} ∧ nonunit q.blocks = {{u, u}, {u, u}}) ∨
+      (u ≠ v ∧ nonunit p.blocks = {{u, u, v}} ∧ nonunit q.blocks = {{u, u}, {u, v}}) ∨
+      (nonunit p.blocks = {{u, u, u, u}} ∧ nonunit q.blocks = {{u, u, u}, {u, u}}) :=
+
+theorem twins_u3 {s : Multiset α} {p q : MultisetPartition s} (u : α)
+    (hp : nonunit p.blocks = {{u, u, u}}) (hq : nonunit q.blocks = {{u, u}, {u, u}}) :
+    Twins p q :=
+
+theorem twins_u2v {s : Multiset α} {p q : MultisetPartition s} {u v : α} (huv : u ≠ v)
+    (hp : nonunit p.blocks = {{u, u, v}}) (hq : nonunit q.blocks = {{u, u}, {u, v}}) :
+    Twins p q :=
+
+theorem twins_u4 {s : Multiset α} {p q : MultisetPartition s} (u : α)
+    (hp : nonunit p.blocks = {{u, u, u, u}}) (hq : nonunit q.blocks = {{u, u, u}, {u, u}}) :
+    Twins p q :=
+
+theorem lemma64_t1' (u v : α) (huv : u ≠ v) {s : Multiset α}
+    (x : MultisetPartition s) (hx : nonunit x.blocks = {{u, u}, {u, u, u, v}}) {t : Multiset β}
+    (y : MultisetPartition t) (Φ : Set.Iic x ≃o Set.Iic y) (z : Set.Iic x) :
+    (nonunit z.1.blocks = {{u, u, v}} → IsSimple (Φ z).1) ∧
+      (nonunit z.1.blocks = {{u, u, u, v}} →
+        IsSimple (Φ z).1 ∨ ∃ a b, a ≠ b ∧ nonunit y.blocks = {{a, a, a, a, b}}) :=
+
+theorem lemma64_t2' (u v : α) (huv : u ≠ v) {s : Multiset α}
+    (x : MultisetPartition s) (hx : nonunit x.blocks = {{u, u}, {u, u, u, u, v}}) {t : Multiset β}
+    (y : MultisetPartition t) (Φ : Set.Iic x ≃o Set.Iic y) (z : Set.Iic x) :
+    (nonunit z.1.blocks = {{u, u, v}} → IsSimple (Φ z).1) ∧
+      (nonunit z.1.blocks = {{u, u, u, u, v}} → IsSimple (Φ z).1) :=
+
+theorem lemmaP {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (Φ : Set.Iic x ≃o Set.Iic y) {T : Multiset α} (hT : InM x T)
+    (hTX : shape T ∉ XA) (z : Set.Iic x) {D : Multiset α} (hz : nonunit z.1.blocks = {D})
+    (hDT : D ≤ T) : IsSimple (Φ z).1 :=
+
+theorem lemmaP_five {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (Φ : Set.Iic x ≃o Set.Iic y) (z : Set.Iic x) {D : Multiset α}
+    (hz : nonunit z.1.blocks = {D}) (h5 : shape D = {5}) : IsSimple (Φ z).1 :=
+
+theorem lemmaP_bad {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (Φ : Set.Iic x ≃o Set.Iic y) (z : Set.Iic x) {D : Multiset α}
+    (hz : nonunit z.1.blocks = {D}) (hbad : IsBad Φ z) :
+    InM x D ∧ ∀ T, InM x T → D ≤ T → shape T ∈ XA :=
+
+theorem lemmaR {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (Φ : Set.Iic x ≃o Set.Iic y) (e : Set.Iic x) {D : Multiset α}
+    (he : nonunit e.1.blocks = {D}) (hz : IsMulti (Φ e).1)
+    (hmin : ∀ e' : Set.Iic x, rk e'.1 < rk e.1 → ¬ IsBad Φ e') :
+    (∃ u, D = {u, u, u} ∧ ∃ m : Multiset β, m.card = 2 ∧ nonunit (Φ e).1.blocks = {m, m}) ∨
+    (∃ u v, u ≠ v ∧ D = {u, u, v} ∧ ∃ m1 m2 : Multiset β, m1.card = 2 ∧ m2.card = 2 ∧
+      m1 ≠ m2 ∧ nonunit (Φ e).1.blocks = {m1, m2}) ∨
+    (∃ u, D = {u, u, u, u} ∧ ∃ w : β, nonunit (Φ e).1.blocks = {{w, w, w}, {w, w}} ∧
+      ∀ e3 : Set.Iic x, nonunit e3.1.blocks = {{u, u, u}} →
+        nonunit (Φ e3).1.blocks = {{w, w, w}}) :=
+
+theorem lemmaS2 {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hxN : IsNormal (nonunit x.blocks))
+    (hyN : IsNormal (nonunit y.blocks)) (Φ : Set.Iic x ≃o Set.Iic y) :
+    (∀ (e : Set.Iic x) (D : Multiset α), nonunit e.1.blocks = {D} →
+      (shape D = {3, 1} ∨ shape D = {4, 1}) → ¬ IsBad Φ e) ∧
+    (∀ (e : Set.Iic y) (D : Multiset β), nonunit e.1.blocks = {D} →
+      (shape D = {3, 1} ∨ shape D = {4, 1}) → ¬ IsBad Φ.symm e) :=
+
+theorem theoremA {s : Multiset α} {t : Multiset β} {x : MultisetPartition s}
+    {y : MultisetPartition t} (hxN : IsNormal (nonunit x.blocks))
+    (hyN : IsNormal (nonunit y.blocks)) (Φ : Set.Iic x ≃o Set.Iic y) (e : Set.Iic x)
+    (hbad : IsBad Φ e) :
+    ∃ (p q : Set.Iic x) (k : ℕ), (e = p ∨ e = q) ∧
+      TwinOf k (nonunit p.1.blocks) (nonunit q.1.blocks) ∧
+      TwinOf k (nonunit (Φ q).1.blocks) (nonunit (Φ p).1.blocks) ∧
+      Twins p.1 q.1 ∧ Twins (Φ q).1 (Φ p).1 :=
+```
