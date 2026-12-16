@@ -2649,3 +2649,101 @@ theorem autFromPrimes_of_C {n : ℕ} (hn0 : n ≠ 0) (h5 : ∀ q, q.Prime → n 
       n.factorization p = n.factorization q)
     (hC : SingletonCoatomsPreserved n) : AutFromPrimes n :=
 ```
+
+## `Automorphisms5.lean` (2026-12-16): exponents are preserved; Theorem 1.1 of paper 4 when at most one prime has exponent ≥ 3
+
+Self-contained (5,532 lines); its first 4,222 lines are `Automorphisms4.lean` verbatim (checked with `cmp`). Coordinator's recompilation: exit code 0, no errors, no `sorryAx`, every `#print axioms` within `[propext, Classical.choice, Quot.sound]`, about 11 s and 3.4 GB.
+
+- `count_eq_of_map`: if an automorphism maps the singleton coatom c_q to the singleton coatom c_p, then q and p have the same exponent in n (for n ≠ a²b). This replaces the use of hypothesis H2 (reconstruction at smaller mass) in the paper's Theorem 4.2. The invariant: elements not below c_q, counted with the bound e + 2·(number of factors) ≤ 2Ω.
+- `autFromPrimes_of_SCP` (conditional): for n ≠ q^5 and n ≠ a²b, condition (C) alone — automorphisms preserve the set of singleton coatoms — implies `AutFromPrimes n`.
+- `map_singleton_small`: a singleton coatom c_q with q of exponent ≤ 2 is mapped to a singleton coatom, for every n. `scp_big`: condition (C) when one prime has exponent ≥ 6 and all others exponent ≤ 2.
+- `autFromPrimes_of_one_big`: **`AutFromPrimes n` for every n ≠ a²b in which at most one prime has exponent ≥ 3, and that exponent, if present, is ≥ 6.** In terms of shapes: all parts ≤ 2 except possibly one part ≥ 6. This contains the squarefree, cube-free and prime-power cases of the earlier files.
+- `primeMapIso_faithful`: a prime map inducing the identity automorphism fixes every prime factor of n (n neither a prime nor a product of two primes). `cardFactors_eq_of_iso`: isomorphic factorization posets have the same Ω.
+
+Not formalized: condition (C) when two or more primes have exponent ≥ 3, or when some prime has exponent 3, 4 or 5 (in a multicolour n); the reconstruction theorem beyond Ω. For these shapes Theorem 1.1 rests only on the paper's computer-assisted proof.
+
+```lean
+theorem block_count (q : ℕ) : ∀ bl : Multiset (Multiset ℕ), (∀ B ∈ bl, B ≠ 0) →
+    (∀ B ∈ bl, B ≠ {q}) → bl.sum.count q + 2 * bl.card ≤ 2 * bl.sum.card :=
+
+theorem count_add_card_le {n q : ℕ} (hn : 0 < n) (x : Factorization n) (hq : q ∉ x.val) :
+    (factorizationBottom hn).val.count q + 2 * x.val.card ≤
+      2 * (factorizationBottom hn).val.card :=
+
+theorem out_unique {n q : ℕ} (hn : 0 < n) (x y : Factorization n) (hqx : q ∉ x.val)
+    (hqy : q ∉ y.val)
+    (hx : (factorizationBottom hn).val.count q + 2 * x.val.card =
+      2 * (factorizationBottom hn).val.card)
+    (hy : (factorizationBottom hn).val.count q + 2 * y.val.card =
+      2 * (factorizationBottom hn).val.card) : x = y :=
+
+theorem count_eq_of_map {n q p : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hq : q.Prime) (hp : p.Prime) (hqn : q ∣ n) (hpn : p ∣ n) (h1q : 1 < n / q)
+    (h1p : 1 < n / p) (hmap : ψ (singletonCoatom hq hqn h1q) = singletonCoatom hp hpn h1p)
+    (hshape : ∀ a b, a.Prime → b.Prime → a ≠ b → n ≠ a * a * b) :
+    n.factorization q = n.factorization p :=
+
+theorem autFromPrimes_of_SCP {n : ℕ} (hn0 : n ≠ 0) (h5 : ∀ q, q.Prime → n ≠ q ^ 5)
+    (hshape : ∀ a b, a.Prime → b.Prime → a ≠ b → n ≠ a * a * b)
+    (hC : SingletonCoatomsPreserved n) : AutFromPrimes n :=
+
+theorem singleton_of_universal_out {n : ℕ} (hn : 0 < n) (c : Factorization n)
+    (hU : UniversalCoatom c) {α : Factorization n} (hα : Cov (factorizationBottom hn) α)
+    (hout : ¬ α ≤ c) : ∃ q, q.Prime ∧ q ∣ n ∧ c.val = {q, n / q} :=
+
+theorem map_singleton_small {n q : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q) (hq3 : ¬ q * q * q ∣ n) :
+    ∃ q', q'.Prime ∧ q' ∣ n ∧ (ψ (singletonCoatom hq hqn h1)).val = {q', n / q'} :=
+
+theorem exclude_pr {n p r M : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (hp : p.Prime) (hr : r.Prime) (hpr : p ≠ r) (hpn : p ∣ n) (h1p : 1 < n / p)
+    (h5 : p ^ 5 ∣ n) (hr3 : ¬ r * r * r ∣ n) (hM : p * r * M = n)
+    (hv : (ψ (singletonCoatom hp hpn h1p)).val = (p * r) ::ₘ M ::ₘ 0) : False :=
+
+theorem fix_big_of_fix_small : ∀ n, 0 < n → ∀ p (hp : p.Prime), p ^ 6 ∣ n →
+    (∀ s, s.Prime → s ≠ p → ¬ s * s * s ∣ n) →
+    ∀ ψ : Factorization n ≃o Factorization n,
+    (∀ s (hs : s.Prime) (hsn : s ∣ n) (h1 : 1 < n / s), s ≠ p →
+      ψ (singletonCoatom hs hsn h1) = singletonCoatom hs hsn h1) →
+    ∀ (hpn : p ∣ n) (h1p : 1 < n / p),
+      ψ (singletonCoatom hp hpn h1p) = singletonCoatom hp hpn h1p :=
+
+theorem exists_primeMapIso {n : ℕ} (hn : n ≠ 0) (f g : ℕ → ℕ)
+    (hf : ∀ q ∈ n.primeFactors, f q ∈ n.primeFactors)
+    (hg : ∀ q ∈ n.primeFactors, g q ∈ n.primeFactors)
+    (hgf : ∀ q ∈ n.primeFactors, g (f q) = q) (hfg : ∀ q ∈ n.primeFactors, f (g q) = q)
+    (hexp : ∀ q ∈ n.primeFactors, n.factorization (f q) = n.factorization q) :
+    ∃ (hfg' : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+      (hgf' : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn' : primeMap f n = n),
+      ∀ q (hq : q.Prime) (hqn : q ∣ n) (h1 : 1 < n / q),
+        (primeMapIso f g hfg' hgf' hn' (singletonCoatom hq hqn h1)).val = {f q, n / f q} :=
+
+noncomputable def smallPerm {n : ℕ} (hn : 0 < n) (ψ : Factorization n ≃o Factorization n)
+    (s : ℕ) : ℕ :=
+  if h : s.Prime ∧ s ∣ n ∧ 1 < n / s ∧ ¬ s * s * s ∣ n then
+    Classical.choose (map_singleton_small hn ψ h.1 h.2.1 h.2.2.1 h.2.2.2)
+  else s
+
+theorem scp_big {n p : ℕ} (hn : 0 < n) (hp : p.Prime) (h6 : p ^ 6 ∣ n)
+    (hsmall : ∀ s, s.Prime → s ≠ p → ¬ s * s * s ∣ n) : SingletonCoatomsPreserved n :=
+
+theorem autFromPrimes_big {n p : ℕ} (hn : 0 < n) (hp : p.Prime) (h6 : p ^ 6 ∣ n)
+    (hsmall : ∀ s, s.Prime → s ≠ p → ¬ s * s * s ∣ n) : AutFromPrimes n :=
+
+theorem autFromPrimes_of_one_big {n : ℕ} (hn : 0 < n)
+    (hone : ∀ p q, p.Prime → q.Prime → p ≠ q → p * p * p ∣ n → ¬ q * q * q ∣ n)
+    (hsix : ∀ p, p.Prime → p * p * p ∣ n → p ^ 6 ∣ n)
+    (hshape : ∀ a b, a.Prime → b.Prime → a ≠ b → n ≠ a * a * b) : AutFromPrimes n :=
+
+theorem primeMapIso_faithful {n : ℕ} (hn : 0 < n) (hnp : ¬ n.Prime)
+    (h2 : ∀ t t', t.Prime → t'.Prime → n ≠ t * t') (f g : ℕ → ℕ)
+    (hfg : ∀ t, t ∣ n → primeMap g (primeMap f t) = t)
+    (hgf : ∀ t, t ∣ n → primeMap f (primeMap g t) = t) (hn' : primeMap f n = n)
+    (hf : ∀ q, q.Prime → q ∣ n → (f q).Prime)
+    (hid : primeMapIso f g hfg hgf hn' = OrderIso.refl _) :
+    ∀ q, q.Prime → q ∣ n → f q = q :=
+
+theorem cardFactors_eq_of_iso {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    (e : Factorization n ≃o Factorization m) :
+    n.primeFactorsList.length = m.primeFactorsList.length :=
+```
