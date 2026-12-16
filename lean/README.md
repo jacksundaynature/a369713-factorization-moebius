@@ -5654,3 +5654,23 @@ theorem card_aut_components (hxN : IsNormal (nonunit x.blocks))
       ∑ π : Equiv.Perm (Fin m), ∏ i,
         Nat.card (Set.Iic (mkY (K i) (hK2 i)) ≃o Set.Iic (mkY (K (π i)) (hK2 (π i)))) :=
 ```
+
+## `ClassificationUpperR.lean` — upper intervals with the same relations between blocks (Proposition 2.8)
+
+623 lines; `import ClassificationUpper`.
+
+* `upper_iso_of_rel`: if π maps the block multiset of x onto that of y and carries the relations ΣS = ΣT (S, T ≠ ∅ without a common element, S + T a proper sub-multiset of the blocks) to each other in both directions, then [x, 1̂] ≅ [y, 1̂], and the isomorphism is the one induced by π. Injectivity of π is not assumed.
+* `upper_iso_example`, `card_upper_example`, `not_rel_example`: the converse fails for the block multisets {x, y², y, y} and {x, xy, y, y}: the upper intervals are isomorphic (10 elements each), but no π satisfies the hypothesis.
+
+Coordinator's recompilation (2026-12-16): exit code 0, no errors, no `sorryAx`; the 6 theorems printed by `#print axioms` use `[propext, Classical.choice, Quot.sound]` only; 6.9 s, 3.2 GB.
+
+```lean
+theorem upper_iso_of_rel (x : MultisetPartition s) (y : MultisetPartition t)
+    (π : Multiset α → Multiset β) (hmap : x.blocks.map π = y.blocks)
+    (hrel : ∀ S T : Multiset (Multiset α), S ≤ x.blocks → T ≤ x.blocks → (∀ B ∈ S, B ∉ T) →
+      S ≠ 0 → T ≠ 0 → S + T ≤ x.blocks → S + T ≠ x.blocks →
+      (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum)) :
+    ∃ e : Set.Ici x ≃o Set.Ici y, ∀ P, e (upMap x P) = upMap y (mapP x y π hmap P) :=
+
+theorem upper_iso_example : Nonempty (Set.Ici xE1 ≃o Set.Ici xE2) :=
+```

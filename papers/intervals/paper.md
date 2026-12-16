@@ -75,7 +75,7 @@ Each statement below carries one or more marks: **[Lean]** (a named declaration 
 | Theorem 2.4 (upper intervals, freeness) | Lean | `upper_interval_tfae`, `card_Ici_le`, `iccIsoOfFree` |
 | Corollary 2.5 | hand (uses [P4, 1.2]); also Lean (module `ClassificationUpper.lean`, version 2) | `cor25`, `cor25_not_iso`, `upper_interval_iso_of_free_of_rename` |
 | Theorem 2.7 (upper intervals isomorphic to some $V_\nu$) | Lean (module `ClassificationUpper2.lean`); also hand (from Theorem 4.1); version 2 | `free_of_ici_iso`, `ici_not_iso_of_free_of_not_free` |
-| Proposition 2.8 | hand; version 2 | — |
+| Proposition 2.8 and the second example after it | Lean (module `ClassificationUpperR.lean`); also hand; version 2 | `upper_iso_of_rel`, `upper_iso_example`, `card_upper_example`, `not_rel_example` |
 | Proposition 2.6 (intervals that are not lower intervals) | Lean (for $V_{(5)}$: module `ClassificationUpper.lean`, version 2) | `icc221_not_iso_lower_interval`, `icc5_not_iso_lower_interval`; `check_examples` |
 | Lemma 3.1 (covers) | Lean in $V_s$; the form in $\mathcal U$ by hand | `covBy_iff_split`, `covBy_iff_card` |
 | Lemma 3.2 (Lemma LC) | Lean | `eq_of_lowerCovers_eq`, `lowerCovers_eq_simple_counterexample` |
@@ -176,11 +176,11 @@ By [P1, Proposition 3.1], $[x,y]$ is the lower interval $[W,y]$ of the coarsenin
 
 *Conclusion.* So $c_b(\nu)\le c_b(\mu)$ for $b\ge5$ and $(c_3+c_4)(\nu)\le(c_3+c_4)(\mu)$. The sum $(c_3+c_4)+\sum_{b\ge5}c_b=k-c_1-c_2$ is the same for $\mu$ and $\nu$, so all these inequalities are equalities. Then $c_6$ agrees, and the count of four-element chains gives $\binom{c_3(\nu)}2\le\binom{c_3(\mu)}2$. The case $b=4$ gives $c_4(\nu)\le c_4(\mu)$, that is, $c_4(\nu)=c_4(\mu)-a$ and $c_3(\nu)=c_3(\mu)+a$ with $a\ge0$. If $a\ge1$, then $\nu$ has at least $2a$ parts equal to 3, so $c_3(\nu)\ge2$ and $\binom{c_3(\nu)}2>\binom{c_3(\mu)}2$, a contradiction. So $\nu=\mu$, and $W$ is free by Theorem 2.4. $\square$
 
-**Proposition 2.8 [hand; not in Lean; added in version 2].** Let $t_1,\ldots,t_r$ be the distinct blocks in $W$, $m_i$ their multiplicities and $\sigma(a)=\sum a_it_i$. Let $R(W)$ be the set of pairs $(a,b)$ of nonzero vectors with disjoint supports, $a+b\le m$, $a+b\ne m$ and $\sigma(a)=\sigma(b)$. If a bijection of the distinct blocks that preserves multiplicities carries $R(W)$ to $R(W')$, then the two upper intervals are isomorphic.
+**Proposition 2.8 [Lean: `upper_iso_of_rel`; also by hand; added in version 2].** Let $t_1,\ldots,t_r$ be the distinct blocks in $W$, $m_i$ their multiplicities and $\sigma(a)=\sum a_it_i$. Let $R(W)$ be the set of pairs $(a,b)$ of nonzero vectors with disjoint supports, $a+b\le m$, $a+b\ne m$ and $\sigma(a)=\sigma(b)$. If a bijection of the distinct blocks that preserves multiplicities carries $R(W)$ to $R(W')$, then the two upper intervals are isomorphic.
 
 *Proof.* The order on values is induced by refinement of partitions, and any preimage of the smaller element may be used. So it suffices that $\varphi(A)=\varphi(A')$ implies $\varphi'(A)=\varphi'(A')$, and conversely. Match the groups of $A$ and $A'$ with equal sums. For matched groups $g,h$ subtract $\min(g,h)$ from both. If the result $g',h'$ has $g'+h'\ne m$, then it is trivial or in $R(W)$, and the sums are equal for $W'$. If $g'+h'=m$, then $g$ and $h$ are complementary, the other groups of $A$ partition $h$ and those of $A'$ partition $g$. If there is one other group, $A=A'$. Otherwise every other matched pair is of the first kind, and adding up gives $\sigma'(g)=\sigma'(h)$. $\square$
 
-The converse fails for $\lbrace u,u\rbrace,\lbrace u,v\rbrace$ and for $\lbrace x,y^2,y,y\rbrace,\lbrace x,xy,y,y\rbrace$ (10 elements each). No other failure exists for $k\le6$ (finite computation in `../../scripts/upper-intervals-nonfree/`; repeated with a second program for $k\le5$ only). The general case is open (Section 7.4).
+The converse fails for $\lbrace u,u\rbrace,\lbrace u,v\rbrace$ and for $\lbrace x,y^2,y,y\rbrace,\lbrace x,xy,y,y\rbrace$ (10 elements each; Lean `upper_iso_example`, `not_rel_example`). No other failure exists for $k\le6$ (finite computation in `../../scripts/upper-intervals-nonfree/`; repeated with a second program for $k\le5$ only). The general case is open (Section 7.4).
 
 ## 3. Lower covers, rigidity, Theorem I and Theorem G
 
