@@ -5786,7 +5786,50 @@ theorem multiA4T (x : MultisetPartition s) (y : MultisetPartition t)
       ∀ (e : Set.Ici x) (a b : Multiset α), IsAt x e.1 a b → IsAt y (Φ e).1 (π a) (π b) :=
 ```
 
-**Full build of all 40 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 23:25 JST): 44,418 lines, 558 s, at most 5.0 GB, no errors; all 250 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`. This build has the bound four in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi` (first eleven, lowered in several steps on the same day).
+## `ClassificationMulti3.lean` and the modules it needs — at least three different blocks (Theorem 2.11)
+
+| Module | Lines | Imports | Content |
+|---|---|---|---|
+| `ClassificationMultiCov` | 303 | `Upper3` | the number of upper covers is the number of different pairs of blocks (`ncard_cov`, `npairs_iso`); the exceptions `Exc` |
+| `ClassificationMultiB3` | 2,045 | `MultiB`, `MultiCov` | `relH`: π keeps the relations c = a + b; `multiB3`: π on the atoms gives π everywhere (hypothesis `HA3`) |
+| `ClassificationMultiS1`, `S2`, `S3` | 87, 291, 193 | `MultiA` | the atoms for pairwise different blocks (`multiA_nodup`) and small lemmas |
+| `ClassificationMultiT3`, `T3b` | 876, 680 | `MultiS4`, `MultiCov` | the atoms for the blocks {a, a, b, c}, {a, a, a, b, c} and {a, a, 2a, 2a, 3a} |
+| `ClassificationMultiT3c`, `T3d`, `T3e` | 681, 379, 1,440 | `MultiT3b`, `MultiB3`, `MultiS3` | the induction for three different blocks; `multiA3T` |
+| `ClassificationMulti3` | 82 | `Multi`, `MultiT3e`, `UpperR` | `HA3` is discharged by `multiA3T`; the final theorems |
+
+* `upper_iso_iff_multi3`: let x have at least three different blocks, and let its blocks not be in one of the families {u+v, u+v, u, v}, {u, v, v, u+v}, {w, v, v, 2v} (`Exc`). Then [x, 1̂] ≅ [y, 1̂] if and only if some multiplicity-preserving bijection of the blocks carries the relations ΣS = ΣT to each other.
+* `upper_iso_iff_multi3_card`: the same for at least three different blocks and at least five blocks, without exception.
+* `iso_induced_multi3`: outside the exceptions every isomorphism is induced by such a bijection.
+* `exc_xE1`, `exc_xE2`: the two partitions of `upper_iso_example`, for which the statement fails, are in `Exc`.
+
+Coordinator's recompilation (2026-12-18): exit codes 0, no errors, no `sorryAx`; the theorems above use `[propext, Classical.choice, Quot.sound]` only; at most 3.5 GB.
+
+## `ClassificationMulti6.lean` and the modules it needs — at least six blocks (Theorem 2.13)
+
+| Module | Lines | Imports | Content |
+|---|---|---|---|
+| `ClassificationMultiTwo` | 1,455 | `MultiB3` | at most two different blocks: π on the atoms gives π everywhere, general part |
+| `ClassificationMultiSmall` | 707 | `MultiTwo` | the blocks {2c, c, c, c, c, c} and {a, a, a, a, a, a}; `good_le2` |
+| `ClassificationMultiTwoA` | 998 | `MultiSmall` | the atoms for at most two different blocks; `multiB2`, `multiB6` (hypothesis `HA3`) |
+| `ClassificationMulti6` | 55 | `Multi3`, `MultiTwoA` | `HA3` is discharged; the final theorems |
+
+* `upper_iso_iff_six`: let x have at least six blocks (any number of different ones). Then [x, 1̂] ≅ [y, 1̂] if and only if some multiplicity-preserving bijection of the blocks carries the relations ΣS = ΣT to each other.
+* `iso_induced_six`: every isomorphism is then induced by such a bijection.
+
+```lean
+theorem upper_iso_iff_six (x : MultisetPartition s) (y : MultisetPartition t)
+    (hk : 6 ≤ x.blocks.card) :
+    Nonempty (Set.Ici x ≃o Set.Ici y) ↔
+      ∃ π : Multiset α → Multiset β,
+        (∀ a ∈ x.blocks, ∀ b ∈ x.blocks, π a = π b → a = b) ∧
+        x.blocks.map π = y.blocks ∧
+        ∀ S T : Multiset (Multiset α), S + T ≤ x.blocks → S ≠ 0 → T ≠ 0 → S + T ≠ x.blocks →
+          (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum) :=
+```
+
+**Build of all 55 `Classification*.lean` modules** from an empty directory (coordinator, 2026-12-18 02:21–02:31 JST; the first 51 in one run of `build_classification.sh`, 591 s, at most 5.0 GB; then the last four, 28 s, in the same directory): 54,690 lines, no errors, no `sorryAx`; all 292 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
+
+**Earlier full build of the first 40 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 23:25 JST): 44,418 lines, 558 s, at most 5.0 GB, no errors; all 250 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`. This build has the bound four in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi` (first eleven, lowered in several steps on the same day).
 
 ## `LeftToSolveR2H1Disproof.lean` — the sign hypothesis `oeis-a369713.R2.H1` of Left to Solve is false
 
