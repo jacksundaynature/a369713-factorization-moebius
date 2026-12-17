@@ -5750,3 +5750,38 @@ theorem iso_induced (x : MultisetPartition s) (y : MultisetPartition t)
     ∃ (π : Multiset α → Multiset β) (hπ : x.blocks.map π = y.blocks),
       ∀ A : MultisetPartition x.blocks, Φ (upMap x A) = upMap y (ren π hπ A) :=
 ```
+
+## `ClassificationMulti.lean` and the modules it needs — upper intervals with repeated blocks (Theorem 2.10)
+
+| Module | Lines | Imports | Content |
+|---|---|---|---|
+| `ClassificationUpper5` | 1,272 | `Upper4` | restriction of an isomorphism to the interval above an atom |
+| `ClassificationMultiA1`–`A4`, `ClassificationMultiA` | 461, 305, 500, 600, 280 | `Distinct` | the atoms: `multiA`, at least six different blocks |
+| `ClassificationMultiMain` | 132 | `MultiA` | `rel_of_induced`: an isomorphism induced by π preserves the relations |
+| `ClassificationMultiB` | 2,133 | `MultiA1`, `Upper5` | `multiB`: π on the atoms gives π everywhere, at least eleven different blocks (the conclusion of `multiA` is the hypothesis `HA`) |
+| `ClassificationMulti` | 61 | `MultiMain`, `MultiB` | `HA` is discharged by `multiA`; the final theorems |
+
+* `upper_iso_iff_multi`: let x have at least eleven different blocks, with any multiplicities. Then [x, 1̂] ≅ [y, 1̂] if and only if some multiplicity-preserving bijection of the blocks carries the relations ΣS = ΣT to each other.
+* `iso_induced_multi`: every isomorphism is induced by such a bijection.
+* `multiA`: for at least six different blocks, every isomorphism acts on the atoms through a multiplicity-preserving bijection of the blocks.
+
+Coordinator's recompilation (2026-12-17): exit codes 0, no errors, no `sorryAx`; the theorems above use `[propext, Classical.choice, Quot.sound]` only; at most 3.9 GB. Two modules define small elaborators or macros (tactics); they add no axioms.
+
+```lean
+theorem upper_iso_iff_multi (x : MultisetPartition s) (y : MultisetPartition t)
+    (h11 : 11 ≤ x.blocks.toFinset.card) :
+    Nonempty (Set.Ici x ≃o Set.Ici y) ↔
+      ∃ π : Multiset α → Multiset β,
+        (∀ a ∈ x.blocks, ∀ b ∈ x.blocks, π a = π b → a = b) ∧
+        x.blocks.map π = y.blocks ∧
+        ∀ S T : Multiset (Multiset α), S + T ≤ x.blocks → S ≠ 0 → T ≠ 0 → S + T ≠ x.blocks →
+          (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum) :=
+
+theorem multiA (x : MultisetPartition s) (y : MultisetPartition t)
+    (h6 : 6 ≤ x.blocks.toFinset.card) (Φ : Set.Ici x ≃o Set.Ici y) :
+    ∃ π : Multiset α → Multiset β, x.blocks.map π = y.blocks ∧
+      (∀ u ∈ x.blocks, ∀ v ∈ x.blocks, π u = π v → u = v) ∧
+      ∀ (e : Set.Ici x) (a b : Multiset α), IsAt x e.1 a b → IsAt y (Φ e).1 (π a) (π b) :=
+```
+
+**Full build of all 37 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 19:03 JST): 40,923 lines, 536 s, at most 5.0 GB, no errors; all 233 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
