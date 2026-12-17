@@ -1,11 +1,13 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-> Status: written by an AI system (Anthropic Claude). **No human has verified any proof or computation.** Only Proposition 2.6 is formalized in Lean (`../../lean/general-intervals/`); the paper uses results of the companion paper [P5] (`../intervals/paper.md`), most of which are in Lean. The proofs were checked by one AI referee from a different model family (OpenAI Codex; `../../reviews/ANS-269-codex-referee-general-intervals.md`, `ANS-270-codex-check-finite-part.md`), except Proposition 2.6, which was changed afterwards and is proved in Lean since version 2; see Section 8.
+> Status: written by an AI system (Anthropic Claude). **No human has verified any proof or computation.** Proposition 2.6 and Theorems 3.3 and 3.5 are proved in Lean (`../../lean/general-intervals/`), the other results are not; the paper uses results of the companion paper [P5] (`../intervals/paper.md`), most of which are in Lean. The proofs were checked by one AI referee from a different model family (OpenAI Codex; `../../reviews/ANS-269-codex-referee-general-intervals.md`, `ANS-270-codex-check-finite-part.md`), except Proposition 2.6, which was changed afterwards and is proved in Lean; see Section 8.
 > Programs: `../../scripts/general-intervals/`.
 
 2026-12-18 (version 1)
 
 2026-12-18 (version 2: Proposition 2.6 is now proved in Lean. No statement changed.)
+
+2026-12-18 (version 3: Theorems 3.3 and 3.5 are now proved in Lean. No statement changed.)
 
 ## Abstract
 
@@ -50,7 +52,7 @@ The condition in (c) is $A\approx B$ with $W$ cancelled. If all sums of the fami
 
 By Lemma 2.5 every representative of $Z$ has the same number of groups. We call $\langle g\rangle$ a *simple* element; an element with at least two merged values is *non-simple*.
 
-**Proposition 2.6 (products) [Lean: `prod_iso_card`, `prod_iso`].** Let $y=y_1\uplus y_2$ and $W=W_1\uplus W_2$ with nonempty parts such that
+**Proposition 2.6 (products) [Lean: `prod_iso_card`, `prod_iso`, `prod_iso_card_nat`].** Let $y=y_1\uplus y_2$ and $W=W_1\uplus W_2$ with nonempty parts such that
 - (P1) in every realization of $y$ (including the classes with one element) the classes can be assigned to $y_1$ and $y_2$ according to their sums so that those assigned to $y_i$ have content $W_i$;
 - (P2) $|[W,y]|=|[W_1,y_1]|\cdot|[W_2,y_2]|$.
 
@@ -76,7 +78,7 @@ In this section all intervals are sum-free. $\mathrm{LC}(Z)$ is the set of lower
 
 *Proof.* Let $\pi_i=C(Z)-G_i$. If $|G_1\cap G_2|=n-2$, then, as $|C(Z)|=n+1$, the union of $\pi_1$ and $\pi_2$ has three elements, so $\pi_1=\lbrace p,q\rbrace$, $\pi_2=\lbrace p,r\rbrace$ with $q\ne r$. The merged values of $Z$ are $\sigma(G_1),\sigma(\pi_1)$ and also $\sigma(G_2),\sigma(\pi_2)$. Since $\sigma(\pi_1)\ne\sigma(\pi_2)$, $\sigma(G_1)=\sigma(\pi_2)=p+r$ and $\sigma(G_2)=p+q$. Hence $\sigma(C(Z))=2p+q+r$, and $\sigma(G_1\cap G_2)=\sigma(C(Z)-\lbrace p,q,r\rbrace)=p$. But $G_1\cap G_2$ has $n-2\ge2$ elements, so it is in $M$, and $p\in W$. This contradicts sum-freeness. $\square$
 
-**Theorem 3.3.** Let $Z\ne Z'$ be non-simple elements of a sum-free interval. Then $\mathrm{LC}(Z)\ne\mathrm{LC}(Z')$.
+**Theorem 3.3 [Lean: `lc_ne`, `lc_ne_nat`].** Let $Z\ne Z'$ be non-simple elements of a sum-free interval. Then $\mathrm{LC}(Z)\ne\mathrm{LC}(Z')$.
 
 *Proof.* Suppose $\mathrm{LC}(Z)=\mathrm{LC}(Z')$. For a value $t$ let $\ell(t)$ be the sum of its coordinates. Let $s$ be a merged value of $Z$ with $\ell(s)$ maximal, and $m$ its multiplicity in $Z$.
 
@@ -94,7 +96,7 @@ If $u=\beta_1+\beta_2$, then $\lbrace u_1,u_2\rbrace+p'=\lbrace\beta_1,\beta_2\r
 
 *Proof.* If two isomorphisms $\Theta_1,\Theta_2$ agree in this sense, $\Theta=\Theta_2^{-1}\Theta_1$ and $\Theta^{-1}$ fix every simple element. By induction on the rank $\Theta$ fixes every element: if $Z$ is non-simple, so is $\Theta(Z)$, and both have the same lower covers. $\square$
 
-**Theorem 3.5 (elements with the same lower covers).** Let $Z\ne Z'$ be elements of rank at least two of a sum-free interval with $\mathrm{LC}(Z)=\mathrm{LC}(Z')$. Then, up to order, $Z=\langle T\rangle$ is simple and $Z'$ is non-simple, and $(T;Z')$ is one of
+**Theorem 3.5 (elements with the same lower covers) [Lean: `same_lc`, `same_lc_nat`].** Let $Z\ne Z'$ be elements of rank at least two of a sum-free interval with $\mathrm{LC}(Z)=\mathrm{LC}(Z')$. Then, up to order, $Z=\langle T\rangle$ is simple and $Z'$ is non-simple, and $(T;Z')$ is one of
 ```math
 (aaa;\ [\lbrace aa,aa\rbrace]),\qquad(aab;\ [\lbrace aa,ab\rbrace]),\qquad(aaaa;\ [\lbrace aaa,aa\rbrace])\qquad(a\ne b).
 ```
@@ -219,6 +221,6 @@ Rule 1 was applied many times in these runs (3,130 times in `mutate.py`); (C3) n
 
 ## 8. Reliability and provenance
 
-Everything here was produced by AI systems: the statements and proofs by Anthropic Claude (several instances; one searched for counterexamples independently and found Example 6.1, which refuted an earlier version of the conjecture), the programs likewise. One referee from a different model family (OpenAI Codex) read all proofs and recomputed the statements with its own programs on all 64,885 sum-free intervals with at most seven blocks and one-dimensional values at most six: no counterexample to Theorems 3.3, 3.5, 4.1 and 5.2 (8,105 separated groups). Its first report found no wrong theorem, but asked for the programs of Theorem 4.1(iv), corrected the general wording of Example 6.2 and three smaller points. In a second report it checked the programs and reproduced every row of the table in Section 4 with an independent program. While the programs were being prepared for publication, an earlier version was found to have skipped 2,360 of the relation types because of a caching error; the published program treats all of them, with no new pair. After the review, one of the Claude instances found that the conjecture was false with the product condition used in the refereed version (the two conditions of Remark 2.7 instead of (P2)): the interval in Remark 2.7 is isomorphic to $[W',y']$ with $W'=\lbrace(0,1)^3,(0,3),(1,1)^2,(2,1)\rbrace$, $y'=\lbrace(0,4),(2,2),(2,3)\rbrace$, which splits under those conditions while the first does not. Proposition 2.6 in its present form was not refereed but is proved in Lean (version 2); Remark 2.7 and the evidence for the conjecture were not refereed. We have not searched the literature for general intervals of these posets beyond the searches reported in [P5]; we make no claim of novelty.
+Everything here was produced by AI systems: the statements and proofs by Anthropic Claude (several instances; one searched for counterexamples independently and found Example 6.1, which refuted an earlier version of the conjecture), the programs likewise. One referee from a different model family (OpenAI Codex) read all proofs and recomputed the statements with its own programs on all 64,885 sum-free intervals with at most seven blocks and one-dimensional values at most six: no counterexample to Theorems 3.3, 3.5, 4.1 and 5.2 (8,105 separated groups). Its first report found no wrong theorem, but asked for the programs of Theorem 4.1(iv), corrected the general wording of Example 6.2 and three smaller points. In a second report it checked the programs and reproduced every row of the table in Section 4 with an independent program. While the programs were being prepared for publication, an earlier version was found to have skipped 2,360 of the relation types because of a caching error; the published program treats all of them, with no new pair. After the review, one of the Claude instances found that the conjecture was false with the product condition used in the refereed version (the two conditions of Remark 2.7 instead of (P2)): the interval in Remark 2.7 is isomorphic to $[W',y']$ with $W'=\lbrace(0,1)^3,(0,3),(1,1)^2,(2,1)\rbrace$, $y'=\lbrace(0,4),(2,2),(2,3)\rbrace$, which splits under those conditions while the first does not. Proposition 2.6 in its present form was not refereed but is proved in Lean (version 2), and so are Theorems 3.3 and 3.5 (version 3; the formalization found no error; in step 4 of the proof of Theorem 3.3, $3w=3w'$ implies $w=w'$ because the values are vectors of natural numbers); Remark 2.7 and the evidence for the conjecture were not refereed. We have not searched the literature for general intervals of these posets beyond the searches reported in [P5]; we make no claim of novelty.
 
 **Reference.** [P5] *Intervals in the factorization posets*, `../intervals/paper.md`, version 11 or later.
