@@ -402,7 +402,7 @@ By $\mathrm{Fac}(n)\cong V_\lambda$, Proposition 9.4 gives the groups of Theorem
 
 ## 11. Open problems
 
-1. Is $V_\lambda$ always determined by its rank vector, apart from $(2),(1,1)$? This holds for mass at most 14 by computation [ANS-242] and is not proved.
+1. Is $V_\lambda$ always determined by its rank vector, apart from $(2),(1,1)$? This holds for mass at most 62 by computation and is not proved (added 2026-12-18; `../../scripts/rank-vectors/`; earlier versions: mass at most 14 [ANS-242]). For masses 3 to 62 even the numbers of elements with two and with three blocks determine $\lambda$. In general they do not: $(26,23,9,7,6)$ and $(31,14,13,8,5)$, both of mass 71, have the same numbers of elements with one, two and three blocks, and differ at four blocks. We do not know whether a fixed number of blocks suffices for all masses.
 2. State in Lean, as single declarations, Theorems 1.1 and 1.2 for `MultisetPartition s` and the orders of Theorem 1.1(b) for all primes, and formalize the structure $(\mathbb Z/2)^2$ of $\operatorname{Aut}(V_{(5)})$ and the cases of mass $\le2$. (The identification $\mathrm{Fac}(n)\cong V_\lambda$ and Lemma 2.5 were formalized in `Automorphisms8.lean`; Theorem 1.1(b) for $n=12,24,16,32$ in `Automorphisms7.lean`.)
 3. Determine the automorphism groups of other intervals of $V_\lambda$, e.g. the upper intervals $[\pi,\hat1]$.
 4. (Settled in version 2.) For $n\ge6$ and $2\le a\le n/2$, the interval $[\hat0,\lbrace a,n-a\rbrace]$ of $V_{(n)}$ and $V_{(n-1)}$ have equal rank vectors exactly for $(n,a)\in\lbrace(7,2),(7,3),(8,3),(9,4),(10,3),(12,5)\rbrace$ (Appendix A.2; pointed out by [ANS-250]).
