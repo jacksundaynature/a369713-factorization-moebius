@@ -5827,7 +5827,34 @@ theorem upper_iso_iff_six (x : MultisetPartition s) (y : MultisetPartition t)
           (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum) :=
 ```
 
-**Build of all 55 `Classification*.lean` modules** from an empty directory (coordinator, 2026-12-18 02:21–02:31 JST; the first 51 in one run of `build_classification.sh`, 591 s, at most 5.0 GB; then the last four, 28 s, in the same directory): 54,690 lines, no errors, no `sorryAx`; all 292 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
+## `ClassificationUpperAll.lean` — the classification of all upper intervals (Theorem 2.14)
+
+| Module | Lines | Imports | Content |
+|---|---|---|---|
+| `ClassificationMultiExc` | 752 | `Multi3` | `upper_iso_iff_multi3_exc`: at least three different blocks, with the exceptional pair (Corollary 2.12) |
+| `ClassificationMultiLow` | 1,024 | `MultiTwoA` | `low_all`: at most five blocks, at most two different ones |
+| `ClassificationUpperAll` | 116 | `Multi6`, `MultiExc`, `MultiLow` | the final theorem |
+
+```lean
+def ExcPA (W : Multiset (Multiset α)) : Prop :=
+  ∃ u v, u ≠ v ∧ u ≠ v + v ∧ W = {u, v, v, u + v}
+
+def ExcPB (W : Multiset (Multiset α)) : Prop :=
+  ∃ v w, w ≠ v ∧ w ≠ v + v ∧ w ≠ v + v + v ∧ W = {w, v, v, v + v}
+
+theorem upper_iso_iff_all (x : MultisetPartition s) (y : MultisetPartition t)
+    (hs : s ≠ 0) (ht : t ≠ 0) :
+    Nonempty (Set.Ici x ≃o Set.Ici y) ↔
+      (∃ π : Multiset α → Multiset β,
+        (∀ a ∈ x.blocks, ∀ b ∈ x.blocks, π a = π b → a = b) ∧
+        x.blocks.map π = y.blocks ∧
+        ∀ S T : Multiset (Multiset α), S + T ≤ x.blocks → S ≠ 0 → T ≠ 0 → S + T ≠ x.blocks →
+          (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum)) ∨
+      (x.blocks.card = 2 ∧ y.blocks.card = 2) ∨
+      (ExcPA x.blocks ∧ ExcPB y.blocks) ∨ (ExcPB x.blocks ∧ ExcPA y.blocks) :=
+```
+
+**Build of all 58 `Classification*.lean` modules** from an empty directory (coordinator, 2026-12-18 02:21–02:41 JST; the first 51 in one run of `build_classification.sh`, 591 s, at most 5.0 GB; then the last seven, 51 s, in the same directory): 56,582 lines, no errors, no `sorryAx`; all 298 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
 
 **Earlier full build of the first 40 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 23:25 JST): 44,418 lines, 558 s, at most 5.0 GB, no errors; all 250 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`. This build has the bound four in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi` (first eleven, lowered in several steps on the same day).
 
