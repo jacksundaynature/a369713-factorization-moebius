@@ -5785,3 +5785,14 @@ theorem multiA (x : MultisetPartition s) (y : MultisetPartition t)
 ```
 
 **Full build of all 37 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 19:03 JST): 40,923 lines, 536 s, at most 5.0 GB, no errors; all 233 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
+
+## `LeftToSolveR2H1Disproof.lean` — the sign hypothesis `oeis-a369713.R2.H1` of Left to Solve is false
+
+1,607 lines, self-contained (Mathlib only). The definitions are copied verbatim from `statements/oeis-a369713.lean` and `H1` from `reductions/oeis-a369713.R2.lean` of [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) (Apache-2.0).
+
+* `R2H1Disproof.disproof : ¬ OMA.R_oeis_a369713_R2.H1`.
+* `R2H1Disproof.counterexample`: for n = 2^24 = 16777216 and x = {2^6, 8^6} (12 factors) the Möbius value μ(x, {n}) is 2, while `H1` requires a value ≤ 0.
+
+The file contains a certificate for the 643 elements of [x, {n}], checked by the kernel (`decide +kernel`, no `native_decide`). This n was chosen because the interval is small; the smallest n for which `H1` fails is 93312 (computation, see [issue 192761](https://github.com/lefttosolve2/open-math-agents/issues/192761)). The second hypothesis `H2` is also false by computation (n = 2^42); it is not treated in Lean.
+
+Coordinator's recompilation (2026-12-17 19:32 JST): exit code 0, 26 s, 3.5 GB; both theorems use `[propext, Classical.choice, Quot.sound]` only. A separate short Python program gave the same number of elements and the same value.
