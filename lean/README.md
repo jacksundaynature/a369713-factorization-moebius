@@ -5759,10 +5759,10 @@ theorem iso_induced (x : MultisetPartition s) (y : MultisetPartition t)
 | `ClassificationMultiA1`–`A4`, `ClassificationMultiA` | 461, 305, 500, 600, 280 | `Distinct` | the atoms: `multiA`, at least six different blocks |
 | `ClassificationMultiS5`, `ClassificationMultiA5` | 576, 209 | `MultiA` | the atoms: `multiA5`, at least five different blocks |
 | `ClassificationMultiMain` | 132 | `MultiA` | `rel_of_induced`: an isomorphism induced by π preserves the relations |
-| `ClassificationMultiB` | 2,530 | `MultiA1`, `Upper5` | `multiB`: π on the atoms gives π everywhere, at least six different blocks (the conclusion of `multiA5` is the hypothesis `HA`) |
+| `ClassificationMultiB` | 3,766 | `MultiA1`, `Upper5` | `multiB`: π on the atoms gives π everywhere, at least five different blocks (the conclusion of `multiA5` is the hypothesis `HA`) |
 | `ClassificationMulti` | 62 | `MultiMain`, `MultiA5`, `MultiB` | `HA` is discharged by `multiA5`; the final theorems |
 
-* `upper_iso_iff_multi`: let x have at least six different blocks, with any multiplicities. Then [x, 1̂] ≅ [y, 1̂] if and only if some multiplicity-preserving bijection of the blocks carries the relations ΣS = ΣT to each other.
+* `upper_iso_iff_multi`: let x have at least five different blocks, with any multiplicities. Then [x, 1̂] ≅ [y, 1̂] if and only if some multiplicity-preserving bijection of the blocks carries the relations ΣS = ΣT to each other.
 * `iso_induced_multi`: every isomorphism is induced by such a bijection.
 * `multiA5`: for at least five different blocks, every isomorphism acts on the atoms through a multiplicity-preserving bijection of the blocks.
 
@@ -5770,7 +5770,7 @@ Coordinator's recompilation (2026-12-17): exit codes 0, no errors, no `sorryAx`;
 
 ```lean
 theorem upper_iso_iff_multi (x : MultisetPartition s) (y : MultisetPartition t)
-    (h6 : 6 ≤ x.blocks.toFinset.card) :
+    (h5 : 5 ≤ x.blocks.toFinset.card) :
     Nonempty (Set.Ici x ≃o Set.Ici y) ↔
       ∃ π : Multiset α → Multiset β,
         (∀ a ∈ x.blocks, ∀ b ∈ x.blocks, π a = π b → a = b) ∧
@@ -5785,7 +5785,7 @@ theorem multiA5 (x : MultisetPartition s) (y : MultisetPartition t)
       ∀ (e : Set.Ici x) (a b : Multiset α), IsAt x e.1 a b → IsAt y (Φ e).1 (π a) (π b) :=
 ```
 
-**Full build of all 39 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 22:00 JST): 42,106 lines, 539 s, at most 5.0 GB, no errors; all 239 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`. The bound in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi`, first eleven, was lowered to eight, seven and six different blocks on the same day; this build has the bound six.
+**Full build of all 39 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 22:00 JST): 42,106 lines, 539 s, at most 5.0 GB, no errors; all 239 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`. The bound in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi`, first eleven, was lowered to eight, seven and six different blocks on the same day; this build has the bound six. After it, the bound was lowered to five (22:25 JST): `ClassificationMultiB.lean` and `ClassificationMulti.lean` changed and were recompiled against the modules of that build (exit codes 0, no errors, 39 s and 6 s, at most 4.3 GB, 34 axiom lines as above).
 
 ## `LeftToSolveR2H1Disproof.lean` — the sign hypothesis `oeis-a369713.R2.H1` of Left to Solve is false
 
