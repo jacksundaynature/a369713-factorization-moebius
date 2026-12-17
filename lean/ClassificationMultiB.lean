@@ -8,15 +8,17 @@ import Mathlib.Tactic.Linarith
 
 Assuming `(A)` (the hypothesis `HA`: for every `x` with at least six different blocks and every
 isomorphism `Φ` of upper intervals, a renaming `π` of the blocks with the multiplicities and
-the atoms), at least eleven different blocks give `Φ (upMap x A) = upMap y (ren π A)` for every
+the atoms), at least eight different blocks give `Φ (upMap x A) = upMap y (ren π A)` for every
 partition `A` of the blocks (`multiB`).
 
 Parts: tactics; the lower-cover differences (`split_D`, `split_D3`); same atoms give the same
 rank-two element (`tri_unique`, `same_tri`, `same_pair`); the three-term relation (`rel3`, `rel`);
 the atoms of `T` and `P` move along `π` (`atT`, `atP`); the exceptions die on `[β, 1̂]`
-(`ex_loop`, `ex_non`); `(B2)` (`b2T`, `b2P`, `b2P_any`, `good_le2`); the lower-cover lemma
-(`lc_bound`, `lc_types`); the route through `K` (`pitilde`, `croute_T`, `croute_P`); the induction
-(`good_all`, `multiB`).
+(`ex_loop`, `ex_non`; there `a + b` is a new block, `noPendT`, `noPendP`, so `[β, 1̂]` keeps all
+different blocks); `(B2)` with six different blocks (`b2T`, `b2P`, `b2P_any`, `good_le2`); the
+lower-cover lemma (`lc_bound`, `lc_types`, `lc_or`); the route through `K` (`pitilde`, `croute_T`,
+`croute_P`), with `K` chosen to bring two more different blocks to one-member groups (`expose`);
+the induction (`good_all`, `multiB`).
 -/
 
 -- ===== part MBtac =====
@@ -1143,6 +1145,45 @@ theorem atom_elem (x : MultisetPartition s) {a b : Multiset α} {X : Multiset (M
   obtain ⟨e, he, heb⟩ := isAt_exists x h
   exact ⟨⟨e, he.cov.le⟩, he, heb⟩
 
+/-- A merge of `a, b` with another copy of `a` left and `a + b` not a block loses no block. -/
+theorem card_atom0 {x e : MultisetPartition s} {a b : Multiset α} {X : Multiset (Multiset α)}
+    (h1 : x.blocks = a ::ₘ b ::ₘ X) (h2 : e.blocks = (a + b) ::ₘ X) (ha : a ∈ X)
+    (hn : a + b ∉ x.blocks) : x.blocks.toFinset.card ≤ e.blocks.toFinset.card := by
+  have s1 : x.blocks.toFinset ⊆ insert b (e.blocks.toFinset.erase (a + b)) := by
+    intro g hg
+    rw [Multiset.mem_toFinset] at hg
+    have hg' := hg
+    rw [h1] at hg
+    simp only [Finset.mem_insert, Finset.mem_erase, Multiset.mem_toFinset, h2, Multiset.mem_cons]
+    simp only [Multiset.mem_cons] at hg
+    have gne : g ≠ a + b := fun e => hn (e ▸ hg')
+    rcases hg with rfl | rfl | hg
+    · exact Or.inr ⟨gne, Or.inr ha⟩
+    · exact Or.inl rfl
+    · exact Or.inr ⟨gne, Or.inr hg⟩
+  have := Finset.card_le_card s1
+  have k2 := Finset.card_insert_le b (e.blocks.toFinset.erase (a + b))
+  have k3 := Finset.card_erase_of_mem (show a + b ∈ e.blocks.toFinset by
+    rw [Multiset.mem_toFinset, h2]; simp)
+  have k4 : 0 < e.blocks.toFinset.card :=
+    Finset.card_pos.mpr ⟨a + b, by rw [Multiset.mem_toFinset, h2]; simp⟩
+  omega
+
+/-- A merge of two copies of `a` with a third copy left loses no block. -/
+theorem card_atom_same {x e : MultisetPartition s} {a : Multiset α} {X : Multiset (Multiset α)}
+    (h1 : x.blocks = a ::ₘ a ::ₘ X) (h2 : e.blocks = (a + a) ::ₘ X) (ha : a ∈ X) :
+    x.blocks.toFinset.card ≤ e.blocks.toFinset.card := by
+  have s1 : x.blocks.toFinset ⊆ e.blocks.toFinset := by
+    intro g hg
+    rw [Multiset.mem_toFinset, h1] at hg
+    simp only [Multiset.mem_toFinset, h2, Multiset.mem_cons]
+    simp only [Multiset.mem_cons] at hg
+    rcases hg with rfl | rfl | hg
+    · exact Or.inr ha
+    · exact Or.inr ha
+    · exact Or.inr hg
+  exact Finset.card_le_card s1
+
 end mb8
 
 end OMA.S_oeis_a369713
@@ -1176,7 +1217,94 @@ variable (C : TB x y Φ)
 theorem ne_add {u w : Multiset α} (hw : w ≠ 0) : u ≠ u + w := by
   intro h; apply hw; mcc
 
-theorem b2T' (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {u w : Multiset α}
+/-- In the exception of two pairs, the sum `b + d` is not a block. -/
+theorem noPendP (h4 : 4 ≤ x.blocks.toFinset.card) {b d : Multiset α} {R : Multiset (Multiset α)}
+    (hW : x.blocks = b ::ₘ b ::ₘ b ::ₘ d ::ₘ R) (hd : d ≠ b + b) {M P2 : Multiset (Multiset β)}
+    (hE : AtEq y.blocks M P2)
+    (hP2 : P2 = (C.π b + C.π b) ::ₘ (C.π b + C.π d) ::ₘ R.map C.π)
+    (hM : M = (C.π b + C.π b + C.π d) ::ₘ C.π b ::ₘ R.map C.π) : b + d ∉ x.blocks := by
+  intro hm
+  have mb : b ∈ x.blocks := by rw [hW]; simp
+  have md : d ∈ x.blocks := by rw [hW]; simp
+  have nb := x.blocks_ne_zero b mb
+  have nd := x.blocks_ne_zero d md
+  have nb' := C.nz mb
+  have nd' := C.nz md
+  have hbd : b + d ∈ R := by
+    rw [hW] at hm
+    simp only [Multiset.mem_cons] at hm
+    rcases hm with h | h | h | h | h
+    · exact absurd (by mcc) nd
+    · exact absurd (by mcc) nd
+    · exact absurd (by mcc) nd
+    · exact absurd (by mcc) nb
+    · exact h
+  have w1 : x.blocks = b ::ₘ d ::ₘ (b ::ₘ b ::ₘ R) := by rw [hW]; mperm
+  have k := (C.rel h4 w1 (by simp [hbd])).mp rfl
+  have hy := C.map4 hW
+  have mR : C.π b + C.π d ∈ C.π b ::ₘ R.map C.π := by
+    rw [← k]; exact Multiset.mem_cons_of_mem (Multiset.mem_map_of_mem _ hbd)
+  have pb : PB y.blocks M (C.π b + C.π d) (C.π b) :=
+    pbT_ex (R := C.π b ::ₘ R.map C.π) (by rw [hy]; mperm) (by rw [hM, add_right_comm]) mR
+  have pb2 := (hE _ _).mp pb
+  rw [hP2] at pb2
+  have w2 : x.blocks = b ::ₘ b ::ₘ (b ::ₘ d ::ₘ R) := hW
+  have s2 : C.π d ≠ C.π b + C.π b := fun e => hd ((C.rel h4 w2 (by simp)).mpr e)
+  have := belowP y.blocks_ne_zero hy rfl (ne_add nb') s2 (ne_add nd') (ne_add nd') pb2
+  rcP this
+  all_goals first | exact nd' (by mcc) | exact nb' (by mcc)
+
+/-- In the exception of a triangle `u u w`, the sum `u + w` is not a block. -/
+theorem noPendT (h4 : 4 ≤ x.blocks.toFinset.card) {u w : Multiset α} {R : Multiset (Multiset α)}
+    (hW : x.blocks = u ::ₘ u ::ₘ w ::ₘ R) (hwu : w ≠ u) {M : Multiset (Multiset β)}
+    {X : Multiset (Multiset β)}
+    (hE : AtEq y.blocks M ((C.π u + C.π u + C.π w) ::ₘ R.map C.π))
+    (hR : R.map C.π = C.π u ::ₘ X) (hM : M = (C.π u + C.π u) ::ₘ (C.π u + C.π w) ::ₘ X) :
+    u + w ∉ x.blocks := by
+  intro hm
+  have mu : u ∈ x.blocks := by rw [hW]; simp
+  have mw : w ∈ x.blocks := by rw [hW]; simp
+  have nu := x.blocks_ne_zero u mu
+  have nw := x.blocks_ne_zero w mw
+  have nu' := C.nz mu
+  have nw' := C.nz mw
+  have huw : u + w ∈ R := by
+    rw [hW] at hm
+    simp only [Multiset.mem_cons] at hm
+    rcases hm with h | h | h | h
+    · exact absurd (by mcc) nw
+    · exact absurd (by mcc) nw
+    · exact absurd (by mcc) nu
+    · exact h
+  have w1 : x.blocks = u ::ₘ w ::ₘ (u ::ₘ R) := by rw [hW]; mperm
+  have k := (C.rel h4 w1 (by simp [huw])).mp rfl
+  have hy := C.map3 hW
+  have mR : C.π u + C.π w ∈ R.map C.π := by
+    rw [← k]; exact Multiset.mem_map_of_mem _ huw
+  have pb : PB y.blocks ((C.π u + C.π u + C.π w) ::ₘ R.map C.π) (C.π u + C.π w) (C.π u) :=
+    pbT_ex (R := R.map C.π) (by rw [hy]; mperm) (by rw [add_right_comm]) mR
+  have pb2 := (hE _ _).mpr pb
+  rw [hM] at pb2
+  rw [hR] at hy
+  have w2 : x.blocks = u ::ₘ u ::ₘ (w ::ₘ R) := hW
+  by_cases hw2 : w = u + u
+  · have e := (C.rel h4 w2 (by simp)).mp hw2
+    have hy' : y.blocks = C.π u ::ₘ C.π u ::ₘ C.π u ::ₘ (C.π u + C.π u) ::ₘ X := by
+      rw [hy, e]; mperm
+    have hM' : (C.π u + C.π u) ::ₘ (C.π u + C.π w) ::ₘ X =
+        (C.π u + C.π u + C.π u) ::ₘ ((C.π u + C.π u) ::ₘ X) := by
+      rw [e, Multiset.cons_swap, ← add_assoc]
+    rw [hM'] at pb2
+    have := belowT y.blocks_ne_zero hy' rfl pb2
+    rcT this
+    all_goals first | exact nu' (by mcc) | exact nw' (by mcc)
+  · have s2 : C.π w ≠ C.π u + C.π u := fun e => hw2 ((C.rel h4 w2 (by simp)).mpr e)
+    have hy' : y.blocks = C.π u ::ₘ C.π u ::ₘ C.π u ::ₘ C.π w ::ₘ X := by rw [hy]; mperm
+    have := belowP y.blocks_ne_zero hy' rfl (ne_add nu') s2 (ne_add nw') (ne_add nw') pb2
+    rcP this
+    all_goals first | exact nw' (by mcc) | exact nu' (by mcc)
+
+theorem b2T' (hA : HA α β) (h6 : 6 ≤ x.blocks.toFinset.card) {u w : Multiset α}
     {R : Multiset (Multiset α)} (hW : x.blocks = u ::ₘ u ::ₘ w ::ₘ R) {Z : Set.Ici x}
     (hZ : Z.1.blocks = (u + u + w) ::ₘ R) :
     (Φ Z).1.blocks = (C.π u + C.π u + C.π w) ::ₘ R.map C.π := by
@@ -1190,6 +1318,7 @@ theorem b2T' (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {u w : Multiset
   rcases same_tri y.blocks_ne_zero hy rfl hE with h | ⟨X, hR, hM⟩ | ⟨hq, X, hR, hM⟩
   · exact h
   · exfalso
+    have hnp : w ≠ u → u + w ∉ x.blocks := fun wu => C.noPendT h4 hW wu hE hR hM
     have hm : C.π u ∈ R.map C.π := by rw [hR]; simp
     obtain ⟨g, hg, eg⟩ := Multiset.mem_map.mp hm
     have gu : g = u := C.inj g (by rw [hW]; simp [hg]) u mu eg
@@ -1207,9 +1336,12 @@ theorem b2T' (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {u w : Multiset
     have hΦβ := isAt_blocks (C.hat β0 u w hβ) hy2
     have h2 : IsAt (Φ β0).1 (Φ Z).1 (C.π u) (C.π u) :=
       ⟨(C.π u + C.π w) ::ₘ R0.map C.π, by rw [hΦβ]; mperm, by rw [hM, hX]⟩
-    have h6 : 6 ≤ β0.1.blocks.toFinset.card := by
-      have := card_atom1 hx2 hβb (by simp); omega
-    exact ex_non hA Φ β0 Z h6 h1 (ne_add nw) h2
+    have h6' : 6 ≤ β0.1.blocks.toFinset.card := by
+      by_cases wu : w = u
+      · rw [wu] at hx2 hβb
+        have := card_atom_same hx2 hβb (by simp); omega
+      · have := card_atom0 hx2 hβb (by simp) (hnp wu); omega
+    exact ex_non hA Φ β0 Z h6' h1 (ne_add nw) h2
   · exfalso
     have wu : w = u := C.inj w mw u mu hq
     have hm : C.π u + C.π u ∈ R.map C.π := by rw [hR]; simp
@@ -1230,12 +1362,12 @@ theorem b2T' (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {u w : Multiset
     have hΦβ := isAt_blocks (C.hat β0 u u hβ) hy2
     have h2 : IsAt (Φ β0).1 (Φ Z).1 (C.π u + C.π u) (C.π u + C.π u) :=
       ⟨C.π u ::ₘ R0.map C.π, by rw [hΦβ]; mperm, by rw [hM, hX]⟩
-    have h6 : 6 ≤ β0.1.blocks.toFinset.card := by
-      have := card_atom1 hx2 hβb (by simp); omega
-    exact ex_non hA Φ β0 Z h6 h1 (Ne.symm (ne_add nu)) h2
+    have h6' : 6 ≤ β0.1.blocks.toFinset.card := by
+      have := card_atom_same hx2 hβb (by simp); omega
+    exact ex_non hA Φ β0 Z h6' h1 (Ne.symm (ne_add nu)) h2
 
 /-- **(B2), triangle.** -/
-theorem b2T (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {u v w : Multiset α}
+theorem b2T (hA : HA α β) (h6 : 6 ≤ x.blocks.toFinset.card) {u v w : Multiset α}
     {R : Multiset (Multiset α)} (hW : x.blocks = u ::ₘ v ::ₘ w ::ₘ R) {Z : Set.Ici x}
     (hZ : Z.1.blocks = (u + v + w) ::ₘ R) :
     (Φ Z).1.blocks = (C.π u + C.π v + C.π w) ::ₘ R.map C.π := by
@@ -1243,24 +1375,24 @@ theorem b2T (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {u v w : Multise
   have mv : v ∈ x.blocks := by rw [hW]; simp
   have mw : w ∈ x.blocks := by rw [hW]; simp
   by_cases e1 : u = v
-  · subst e1; exact C.b2T' hA h7 hW hZ
+  · subst e1; exact C.b2T' hA h6 hW hZ
   by_cases e2 : u = w
   · subst e2
     have hW' : x.blocks = u ::ₘ u ::ₘ v ::ₘ R := by rw [hW, Multiset.cons_swap v u]
     have hZ' : Z.1.blocks = (u + u + v) ::ₘ R := by rw [hZ, add_right_comm]
-    rw [C.b2T' hA h7 hW' hZ', add_right_comm]
+    rw [C.b2T' hA h6 hW' hZ', add_right_comm]
   by_cases e3 : v = w
   · subst e3
     have hW' : x.blocks = v ::ₘ v ::ₘ u ::ₘ R := by rw [hW]; mperm
     have hZ' : Z.1.blocks = (v + v + u) ::ₘ R := by rw [hZ]; congr 1; abel
-    rw [C.b2T' hA h7 hW' hZ']; congr 1; abel
+    rw [C.b2T' hA h6 hW' hZ']; congr 1; abel
   have hy := C.map3 hW
   obtain ⟨i1, i2, i3⟩ := tri_in hW hZ
   exact tri_unique y.blocks_ne_zero hy (C.ne mu mv e1) (C.ne mu mw e2) (C.ne mv mw e3)
     (C.push i1) (C.push i2) (C.push i3)
 
 /-- **(B2), pure two pairs.** -/
-theorem b2P (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {a b c d : Multiset α}
+theorem b2P (hA : HA α β) (h6 : 6 ≤ x.blocks.toFinset.card) {a b c d : Multiset α}
     {R : Multiset (Multiset α)} (hW : x.blocks = a ::ₘ b ::ₘ c ::ₘ d ::ₘ R) (s1 : c ≠ a + b)
     (s2 : d ≠ a + b) (s3 : a ≠ c + d) (s4 : b ≠ c + d) {Z : Set.Ici x}
     (hZ : Z.1.blocks = (a + b) ::ₘ (c + d) ::ₘ R) :
@@ -1292,9 +1424,9 @@ theorem b2P (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {a b c d : Multi
     have hΦβ := isAt_blocks (C.hat β0 b d hβ) hy2
     have h2 : IsAt (Φ β0).1 (Φ Z).1 (C.π b) (C.π b + C.π d) :=
       ⟨C.π b ::ₘ R.map C.π, by rw [hΦβ]; mperm, by rw [hM, add_assoc]⟩
-    have h6 : 6 ≤ β0.1.blocks.toFinset.card := by
-      have := card_atom1 hx2 hβb (by simp); omega
-    exact ex_loop hA Φ β0 Z h6 h1 h2 (ne_add nd')
+    have h6' : 6 ≤ β0.1.blocks.toFinset.card := by
+      have := card_atom0 hx2 hβb (by simp) (C.noPendP h4 (by rw [hW]) s2 hE rfl hM); omega
+    exact ex_loop hA Φ β0 Z h6' h1 h2 (ne_add nd')
   · exfalso
     have e1 : b = a := C.inj b mb a ma f1.symm
     have e2 : b = d := C.inj b mb d md (f1.symm.trans f2.symm)
@@ -1307,9 +1439,9 @@ theorem b2P (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {a b c d : Multi
     have hΦβ := isAt_blocks (C.hat β0 b c hβ) hy2
     have h2 : IsAt (Φ β0).1 (Φ Z).1 (C.π b) (C.π b + C.π c) :=
       ⟨C.π b ::ₘ R.map C.π, by rw [hΦβ]; mperm, by rw [hM, add_assoc]⟩
-    have h6 : 6 ≤ β0.1.blocks.toFinset.card := by
-      have := card_atom1 hx2 hβb (by simp); omega
-    exact ex_loop hA Φ β0 Z h6 h1 h2 (ne_add nc')
+    have h6' : 6 ≤ β0.1.blocks.toFinset.card := by
+      have := card_atom0 hx2 hβb (by simp) (C.noPendP h4 (by rw [hW]; mperm) s1 hE (by rw [add_comm (C.π c) (C.π b)]) hM); omega
+    exact ex_loop hA Φ β0 Z h6' h1 h2 (ne_add nc')
   · exfalso
     have e1 : d = c := C.inj d md c mc f1.symm
     have e2 : d = a := C.inj d md a ma (f1.symm.trans f2.symm)
@@ -1322,9 +1454,9 @@ theorem b2P (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {a b c d : Multi
     have hΦβ := isAt_blocks (C.hat β0 d b hβ) hy2
     have h2 : IsAt (Φ β0).1 (Φ Z).1 (C.π d) (C.π d + C.π b) :=
       ⟨C.π d ::ₘ R.map C.π, by rw [hΦβ]; mperm, by rw [hM, add_assoc]⟩
-    have h6 : 6 ≤ β0.1.blocks.toFinset.card := by
-      have := card_atom1 hx2 hβb (by simp); omega
-    exact ex_loop hA Φ β0 Z h6 h1 h2 (ne_add nb')
+    have h6' : 6 ≤ β0.1.blocks.toFinset.card := by
+      have := card_atom0 hx2 hβb (by simp) (C.noPendP h4 (by rw [hW]; mperm) s4 hE (by rw [Multiset.cons_swap]) hM); omega
+    exact ex_loop hA Φ β0 Z h6' h1 h2 (ne_add nb')
   · exfalso
     have e1 : d = c := C.inj d md c mc f1.symm
     have e2 : d = b := C.inj d md b mb (f1.symm.trans f2.symm)
@@ -1338,9 +1470,9 @@ theorem b2P (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {a b c d : Multi
     have hΦβ := isAt_blocks (C.hat β0 d a hβ) hy2
     have h2 : IsAt (Φ β0).1 (Φ Z).1 (C.π d) (C.π d + C.π a) :=
       ⟨C.π d ::ₘ R.map C.π, by rw [hΦβ]; mperm, by rw [hM, add_assoc]⟩
-    have h6 : 6 ≤ β0.1.blocks.toFinset.card := by
-      have := card_atom1 hx2 hβb (by simp); omega
-    exact ex_loop hA Φ β0 Z h6 h1 h2 (ne_add na')
+    have h6' : 6 ≤ β0.1.blocks.toFinset.card := by
+      have := card_atom0 hx2 hβb (by simp) (C.noPendP h4 (by rw [hW]; mperm) s3 hE (by rw [Multiset.cons_swap, add_comm (C.π a) (C.π d)]) hM); omega
+    exact ex_loop hA Φ β0 Z h6' h1 h2 (ne_add na')
 
 end TB
 
@@ -1494,7 +1626,7 @@ theorem good_of_blocks {A : MultisetPartition x.blocks}
   rw [h]; rfl
 
 /-- **(B2), any two pairs.** -/
-theorem b2P_any (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {a b c d : Multiset α}
+theorem b2P_any (hA : HA α β) (h6 : 6 ≤ x.blocks.toFinset.card) {a b c d : Multiset α}
     {R : Multiset (Multiset α)} (hW : x.blocks = a ::ₘ b ::ₘ c ::ₘ d ::ₘ R) {Z : Set.Ici x}
     (hZ : Z.1.blocks = (a + b) ::ₘ (c + d) ::ₘ R) :
     (Φ Z).1.blocks = (C.π a + C.π b) ::ₘ (C.π c + C.π d) ::ₘ R.map C.π := by
@@ -1505,28 +1637,28 @@ theorem b2P_any (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) {a b c d : M
   · have k := (C.rel h4 w1 (by simp)).mp s1
     have hW' : x.blocks = a ::ₘ b ::ₘ d ::ₘ (c ::ₘ R) := by rw [hW]; mperm
     have hZ' : Z.1.blocks = (a + b + d) ::ₘ (c ::ₘ R) := by rw [hZ, s1]; mperm
-    rw [C.b2T hA h7 hW' hZ', Multiset.map_cons, k]; mperm
+    rw [C.b2T hA h6 hW' hZ', Multiset.map_cons, k]; mperm
   by_cases s2 : d = a + b
   · have k := (C.rel h4 w1 (by simp)).mp s2
     have hW' : x.blocks = a ::ₘ b ::ₘ c ::ₘ (d ::ₘ R) := by rw [hW]; mperm
     have hZ' : Z.1.blocks = (a + b + c) ::ₘ (d ::ₘ R) := by
       rw [hZ, s2, add_comm c (a + b)]; mperm
-    rw [C.b2T hA h7 hW' hZ', Multiset.map_cons, k, add_comm (C.π c) (C.π a + C.π b)]; mperm
+    rw [C.b2T hA h6 hW' hZ', Multiset.map_cons, k, add_comm (C.π c) (C.π a + C.π b)]; mperm
   by_cases s3 : a = c + d
   · have k := (C.rel h4 w2 (by simp)).mp s3
     have hW' : x.blocks = c ::ₘ d ::ₘ b ::ₘ (a ::ₘ R) := by rw [hW]; mperm
     have hZ' : Z.1.blocks = (c + d + b) ::ₘ (a ::ₘ R) := by rw [hZ, s3]; mperm
-    rw [C.b2T hA h7 hW' hZ', Multiset.map_cons, k]; mperm
+    rw [C.b2T hA h6 hW' hZ', Multiset.map_cons, k]; mperm
   by_cases s4 : b = c + d
   · have k := (C.rel h4 w2 (by simp)).mp s4
     have hW' : x.blocks = c ::ₘ d ::ₘ a ::ₘ (b ::ₘ R) := by rw [hW]; mperm
     have hZ' : Z.1.blocks = (c + d + a) ::ₘ (b ::ₘ R) := by
       rw [hZ, s4, add_comm a (c + d)]; mperm
-    rw [C.b2T hA h7 hW' hZ', Multiset.map_cons, k, add_comm (C.π a) (C.π c + C.π d)]; mperm
-  exact C.b2P hA h7 hW s1 s2 s3 s4 hZ
+    rw [C.b2T hA h6 hW' hZ', Multiset.map_cons, k, add_comm (C.π a) (C.π c + C.π d)]; mperm
+  exact C.b2P hA h6 hW s1 s2 s3 s4 hZ
 
 /-- **`(B)` for rank at most two.** -/
-theorem good_le2 (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) (A : MultisetPartition x.blocks)
+theorem good_le2 (hA : HA α β) (h6 : 6 ≤ x.blocks.toFinset.card) (A : MultisetPartition x.blocks)
     (h : exc A ≤ 2) : C.Good A := by
   apply C.good_of_blocks
   rcases (show exc A = 0 ∨ exc A = 1 ∨ exc A = 2 by omega) with h0 | h1 | h2
@@ -1550,11 +1682,11 @@ theorem good_le2 (hA : HA α β) (h7 : 7 ≤ x.blocks.toFinset.card) (A : Multis
   · rcases shape2 A h2 with ⟨u, v, w, R, hW, hAb⟩ | ⟨a, b, c, d, R, hW, hAb⟩
     · have hZ : (upMap x A).1.blocks = (u + v + w) ::ₘ R := by
         rw [upMap_blocks, hAb, Multiset.map_cons, single_map]; simp [add_assoc]
-      rw [C.b2T hA h7 hW hZ, hAb, Multiset.map_cons, Multiset.map_cons, single_map_ren]
+      rw [C.b2T hA h6 hW hZ, hAb, Multiset.map_cons, Multiset.map_cons, single_map_ren]
       simp [add_assoc]
     · have hZ : (upMap x A).1.blocks = (a + b) ::ₘ (c + d) ::ₘ R := by
         rw [upMap_blocks, hAb, Multiset.map_cons, Multiset.map_cons, single_map]; simp
-      rw [C.b2P_any hA h7 hW hZ, hAb, Multiset.map_cons, Multiset.map_cons, Multiset.map_cons,
+      rw [C.b2P_any hA h6 hW hZ, hAb, Multiset.map_cons, Multiset.map_cons, Multiset.map_cons,
         Multiset.map_cons, Multiset.map_cons, single_map_ren]
       simp
 
@@ -1859,7 +1991,7 @@ theorem croute_T (hA : HA α β) (K A : MultisetPartition x.blocks) {G1 G2 G3 : 
     {rest : Multiset (Multiset (Multiset α))} (hK : K.blocks = G1 ::ₘ G2 ::ₘ G3 ::ₘ rest)
     (hAb : A.blocks = (G1 + G2 + G3) ::ₘ rest) (gK : C.Good K)
     (hKm : ∀ K' : MultisetPartition x.blocks, exc K' = exc K + 1 → C.Good K')
-    (h7 : 7 ≤ (upMap x K).1.blocks.toFinset.card) : C.Good A := by
+    (h6 : 6 ≤ (upMap x K).1.blocks.toFinset.card) : C.Good A := by
   obtain ⟨C'⟩ := hA _ _ (upMap x K).1 (Φ (upMap x K)).1 (restr Φ (upMap x K)) (by omega)
   have pt := C.pitilde K gK hKm C' (by omega)
   have hu : (upMap x K).1.blocks = G1.sum ::ₘ G2.sum ::ₘ G3.sum ::ₘ rest.map Multiset.sum := by
@@ -1867,7 +1999,7 @@ theorem croute_T (hA : HA α β) (K A : MultisetPartition x.blocks) {G1 G2 G3 : 
   have hv : (upMap x A).1.blocks = (G1.sum + G2.sum + G3.sum) ::ₘ rest.map Multiset.sum := by
     rw [upMap_blocks, hAb]; simp [Multiset.sum_add]
   let Z : Set.Ici (upMap x K).1 := ⟨(upMap x A).1, le_T _ _ hu hv⟩
-  have b := C'.b2T hA h7 hu (Z := Z) hv
+  have b := C'.b2T hA h6 hu (Z := Z) hv
   rw [restr_apply] at b
   rw [C.good_iff]
   change (Φ (upMap x A)).1.blocks = _ at b
@@ -1881,7 +2013,7 @@ theorem croute_P (hA : HA α β) (K A : MultisetPartition x.blocks)
     {rest : Multiset (Multiset (Multiset α))} (hK : K.blocks = G1 ::ₘ G2 ::ₘ G3 ::ₘ G4 ::ₘ rest)
     (hAb : A.blocks = (G1 + G2) ::ₘ (G3 + G4) ::ₘ rest) (gK : C.Good K)
     (hKm : ∀ K' : MultisetPartition x.blocks, exc K' = exc K + 1 → C.Good K')
-    (h7 : 7 ≤ (upMap x K).1.blocks.toFinset.card) : C.Good A := by
+    (h6 : 6 ≤ (upMap x K).1.blocks.toFinset.card) : C.Good A := by
   obtain ⟨C'⟩ := hA _ _ (upMap x K).1 (Φ (upMap x K)).1 (restr Φ (upMap x K)) (by omega)
   have pt := C.pitilde K gK hKm C' (by omega)
   have hu : (upMap x K).1.blocks =
@@ -1891,7 +2023,7 @@ theorem croute_P (hA : HA α β) (K A : MultisetPartition x.blocks)
       rest.map Multiset.sum := by
     rw [upMap_blocks, hAb]; simp [Multiset.sum_add]
   let Z : Set.Ici (upMap x K).1 := ⟨(upMap x A).1, le_P _ _ hu hv⟩
-  have b := C'.b2P_any hA h7 hu (Z := Z) hv
+  have b := C'.b2P_any hA h6 hu (Z := Z) hv
   rw [restr_apply] at b
   rw [C.good_iff]
   change (Φ (upMap x A)).1.blocks = _ at b
@@ -1913,7 +2045,7 @@ open OMA.S_oeis_a369713.MBtac
 /-!
 # Repeated blocks, (B) part 13: the induction
 
-With (A) as the hypothesis `HA` and at least eleven different blocks, every partition `A` of the
+With (A) as the hypothesis `HA` and at least eight different blocks, every partition `A` of the
 blocks satisfies `Φ (upMap x A) = upMap y (ren π A)` (`good_all`, `multiB`).
 -/
 
@@ -1937,35 +2069,124 @@ theorem exc_two {W : Multiset (Multiset α)} (A K : MultisetPartition W)
   have e2 := card_W K
   omega
 
-/-- How to split off two levels. -/
-theorem split_choice {W : Multiset (Multiset α)} (A : MultisetPartition W) (h2 : 2 ≤ exc A) :
-    (∃ a b G' rest, G' ≠ 0 ∧ A.blocks = (a ::ₘ b ::ₘ G') ::ₘ rest) ∨
-      (∃ a b c d rest, A.blocks = (a ::ₘ {b}) ::ₘ (c ::ₘ {d}) ::ₘ rest) := by
-  have three : ∀ (G : Multiset (Multiset α)) (rest : Multiset (Multiset (Multiset α))),
-      A.blocks = G ::ₘ rest → 3 ≤ G.card → ∃ a b G' rest, G' ≠ 0 ∧
-        A.blocks = (a ::ₘ b ::ₘ G') ::ₘ rest := by
-    intro G rest hA h3
-    obtain ⟨a, ha⟩ := Multiset.card_pos_iff_exists_mem.mp (show 0 < G.card by omega)
-    obtain ⟨G1, rfl⟩ := Multiset.exists_cons_of_mem ha
-    obtain ⟨b, hb⟩ := Multiset.card_pos_iff_exists_mem.mp
-      (show 0 < G1.card by simp at h3; omega)
-    obtain ⟨G', rfl⟩ := Multiset.exists_cons_of_mem hb
-    refine ⟨a, b, G', rest, ?_, hA⟩
-    intro h; rw [h] at h3; simp at h3
-  obtain ⟨G, hG, hG2⟩ := exists_big A.blocks (by unfold exc at h2; omega)
-  obtain ⟨S', hS'⟩ := Multiset.exists_cons_of_mem hG
-  by_cases h3 : 3 ≤ G.card
-  · exact Or.inl (three G S' hS' h3)
-  have hx : exc A = (G.card - 1) + (S'.map (fun G => G.card - 1)).sum := by
-    unfold exc; rw [hS', Multiset.map_cons, Multiset.sum_cons]
-  obtain ⟨H, hH, hH2⟩ := exists_big S' (by omega)
-  obtain ⟨S'', hS''⟩ := Multiset.exists_cons_of_mem hH
-  by_cases h3' : 3 ≤ H.card
-  · exact Or.inl (three H (G ::ₘ S'') (by rw [hS', hS'']; mperm) h3')
-  right
-  obtain ⟨a, b, rfl⟩ := Multiset.card_eq_two.mp (show G.card = 2 by omega)
-  obtain ⟨c, d, rfl⟩ := Multiset.card_eq_two.mp (show H.card = 2 by omega)
-  exact ⟨a, b, c, d, S'', by rw [hS', hS'']; rfl⟩
+theorem mem_single_iff {W : Multiset (Multiset α)} {A : MultisetPartition W} {c : Multiset α} :
+    c ∈ single A ↔ ∃ G ∈ A.blocks, G.card = 1 ∧ c ∈ G := by
+  constructor
+  · intro hc
+    unfold single at hc
+    rw [Multiset.mem_toFinset] at hc
+    obtain ⟨G, hG, hcG⟩ := Multiset.mem_join.mp hc
+    obtain ⟨hGA, h1⟩ := Multiset.mem_filter.mp hG
+    exact ⟨G, hGA, h1, hcG⟩
+  · rintro ⟨G, hG, h1, hc⟩
+    exact mem_single hG h1 hc
+
+/-- Splitting one member off a group. -/
+theorem split_one {W : Multiset (Multiset α)} (A : MultisetPartition W) {G : Multiset (Multiset α)}
+    {rest : Multiset (Multiset (Multiset α))} (hA : A.blocks = G ::ₘ rest) {c : Multiset α}
+    (hc : c ∈ G) (h2 : 2 ≤ G.card) :
+    ∃ A' : MultisetPartition W, A'.blocks = {c} ::ₘ G.erase c ::ₘ rest ∧
+      single A ⊆ single A' ∧ c ∈ single A' := by
+  have hs : ({c} ::ₘ G.erase c ::ₘ rest).sum = W := by
+    rw [← A.sum_blocks, hA]
+    simp only [Multiset.sum_cons, ← add_assoc, Multiset.singleton_add, Multiset.cons_erase hc]
+  have hn : ∀ H ∈ ({c} ::ₘ G.erase c ::ₘ rest), H ≠ 0 := by
+    intro H hH
+    simp only [Multiset.mem_cons] at hH
+    rcases hH with rfl | rfl | hH
+    · simp
+    · intro h0
+      have := Multiset.card_erase_of_mem hc
+      rw [h0] at this; simp at this; omega
+    · exact A.blocks_ne_zero H (by rw [hA]; simp [hH])
+  refine ⟨mkP _ hs hn, rfl, ?_, ?_⟩
+  · intro c' hc'
+    obtain ⟨H, hH, h1, hcH⟩ := mem_single_iff.mp hc'
+    rw [hA, Multiset.mem_cons] at hH
+    rcases hH with rfl | hH
+    · omega
+    · exact mem_single_iff.mpr ⟨H, by simp [mkP, hH], h1, hcH⟩
+  · exact mem_single_iff.mpr ⟨{c}, by simp [mkP], by simp, by simp⟩
+
+/-- A group to split, with a member chosen outside the one-member groups if possible. -/
+theorem pick {W : Multiset (Multiset α)} (A : MultisetPartition W) (h1 : 1 ≤ exc A) :
+    ∃ G ∈ A.blocks, 2 ≤ G.card ∧ ∃ f ∈ G, f ∉ single A ∨ W.toFinset ⊆ single A := by
+  by_cases h : W.toFinset ⊆ single A
+  · obtain ⟨G, hG, h2⟩ := exists_big A.blocks (by unfold exc at h1; omega)
+    obtain ⟨f, hf⟩ := Multiset.card_pos_iff_exists_mem.mp (show 0 < G.card by omega)
+    exact ⟨G, hG, h2, f, hf, Or.inr h⟩
+  · obtain ⟨f, hfW, hf⟩ := Finset.not_subset.mp h
+    rw [Multiset.mem_toFinset, ← A.sum_blocks] at hfW
+    obtain ⟨G, hG, hfG⟩ := Multiset.mem_join.mp hfW
+    have hpos : 0 < G.card := Multiset.card_pos_iff_exists_mem.mpr ⟨f, hfG⟩
+    have h2 : G.card ≠ 1 := fun e => hf (mem_single hG e hfG)
+    exact ⟨G, hG, by omega, f, hfG, Or.inl hf⟩
+
+omit [DecidableEq α] in
+theorem exc_one {W : Multiset (Multiset α)} (A K : MultisetPartition W)
+    (h : K.blocks.card = A.blocks.card + 1) : exc K + 1 = exc A := by
+  have e1 := card_W A
+  have e2 := card_W K
+  omega
+
+theorem count3 {T S0 S1 S2 : Finset (Multiset α)} {f1 f2 : Multiset α} (sub1 : S0 ⊆ S1)
+    (m1 : f1 ∈ S1) (sub2 : S1 ⊆ S2) (m2 : f2 ∈ S2) (p1 : f1 ∉ S0 ∨ T ⊆ S0)
+    (p2 : f2 ∉ S1 ∨ T ⊆ S1) : T.card ≤ S2.card ∨ S0.card + 2 ≤ S2.card := by
+  rcases p1 with n1 | a1
+  · rcases p2 with n2 | a2
+    · right
+      have k : insert f2 (insert f1 S0) ⊆ S2 := by
+        intro g hg
+        simp only [Finset.mem_insert] at hg
+        rcases hg with rfl | rfl | hg
+        · exact m2
+        · exact sub2 m1
+        · exact sub2 (sub1 hg)
+      have n2' : f2 ∉ insert f1 S0 := by
+        intro hh
+        simp only [Finset.mem_insert] at hh
+        rcases hh with rfl | hh
+        · exact n2 m1
+        · exact n2 (sub1 hh)
+      have := Finset.card_le_card k
+      rw [Finset.card_insert_of_notMem n2', Finset.card_insert_of_notMem n1] at this
+      omega
+    · left; exact Finset.card_le_card (a2.trans sub2)
+  · left; exact Finset.card_le_card ((a1.trans sub1).trans sub2)
+
+/-- **Two splits that bring members of many-member groups to one-member groups.** -/
+theorem expose {W : Multiset (Multiset α)} (A : MultisetPartition W) (h2 : 2 ≤ exc A) :
+    ∃ K : MultisetPartition W,
+      ((∃ G1 G2 G3 rest, K.blocks = G1 ::ₘ G2 ::ₘ G3 ::ₘ rest ∧
+          A.blocks = (G1 + G2 + G3) ::ₘ rest) ∨
+        (∃ G1 G2 G3 G4 rest, K.blocks = G1 ::ₘ G2 ::ₘ G3 ::ₘ G4 ::ₘ rest ∧
+          A.blocks = (G1 + G2) ::ₘ (G3 + G4) ::ₘ rest)) ∧
+      (W.toFinset.card ≤ (single K).card ∨ (single A).card + 2 ≤ (single K).card) := by
+  obtain ⟨G1, hG1, h21, f1, hf1, p1⟩ := pick A (by omega)
+  obtain ⟨rest1, hr1⟩ := Multiset.exists_cons_of_mem hG1
+  obtain ⟨A1, hA1b, sub1, m1⟩ := split_one A hr1 hf1 h21
+  have e1 : exc A1 + 1 = exc A := exc_one A A1 (by rw [hA1b, hr1]; simp)
+  obtain ⟨G2, hG2, h22, f2, hf2, p2⟩ := pick A1 (by omega)
+  rw [hA1b, Multiset.mem_cons, Multiset.mem_cons] at hG2
+  rcases hG2 with rfl | rfl | hG2
+  · simp at h22
+  · have hA1' : A1.blocks = G1.erase f1 ::ₘ ({f1} ::ₘ rest1) := by
+      rw [hA1b, Multiset.cons_swap]
+    obtain ⟨K, hKb, sub2, m2⟩ := split_one A1 hA1' hf2 h22
+    refine ⟨K, Or.inl ⟨{f1}, {f2}, (G1.erase f1).erase f2, rest1, by rw [hKb]; mperm, ?_⟩,
+      count3 sub1 m1 sub2 m2 p1 p2⟩
+    have g1 : G1 = {f1} + {f2} + (G1.erase f1).erase f2 := by
+      rw [add_assoc, Multiset.singleton_add, Multiset.singleton_add, Multiset.cons_erase hf2,
+        Multiset.cons_erase hf1]
+    rw [hr1, ← g1]
+  · obtain ⟨rest2, hr2⟩ := Multiset.exists_cons_of_mem hG2
+    have hA1' : A1.blocks = G2 ::ₘ ({f1} ::ₘ G1.erase f1 ::ₘ rest2) := by
+      rw [hA1b, hr2]; mperm
+    obtain ⟨K, hKb, sub2, m2⟩ := split_one A1 hA1' hf2 h22
+    refine ⟨K, Or.inr ⟨{f1}, G1.erase f1, {f2}, G2.erase f2, rest2, by rw [hKb]; mperm, ?_⟩,
+      count3 sub1 m1 sub2 m2 p1 p2⟩
+    rw [hr1, hr2, Multiset.singleton_add, Multiset.singleton_add, Multiset.cons_erase hf1,
+      Multiset.cons_erase hf2]
 
 namespace TB
 
@@ -1985,68 +2206,34 @@ theorem single_sub (A K : MultisetPartition x.blocks)
   rw [upMap_blocks]
   exact Multiset.mem_map.mpr ⟨{c'}, hr _ hGA h1, by simp [hcG]⟩
 
-/-- **Many one-member groups: the route through `K`.** -/
-theorem good_of_many (hA : HA α β) (A : MultisetPartition x.blocks)
-    (ih : ∀ B : MultisetPartition x.blocks, exc B < exc A → C.Good B)
-    (h7 : 7 ≤ (single A).card) (h2 : 2 ≤ exc A) : C.Good A := by
-  rcases split_choice A h2 with ⟨a, b, G', rest, hG', hAb⟩ | ⟨a, b, c, d, rest, hAb⟩
-  · have hs : ({a} ::ₘ {b} ::ₘ G' ::ₘ rest).sum = x.blocks := by
-      rw [← A.sum_blocks, hAb]; simp; try mperm
-    have hn : ∀ G ∈ ({a} ::ₘ {b} ::ₘ G' ::ₘ rest), G ≠ 0 := by
-      intro G hG
-      simp only [Multiset.mem_cons] at hG
-      rcases hG with rfl | rfl | rfl | hG
-      · simp
-      · simp
-      · exact hG'
-      · exact A.blocks_ne_zero G (by rw [hAb]; simp [hG])
-    let K : MultisetPartition x.blocks := mkP _ hs hn
-    have hK : K.blocks = {a} ::ₘ {b} ::ₘ G' ::ₘ rest := rfl
-    have hAb' : A.blocks = ({a} + {b} + G') ::ₘ rest := by rw [hAb]; simp
-    have ek : exc K + 2 = exc A := exc_two A K (by rw [hK, hAb]; simp)
-    refine C.croute_T hA K A hK hAb' (ih K (by omega)) (fun K' hK' => ih K' (by omega)) ?_
-    refine h7.trans (Finset.card_le_card (single_sub A K ?_))
-    intro G hG h1
-    rw [hAb, Multiset.mem_cons] at hG
-    rcases hG with rfl | hG
-    · simp at h1
-    · rw [hK]; simp [hG]
-  · have hs : ({a} ::ₘ {b} ::ₘ {c} ::ₘ {d} ::ₘ rest).sum = x.blocks := by
-      rw [← A.sum_blocks, hAb]; simp; try mperm
-    have hn : ∀ G ∈ ({a} ::ₘ {b} ::ₘ {c} ::ₘ {d} ::ₘ rest), G ≠ 0 := by
-      intro G hG
-      simp only [Multiset.mem_cons] at hG
-      rcases hG with rfl | rfl | rfl | rfl | hG
-      · simp
-      · simp
-      · simp
-      · simp
-      · exact A.blocks_ne_zero G (by rw [hAb]; simp [hG])
-    let K : MultisetPartition x.blocks := mkP _ hs hn
-    have hK : K.blocks = {a} ::ₘ {b} ::ₘ {c} ::ₘ {d} ::ₘ rest := rfl
-    have hAb' : A.blocks = ({a} + {b}) ::ₘ ({c} + {d}) ::ₘ rest := by rw [hAb]; simp
-    have ek : exc K + 2 = exc A := exc_two A K (by rw [hK, hAb]; simp)
-    refine C.croute_P hA K A hK hAb' (ih K (by omega)) (fun K' hK' => ih K' (by omega)) ?_
-    refine h7.trans (Finset.card_le_card (single_sub A K ?_))
-    intro G hG h1
-    rw [hAb, Multiset.mem_cons, Multiset.mem_cons] at hG
-    rcases hG with rfl | rfl | hG
-    · simp at h1
-    · simp at h1
-    · rw [hK]; simp [hG]
+/-- **Exceptional `A`: the route through `K`.** -/
+theorem good_of_exc (hA : HA α β) (h8 : 8 ≤ x.blocks.toFinset.card) (A : MultisetPartition x.blocks)
+    (ih : ∀ B : MultisetPartition x.blocks, exc B < exc A → C.Good B) (h2 : 2 ≤ exc A)
+    (hs : x.blocks.toFinset.card ≤ (single A).card + 4) : C.Good A := by
+  obtain ⟨K, hform, hcnt⟩ := expose A h2
+  have h6 : 6 ≤ (upMap x K).1.blocks.toFinset.card :=
+    le_trans (by omega) (Finset.card_le_card (single_sub K K (fun G hG _ => hG)))
+  rcases hform with ⟨G1, G2, G3, rest, hK, hAb⟩ | ⟨G1, G2, G3, G4, rest, hK, hAb⟩
+  · have ek : exc K + 2 = exc A := exc_two A K (by rw [hK, hAb]; simp)
+    exact C.croute_T hA K A hK hAb (ih K (by omega)) (fun K' hK' => ih K' (by omega)) h6
+  · have ek : exc K + 2 = exc A := exc_two A K (by rw [hK, hAb]; simp)
+    exact C.croute_P hA K A hK hAb (ih K (by omega)) (fun K' hK' => ih K' (by omega)) h6
 
-/-- **Few one-member groups: the lower-cover lemma.** -/
-theorem good_of_lc (h11 : 11 ≤ x.blocks.toFinset.card) (A : MultisetPartition x.blocks)
-    (ih : ∀ B : MultisetPartition x.blocks, exc B < exc A → C.Good B)
-    (h6 : (single A).card < 7) : C.Good A := by
+/-- **The lower-cover lemma**: either `(B)` holds for `A`, or at most four different blocks lie
+outside the one-member groups. -/
+theorem lc_or (A : MultisetPartition x.blocks)
+    (ih : ∀ B : MultisetPartition x.blocks, exc B < exc A → C.Good B) :
+    C.Good A ∨ x.blocks.toFinset.card ≤ (single A).card + 4 := by
   set w := upMap y (ren C.π C.map A) with hw
   set Yp := Φ.symm w with hYp
   have hwb : w.1.blocks = A.blocks.map (sπ C.π) := C.ren_sum A
-  suffices hY : Yp.1.blocks = A.blocks.map Multiset.sum by
+  by_cases hY : Yp.1.blocks = A.blocks.map Multiset.sum
+  · left
     have e : Yp = upMap x A := Subtype.ext (MultisetPartition.ext hY)
     show Φ (upMap x A) = w
     rw [← e, hYp, OrderIso.apply_symm_apply]
-  by_contra hne
+  right
+  have hne := hY
   have hYc : ∀ B : MultisetPartition x.blocks, B ⋖ A → ∃ t1 t2 R,
       B.blocks.map Multiset.sum = t1 ::ₘ t2 ::ₘ R ∧ Yp.1.blocks = (t1 + t2) ::ₘ R := by
     intro B hB
@@ -2082,7 +2269,7 @@ theorem good_of_lc (h11 : 11 ≤ x.blocks.toFinset.card) (A : MultisetPartition 
   omega
 
 /-- **`(B)` for all partitions.** -/
-theorem good_all (hA : HA α β) (h11 : 11 ≤ x.blocks.toFinset.card) :
+theorem good_all (hA : HA α β) (h8 : 8 ≤ x.blocks.toFinset.card) :
     ∀ A : MultisetPartition x.blocks, C.Good A := by
   suffices h : ∀ n, ∀ A : MultisetPartition x.blocks, exc A = n → C.Good A from
     fun A => h _ A rfl
@@ -2094,21 +2281,21 @@ theorem good_all (hA : HA α β) (h11 : 11 ≤ x.blocks.toFinset.card) :
       fun B hB => ih _ (by omega) B rfl
     by_cases hle : exc A ≤ 2
     · exact C.good_le2 hA (by omega) A hle
-    by_cases h7 : 7 ≤ (single A).card
-    · exact C.good_of_many hA A ih' h7 (by omega)
-    · exact C.good_of_lc h11 A ih' (by omega)
+    rcases C.lc_or A ih' with g | hs
+    · exact g
+    · exact C.good_of_exc hA h8 A ih' (by omega) hs
 
 end TB
 
-/-- **Classification `(B)` with repeated blocks**, assuming `(A)` as `HA`: with at least eleven
+/-- **Classification `(B)` with repeated blocks**, assuming `(A)` as `HA`: with at least eight
 different blocks, every isomorphism of upper intervals is induced by a renaming of the blocks. -/
 theorem multiB (hA : HA α β) (x : MultisetPartition s) (y : MultisetPartition t)
-    (Φ : Set.Ici x ≃o Set.Ici y) (h11 : 11 ≤ x.blocks.toFinset.card) :
+    (Φ : Set.Ici x ≃o Set.Ici y) (h8 : 8 ≤ x.blocks.toFinset.card) :
     ∃ (π : Multiset α → Multiset β) (hT : x.blocks.map π = y.blocks),
       (∀ a ∈ x.blocks, ∀ b ∈ x.blocks, π a = π b → a = b) ∧
       ∀ A : MultisetPartition x.blocks, Φ (upMap x A) = upMap y (ren π hT A) := by
   obtain ⟨C⟩ := hA s t x y Φ (by omega)
-  exact ⟨C.π, C.map, C.inj, C.good_all hA h11⟩
+  exact ⟨C.π, C.map, C.inj, C.good_all hA h8⟩
 
 end mb13
 
@@ -2122,11 +2309,15 @@ end OMA.S_oeis_a369713
 #print axioms OMA.S_oeis_a369713.TB.atP
 #print axioms OMA.S_oeis_a369713.ex_loop
 #print axioms OMA.S_oeis_a369713.ex_non
+#print axioms OMA.S_oeis_a369713.TB.noPendP
+#print axioms OMA.S_oeis_a369713.TB.noPendT
 #print axioms OMA.S_oeis_a369713.TB.b2T
 #print axioms OMA.S_oeis_a369713.TB.b2P
 #print axioms OMA.S_oeis_a369713.TB.good_le2
 #print axioms OMA.S_oeis_a369713.lc_bound
 #print axioms OMA.S_oeis_a369713.lc_types
+#print axioms OMA.S_oeis_a369713.TB.lc_or
+#print axioms OMA.S_oeis_a369713.expose
 #print axioms OMA.S_oeis_a369713.TB.croute_T
 #print axioms OMA.S_oeis_a369713.TB.croute_P
 #print axioms OMA.S_oeis_a369713.TB.good_all
