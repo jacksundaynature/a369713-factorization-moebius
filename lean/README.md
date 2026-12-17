@@ -5785,7 +5785,7 @@ theorem multiA5 (x : MultisetPartition s) (y : MultisetPartition t)
       ∀ (e : Set.Ici x) (a b : Multiset α), IsAt x e.1 a b → IsAt y (Φ e).1 (π a) (π b) :=
 ```
 
-**Full build of all 39 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 22:00 JST): 42,106 lines, 539 s, at most 5.0 GB, no errors; all 239 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`. The bound in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi`, first eleven, was lowered to eight, seven and six different blocks on the same day; this build has the bound six. After it, the bound was lowered to five (22:25 JST): `ClassificationMultiB.lean` and `ClassificationMulti.lean` changed and were recompiled against the modules of that build (exit codes 0, no errors, 39 s and 6 s, at most 4.3 GB, 34 axiom lines as above).
+**Full build of all 39 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 22:38 JST): 43,342 lines, 683 s, at most 5.0 GB, no errors; all 246 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`. This build has the bound five in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi` (first eleven, lowered in several steps on the same day).
 
 ## `LeftToSolveR2H1Disproof.lean` — the sign hypothesis `oeis-a369713.R2.H1` of Left to Solve is false
 
