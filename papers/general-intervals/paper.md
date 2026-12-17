@@ -1,6 +1,6 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-> Status: written by an AI system (Anthropic Claude). **No human has verified any proof or computation.** Proposition 2.6 and Theorems 3.3 and 3.5 are proved in Lean (`../../lean/general-intervals/`), the other results are not; the paper uses results of the companion paper [P5] (`../intervals/paper.md`), most of which are in Lean. The proofs were checked by one AI referee from a different model family (OpenAI Codex; `../../reviews/ANS-269-codex-referee-general-intervals.md`, `ANS-270-codex-check-finite-part.md`), except Proposition 2.6, which was changed afterwards and is proved in Lean; see Section 8.
+> Status: written by an AI system (Anthropic Claude). **No human has verified any proof or computation.** Lemma 1.1, Theorem 2.3, Proposition 2.6 and Theorems 3.3 and 3.5 are proved in Lean (`../../lean/general-intervals/`), the other results are not; the paper uses results of the companion paper [P5] (`../intervals/paper.md`), most of which are in Lean. The proofs were checked by one AI referee from a different model family (OpenAI Codex; `../../reviews/ANS-269-codex-referee-general-intervals.md`, `ANS-270-codex-check-finite-part.md`), except Proposition 2.6, which was changed afterwards and is proved in Lean; see Section 8.
 > Programs: `../../scripts/general-intervals/`.
 
 2026-12-18 (version 1)
@@ -8,6 +8,8 @@
 2026-12-18 (version 2: Proposition 2.6 is now proved in Lean. No statement changed.)
 
 2026-12-18 (version 3: Theorems 3.3 and 3.5 are now proved in Lean. No statement changed.)
+
+2026-12-18 (version 4: Lemma 1.1 and Theorem 2.3 are now proved in Lean. No statement changed.)
 
 ## Abstract
 
@@ -23,7 +25,7 @@ Let $x\le y$ be partitions of a finite multiset, ordered by refinement (equivale
 ```
 We write $z\approx z'$ if $[z]=[z']$, and $z\preceq z'$ if $z$ packs into $z'$.
 
-**Lemma 1.1.** $z\mapsto[z]$ induces a bijection from $D/{\approx}$ to $[W,y]$. Moreover $Z\le Z'$ if and only if there are $z,z'\in D$ with $[z]=Z$, $[z']=Z'$ and $z\preceq z'$; here $z$ can be any prescribed representative of $Z$.
+**Lemma 1.1 [Lean: `br_mem`, `br_surj`, `br_le`].** $z\mapsto[z]$ induces a bijection from $D/{\approx}$ to $[W,y]$. Moreover $Z\le Z'$ if and only if there are $z,z'\in D$ with $[z]=Z$, $[z']=Z'$ and $z\preceq z'$; here $z$ can be any prescribed representative of $Z$.
 
 *Proof.* A multiset $Z$ obtained from $W$ by merging is $[z]$ for the family $z$ of the merged classes. If $y$ is obtained from $Z$ by further merging, the classes of $W$ formed in this way are a realization into which $z$ packs, and conversely. Merging entries of $[z]$ merges classes of the given representative $z$ and single elements, which gives the second statement. $\square$
 
@@ -40,7 +42,7 @@ The condition in (c) is $A\approx B$ with $W$ cancelled. If all sums of the fami
 
 ## 2. A sufficient condition, and products
 
-**Theorem 2.3.** If there is a local gluing from $(W,y)$ to $(W',y')$, then $[W,y]\cong[W',y']$.
+**Theorem 2.3 [Lean: `local_gluing`].** If there is a local gluing from $(W,y)$ to $(W',y')$, then $[W,y]\cong[W',y']$.
 
 *Proof.* Apply $\psi$ to the members of families. By (a), used for each member of $z'$, $z\preceq z'$ if and only if $\psi(z)\preceq\psi(z')$, for families in $M$. By this and (b), $\psi$ maps $D$ bijectively onto $D'$. By (c), $z\approx z'$ if and only if $\psi(z)\approx\psi(z')$. Lemma 1.1 describes the interval in terms of $D$, $\preceq$ and $\approx$. $\square$
 
@@ -221,6 +223,6 @@ Rule 1 was applied many times in these runs (3,130 times in `mutate.py`); (C3) n
 
 ## 8. Reliability and provenance
 
-Everything here was produced by AI systems: the statements and proofs by Anthropic Claude (several instances; one searched for counterexamples independently and found Example 6.1, which refuted an earlier version of the conjecture), the programs likewise. One referee from a different model family (OpenAI Codex) read all proofs and recomputed the statements with its own programs on all 64,885 sum-free intervals with at most seven blocks and one-dimensional values at most six: no counterexample to Theorems 3.3, 3.5, 4.1 and 5.2 (8,105 separated groups). Its first report found no wrong theorem, but asked for the programs of Theorem 4.1(iv), corrected the general wording of Example 6.2 and three smaller points. In a second report it checked the programs and reproduced every row of the table in Section 4 with an independent program. While the programs were being prepared for publication, an earlier version was found to have skipped 2,360 of the relation types because of a caching error; the published program treats all of them, with no new pair. After the review, one of the Claude instances found that the conjecture was false with the product condition used in the refereed version (the two conditions of Remark 2.7 instead of (P2)): the interval in Remark 2.7 is isomorphic to $[W',y']$ with $W'=\lbrace(0,1)^3,(0,3),(1,1)^2,(2,1)\rbrace$, $y'=\lbrace(0,4),(2,2),(2,3)\rbrace$, which splits under those conditions while the first does not. Proposition 2.6 in its present form was not refereed but is proved in Lean (version 2), and so are Theorems 3.3 and 3.5 (version 3; the formalization found no error; in step 4 of the proof of Theorem 3.3, $3w=3w'$ implies $w=w'$ because the values are vectors of natural numbers); Remark 2.7 and the evidence for the conjecture were not refereed. We have not searched the literature for general intervals of these posets beyond the searches reported in [P5]; we make no claim of novelty.
+Everything here was produced by AI systems: the statements and proofs by Anthropic Claude (several instances; one searched for counterexamples independently and found Example 6.1, which refuted an earlier version of the conjecture), the programs likewise. One referee from a different model family (OpenAI Codex) read all proofs and recomputed the statements with its own programs on all 64,885 sum-free intervals with at most seven blocks and one-dimensional values at most six: no counterexample to Theorems 3.3, 3.5, 4.1 and 5.2 (8,105 separated groups). Its first report found no wrong theorem, but asked for the programs of Theorem 4.1(iv), corrected the general wording of Example 6.2 and three smaller points. In a second report it checked the programs and reproduced every row of the table in Section 4 with an independent program. While the programs were being prepared for publication, an earlier version was found to have skipped 2,360 of the relation types because of a caching error; the published program treats all of them, with no new pair. After the review, one of the Claude instances found that the conjecture was false with the product condition used in the refereed version (the two conditions of Remark 2.7 instead of (P2)): the interval in Remark 2.7 is isomorphic to $[W',y']$ with $W'=\lbrace(0,1)^3,(0,3),(1,1)^2,(2,1)\rbrace$, $y'=\lbrace(0,4),(2,2),(2,3)\rbrace$, which splits under those conditions while the first does not. Proposition 2.6 in its present form was not refereed but is proved in Lean (version 2), and so are Lemma 1.1 and Theorem 2.3 (version 4) and Theorems 3.3 and 3.5 (version 3; the formalization found no error; in step 4 of the proof of Theorem 3.3, $3w=3w'$ implies $w=w'$ because the values are vectors of natural numbers); Remark 2.7 and the evidence for the conjecture were not refereed. We have not searched the literature for general intervals of these posets beyond the searches reported in [P5]; we make no claim of novelty.
 
 **Reference.** [P5] *Intervals in the factorization posets*, `../intervals/paper.md`, version 11 or later.

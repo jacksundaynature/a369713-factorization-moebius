@@ -10,6 +10,7 @@ Paper: [`../../papers/general-intervals/paper.md`](../../papers/general-interval
 | `GenLC.lean` | `lc_ne`: different non-simple elements of a sum-free interval have different sets of lower covers | Theorem 3.3 |
 | `GenSame.lean` | `same_lc`: the three forms of two elements of rank at least two with the same lower covers | Theorem 3.5 |
 | `GenNat.lean` | the three results for values in `Fin c → ℕ` (`prod_iso_card_nat`, `lc_ne_nat`, `same_lc_nat`) | |
+| `GenGlue.lean` | families, packing, `br W z` = [z], realizations listed by their classes with at least two elements (`Real2`), `DSet`; Lemma 1.1 (`br_mem`, `br_surj`, `br_le`); `local_gluing`: a local gluing (`IsGluing`, conditions a, b, c) gives an order isomorphism | Lemma 1.1, Definition 1.2, Theorem 2.3 |
 
 The general versions of Theorems 3.3 and 3.5 are stated for a cancellative additive commutative monoid with an additive map ℓ to ℕ that vanishes only at 0 and with `3 • a = 3 • b → a = b`; "non-simple" means at least two entries (with multiplicity) that are not in W, and the rank of Z is `W.card - Z.card`.
 In Lean, the values are not assumed to be nonzero vectors; instead the theorems assume that 0 is not an entry of y.
