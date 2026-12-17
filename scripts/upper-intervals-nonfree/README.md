@@ -5,5 +5,6 @@
 * `check_k5.py` (second program, standard library only, about 50 s; run with `PYTHONHASHSEED=0`): |W| = 5 by direct enumeration of W; 165 types, 165 classes. Agrees with `up33.py`. The case |W| = 6 was not repeated independently.
 * `up_exc.py` (standard library only): the exceptional blocks of Theorem 2.11 and the comparison used in Corollary 2.12.
 * `low_two.py` (uses `up_exc.py`): the 19 types with at most five blocks and at most two different ones, for Theorem 2.14.
+* `general_intervals.py`: the examples of general intervals in Section 7.4 of paper 5.
 
 AI-written; not checked by a human.
