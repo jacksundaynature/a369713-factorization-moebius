@@ -5757,19 +5757,20 @@ theorem iso_induced (x : MultisetPartition s) (y : MultisetPartition t)
 |---|---|---|---|
 | `ClassificationUpper5` | 1,272 | `Upper4` | restriction of an isomorphism to the interval above an atom |
 | `ClassificationMultiA1`–`A4`, `ClassificationMultiA` | 461, 305, 500, 600, 280 | `Distinct` | the atoms: `multiA`, at least six different blocks |
+| `ClassificationMultiS5`, `ClassificationMultiA5` | 576, 209 | `MultiA` | the atoms: `multiA5`, at least five different blocks |
 | `ClassificationMultiMain` | 132 | `MultiA` | `rel_of_induced`: an isomorphism induced by π preserves the relations |
-| `ClassificationMultiB` | 2,530 | `MultiA1`, `Upper5` | `multiB`: π on the atoms gives π everywhere, at least seven different blocks (the conclusion of `multiA` is the hypothesis `HA`) |
-| `ClassificationMulti` | 61 | `MultiMain`, `MultiB` | `HA` is discharged by `multiA`; the final theorems |
+| `ClassificationMultiB` | 2,530 | `MultiA1`, `Upper5` | `multiB`: π on the atoms gives π everywhere, at least six different blocks (the conclusion of `multiA5` is the hypothesis `HA`) |
+| `ClassificationMulti` | 62 | `MultiMain`, `MultiA5`, `MultiB` | `HA` is discharged by `multiA5`; the final theorems |
 
-* `upper_iso_iff_multi`: let x have at least seven different blocks, with any multiplicities. Then [x, 1̂] ≅ [y, 1̂] if and only if some multiplicity-preserving bijection of the blocks carries the relations ΣS = ΣT to each other.
+* `upper_iso_iff_multi`: let x have at least six different blocks, with any multiplicities. Then [x, 1̂] ≅ [y, 1̂] if and only if some multiplicity-preserving bijection of the blocks carries the relations ΣS = ΣT to each other.
 * `iso_induced_multi`: every isomorphism is induced by such a bijection.
-* `multiA`: for at least six different blocks, every isomorphism acts on the atoms through a multiplicity-preserving bijection of the blocks.
+* `multiA5`: for at least five different blocks, every isomorphism acts on the atoms through a multiplicity-preserving bijection of the blocks.
 
 Coordinator's recompilation (2026-12-17): exit codes 0, no errors, no `sorryAx`; the theorems above use `[propext, Classical.choice, Quot.sound]` only; at most 3.9 GB. Two modules define small elaborators or macros (tactics); they add no axioms.
 
 ```lean
 theorem upper_iso_iff_multi (x : MultisetPartition s) (y : MultisetPartition t)
-    (h7 : 7 ≤ x.blocks.toFinset.card) :
+    (h6 : 6 ≤ x.blocks.toFinset.card) :
     Nonempty (Set.Ici x ≃o Set.Ici y) ↔
       ∃ π : Multiset α → Multiset β,
         (∀ a ∈ x.blocks, ∀ b ∈ x.blocks, π a = π b → a = b) ∧
@@ -5777,8 +5778,8 @@ theorem upper_iso_iff_multi (x : MultisetPartition s) (y : MultisetPartition t)
         ∀ S T : Multiset (Multiset α), S + T ≤ x.blocks → S ≠ 0 → T ≠ 0 → S + T ≠ x.blocks →
           (S.sum = T.sum ↔ (S.map π).sum = (T.map π).sum) :=
 
-theorem multiA (x : MultisetPartition s) (y : MultisetPartition t)
-    (h6 : 6 ≤ x.blocks.toFinset.card) (Φ : Set.Ici x ≃o Set.Ici y) :
+theorem multiA5 (x : MultisetPartition s) (y : MultisetPartition t)
+    (h6 : 5 ≤ x.blocks.toFinset.card) (Φ : Set.Ici x ≃o Set.Ici y) :
     ∃ π : Multiset α → Multiset β, x.blocks.map π = y.blocks ∧
       (∀ u ∈ x.blocks, ∀ v ∈ x.blocks, π u = π v → u = v) ∧
       ∀ (e : Set.Ici x) (a b : Multiset α), IsAt x e.1 a b → IsAt y (Φ e).1 (π a) (π b) :=
@@ -5786,7 +5787,7 @@ theorem multiA (x : MultisetPartition s) (y : MultisetPartition t)
 
 **Full build of all 37 `Classification*.lean` modules** with `build_classification.sh` from an empty directory (coordinator, 2026-12-17 19:03 JST): 40,923 lines, 536 s, at most 5.0 GB, no errors; all 233 lines printed by `#print axioms` are `[propext, Classical.choice, Quot.sound]`.
 
-**Update (2026-12-17):** the bound in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi` was lowered from eleven to eight and then to seven different blocks. Only `ClassificationMultiB.lean` and `ClassificationMulti.lean` changed after the full build; both were recompiled against the modules of that build (exit codes 0, no errors, 27 s and 5 s, at most 3.9 GB; all 27 axiom lines as above).
+**Update (2026-12-17):** the bound in `multiB`, `iso_induced_multi` and `upper_iso_iff_multi` was lowered from eleven to eight, seven and now six different blocks. After the full build above, `ClassificationMultiB.lean` and `ClassificationMulti.lean` changed and `ClassificationMultiS5.lean` and `ClassificationMultiA5.lean` were added (39 modules); these four were recompiled against the modules of that build: exit codes 0, no errors, at most 3.9 GB, all axiom lines as above.
 
 ## `LeftToSolveR2H1Disproof.lean` — the sign hypothesis `oeis-a369713.R2.H1` of Left to Solve is false
 
