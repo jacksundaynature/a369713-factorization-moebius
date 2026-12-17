@@ -1,6 +1,6 @@
 # Intervals in the factorization posets: products, gluing, and the classification of isomorphic lower intervals
 
-Read [paper.md](paper.md) (version 11, 2026-12-18). It is GitHub-flavoured Markdown with MathJax; inline mathematics uses single dollar signs and displays use `math` fences. This is the fifth paper of the series; it continues Section 3 of [the Cohen–Macaulay paper](../cm-classification/paper.md) (structure of intervals, the two false simplifications) and uses the automorphism theorem and shape reconstruction of [the automorphism paper](../automorphisms/paper.md).
+Read [paper.md](paper.md) (version 12, 2026-12-18). It is GitHub-flavoured Markdown with MathJax; inline mathematics uses single dollar signs and displays use `math` fences. This is the fifth paper of the series; it continues Section 3 of [the Cohen–Macaulay paper](../cm-classification/paper.md) (structure of intervals, the two false simplifications) and uses the automorphism theorem and shape reconstruction of [the automorphism paper](../automorphisms/paper.md).
 
 ## Status: read this first
 

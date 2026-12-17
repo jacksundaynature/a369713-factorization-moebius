@@ -1,0 +1,222 @@
+# General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
+
+> Status: written by an AI system (Anthropic Claude). **No human has verified any proof or computation.** Nothing in this paper is formalized in Lean; it uses results of the companion paper [P5] (`../intervals/paper.md`), most of which are. The proofs were checked by one AI referee from a different model family (OpenAI Codex; `../../reviews/ANS-269-codex-referee-general-intervals.md`, `ANS-270-codex-check-finite-part.md`), except Proposition 2.6, which was changed afterwards; see Section 8.
+> Programs: `../../scripts/general-intervals/`.
+
+2026-12-18 (version 1)
+
+## Abstract
+
+Let $x\le y$ be partitions of a finite multiset, ordered by refinement (equivalently, factorizations of an integer). The companion paper [P5] classifies the lower intervals $[\hat0,x]$ and the upper intervals $[x,\hat1]$ up to isomorphism. Here we study general intervals $[x,y]$. We describe $[x,y]$ by the groups of blocks of $x$ that can occur below $y$, and give a local sufficient condition for an isomorphism (Theorem 2.3). The main results assume that no block of $x$ is the sum of two or more blocks that can be merged below $y$ ("sum-free" intervals). Under this assumption we prove that an element with at least two merged groups is determined by its lower covers (Theorem 3.3), describe all pairs of elements with the same lower covers (Theorem 3.5), determine when an interval of the form $[x,\hat1]$ is isomorphic to a lower part $[x',z]$ in which $z$ has at least two merged groups (Theorem 4.1: only the five shapes already known from lower intervals occur), and extend the replacement rule R2 of [P5] to intervals with coincidences of sums (Theorem 5.2). We state a conjecture on when two sum-free intervals are isomorphic, with examples that show why simpler statements fail. The conjecture is not proved.
+
+## 1. Definitions
+
+**Values.** A *value* is a nonzero vector in $\mathbb N^c$. All multisets are finite. For a multiset $g$ of values, $\sigma(g)$ is its sum and $|g|$ its number of elements. Let $W$ be a multiset of values (the blocks of $x$), and let $y$ be a multiset of values obtained from $W$ by summing the classes of some partition of $W$ into nonempty classes. The interval $[W,y]$ is the set of all multisets $Z$ of values that can be obtained from $W$ by repeatedly replacing two entries by their sum, and from which $y$ can be obtained in the same way; $Z\le Z'$ if $Z'$ can be obtained from $Z$. For $x\le y$ in $V_s$ this is the interval $[x,y]$ with $W=x$ (blocks written as vectors).
+
+**Groups, realizations, families.** A *group* is a submultiset of $W$ with at least two elements. A *realization* of $y$ is a partition of the multiset $W$ into classes whose sums form the multiset $y$; we usually list only its classes with at least two elements. $M=M(W,y)$ is the set of all groups contained in a class of some realization. A *family* is a multiset of groups; it *packs into* a multiset $\lbrace E_1,\ldots,E_r\rbrace$ of groups if its members can be distributed over $E_1,\ldots,E_r$ such that the (multiset) sum of the members given to $E_i$ is contained in $E_i$. $D=D(W,y)$ is the set of all families that pack into a realization. For a family $z$ let $C(z)$ be its content (the multiset sum of its members), and
+```math
+[z]=(W-C(z))\uplus\lbrace\sigma(g):g\in z\rbrace .
+```
+We write $z\approx z'$ if $[z]=[z']$, and $z\preceq z'$ if $z$ packs into $z'$.
+
+**Lemma 1.1.** $z\mapsto[z]$ induces a bijection from $D/{\approx}$ to $[W,y]$. Moreover $Z\le Z'$ if and only if there are $z,z'\in D$ with $[z]=Z$, $[z']=Z'$ and $z\preceq z'$; here $z$ can be any prescribed representative of $Z$.
+
+*Proof.* A multiset $Z$ obtained from $W$ by merging is $[z]$ for the family $z$ of the merged classes. If $y$ is obtained from $Z$ by further merging, the classes of $W$ formed in this way are a realization into which $z$ packs, and conversely. Merging entries of $[z]$ merges classes of the given representative $z$ and single elements, which gives the second statement. $\square$
+
+The interval is graded by $\operatorname{rk}[z]=\sum_{g\in z}(|g|-1)$. The lower covers of $Z$ are obtained by splitting one group of a representative $z$ of $Z$ into two nonempty parts (parts with one element are dropped from the family).
+
+**Local gluings.**
+
+**Definition 1.2.** A *local gluing* from $(W,y)$ to $(W',y')$ is a bijection $\psi:M\to M'$ with
+- (a) for $T\in M$ and every nonempty finite family $D_1,\ldots,D_r$ in $M$: $\sum D_i\subseteq T$ if and only if $\sum\psi(D_i)\subseteq\psi(T)$;
+- (b) $\psi$, applied to members, maps the set of realizations of $y$ (classes with at least two elements) bijectively onto that of $y'$;
+- (c) for all $A,B\in D$: $\lbrace\sigma(A_i)\rbrace\uplus C(B)=\lbrace\sigma(B_j)\rbrace\uplus C(A)$ if and only if the same holds for $\psi(A),\psi(B)$.
+
+The condition in (c) is $A\approx B$ with $W$ cancelled. If all sums of the families in $D$ are distinct (that is, $\approx$ is equality on $D$), we call $(W,y)$ *value-injective*. Then there is only one realization, (c) is empty, and $[W,y]$ is the lower interval $\downarrow G$ of [P5], where $G$ is the realization and the different values in $W$ are the colours; a local gluing is then a gluing in the sense of [P5, Definition 1.0].
+
+## 2. A sufficient condition, and products
+
+**Theorem 2.3.** If there is a local gluing from $(W,y)$ to $(W',y')$, then $[W,y]\cong[W',y']$.
+
+*Proof.* Apply $\psi$ to the members of families. By (a), used for each member of $z'$, $z\preceq z'$ if and only if $\psi(z)\preceq\psi(z')$, for families in $M$. By this and (b), $\psi$ maps $D$ bijectively onto $D'$. By (c), $z\approx z'$ if and only if $\psi(z)\approx\psi(z')$. Lemma 1.1 describes the interval in terms of $D$, $\preceq$ and $\approx$. $\square$
+
+**Definition 2.4.** $(W,y)$ is *sum-free* if $\sigma(g)\notin W$ for every $g\in M$.
+
+**Lemma 2.5.** Let $(W,y)$ be sum-free and $Z\in[W,y]$. The entries of $Z$ that are values in $W$ are exactly the unmerged blocks, in every representative of $Z$. Hence $Z=[z]$ determines the content $C(z)$ and the multiset of sums $\lbrace\sigma(g):g\in z\rbrace$, and $z\approx z'$ if and only if $C(z)=C(z')$ and the multisets of sums agree. In particular the elements with exactly one merged value correspond to the elements of $M$ ($g\mapsto\langle g\rangle:=[\lbrace g\rbrace]$), and the atoms correspond to the two-element groups in $M$.
+
+*Proof.* A merged entry is $\sigma(g)$ with $g\in M$, so it is not in $W$. $\square$
+
+By Lemma 2.5 every representative of $Z$ has the same number of groups. We call $\langle g\rangle$ a *simple* element; an element with at least two merged values is *non-simple*.
+
+**Proposition 2.6 (products).** Let $y=y_1\uplus y_2$ and $W=W_1\uplus W_2$ with nonempty parts such that
+- (P1) in every realization of $y$ (including the classes with one element) the classes can be assigned to $y_1$ and $y_2$ according to their sums so that those assigned to $y_i$ have content $W_i$;
+- (P2) $|[W,y]|=|[W_1,y_1]|\cdot|[W_2,y_2]|$.
+
+Then $(Z_1,Z_2)\mapsto Z_1\uplus Z_2$ is an isomorphism from $[W_1,y_1]\times[W_2,y_2]$ to $[W,y]$. (Sum-freeness is not needed.)
+
+*Proof.* The map is well defined and preserves the order. Let $Z\le Z'$ in $[W,y]$. Merging $W$ to $Z$, $Z$ to $Z'$ and $Z'$ to $y$ gives a realization of $y$. Assign its classes by (P1). Let $A_i$ and $B_i$ be the multisets of the entries of $Z$ and $Z'$ that lie in the classes assigned to $y_i$. Then $A_i\le B_i$ in $[W_i,y_i]$, $Z=A_1\uplus A_2$ and $Z'=B_1\uplus B_2$. With $Z=Z'$ this shows that the map is onto, so by (P2) it is bijective. Then $A_i$ and $B_i$ are the components of $Z$ and $Z'$, and $A_i\le B_i$; so the inverse map preserves the order. $\square$
+
+**Remark 2.7.** If $(W,y)$ is sum-free and (P1) holds, the following two conditions together imply (P2): no element of $M(W_1,y_1)$ has the same sum as an element of $M(W_2,y_2)$; and $\Delta_1\cap\Delta_2=\lbrace0\rbrace$, where $\Delta_i$ is the set of the differences $C(z)-C(z')$ of families $z,z'\in D(W_i,y_i)$ with the same multiset of sums. (If $Z_1\uplus Z_2=Z_1'\uplus Z_2'$ with representatives $z_i,z_i'$, then $z_i$ and $z_i'$ have the same sums by the first condition and Lemma 2.5, and $C(z_1)-C(z_1')=C(z_2')-C(z_2)$ is $0$ by the second.) The first condition is not necessary: for
+```math
+W=\lbrace(0,1)^2,(0,3),(1,1)^2,(2,0),(2,1)\rbrace,\qquad y=\lbrace(2,2),(2,3)^2\rbrace
+```
+the interval has $22=2\cdot11$ elements and splits with $W_1=\lbrace(0,3),(2,0)\rbrace$, $y_1=\lbrace(2,3)\rbrace$, although $(2,3)$ is also the sum of a group in $M(W_2,y_2)$.
+
+## 3. Lower covers
+
+In this section all intervals are sum-free. $\mathrm{LC}(Z)$ is the set of lower covers of $Z$.
+
+**Lemma 3.1.** Let $Z$ be non-simple and let $\langle G\rangle$ be a simple lower cover of $Z$. Then $Z=[\lbrace G,\pi\rbrace]$ with $|\pi|=2$, so $|C(Z)|=|G|+2$ and $\pi=C(Z)-G$.
+
+*Proof.* Splitting a group of a representative of $Z$ leaves exactly one merged value. So the representative has two groups, and the split group has two elements. $\square$
+
+**Lemma 3.2.** Let $Z$ be non-simple, and let $\langle G_1\rangle\ne\langle G_2\rangle$ be simple lower covers of $Z$ with $|G_1|=|G_2|=n-1\ge3$. Then $|G_1\cap G_2|\ne n-2$.
+
+*Proof.* Let $\pi_i=C(Z)-G_i$. If $|G_1\cap G_2|=n-2$, then, as $|C(Z)|=n+1$, the union of $\pi_1$ and $\pi_2$ has three elements, so $\pi_1=\lbrace p,q\rbrace$, $\pi_2=\lbrace p,r\rbrace$ with $q\ne r$. The merged values of $Z$ are $\sigma(G_1),\sigma(\pi_1)$ and also $\sigma(G_2),\sigma(\pi_2)$. Since $\sigma(\pi_1)\ne\sigma(\pi_2)$, $\sigma(G_1)=\sigma(\pi_2)=p+r$ and $\sigma(G_2)=p+q$. Hence $\sigma(C(Z))=2p+q+r$, and $\sigma(G_1\cap G_2)=\sigma(C(Z)-\lbrace p,q,r\rbrace)=p$. But $G_1\cap G_2$ has $n-2\ge2$ elements, so it is in $M$, and $p\in W$. This contradicts sum-freeness. $\square$
+
+**Theorem 3.3.** Let $Z\ne Z'$ be non-simple elements of a sum-free interval. Then $\mathrm{LC}(Z)\ne\mathrm{LC}(Z')$.
+
+*Proof.* Suppose $\mathrm{LC}(Z)=\mathrm{LC}(Z')$. For a value $t$ let $\ell(t)$ be the sum of its coordinates. Let $s$ be a merged value of $Z$ with $\ell(s)$ maximal, and $m$ its multiplicity in $Z$.
+
+1. As $Z$ is non-simple, there is a lower cover $K$ of $Z$ that still contains $s$ (split another merged entry). From $K\le Z'$ we get a merged entry $t$ of $Z'$ with $t-s\in\mathbb N^c$. By symmetry the maxima of $\ell$ over the merged values of $Z$ and $Z'$ are equal, so $t=s$.
+2. Splitting a merged entry other than $s$ does not create an entry $s$: its parts are smaller in $\ell$ than that entry, whose $\ell$ is at most $\ell(s)$. So the multiplicities of $s$ in the lower covers of $Z$ are $m-1$ and, if $Z$ has another merged value, $m$. Comparing with $Z'$, the multiplicity of $s$ in $Z'$ is also $m$ (the minimum over $\mathrm{LC}$ is $m-1$).
+3. The lower covers with $m-1$ entries $s$ are the same for $Z$ and $Z'$. Let $Z_0=Z-\lbrace s\rbrace$, $Z_0'=Z'-\lbrace s\rbrace$. They are the multisets $Z_0+p$, $p\in P$, and $Z_0'+p'$, $p'\in P'$, where $P$ (resp. $P'$) is the set of the pairs of sums obtained by splitting a group with sum $s$ in any representative of $Z$ (resp. $Z'$). Put $\Delta=Z_0-Z_0'\ne0$. If $Z_0+p=Z_0'+p'$, then $\Delta=p'-p$; two pairs with the same sum and a common element are equal, so $p$ and $p'$ are disjoint and $p$ is the negative part of $\Delta$. Hence $P=\lbrace p\rbrace$ and $P'=\lbrace p'\rbrace$. A group whose splittings all give the same pair of sums is $\lbrace a,b\rbrace$ or $\lbrace w,w,w\rbrace$: if it has three or more elements, splitting off $e$ and splitting off $e'$ give pairs with the same sum; they are equal only if $e=e'$ or $e$ is the sum of the group without $e'$, and the latter contradicts sum-freeness; so all elements are equal to some $w$, and $\lbrace w,(j-1)w\rbrace=\lbrace 2w,(j-2)w\rbrace$ for $j\ge4$ elements is impossible, again by sum-freeness. So $p$ is a pair of elements of $W$ or $p=\lbrace w,2w\rbrace$ with $2w$ merged, and the same holds for $p'$.
+4. Suppose that $Z$ has a merged value $u\ne s$. Split $u$ into $u_1+u_2$; the lower cover $K_2$ contains $s$ with multiplicity $m$, so $Z'=K_2-\lbrace\beta_1,\beta_2\rbrace+\lbrace\beta_1+\beta_2\rbrace$ for some entries $\beta_1,\beta_2$. From $Z'-Z=p-p'$ we get
+```math
+\lbrace u_1,u_2\rbrace+\lbrace\beta_1+\beta_2\rbrace+p'=\lbrace u\rbrace+\lbrace\beta_1,\beta_2\rbrace+p .
+```
+If $u=\beta_1+\beta_2$, then $\lbrace u_1,u_2\rbrace+p'=\lbrace\beta_1,\beta_2\rbrace+p$ and $p\cap p'=\emptyset$ give $p=\lbrace u_1,u_2\rbrace$, so $u=s$, a contradiction. Otherwise $u\in p'$. As $u$ is merged, $p'=\lbrace w',2w'\rbrace$, $u=2w'$ and $s=3w'$. Since $w'\notin p$, we may take $\beta_1=w'$; then $\lbrace u_1,u_2\rbrace+\lbrace w'+\beta_2\rbrace=\lbrace\beta_2\rbrace+p$, so we may take $\beta_2=u_1$, and $p=\lbrace u_2,w'+u_1\rbrace$. The entry $w'+u_1$ of $Z'$ is merged, so it is not in $W$; hence $p=\lbrace w,2w\rbrace$ with $w'+u_1=2w$, $u_2=w$ and $s=3w$. Then $w=w'$ and $p=p'$, a contradiction.
+5. So $s$ is the only merged value of $Z$, and by symmetry of $Z'$, and $m\ge2$. Then $\Delta$ is a difference of multisets of elements of $W$, so $p$ and $p'$ are pairs of elements of $W$, each copy of $s$ in $Z$ is the sum of the pair $p$, and each copy in $Z'$ of $p'$. If $L,L'$ are the unmerged entries, $L+p=L'+p'$ (by 3) and $L+mp=W=L'+mp'$. So $(m-1)p=(m-1)p'$ and $p=p'$, a contradiction. $\square$
+
+**Corollary 3.4.** An isomorphism $\Theta$ from $[W,y]$ to $[W',y']$ is determined by its values on the simple elements and the values of $\Theta^{-1}$ on the simple elements.
+
+*Proof.* If two isomorphisms $\Theta_1,\Theta_2$ agree in this sense, $\Theta=\Theta_2^{-1}\Theta_1$ and $\Theta^{-1}$ fix every simple element. By induction on the rank $\Theta$ fixes every element: if $Z$ is non-simple, so is $\Theta(Z)$, and both have the same lower covers. $\square$
+
+**Theorem 3.5 (elements with the same lower covers).** Let $Z\ne Z'$ be elements of rank at least two of a sum-free interval with $\mathrm{LC}(Z)=\mathrm{LC}(Z')$. Then, up to order, $Z=\langle T\rangle$ is simple and $Z'$ is non-simple, and $(T;Z')$ is one of
+```math
+(aaa;\ [\lbrace aa,aa\rbrace]),\qquad(aab;\ [\lbrace aa,ab\rbrace]),\qquad(aaaa;\ [\lbrace aaa,aa\rbrace])\qquad(a\ne b).
+```
+
+*Proof.* Two simple elements: the simple lower covers of $\langle T\rangle$, $|T|\ge3$, are the $\langle T-w\rangle$, $w\in T$. They determine $T$: if $T$ has at least two different elements, it is the union (maximum of multiplicities) of the $T-w$, and there are at least two of them; if $T=a^k$, there is one, $\langle a^{k-1}\rangle$. So by Theorem 3.3 one element is $\langle T\rangle$ and the other, $Z'$, is non-simple. By Lemma 3.1, $Z'=[\lbrace G,\pi\rbrace]$, $|\pi|=2$, with $G=T-w$, so $|C(Z')|=|T|+1$.
+
+Let $|T|\ge4$. If $w\ne w'$ are in $T$, then $\langle T-w\rangle$ and $\langle T-w'\rangle$ are simple lower covers of $Z'$, and $|(T-w)\cap(T-w')|=|T|-2$, contradicting Lemma 3.2 with $n=|T|$. So $T=a^k$ and $G=a^{k-1}$. Splitting one $a$ off $G$ gives a lower cover of $Z'$ with content $a^{k-2}+\pi$ of size $k$ and two merged values. It is a lower cover of $\langle a^k\rangle$, so its content is $a^k$ and $\pi=aa$. If $k\ge5$, splitting $G$ into $a^2$ and $a^{k-3}$ gives a lower cover of $Z'$ with three merged values, but lower covers of $\langle a^k\rangle$ have at most two. So $k=4$.
+
+Let $|T|=3$. Then $Z'=[\lbrace\pi,\pi'\rbrace]$ with two pairs. If another representative is $\lbrace\rho,\rho'\rbrace$ with $\sigma(\rho)=\sigma(\pi)$ and $\rho\ne\pi$, then $\rho$ and $\pi$ are disjoint, so $\rho=\pi'$ and $\rho'=\pi$; the representative is unique. So $\mathrm{LC}(Z')=\lbrace\langle\pi\rangle,\langle\pi'\rangle\rbrace$, and this is the set of the $\langle T-w\rangle$. It has at most two elements, so $T=aab$ with $\lbrace\pi,\pi'\rbrace=\lbrace ab,aa\rbrace$, or $T=aaa$ with $\pi=\pi'=aa$. $\square$
+
+## 4. One group against several
+
+For a multiset $T$ of $n\ge2$ values let $U(T)=[T,\lbrace\sigma(T)\rbrace]$; if $T\in M$, then $U(T)$ is the down-set of $\langle T\rangle$. (It is the upper interval $[x,\hat1]$ of [P5, Section 2.3] for an $x$ with block multiset $T$.) For an element $Z$ let $\downarrow Z$ be its down-set in its interval; $\downarrow Z=[W,Z]$.
+
+**Theorem 4.1 [hand, with a finite computation for $n=4,5,6$].** Let $U(T)$ be sum-free with $|T|=n\ge3$, let $Z$ be a non-simple element of a sum-free interval, and let $U(T)\cong\downarrow Z$. Then $U(T)$ and $\downarrow Z$ are value-injective, and up to renaming the different values ($a,b,u,v,w,t$ different) the pair $(T;Z)$ is one of
+
+| $T$ | $Z$ |
+|---|---|
+| $aab$ | $\langle uu,uv\rangle$, $\langle uu,vv\rangle$, $\langle uu,vw\rangle$, $\langle uv,uw\rangle$, $\langle uv,wt\rangle$ |
+| $aaa$ | $\langle uu,uu\rangle$, $\langle uv,uv\rangle$ |
+| $aaaa$ | $\langle uu,uuu\rangle$ |
+| $aaab$ | $\langle uu,uuv\rangle$, $\langle uv,uuv\rangle$ |
+| $aaaab$ | $\langle uu,uuuv\rangle$ |
+
+This is the table of [P5, Theorem 4.1]: coincidences of sums create no new pairs.
+
+*Proof.* The rank gives $\operatorname{rk}Z=n-1$. Let $\Phi:U(T)\to\downarrow Z$ be an isomorphism. For $w\in T$ let $c_w=\langle T-w\rangle$, a coatom of $U(T)$ whose down-set is $U(T-w)$. Call $w$ of type A if $\Phi(c_w)$ is simple and of type B otherwise.
+
+*(i) If $n\ge4$, at most one value is of type A.* Let $w\ne w'$ be of type A, $\Phi(c_w)=\langle G_1\rangle$, $\Phi(c_{w'})=\langle G_2\rangle$; these are simple lower covers of $Z$ and $|G_i|=n-1$. An element $Y$ is below $\langle G\rangle$ if and only if $C(Y)\subseteq G$. So the elements below both $c_w$ and $c_{w'}$ have a greatest element $\langle T-w-w'\rangle$, of rank $n-3\ge1$, and the elements below $\langle G_1\rangle$ and $\langle G_2\rangle$ have the greatest element $\langle G_1\cap G_2\rangle$ of rank $|G_1\cap G_2|-1$ (or $\hat0$, if $|G_1\cap G_2|\le1$). So $|G_1\cap G_2|=n-2$, contradicting Lemma 3.2.
+
+*(ii) One value.* If $T=a^n$, $U(T)$ has one atom. By Lemma 2.5 all two-element groups contained in groups of representatives of $Z$ are equal to one pair $\pi$. If some group of a representative has at least three elements, then $\pi=uu$ and all groups are powers of $u$; otherwise all groups are equal to $\pi$. In both cases there is only one representative of $Z$, and $\downarrow Z$ is value-injective (in the second case the families below $Z$ are the multiples of $\pi$). $U(a^n)$ is value-injective too, and [P5, Theorem 4.1] applies.
+
+*(iii) $n=3$.* $U(T)$ has rank 2 and 3, 2 or 1 atoms for $T=abc,aab,aaa$. $Z$ is given by two pairs, its representative is unique (see the proof of Theorem 3.5), and $\downarrow Z$ has two atoms or one. This gives the first two rows.
+
+*(iv) $n=4,5,6$ [finite computation, `one_vs_many.py`].* By induction the theorem holds for $n-1$. A value $w$ of type B satisfies $U(T-w)\cong\downarrow\Phi(c_w)$, so $T-w$ and $\Phi(c_w)$ are in the table. By (i), at most one $w\in T$ has $T-w$ outside the table. If $w$ is of type A, $Z=[\lbrace G,\pi\rbrace]$ with $|\pi|=2$ by Lemma 3.1 and $U(G)\cong U(T-w)$, so $G$ and $T-w$ have the same multiplicities by [P5, Theorem 2.14] (its case (c) is not sum-free; for three blocks the numbers of atoms suffice). If all values are of type B, $Z$ covers an element $Y$ of the table for $T-w$, and $Z$ arises from the representative of $Y$ by adding an element to a group or by a new pair (merging the two groups would make $Z$ simple). So there are finitely many possible patterns for $Z$, where a pattern is a family written with letters for the different values. We keep those whose number of atoms in this one representative is at most that of $U(T)$.
+
+The values are not bounded, but only finitely many cases are different. For letters $1,\ldots,d$ with multiplicities $\lambda_i$ and values $a_i$, $U(T)$ and $\downarrow Z$ depend only on the set of integer vectors $\delta$ with $|\delta_i|\le\lambda_i$ and $\sum\delta_ia_i=0$, hence on its span $V$. The space $V$ is spanned by vectors of the box, contains no nonzero vector with nonnegative coordinates and no $e_i-e_j$. Conversely every such $V$ occurs: by Stiemke's lemma the rational space $V^\perp$ contains a positive vector, hence a positive integer vector $q$, and for a basis $b_1,\ldots,b_r$ of $V^\perp$ consisting of integer vectors and a large integer $N$ the values $a_i=(q_i,b_{1i}+Nq_i,\ldots,b_{ri}+Nq_i)\in\mathbb N^{r+1}$ satisfy exactly the relations in $V$. `reltypes.py` lists all these $V$ with one choice of values each, in exact arithmetic. `one_vs_many.py` compares all sum-free types of $U(T)$ with all sum-free types of all patterns. There is one shortcut: for a pattern of three pairs whose two-element groups are as many as the atoms of $U(T)$, and for which only one family of these pairs has the content of $Z$, the type without relations suffices. (If another type has further atoms, it is not isomorphic to $U(T)$; otherwise every representative of $Z$ is a family of these pairs, so it is the given one, and two subfamilies with the same element would give two representatives of $Z$; so $\downarrow Z$ consists of the subfamilies of the given family.) The counts are as follows; $T$ with two values $w$ for which $T-w$ is not in the table are excluded by (i), and for $T=a^n$ the program confirms (ii).
+
+| $n$ | multiplicities of $T$ | patterns of $Z$ | with shortcut | sum-free types of $T$ | sum-free types of all $Z$ | isomorphic pairs |
+|---|---|---|---|---|---|---|
+| 4 | $(3,1)$ | 15 | 7 | 1 | 38 | 7 (two patterns) |
+| 4 | $(2,2)$ | 32 | 13 | 1 | 2,732 | 0 |
+| 4 | $(2,1,1)$ | 5 | 0 | 2 | 7,879 | 0 |
+| 5 | $(4,1)$ | 16 | 0 | 1 | 118 | 3 (one pattern) |
+| 5 | $(3,2)$ | 2 | 0 | 2 | 9 | 0 |
+| 5 | $(3,1,1)$ | 3 | 0 | 3 | 127 | 0 |
+| 6 | $(5,1)$ | 4 | 0 | 1 | 27 | 0 |
+| 6 | $(4,2)$ | 3 | 0 | 2 | 17 | 0 |
+| 6 | $(4,1,1)$ | 3 | 0 | 4 | 216 | 0 |
+
+All isomorphic pairs found are value-injective on both sides, and their patterns are those of the table.
+
+*(v) $n\ge7$.* By induction there is no pair for $n-1\ge6$. So no value is of type B, and by (i) $T=a^n$. By (ii) and [P5, Theorem 4.1] there is no $Z$. $\square$
+
+**Corollary 4.2.** Let $\Phi$ be an isomorphism between sum-free intervals and $T\in M$ with $|T|\ge3$. If $\Phi(\langle T\rangle)$ is not simple, then $U(T)$ is value-injective and $T$ is $aab$, $aaa$, $aaaa$, $aaab$ or $aaaab$.
+
+## 5. Splitting a group when there are coincidences
+
+Rule R2 of [P5, Theorem 5.2] replaces a block $u^kv^\varepsilon$ ($k\in\lbrace3,4\rbrace$, $\varepsilon\in\lbrace0,1\rbrace$) by $u^2$ and $u^{k-1}v^\varepsilon$ if all other blocks contain $u$ at most once. It stays correct when there are coincidences of sums, under conditions that separate the group from the rest.
+
+**Definition 5.1.** Let $(W,y)$ be sum-free, $u\ne v$ values in $W$ (if $\varepsilon=0$ there is no $v$; then the group $uv$ below does not exist, all terms $uv$ are omitted and $m=0$), $G=u^kv^\varepsilon$, $b=\sigma(G)$ an entry of $y$. Put $W'=W+\lbrace u\rbrace$, $y'=y-\lbrace b\rbrace+\lbrace2u,\,b-u\rbrace$. A group $g\subseteq G$ with $g\ne uv$ is called *of type $G$*; it contains $u$ at least twice. We say that $G$ is *separated* if
+- (C1) every realization of $y$ contains the class $G$, and its other classes contain $u$ at most once;
+- (C2) no group of type $G$ has the same sum as an element of $M$ that is not of type $G$;
+- (C3) every realization of $y'$ contains the classes $u^2$ and $u^{k-1}v^\varepsilon$, its other classes contain $u$ at most once, and no group of type $G$ in $M'=M(W',y')$ has the same sum as an element of $M'$ that is not of type $G$.
+
+**Theorem 5.2 [hand; step 4 is a finite check, `r2compat.py`].** If $G$ is separated, then $[W,y]\cong[W',y']$.
+
+*Proof.* By (C1) and (C3) the realizations of $y$ and $y'$ are $\lbrace G\rbrace+R$ and $\lbrace u^2,u^{k-1}v^\varepsilon\rbrace+R$, where $R$ runs over the same set, the realizations of $y-\lbrace b\rbrace$ by $W-G$. In particular $M'\subseteq M$ and $(W',y')$ is sum-free. Write $H=\lbrace G\rbrace$ and $H'=\lbrace u^2,u^{k-1}v^\varepsilon\rbrace$.
+
+1. A group of type $G$ contains $u$ twice, so it is contained in no class of $R$ and in no element of $M$ that is not of type $G$. Conversely a group contained in a group of type $G$ is of type $G$ or equal to $uv$.
+2. Different groups of type $G$ have different sums: if $iu+\varepsilon_1v=i'u+\varepsilon_2v$ with $\varepsilon_1\ne\varepsilon_2$, then $v=ju$ with $1\le j=|i-i'|\le k$; $j=1$ is impossible as $u\ne v$, and for $j\ge2$ the group $u^j$ is in $M$ and has sum $v\in W$.
+3. Write $z=z_G+m\cdot uv+z_R$, with the members of type $G$ in $z_G$, $m$ members $uv$ and the other members in $z_R$. By (C2), step 2 and Lemma 2.5, $z\approx z'$ if and only if $z_G=z'_G$ and $m\cdot uv+z_R\approx m'\cdot uv+z'_R$. By step 1, $z\in D(W,y)$ if and only if $m=m_1+m_2$ with $z_G+m_1\cdot uv\preceq H$ and $m_2\cdot uv+z_R\preceq R$ for some $R$. The same holds for $(W',y')$ with $H'$.
+4. There is an isomorphism $\Phi_0:\downarrow H\to\downarrow H'$ (families of submultisets, ordered by $\preceq$) that maps the families with a member $uv$ onto the families with a member $uv$ and satisfies $\Phi_0(a+uv)=\Phi_0(a)+uv$ whenever $a+uv\preceq H$. These are four finite posets with 3, 7, 5 and 12 elements.
+5. Put $\Phi(z)=\Phi_0(z_G)+m\cdot uv+z_R$. By steps 3 and 4 this is a well-defined bijection from $D(W,y)/{\approx}$ to $D(W',y')/{\approx}$. Let $z\preceq z'$. By step 1 the members of $z_G$ go to members of $z'_G$, the members of $z_R$ to members of $z'_R$, and $m=\alpha+\beta$ where $\alpha$ members $uv$ go to members of $z'_G$. So $z_G+\alpha\cdot uv\preceq z'_G$, hence $\Phi_0(z_G)+\alpha\cdot uv\preceq\Phi_0(z'_G)$, and $\beta\cdot uv+z_R\preceq m'\cdot uv+z'_R$. So $\Phi(z)\preceq\Phi(z')$. The inverse map is treated in the same way. $\square$
+
+We do not know whether (C3) follows from the other conditions.
+
+## 6. Two examples
+
+**Example 6.1 (87 elements).** Let $u=(1,0)$, $v=(0,1)$ and
+```math
+W=\lbrace u^4,v^2,(0,2)^2,(0,3)\rbrace,\ y=\lbrace(3,1),(0,4),(1,4)\rbrace;\qquad
+W'=\lbrace u^5,v^2,(0,2)^2,(0,3)\rbrace,\ y'=\lbrace(2,0),(2,1),(0,4),(1,4)\rbrace .
+```
+Both are sum-free with two realizations each. Theorem 5.2 applies to $G=u^3v$, and $[W,y]\cong[W',y']$ with $1,6,17,28,25,9,1$ elements in the ranks. But $|M|=11$ and $|M'|=9$, so there is no local gluing; and since 87 is $3\cdot29$ and neither interval is a product in the sense of Proposition 2.6, splitting into factors does not help. In terms of integers the first interval consists of the products that can be formed from the factors $2,2,2,2,3,3,9,9,27$ on the way to $24\cdot81\cdot162$, the second starts with one more factor 2 and ends at $4\cdot12\cdot81\cdot162$. So replacing separated groups is necessary in any classification by local gluings.
+
+**Example 6.2 (11 elements).** Let $a=3$, $b=5$, $c=4$, $W=\lbrace a,b,c,c,c\rbrace$ and $y=\lbrace2c,3c\rbrace=\lbrace8,12\rbrace$, so $a+b=2c$. The realizations are $\lbrace ab,ccc\rbrace$ and $\lbrace abc,cc\rbrace$. The interval is sum-free with $1,4,5,1$ elements in the ranks. Its automorphism group has order six and permutes the atoms $ab,ac,bc$ arbitrarily. Every automorphism maps simple elements to simple elements, but only two of them (the identity and $a\leftrightarrow b$) come from a local gluing. So the analogue of [P5, Theorem 1.2] ("after normalization every isomorphism is induced by a gluing, up to nine small factors") needs at least this further exception.
+
+## 7. The conjecture
+
+Call $(W,y)$ *reduced* if every entry of $y$ is the sum of a class with at least two elements in some realization (an entry without this property can be removed from $W$ and $y$ without changing the interval). For a reduced sum-free $(W,y)$ proceed as follows.
+1. As long as there is a separated group $G$ and $(W,y)$ is not value-injective, replace $(W,y)$ by $(W',y')$ (Theorem 5.2).
+2. Split the result by Proposition 2.6 into factors as long as possible.
+3. Replace every value-injective factor by its normal form $N$ [P5, Definition 1.0′] and split again; apply 1 to the factors that are not value-injective.
+
+**Conjecture 7.1.** Let $(W,y)$ and $(W',y')$ be reduced and sum-free. Then $[W,y]\cong[W',y']$ if and only if the factors obtained from them by 1–3 correspond one to one such that there is a local gluing between corresponding factors.
+
+"If" holds by Theorem 2.3, Proposition 2.6, Theorem 5.2 and [P5, Proposition 5.5]. "Only if" is known if both intervals are value-injective ([P5, Theorem 1.1]) and if $y$ and $y'$ have one entry each ([P5, Theorem 2.14]). We have not proved that the result of 1–3 does not depend on the choices made; the programs below take the first choice they find.
+
+**What is missing.** Theorem 4.1 restricts the simple elements that an isomorphism can map to non-simple ones, and Corollary 3.4 shows that the simple elements determine an isomorphism. What is missing is a proof that an isomorphism can be changed, by automorphisms and by replacements as in Theorem 5.2, into one that comes from a local gluing. Example 6.2 shows that the argument of [P5, Section 6] does not carry over directly.
+
+**Evidence.** All runs below were repeated by the coordinating instance with the published programs (`../../scripts/general-intervals/conjecture/`, `results.txt`). In none of them is there an isomorphic pair without a correspondence as in the conjecture, or a correspondence between non-isomorphic intervals.
+
+| search | range | sum-free intervals | isomorphism classes | isomorphic pairs |
+|---|---|---|---|---|
+| `search2.py`, all intervals | values in $\mathbb N^2$ with coordinates $\le3$, 6 or 7 blocks, total sum $\le14$, $\lvert y\rvert\le4$ | 53,786 | 547 | 134,409 |
+| same | 0/1 vectors in $\mathbb N^3$, 3 to 8 blocks, $\lvert y\rvert\le4$ | 35,932 | 720 | 21,418 |
+| same (`results_1d.txt`) | positive integers $\le7$, 3 to 7 blocks, $\lvert y\rvert\le4$ | 21,626 | 588 | 91,416 |
+
+Here the isomorphic pairs are counted after keeping one interval of each isomorphism class among the value-injective ones; elements of rank $\le1$ are left out. In these ranges rule 1 is never essential, because the smallest example we know that needs it has nine blocks (Example 6.1). So there are also searches that attach pieces (the pairs of Theorem 4.1, the groups of rule R2, and others) to intervals with coincidences and compare the results:
+
+| search | pairs compared | isomorphic pairs |
+|---|---|---|
+| `mutate.py`: 11 pieces, 32 intervals with coincidences | 6,597 | 4,504 |
+| `libtest.py`: 9 pieces, 56 intervals with coincidences | 434 | 278 |
+| `family.py`: $u^3v$ against $u^2,u^2v$ | 123 | 77 |
+| `kernel.py`, `kernel2.py`, `kernel_gen.py`: parts attached to Example 6.2 and six similar intervals | 16,881 | 5,874 |
+
+Rule 1 was applied many times in these runs (3,130 times in `mutate.py`); (C3) never failed when (C1) and (C2) held. An isomorphism between large intervals with several coincidences has hardly been tested.
+
+**Without sum-freeness** the statement is false. For example $W=\lbrace1^6,2\rbrace$, $y=\lbrace2,2,4\rbrace$ and $W'=\lbrace1^6,3\rbrace$, $y'=\lbrace2,2,5\rbrace$ give isomorphic intervals with 10 elements [P5, Section 7.4]; here the block 2 can take the place of the group $1+1$. We have no conjecture for this case.
+
+## 8. Reliability and provenance
+
+Everything here was produced by AI systems: the statements and proofs by Anthropic Claude (several instances; one searched for counterexamples independently and found Example 6.1, which refuted an earlier version of the conjecture), the programs likewise. One referee from a different model family (OpenAI Codex) read all proofs and recomputed the statements with its own programs on all 64,885 sum-free intervals with at most seven blocks and one-dimensional values at most six: no counterexample to Theorems 3.3, 3.5, 4.1 and 5.2 (8,105 separated groups). Its first report found no wrong theorem, but asked for the programs of Theorem 4.1(iv), corrected the general wording of Example 6.2 and three smaller points. In a second report it checked the programs and reproduced every row of the table in Section 4 with an independent program. While the programs were being prepared for publication, an earlier version was found to have skipped 2,360 of the relation types because of a caching error; the published program treats all of them, with no new pair. After the review, one of the Claude instances found that the conjecture was false with the product condition used in the refereed version (the two conditions of Remark 2.7 instead of (P2)): the interval in Remark 2.7 is isomorphic to $[W',y']$ with $W'=\lbrace(0,1)^3,(0,3),(1,1)^2,(2,1)\rbrace$, $y'=\lbrace(0,4),(2,2),(2,3)\rbrace$, which splits under those conditions while the first does not. Proposition 2.6 in its present form, Remark 2.7 and the evidence for the conjecture were not refereed. We have not searched the literature for general intervals of these posets beyond the searches reported in [P5]; we make no claim of novelty.
+
+**Reference.** [P5] *Intervals in the factorization posets*, `../intervals/paper.md`, version 11 or later.

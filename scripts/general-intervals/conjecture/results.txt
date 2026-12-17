@@ -1,0 +1,118 @@
+### python3 test87.py
+A weakSF True strongSF True fixed [((3, 1), ((0, 1), (1, 0), (1, 0), (1, 0)))] rewrite ('R2', ((0, 1), (0, 1), (0, 2), (0, 2), (0, 3), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)), ((0, 4), (1, 4), (2, 0), (2, 1)), (1, 0), 3, [(0, 1)])
+B weakSF True strongSF True fixed [((2, 0), ((1, 0), (1, 0))), ((2, 1), ((0, 1), (1, 0), (1, 0)))] rewrite None
+S [11] [9] equiv False
+S' [9] [9] equiv True
+[('R2', ((0, 1), (0, 1), (0, 2), (0, 2), (0, 3), (1, 0), (1, 0), (1, 0), (1, 0)), ((0, 4), (1, 4), (3, 1)), ((0, 1), (0, 1), (0, 2), (0, 2), (0, 3), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)), ((0, 4), (1, 4), (2, 0), (2, 1)), True)] {'p_split_not_product': []}
+test87.py R2 rewrites checked 1 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+test87.py R2 candidates rejected by (C'): 0
+exit status 0
+### python3 libtest.py
+library size 56
+u3|u2,u2 {'tested': 56, 'iso': 50} 0.9
+u3|ab,ab {'tested': 56, 'iso': 50} 1.7
+u2u2|ab,ab {'tested': 56, 'iso': 50} 2.3
+u4|u2,u3 {'tested': 56, 'iso': 50} 5.2
+u2v|u2,uv {'tested': 42, 'iso': 14} 5.9
+u2v|ab,cb {'tested': 42} 6.1
+u3v|u2,u2v {'tested': 42, 'iso': 36, 'S_CE': 22} 9.3
+u3v|uv,u2v {'tested': 42, 'iso': 14} 11.8
+u3v|a2,a2u {'tested': 42, 'iso': 14} 12.9
+rewrites 228 not iso 0
+libtest.py R2 rewrites checked 214 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+libtest.py R2 candidates rejected by (C'): 0
+exit status 0
+### python3 family.py 4 R2_u3v
+R2_u3v n 1 {} 0.0
+R2_u3v n 2 {} 0.3
+S CE weak-only R2_u3v 87 ((0, 1), (0, 4), (1, 3)) ((1, 4), (1, 5))
+S CE weak-only R2_u3v 235 ((0, 1), (0, 4), (1, 3)) ((2, 9),)
+R2_u3v n 3 {'tested': 18, 'iso': 14, 'S_CE': 14, 'Sprime_ok': 14, 'S_CE_weakSF_only': 2} 10.6
+S CE weak-only R2_u3v 167 ((0, 1), (0, 1), (0, 4), (1, 2)) ((1, 4), (1, 5))
+S CE weak-only R2_u3v 174 ((0, 1), (0, 1), (0, 4), (1, 3)) ((1, 4), (1, 6))
+S CE weak-only R2_u3v 125 ((0, 1), (0, 1), (0, 4), (1, 3)) ((1, 5), (1, 5))
+S CE weak-only R2_u3v 195 ((0, 1), (0, 3), (0, 3), (0, 4)) ((0, 6), (1, 6))
+S CE weak-only R2_u3v 223 ((0, 1), (0, 4), (0, 4), (1, 3)) ((1, 4), (1, 9))
+S CE weak-only R2_u3v 221 ((0, 1), (0, 4), (0, 4), (1, 3)) ((1, 5), (1, 8))
+S CE weak-only R2_u3v 594 ((0, 1), (0, 4), (0, 4), (1, 3)) ((2, 13),)
+S CE weak-only R2_u3v 251 ((0, 1), (0, 4), (1, 3), (1, 3)) ((1, 4), (2, 8))
+S CE weak-only R2_u3v 223 ((0, 1), (0, 4), (1, 3), (1, 3)) ((1, 5), (2, 7))
+S CE weak-only R2_u3v 594 ((0, 1), (0, 4), (1, 3), (1, 3)) ((3, 12),)
+S CE weak-only R2_u3v 258 ((0, 2), (0, 2), (1, 3), (1, 4)) ((1, 7), (2, 5))
+R2_u3v n 4 {'tested': 123, 'iso': 77, 'S_CE': 77, 'Sprime_ok': 77, 'S_CE_weakSF_only': 13} 306.4
+rewrites 77 not iso 0
+family.py R2 rewrites checked 77 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+family.py R2 candidates rejected by (C'): 0
+exit status 0
+### python3 kernel.py 3 2
+kernel |Z| 11 weakSF True auts 6
+n 0 {'tested': 6, ('iso', 'ac', 'bc'): 1} 0.0
+n 1 {'tested': 88, ('iso', 'ac', 'bc'): 10, ('iso', 'a', 'b'): 9, ('iso', 'a', 'c'): 9, ('iso', 'b', 'c'): 9} 0.3
+n 2 {'tested': 886, ('iso', 'ac', 'bc'): 119, ('iso', 'a', 'b'): 54, ('iso', 'a', 'c'): 54, ('iso', 'b', 'c'): 54} 7.1
+n 3 {'tested': 8947, ('iso', 'ac', 'bc'): 1070, ('iso', 'a', 'b'): 765, ('iso', 'a', 'c'): 774, ('iso', 'b', 'c'): 765} 176.9
+kernel.py R2 rewrites checked 72 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+exit status 0
+### python3 kernel2.py 2 2
+kernel |Z| 11 weakSF True auts 6
+n 0 {'tested': 45, ('iso', 'ccca', 'cccb'): 1} 0.0
+n 1 {'tested': 450, ('iso', 'ccca', 'cccb'): 10} 2.1
+n 2 {'tested': 5355, ('iso', 'ccca', 'cccb'): 110} 64.5
+kernel2.py R2 rewrites checked 0 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+exit status 0
+### python3 kernel_gen.py 2
+core (1, 1, 3, 3, 5) (6, 7) {'tested': 371, 'iso': 317} 53.7
+core (1, 2, 2, 3, 3) (4, 7) {'tested': 752, 'iso': 653} 98.6
+core (1, 3, 3, 3, 5) (6, 9) {'tested': 1115, 'iso': 1016} 128.8
+core (2, 3, 3, 3, 4) (6, 9) {'tested': 1386, 'iso': 1287} 152.8
+core (2, 3, 3, 4, 4) (6, 10) {'tested': 1779, 'iso': 1635} 180.4
+core (3, 3, 4, 4, 5) (8, 11) {'tested': 2182, 'iso': 1993} 206.8
+core (3, 4, 4, 4, 5) (8, 12) {'tested': 2579, 'iso': 2390} 227.9
+kernel_gen.py R2 rewrites checked 0 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+exit status 0
+### python3 search2.py 2 6 7 3 1 4 3600  14
+raw (W,y) 438390 satisfying hypotheses (|Z|>2) 53786 141.7
+iso classes 547 144.4
+S psi classes 547 iso classes 547 <= pairs tested 9 147.3
+S' psi classes 547 iso classes 547 <= pairs tested 9 150.1
+SUMMARY: SF intervals (before cf-dedup) 53786 | items kept 3377 | iso classes 547 | iso pairs among kept items 134409 | S unexplained 0 | S' unexplained 0
+items 3377 strongSF items 3135 coincidence items 3262
+rewrites applied 0 rewrites NOT iso 0
+P-split but not product 0 []
+items whose y-split-iso factor count differs from P factor count: 0
+P3prime: remaining differing items 0 Counter()
+search2.py R2 rewrites checked 0 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+search2.py R2 candidates rejected by (C'): 0
+exit status 0
+### python3 search2.py 3 3 8 1 1 4 3600
+raw (W,y) 215163 satisfying hypotheses (|Z|>2) 35932 173.5
+iso classes 720 176.7
+S psi classes 720 iso classes 720 <= pairs tested 1 181.9
+S' psi classes 720 iso classes 720 <= pairs tested 1 188.3
+SUMMARY: SF intervals (before cf-dedup) 35932 | items kept 2181 | iso classes 720 | iso pairs among kept items 21418 | S unexplained 0 | S' unexplained 0
+items 2181 strongSF items 2181 coincidence items 1850
+rewrites applied 179 rewrites NOT iso 0
+P-split but not product 0 []
+items whose y-split-iso factor count differs from P factor count: 0
+P3prime: remaining differing items 0 Counter()
+search2.py R2 rewrites checked 49 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+search2.py R2 candidates rejected by (C'): 0
+exit status 0
+### python3 mutate.py 3
+library 32
+R2 {'tested': 592, 'iso': 441} 36.0
+R2k4 {'tested': 566, 'iso': 427} 120.1
+R2e0 {'tested': 636, 'iso': 550} 131.2
+u3ab {'tested': 636, 'iso': 550} 140.2
+u4 {'tested': 599, 'iso': 521} 180.1
+31b {'tested': 592, 'iso': 312} 208.3
+prod {'tested': 634, 'iso': 327} 218.2
+prodab {'tested': 634, 'iso': 327} 224.9
+R3 {'tested': 558, 'iso': 390} 232.8
+I3 {'tested': 634, 'iso': 330} 265.4
+u2v_u2 {'tested': 516, 'iso': 329} 296.5
+TOTALS tested 6597 iso 4504 S'-unexplained 0
+rewrites 4324 not iso 0
+P-split but not product 0
+mutate.py R2 rewrites checked 3130 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+mutate.py R2 candidates rejected by (C'): 0
+exit status 0

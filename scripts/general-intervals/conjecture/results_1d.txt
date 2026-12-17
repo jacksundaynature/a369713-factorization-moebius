@@ -1,0 +1,12 @@
+raw (W,y) 219454 satisfying hypotheses (|Z|>2) 21626 123.8
+iso classes 588 125.7
+S psi classes 588 iso classes 588 <= pairs tested 2 128.0
+S' psi classes 588 iso classes 588 <= pairs tested 2 130.3
+SUMMARY: SF intervals (before cf-dedup) 21626 | items kept 3355 | iso classes 588 | iso pairs among kept items 91416 | S unexplained 0 | S' unexplained 0
+items 3355 strongSF items 3072 coincidence items 3238
+rewrites applied 0 rewrites NOT iso 0
+P-split but not product 0 []
+items whose y-split-iso factor count differs from P factor count: 0
+P3prime: remaining differing items 0 Counter()
+search2.py R2 rewrites checked 0 post-condition violations 0 breakdown C1',C2',C3',SF fails: [0, 0, 0, 0] non-iso among violations 0 non-iso total 0
+search2.py R2 candidates rejected by (C'): 0

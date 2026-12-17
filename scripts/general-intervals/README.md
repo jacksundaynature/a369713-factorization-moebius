@@ -1,0 +1,14 @@
+# Programs for "General intervals of the factorization posets"
+
+Paper: [`../../papers/general-intervals/paper.md`](../../papers/general-intervals/paper.md). Python 3, standard library only. AI-written; no human has checked them.
+
+| file | purpose | time |
+|---|---|---|
+| `posets.py` | intervals [W,y], realizations, families, exact isomorphism test | |
+| `reltypes.py` | all relation types of a multiset of values (exact rational arithmetic) | |
+| `one_vs_many.py` | finite part (n = 4, 5, 6) of Theorem 4.1, with a manifest of all counts | about 6 minutes |
+| `r2_local.py` | step 4 of the proof of Theorem 5.2 | seconds |
+| `examples.py` | Examples 6.1, 6.2, the example of Remark 2.7 and the one at the end of Section 7 | seconds |
+| `conjecture/` | tests of Conjecture 7.1: `sh run_all.sh` (about 25 minutes) writes `results.txt`, the output reported in the paper; `results_1d.txt` is the output of `python3 search2.py 1 3 7 7 1 4 3600` | |
+
+In `conjecture/`, "S" is an earlier form of the conjecture without the replacement of separated groups (it fails for Example 6.1), "S'" is Conjecture 7.1, "weak SF" is sum-freeness, and `P3MODE=INJ` (the default) is condition (P2) of Proposition 2.6. The programs also use the rule "replace an isolated group uuv by uu and uv", which is a special case of splitting off a factor and normalizing it.
