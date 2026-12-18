@@ -1,0 +1,47 @@
+# General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
+
+Read [paper.md](paper.md) (version 5, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+
+## Status: read this first
+
+- **Written by AI (Anthropic Claude). No human has checked any proof, computation or formalization.**
+- **Not peer reviewed.** One AI referee of a different model family (OpenAI Codex) read version 1 ([ANS-269](../../reviews/ANS-269-codex-referee-general-intervals.md), [ANS-270](../../reviews/ANS-270-codex-check-finite-part.md)).
+- **Novelty is not established**; the literature was not searched beyond the searches reported in Paper 5.
+- The main open point is **Conjecture 7.1**, which is not proved.
+
+## Ledger: what supports each statement
+
+Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard axioms only, no `sorry`; files in [`../../lean/general-intervals/`](../../lean/general-intervals/README.md)), **computation** (a published program, exhaustive in the stated range), **AI-reviewed** (read by a referee model of a different family), **hand** (a proof in the text only), **conjecture**. "Human checked" applies to nothing in this paper.
+
+| Statement | Content | Lean | Computation | AI-reviewed | Remark |
+|---|---|---|---|---|---|
+| Lemma 1.1 | the interval in terms of families of groups | `br_mem`, `br_surj`, `br_le` | | yes | |
+| Theorem 2.3 | a local gluing gives an isomorphism | `local_gluing` | | yes | |
+| Lemma 2.5 | sum-free: content and sums are determined | inside `GenCov.lean` | | yes | |
+| Proposition 2.6 | product criterion | `prod_iso_card`, `prod_iso` | | no (changed after the review) | Lean assumes that 0 is not an entry of y |
+| Remark 2.7 | a sufficient condition for (P2); it is not necessary | | example: `examples.py` | no | hand |
+| Lemmas 3.1, 3.2 | simple lower covers | inside `GenLC.lean`, `GenSame.lean` | | yes | |
+| Theorem 3.3 | non-simple elements are determined by their lower covers | `lc_ne`, `lc_ne_nat` | checked by the referee on 64,885 intervals | yes | |
+| Corollary 3.4 | an isomorphism is determined on simple elements | | | yes | hand |
+| Theorem 3.5 | pairs with the same lower covers | `same_lc`, `same_lc_nat` | checked by the referee (2,089 pairs) | yes | |
+| Theorem 4.1 | one group against several: only the five known shapes | **no** | `one_vs_many.py` (all relation types, n = 4, 5, 6); reproduced by the referee's own program | yes | hand + finite computation |
+| Corollary 4.2 | | no | | yes | follows from Theorem 4.1 |
+| Theorem 5.2 | replacing a separated group | `separated` | `r2_local.py`; checked by the referee (8,105 cases) | yes | |
+| Examples 6.1, 6.2 | 87 and 11 elements | | `examples.py`; reproduced by the referee | yes | |
+| Conjecture 7.1, "if" | | follows from the Lean results and [P5, Proposition 5.5] | | yes (with the earlier product condition) | hand |
+| Conjecture 7.1, "only if" | | | no counterexample in the ranges of Section 7 (`conjecture/results.txt`) | | **conjecture, not proved** |
+
+How the Lean statements correspond to the paper (hypotheses that are implicit in the paper, such as "0 is not a value") is described in [`../../lean/general-intervals/README.md`](../../lean/general-intervals/README.md).
+
+## Reproduce
+
+- Lean: `sh lean/general-intervals/build.sh <source dir> <empty output dir>` from a Lake project with Mathlib (Lean 4.33.1; about 45 seconds, 3.3 GB). It prints the axioms of the main theorems.
+- Computations: [`../../scripts/general-intervals/`](../../scripts/general-intervals/README.md) (Python 3, standard library).
+
+## Corrections
+
+Section 8 of the paper lists the errors found before and after the review (an earlier program skipped 2,360 cases; an earlier product condition made the conjecture false). Later corrections will be listed here with the version in which they were made.
+
+## How to cite
+
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 5, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
