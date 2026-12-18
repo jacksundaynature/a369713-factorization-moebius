@@ -1,13 +1,13 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 11, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 12, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
 - **Written by AI (Anthropic Claude). No human has checked any proof, computation or formalization.**
 - **Not peer reviewed.** One AI referee of a different model family (OpenAI Codex) read version 1 ([ANS-269](../../reviews/ANS-269-codex-referee-general-intervals.md), [ANS-270](../../reviews/ANS-270-codex-check-finite-part.md)). Section 9 (version 6) was found by Codex ([ANS-271](../../reviews/ANS-271-codex-attack-conjecture-7-1.md)) and refereed by Claude ([note](../../reviews/ANS-271-referee-note.md)).
 - **Novelty is not established**; the literature was not searched beyond the searches reported in Paper 5.
-- The main open point is **Conjecture 7.1**, which is not proved.
+- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, is open.
 
 ## Ledger: what supports each statement
 
@@ -43,7 +43,11 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 9.17 | an isomorphism comes from a local gluing iff it preserves simple elements (both directions) and realizations | no | referee: four exhaustive ranges, about 146,000 isomorphisms | yes (Claude refereeing Codex) | hand |
 | Theorem 9.18 | rank at most four, classes of two or three elements | no | referee | yes | hand |
 | Remark 9.19 | what remains of the conjecture; 69 final types in rank four | | computation only (Codex; table recomputed by the referee) | yes | |
-| Conjecture 7.1, "only if" | | | no counterexample in the ranges of Section 7 (`conjecture/results.txt`) | | **conjecture, not proved** |
+| Example 9.20 | two isomorphic intervals, final for steps 1–3, without a local gluing; steps 1–3 depend on the order | only the isomorphisms (Theorem 5.2) | three independent programs (`order_example.py`, `order/`, `referee275/`) | yes (OpenAI Codex, ANS-275) | computation, with certificates by hand |
+| Remark 9.21 | Definition 5.1 needs k in {3,4} | (the Lean theorem has it) | | yes (found by the referee) | hand |
+| Conjecture 9.22 | corrected statement | | not tested | | **conjecture, not proved** |
+| Proposition 9.23 | inverse replacement terminates but gives no normal form | no | Codex | no (the example was checked by hand by the coordinating instance) | hand |
+| Conjecture 7.1, "only if" | | | | | **false as stated: Example 9.20** |
 
 How the Lean statements correspond to the paper (hypotheses that are implicit in the paper, such as "0 is not a value") is described in [`../../lean/general-intervals/README.md`](../../lean/general-intervals/README.md).
 
@@ -58,4 +62,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 11, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 12, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.

@@ -1,0 +1,10 @@
+smaller F1 E (376, 3344, 10698, 11750, 17562) B (376, 636, 1678, 2127, 3344, 3346, 3551, 9230) T (376, 9432, 9432, 9432) a (376, 9432) p (376, 3344) invariant 3 witnesses [(376, 636), (376, 2127), (376, 3551)]
+smaller F2 E (376, 3344, 10698, 11750, 17562) B (376, 636, 1678, 2127, 3344, 3346, 3551, 9230) T (3551, 8166, 8166, 8166) a (3551, 8166) p (376, 3344) invariant 1 witnesses [(376, 3551)]
+direct_search bijection_found False nodes 28 assignments_tried 28 first_empty_domain (636, 2127, 3551, 8166)
+inverse_example S W (3, 3, 3, 3, 3, 4, 4, 4, 4) y (6, 8, 8, 9) realizations (((3, 3), (3, 3, 3), (4, 4), (4, 4)),) M [(3, 3), (3, 3, 3), (4, 4)] inverse_moves 2 all_ranks [1, 2, 4, 4, 3, 1]
+inverse_example T0 W (3, 3, 3, 3, 3, 4, 4, 4) y (6, 9, 12) realizations (((3, 3), (3, 3, 3), (4, 4, 4)),) M [(3, 3), (3, 3, 3), (4, 4), (4, 4, 4)] inverse_moves 0 all_ranks [1, 2, 4, 4, 3, 1]
+inverse_example T1 W (3, 3, 3, 3, 4, 4, 4, 4) y (8, 8, 12) realizations (((3, 3, 3, 3), (4, 4), (4, 4)),) M [(3, 3), (3, 3, 3), (3, 3, 3, 3), (4, 4)] inverse_moves 0 all_ranks [1, 2, 4, 4, 3, 1]
+k5_C1_C2 (True, True) C3 True
+k5_rank_counts [1, 1, 2, 2, 1] [1, 1, 2, 3, 1]
+elapsed_seconds 0.998
+peak_rss_bytes 27312128

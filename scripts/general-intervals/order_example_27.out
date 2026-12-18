@@ -1,0 +1,48 @@
+(W,y) |W| 27 y [17598, 24288, 28049, 28672, 31026, 43730]
+   realizations 3 |M| 345 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=8166 k=3 v=3551: C1,C2 = (True, True), C3 = True
+   candidate u=9432 k=3 v=376: C1,C2 = (True, True), C3 = True
+   ordered splits with (P1): 30 ; every one has a group in both parts (so (P2) fails): True
+      [(376, 636, 1678, 2127, 3344, 3346, 3551, 9230), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432, 9432), (1678, 7572, 9230, 12546), (3551, 8166, 8166, 8166), (8166, 9432)]
+      [(376, 636, 1678, 2127, 3551, 9230), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432, 9432), (1678, 7572, 9230, 12546), (3344, 3346, 8166, 9432), (3551, 8166, 8166, 8166)]
+      [(376, 636, 2127, 3551, 8166, 9432), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432, 9432), (1678, 3344, 3346, 9230), (1678, 7572, 9230, 12546), (3551, 8166, 8166, 8166)]
+F1 |W| 28 y [16332, 17598, 19883, 24288, 28672, 31026, 43730]
+   realizations 3 |M| 343 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=8166 k=2 v=3551: C1,C2 = (False, True), C3 = False
+   candidate u=8166 k=2 v=None: C1,C2 = (False, True), C3 = False
+   candidate u=9432 k=3 v=376: C1,C2 = (True, True), C3 = False
+   ordered splits with (P1): 62 ; every one has a group in both parts (so (P2) fails): True
+      [(376, 636, 1678, 2127, 3344, 3346, 3551, 9230), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432, 9432), (1678, 7572, 9230, 12546), (3551, 8166, 8166), (8166, 8166), (8166, 9432)]
+      [(376, 636, 1678, 2127, 3551, 9230), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432, 9432), (1678, 7572, 9230, 12546), (3344, 3346, 8166, 9432), (3551, 8166, 8166), (8166, 8166)]
+      [(376, 636, 2127, 3551, 8166, 9432), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432, 9432), (1678, 3344, 3346, 9230), (1678, 7572, 9230, 12546), (3551, 8166, 8166), (8166, 8166)]
+F2 |W| 28 y [17598, 18864, 19240, 24288, 28049, 31026, 43730]
+   realizations 3 |M| 343 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=8166 k=3 v=3551: C1,C2 = (True, True), C3 = False
+   candidate u=9432 k=2 v=376: C1,C2 = (False, True), C3 = False
+   candidate u=9432 k=2 v=None: C1,C2 = (False, True), C3 = False
+   ordered splits with (P1): 62 ; every one has a group in both parts (so (P2) fails): True
+      [(376, 636, 1678, 2127, 3344, 3346, 3551, 9230), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432), (1678, 7572, 9230, 12546), (3551, 8166, 8166, 8166), (8166, 9432), (9432, 9432)]
+      [(376, 636, 1678, 2127, 3551, 9230), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432), (1678, 7572, 9230, 12546), (3344, 3346, 8166, 9432), (3551, 8166, 8166, 8166), (9432, 9432)]
+      [(376, 636, 2127, 3551, 8166, 9432), (376, 3344, 10698, 11750, 17562), (376, 9432, 9432), (1678, 3344, 3346, 9230), (1678, 7572, 9230, 12546), (3551, 8166, 8166, 8166), (9432, 9432)]
+class-size profiles F1: [(2, 2, 3, 4, 4, 5, 8), (2, 3, 4, 4, 4, 5, 6), (2, 3, 4, 4, 4, 5, 6)]
+class-size profiles F2: [(2, 2, 3, 4, 4, 5, 8), (2, 3, 4, 4, 4, 5, 6), (2, 3, 4, 4, 4, 5, 6)]
+groups by size F1: [(2, 57), (3, 93), (4, 92), (5, 63), (6, 29), (7, 8), (8, 1)] F2: [(2, 57), (3, 93), (4, 92), (5, 63), (6, 29), (7, 8), (8, 1)]
+refinement F1 vs F2:
+   round 0 colours 14 14 histograms equal: True
+   round 1 colours 41 41 histograms equal: True
+   round 2 colours 65 65 histograms equal: True
+   round 3 colours 99 99 histograms equal: False
+   result: False
+refinement F1 vs F1 (sanity):
+   round 0 colours 14 14 histograms equal: True
+   round 1 colours 41 41 histograms equal: True
+   round 2 colours 65 65 histograms equal: True
+   round 3 colours 99 99 histograms equal: True
+   round 4 colours 132 132 histograms equal: True
+   round 5 colours 161 161 histograms equal: True
+   round 6 colours 182 182 histograms equal: True
+   round 7 colours 192 192 histograms equal: True
+   round 8 colours 194 194 histograms equal: True
+   stable, histograms equal: refinement does not exclude a local gluing
+   result: True
+elements of rank 1,2,3: [57, 1316, 17097] [57, 1316, 17097] [57, 1316, 17097]

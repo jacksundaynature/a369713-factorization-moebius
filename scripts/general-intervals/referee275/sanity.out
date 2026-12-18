@@ -1,0 +1,12 @@
+F1 E (376, 636, 2520, 3344, 5028, 5034, 9230, 17562) T (376, 9432, 9432, 9432) mixed_atom (376, 9432) invariant 1 witnesses [(376, 636, 9432)]
+direct_search bijection_found True nodes 555 assignments_tried 554 first_empty_domain None
+direct_search_self_check PASS
+dataset verified.json
+O blocks 30 realizations 3 groups 556 P1_unordered 15 ranks [1, 70, 2172, 39658]
+F1 blocks 31 realizations 3 groups 554 P1_unordered 31 ranks [1, 70, 2172, 39658]
+F2 blocks 31 realizations 3 groups 554 P1_unordered 31 ranks [1, 70, 2172, 39658]
+dataset smaller_verified.json
+O blocks 27 realizations 3 groups 345 P1_unordered 15 ranks [1, 57, 1316, 17097]
+F1 blocks 28 realizations 3 groups 343 P1_unordered 31 ranks [1, 57, 1316, 17097]
+F2 blocks 28 realizations 3 groups 343 P1_unordered 31 ranks [1, 57, 1316, 17097]
+saved_data_recheck PASS

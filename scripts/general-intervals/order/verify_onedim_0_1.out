@@ -1,0 +1,15 @@
+(W,y) |W| 30 y [17598, 24288, 28049, 28672, 31026, 43730]
+   realizations 3 |M| 556 sum-free True reduced True
+   candidate 8166 3 3551 (C1,C2,C3) = (True, True, True)
+   candidate 9432 3 376 (C1,C2,C3) = (True, True, True)
+   splits with (P1): 30 ; each has a group common to both M (so no splitting): True
+F1 |W| 31 y [16332, 17598, 19883, 24288, 28672, 31026, 43730]
+   realizations 3 |M| 554 sum-free True reduced True
+   candidate 9432 3 376 (C1,C2,C3) = (True, True, False)
+   splits with (P1): 62 ; each has a group common to both M (so no splitting): True
+F2 |W| 31 y [17598, 18864, 19240, 24288, 28049, 31026, 43730]
+   realizations 3 |M| 554 sum-free True reduced True
+   candidate 8166 3 3551 (C1,C2,C3) = (True, True, False)
+   splits with (P1): 62 ; each has a group common to both M (so no splitting): True
+colour refinement F1 vs F2: stopped at round 2 ; colour counts equal: False
+=> local gluing F1 -> F2 impossible

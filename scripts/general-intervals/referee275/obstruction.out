@@ -1,0 +1,5 @@
+F1 E (376, 636, 2520, 3344, 5028, 5034, 9230, 17562) T (376, 9432, 9432, 9432) mixed_atom (376, 9432) invariant 1 witnesses [(376, 636, 9432)]
+F2 E (376, 636, 2520, 3344, 5028, 5034, 9230, 17562) T (3551, 8166, 8166, 8166) mixed_atom (3551, 8166) invariant 0 witnesses []
+direct_search bijection_found False nodes 7 assignments_tried 7 first_empty_domain (376, 636, 9432)
+elapsed_seconds 2.697
+peak_rss_bytes 35946496

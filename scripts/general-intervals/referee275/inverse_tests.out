@@ -1,0 +1,18 @@
+verified.json O inverse_moves 0 terminal_counts 1 terminal_block_counts [30]
+verified.json F1 inverse_moves 1 terminal_counts 1 terminal_block_counts [30]
+verified.json F2 inverse_moves 1 terminal_counts 1 terminal_block_counts [30]
+smaller_verified.json O inverse_moves 0 terminal_counts 1 terminal_block_counts [27]
+smaller_verified.json F1 inverse_moves 1 terminal_counts 1 terminal_block_counts [27]
+smaller_verified.json F2 inverse_moves 1 terminal_counts 1 terminal_block_counts [27]
+completed_n 2 counts {'intervals': 10}
+completed_n 3 counts {'intervals': 26}
+completed_n 4 counts {'intervals': 85, 'with_inverse': 4}
+completed_n 5 counts {'intervals': 192, 'with_inverse': 17}
+completed_n 6 counts {'intervals': 474, 'with_inverse': 43}
+completed_n 7 counts {'intervals': 978, 'with_inverse': 104}
+completed_n 8 counts {'intervals': 2107, 'with_inverse': 211, 'branching': 2}
+completed_n 9 counts {'intervals': 4125, 'with_inverse': 395, 'branching': 9, 'nonconfluent': 1}
+first_branch ((1, 1, 1, 1, 4, 4, 4, 4), (2, 2, 8, 8), (((1, 1, 1, 1, 4, 4, 4), (2, 2, 12)), ((1, 1, 1, 4, 4, 4, 4), (3, 8, 8))))
+failures [((3, 3, 3, 3, 3, 4, 4, 4, 4), (6, 8, 8, 9), [((3, 3, 3, 3, 3, 4, 4, 4), (6, 9, 12)), ((3, 3, 3, 3, 4, 4, 4, 4), (8, 8, 12))])]
+elapsed_seconds 0.664
+peak_rss_bytes 20070400

@@ -1,0 +1,46 @@
+(W,y) |W| 30 y [17598, 24288, 28049, 28672, 31026, 43730]
+   realizations 3 |M| 556 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=8166 k=3 v=3551: C1,C2 = (True, True), C3 = True
+   candidate u=9432 k=3 v=376: C1,C2 = (True, True), C3 = True
+   ordered splits with (P1): 30 ; every one has a group in both parts (so (P2) fails): True
+      [(376, 636, 1678, 2127, 3344, 3346, 3551, 9230), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432, 9432), (1678, 7572, 9230, 12546), (3551, 8166, 8166, 8166), (8166, 9432)]
+      [(376, 636, 1678, 2127, 3551, 9230), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432, 9432), (1678, 7572, 9230, 12546), (3344, 3346, 8166, 9432), (3551, 8166, 8166, 8166)]
+      [(376, 636, 2127, 3551, 8166, 9432), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432, 9432), (1678, 3344, 3346, 9230), (1678, 7572, 9230, 12546), (3551, 8166, 8166, 8166)]
+F1 |W| 31 y [16332, 17598, 19883, 24288, 28672, 31026, 43730]
+   realizations 3 |M| 554 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=8166 k=2 v=3551: C1,C2 = (False, True), C3 = False
+   candidate u=8166 k=2 v=None: C1,C2 = (False, True), C3 = False
+   candidate u=9432 k=3 v=376: C1,C2 = (True, True), C3 = False
+   ordered splits with (P1): 62 ; every one has a group in both parts (so (P2) fails): True
+      [(376, 636, 1678, 2127, 3344, 3346, 3551, 9230), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432, 9432), (1678, 7572, 9230, 12546), (3551, 8166, 8166), (8166, 8166), (8166, 9432)]
+      [(376, 636, 1678, 2127, 3551, 9230), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432, 9432), (1678, 7572, 9230, 12546), (3344, 3346, 8166, 9432), (3551, 8166, 8166), (8166, 8166)]
+      [(376, 636, 2127, 3551, 8166, 9432), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432, 9432), (1678, 3344, 3346, 9230), (1678, 7572, 9230, 12546), (3551, 8166, 8166), (8166, 8166)]
+F2 |W| 31 y [17598, 18864, 19240, 24288, 28049, 31026, 43730]
+   realizations 3 |M| 554 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=8166 k=3 v=3551: C1,C2 = (True, True), C3 = False
+   candidate u=9432 k=2 v=376: C1,C2 = (False, True), C3 = False
+   candidate u=9432 k=2 v=None: C1,C2 = (False, True), C3 = False
+   ordered splits with (P1): 62 ; every one has a group in both parts (so (P2) fails): True
+      [(376, 636, 1678, 2127, 3344, 3346, 3551, 9230), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432), (1678, 7572, 9230, 12546), (3551, 8166, 8166, 8166), (8166, 9432), (9432, 9432)]
+      [(376, 636, 1678, 2127, 3551, 9230), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432), (1678, 7572, 9230, 12546), (3344, 3346, 8166, 9432), (3551, 8166, 8166, 8166), (9432, 9432)]
+      [(376, 636, 2127, 3551, 8166, 9432), (376, 636, 2520, 3344, 5028, 5034, 9230, 17562), (376, 9432, 9432), (1678, 3344, 3346, 9230), (1678, 7572, 9230, 12546), (3551, 8166, 8166, 8166), (9432, 9432)]
+class-size profiles F1: [(2, 2, 3, 4, 4, 8, 8), (2, 3, 4, 4, 4, 6, 8), (2, 3, 4, 4, 4, 6, 8)]
+class-size profiles F2: [(2, 2, 3, 4, 4, 8, 8), (2, 3, 4, 4, 4, 6, 8), (2, 3, 4, 4, 4, 6, 8)]
+groups by size F1: [(2, 70), (3, 135), (4, 156), (5, 118), (6, 57), (7, 16), (8, 2)] F2: [(2, 70), (3, 135), (4, 156), (5, 118), (6, 57), (7, 16), (8, 2)]
+refinement F1 vs F2:
+   round 0 colours 14 14 histograms equal: True
+   round 1 colours 42 42 histograms equal: True
+   round 2 colours 79 79 histograms equal: False
+   result: False
+refinement F1 vs F1 (sanity):
+   round 0 colours 14 14 histograms equal: True
+   round 1 colours 42 42 histograms equal: True
+   round 2 colours 79 79 histograms equal: True
+   round 3 colours 164 164 histograms equal: True
+   round 4 colours 235 235 histograms equal: True
+   round 5 colours 284 284 histograms equal: True
+   round 6 colours 328 328 histograms equal: True
+   round 7 colours 354 354 histograms equal: True
+   round 8 colours 364 364 histograms equal: True
+   result: None
+elements of rank 1,2,3: [70, 2172, 39658] [70, 2172, 39658] [70, 2172, 39658]
