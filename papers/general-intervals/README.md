@@ -1,6 +1,6 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 17, 2026-12-19). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 18, 2026-12-19). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
@@ -62,6 +62,11 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 9.37 | move (B): elementary realizations with equal signatures give isomorphic diagrams; connects the pairs of Theorem 9.33 | no | seven pairs checked by the referee | yes | hand |
 | Example 9.38 | branches alone do not determine the interval; an automorphism that does not lift to the diagram | no | recomputed by the referee | yes | hand |
 | Conjecture 9.39 | isomorphic reduced sum-free intervals have isomorphic diagrams | | no counterexample: rank five values 1 to 7 (referee, diagram isomorphism), values 1 to 6 (coordinator, invariants), larger catalogues by Codex only | | **conjecture**; true in rank at most four |
+| Proposition 9.40 | lower intervals are diagrams of smaller pairs; in rank five isomorphisms preserve the sizes of proper fibres | no | referee: rank five, values 1 to 6 | yes (Claude refereeing Codex) | hand; the rank-five statement is computer-assisted (via 9.30) |
+| Theorem 9.41 | a lift of an interval isomorphism to the diagram is unique; local lifts glue | no | referee: 11,675 pairs | yes | hand |
+| Theorem 9.42 | flag simplicial sources: the interval determines the diagram | no | examples | yes | hand |
+| Proposition 9.43 | rank at most four: six classes with an automorphism that does not lift; marks | no | recomputed by the referee in exhaustive ranges | yes | computer-assisted (via 9.30) |
+| Remark 9.44 | simple elements, Moebius number, homotopy type do not decide; abstract near-counterexample | no | examples recomputed; non-realizability only a sketch by the referee | partly | hand / sketch |
 | Remark 9.29 | an isomorphism cannot be corrected with the atom action fixed (Example 9.7) | no | automorphism counts by Codex | no | hand |
 | Conjecture 7.1, "only if" | | | | | **false as stated: Example 9.20** |
 
@@ -78,4 +83,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 17, 2026-12-19, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 18, 2026-12-19, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.

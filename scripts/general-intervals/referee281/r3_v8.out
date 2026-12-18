@@ -1,0 +1,10 @@
+pairs 7141 t=0.5
+built t=1.6
+interval classes 15 t=2.0
+  class 12: index 3 members 10 (non-VI 10) rep W=(1, 3, 3, 3, 5) y=(6, 9) ranks (1, 4, 5, 1) |D|=12 rho=2 |W| over class [5]
+classes with non-VI and VI members: 0
+Theorem 5: over-identity automorphism count computed for 193 non-VI pairs; count !=1: 0
+index histogram (classes): {1: 14, 3: 1} ; classes with inconsistent index among tested members: 0
+automorphisms tested (with multiplicity over members): 3392 lifting: 3352
+Theorem 10 test: automorphisms 3392 lift<>marks disagreements 0
+done t=2.9

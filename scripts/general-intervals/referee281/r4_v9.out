@@ -1,0 +1,14 @@
+pairs 137522 t=29.7
+built t=108.5
+interval classes 153 t=134.3
+  class 96: index 3 members 251 (non-VI 251) rep W=(1, 1, 1, 3, 3, 3, 5) y=(2, 6, 9) ranks (1, 5, 9, 6, 1) |D|=24 rho=2 |W| over class [7]
+  class 107: index 2 members 26 (non-VI 26) rep W=(1, 1, 3, 3, 3, 3, 5) y=(4, 6, 9) ranks (1, 4, 8, 6, 1) |D|=22 rho=2 |W| over class [7]
+  class 109: index 2 members 23 (non-VI 23) rep W=(1, 1, 3, 3, 3, 5, 7) y=(6, 8, 9) ranks (1, 6, 12, 8, 1) |D|=32 rho=3 |W| over class [7]
+  class 127: index 2 members 14 (non-VI 14) rep W=(1, 2, 3, 4, 4, 4, 7) y=(5, 8, 12) ranks (1, 7, 14, 9, 1) |D|=36 rho=3 |W| over class [7]
+  class 136: index 3 members 13 (non-VI 13) rep W=(1, 3, 3, 3, 3, 3, 5) y=(6, 6, 9) ranks (1, 4, 6, 5, 1) |D|=19 rho=2 |W| over class [7]
+classes with non-VI and VI members: 0
+Theorem 5: over-identity automorphism count computed for 10292 non-VI pairs; count !=1: 0
+index histogram (classes): {1: 148, 2: 3, 3: 2} ; classes with inconsistent index among tested members: 0
+automorphisms tested (with multiplicity over members): 44530 lifting: 44330
+Theorem 10 test: automorphisms 44530 lift<>marks disagreements 0
+done t=173.8

@@ -1,0 +1,9 @@
+pairs 33423 t=17.5
+built t=56.4
+interval classes 802 t=67.3
+classes where every member has only singleton proper fibres (trivial): 124
+classes checked: 678 ; Aut(rep) automorphisms checked 1975 (classes hitting cap 0 ); member isos 4000 ; fibre-size violations 0
+classes with differing rho: 0 ; with differing |D|-rho: 0
+Corollary 11 on reps of 678 non-VI classes with a proper multiple fibre somewhere: automorphisms 1975 proper-lift<>marks disagreements 0 ; caps hit 0
+automorphisms with a proper lift but no full lift (top obstruction): 0
+done t=79.7
