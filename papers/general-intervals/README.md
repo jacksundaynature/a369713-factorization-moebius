@@ -1,6 +1,6 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 6, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 7, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
@@ -30,6 +30,7 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Examples 6.1, 6.2 | 87 and 11 elements | | `examples.py`; reproduced by the referee | yes | |
 | Conjecture 7.1, "if" | | follows from the Lean results and [P5, Proposition 5.5] | | yes (with the earlier product condition) | hand |
 | Proposition 9.1, Corollary 9.2 | (C3) follows from (C1), (C2) when y has few entries | no | referee: 73,077 cases | yes (Claude refereeing Codex; one gap repaired) | hand |
+| Example 9.8 | (C3) does not follow from (C1), (C2); Theorem 5.2 fails without (C3) | | `c3_counterexample.py` (found by one AI instance, recomputed by another with its own program) | no | 14 blocks; 900 against 1,797 elements |
 | Theorem 9.3, Proposition 9.4 | splitting is canonical; steps 1–3 terminate | no | | yes | hand |
 | Theorem 9.5 | an infinite family with automorphism group S3 | no | referee: k up to 3 | yes | hand |
 | Theorem 9.6 | rank three, classes of two elements | no | referee: 770 intervals | yes | hand |
@@ -49,4 +50,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 6, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 7, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
