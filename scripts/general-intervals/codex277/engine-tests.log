@@ -1,0 +1,9 @@
+test_c3_and_fibers (test_engine.EngineTests) ... ok
+test_engine_exists (test_engine.EngineTests) ... ok
+test_examples (test_engine.EngineTests) ... ok
+test_iso_actual (test_engine.EngineTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.062s
+
+OK

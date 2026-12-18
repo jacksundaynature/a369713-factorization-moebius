@@ -1,0 +1,23 @@
+mode scalar 10
+rank 1: intervals 55, with several realizations 0, isomorphism classes 1
+rank 2: intervals 1485, with several realizations 0, isomorphism classes 3
+rank 3: intervals 25029, with several realizations 582, isomorphism classes 15
+lemma1 |D|=|[W,y]|+rho-1 failures: 0
+lemma2 (6 blocks rank 3: rho<=2, disjoint pairs, distinct pairs) failures: 0
+max rho by (rank, blocks): {(2, 4): 1, (1, 2): 1, (3, 4): 1, (2, 3): 1, (3, 6): 2, (3, 5): 2}
+rank3 class: size 5 sig (1, (1, 1)) rho [1] blocks [4, 5] count 20 rep (((1,), (1,), (1,), (1,)), ((4,),))
+rank3 class: size 7 sig (2, (1, 2, 2)) rho [1] blocks [4, 5] count 252 rep (((1,), (1,), (1,), (4,)), ((7,),))
+rank3 class: size 9 sig (3, (1, 2, 2, 2)) rho [1] blocks [4] count 40 rep (((1,), (1,), (3,), (3,)), ((8,),))
+rank3 class: size 11 sig (4, (2, 2, 2, 2, 3)) rho [1] blocks [4] count 248 rep (((1,), (1,), (3,), (6,)), ((11,),))
+rank3 class: size 15 sig (6, (2, 2, 2, 3, 3, 3, 3)) rho [1] blocks [4] count 80 rep (((1,), (2,), (4,), (8,)), ((15,),))
+rank3 class: size 6 sig (2, (1, 2)) rho [1] blocks [5, 6] count 2888 rep (((1,), (1,), (1,), (1,), (4,)), ((3,), (5,)))
+rank3 class: size 8 sig (3, (2, 2, 2)) rho [1] blocks [5, 6] count 17914 rep (((1,), (1,), (1,), (3,), (3,)), ((2,), (7,)))
+rank3 class: size 10 sig (4, (2, 2, 2, 3)) rho [1] blocks [5] count 2650 rep (((1,), (1,), (1,), (3,), (5,)), ((2,), (9,)))
+rank3 class: size 9 sig (3, (1, 2, 2, 3)) rho [1] blocks [5] count 300 rep (((1,), (1,), (2,), (2,), (4,)), ((3,), (7,)))
+rank3 class: size 11 sig (4, (2, 2, 2, 2, 2)) rho [2] blocks [5] count 35 rep (((1,), (1,), (3,), (3,), (5,)), ((6,), (7,)))
+rank3 class: size 13 sig (5, (2, 2, 2, 2, 2, 3)) rho [2] blocks [5] count 237 rep (((1,), (1,), (3,), (5,), (7,)), ((8,), (9,)))
+rank3 class: size 15 sig (6, (2, 2, 2, 2, 2, 3, 3)) rho [2] blocks [5] count 153 rep (((1,), (2,), (3,), (4,), (6,)), ((5,), (11,)))
+rank3 class: size 11 sig (4, (1, 2, 2, 2, 3)) rho [2] blocks [5] count 17 rep (((1,), (3,), (3,), (3,), (5,)), ((6,), (9,)))
+rank3 class: size 4 sig (1, (1,)) rho [1] blocks [6] count 55 rep (((1,), (1,), (1,), (1,), (1,), (1,)), ((2,), (2,), (2,)))
+rank3 class: size 14 sig (6, (2, 2, 2, 2, 2, 2)) rho [2] blocks [6] count 140 rep (((1,), (2,), (2,), (3,), (5,), (6,)), ((4,), (7,), (8,)))
+distinct rank-3 signatures: 15

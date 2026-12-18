@@ -1,0 +1,2 @@
+{"range": [1, 8], "counts": {"intervals": 7819, "rho_ge_2": 193}, "relation_types_covered": 281, "tilde_classes_covered": 19, "elapsed_seconds": 2.498, "maxrss": 15515648}
+{"range": [11, 18], "counts": {"intervals": 13566, "rho_ge_2": 342}, "relation_types_covered": 281, "tilde_classes_covered": 19, "elapsed_seconds": 4.296, "maxrss": 16728064}

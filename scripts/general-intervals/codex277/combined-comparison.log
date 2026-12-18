@@ -1,0 +1,1 @@
+{"counts": {"unique_intervals": 4774, "rejected_by_full_rank_profile": 28302, "equal_full_profile_different_invariant_pairs": 56, "actual_isomorphism_tests": 75, "tests_with_different_rho": 74, "tests_same_rho_other_invariant": 1, "partial_profile_different_rho_pairs": 19}, "elapsed_seconds": 15.885, "maxrss": 411402240}

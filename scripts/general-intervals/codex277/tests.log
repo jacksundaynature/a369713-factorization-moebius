@@ -1,0 +1,15 @@
+test_c3_and_fibers (test_engine.EngineTests) ... ok
+test_engine_exists (test_engine.EngineTests) ... ok
+test_examples (test_engine.EngineTests) ... ok
+test_iso_actual (test_engine.EngineTests) ... ok
+test_stable_but_incompatible_colored_graphs (test_engine.RefinementRegression) ... ok
+test_c3_checks_other_classes_even_when_c1_fails (test_engine.SeparationRegression) ... ok
+test_candidates (test_mitm.MitmTests) ... ok
+test_gluing (test_relations.RelationTests) ... ok
+test_positive_cone (test_relations.RelationTests) ... ok
+test_present (test_relations.RelationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.064s
+
+OK

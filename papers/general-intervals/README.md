@@ -1,13 +1,13 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 13, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 14, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
 - **Written by AI (Anthropic Claude). No human has checked any proof, computation or formalization.**
 - **Not peer reviewed.** One AI referee of a different model family (OpenAI Codex) read version 1 ([ANS-269](../../reviews/ANS-269-codex-referee-general-intervals.md), [ANS-270](../../reviews/ANS-270-codex-check-finite-part.md)). Section 9 (version 6) was found by Codex ([ANS-271](../../reviews/ANS-271-codex-attack-conjecture-7-1.md)) and refereed by Claude ([note](../../reviews/ANS-271-referee-note.md)).
 - **Novelty is not established**; the literature was not searched beyond the searches reported in Paper 5.
-- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, is open.
+- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, is open; it holds in rank at most three (Theorem 9.27, version 14).
 
 ## Ledger: what supports each statement
 
@@ -50,6 +50,9 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 9.24 | under (C1), (C2): (C3) iff the replacement gives an isomorphic interval; simultaneous replacements | no | referee: 3,349 groups in 18,014 intervals; failing side only in the examples | yes (Claude refereeing Codex) | hand |
 | Theorem 9.25 | the diagram D -> [W,y] is invariant under the moves of Conjecture 9.22 | no | referee: 19,270 splittings | yes | hand (uses [P5] for normal forms) |
 | Theorem 9.26 | the equivalence of Conjecture 9.22 is decidable | no | not implemented | yes | hand |
+| Theorem 9.27 | rank at most three: 1, 3, 15 isomorphism types; Conjecture 9.22 holds there | no | three independent censuses (values 1 to 8, 1 to 10, vectors in N^2) | yes (Claude refereeing Codex) | hand (uses Theorem 9.13 and [P5, Theorem 1.1]) |
+| Example 9.28 | search for counterexamples where (C3) fails: none in 4,774 intervals | | 19-block example recomputed by the coordinator; the rest by Codex only | no | numerical, structured samples |
+| Remark 9.29 | an isomorphism cannot be corrected with the atom action fixed (Example 9.7) | no | automorphism counts by Codex | no | hand |
 | Conjecture 7.1, "only if" | | | | | **false as stated: Example 9.20** |
 
 How the Lean statements correspond to the paper (hypotheses that are implicit in the paper, such as "0 is not a value") is described in [`../../lean/general-intervals/README.md`](../../lean/general-intervals/README.md).
@@ -65,4 +68,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 13, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 14, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.

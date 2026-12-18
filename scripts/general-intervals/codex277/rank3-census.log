@@ -1,0 +1,8 @@
+ENUM 1 2 records 2 stats {'base_realizations': 2, 'feasible_presentations': 2}
+ENUM 2 3 records 6 stats {'base_realizations': 6, 'feasible_presentations': 6}
+ENUM 2 4 records 20 stats {'base_realizations': 20, 'feasible_presentations': 22}
+ENUM 3 4 records 28 stats {'base_realizations': 28, 'feasible_presentations': 30}
+ENUM 3 5 records 120 stats {'base_realizations': 104, 'feasible_presentations': 158}
+ENUM 3 6 records 281 stats {'base_realizations': 254, 'feasible_presentations': 414}
+RESULT {"stats": {"base_realizations": 254, "feasible_presentations": 414}, "table": [{"rank": 1, "presentations": 2, "isomorphism_classes": 1, "move_components": 1, "noninjective_presentations": 0}, {"rank": 2, "presentations": 18, "isomorphism_classes": 3, "move_components": 3, "noninjective_presentations": 0}, {"rank": 3, "presentations": 261, "isomorphism_classes": 15, "move_components": 15, "noninjective_presentations": 27}], "iso_tests": 274, "glue_tests": 262, "normal_form_glue_tests": 167, "splits": [], "elapsed_seconds": 0.746, "maxrss": 28147712}
+EDGE_COUNTS {'i': 95, 'iv-i-iv': 167}
