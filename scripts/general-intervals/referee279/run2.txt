@@ -1,0 +1,9 @@
+k=3 eps=0: rank=5 sumfree=True reduced=True rho=2 C1=True C2=True C3=True VI=False target VI=False |[P]|=33 |[Q]|=33 iso=True
+k=3 eps=1: rank=6 sumfree=True reduced=True rho=2 C1=True C2=True C3=True VI=False target VI=False |[P]|=77 |[Q]|=77 iso=True
+k=4 eps=0: rank=6 sumfree=True reduced=True rho=2 C1=True C2=True C3=True VI=False target VI=False |[P]|=55 |[Q]|=55 iso=True
+k=4 eps=1: rank=7 sumfree=True reduced=True rho=2 C1=True C2=True C3=True VI=False target VI=False |[P]|=132 |[Q]|=132 iso=True
+3.5 P: [((1, 1, 1), (4, 5, 6), (5, 5)), ((1, 1, 1), (4, 6), (5, 5, 5))] Q: (1, 1, 1, 1, 4, 5, 5, 5, 6) (2, 2, 10, 15) [((1, 1), (1, 1), (4, 5, 6), (5, 5)), ((1, 1), (1, 1), (4, 6), (5, 5, 5))]
+  C1=True C2=True C3=True sumfree P,Q=True,True reduced=True,True VI P,Q=False,False
+  |M| P,Q=8,7 |D|=36,36 |[W,y]|=33,33 ranks=(1, 5, 10, 10, 6, 1),(1, 5, 10, 10, 6, 1)
+  iso P~Q=True iso P ~ C3xP0=True P0 ranks=(1, 4, 5, 1)
+  local gluings P->Q: 0

@@ -1,0 +1,90 @@
+H_A: n=46 ranks=(1, 8, 14, 14, 8, 1)
+H_B: n=54 ranks=(1, 9, 17, 17, 9, 1)
+H_C: n=62 ranks=(1, 10, 20, 20, 10, 1)
+A9: W=(1, 1, 3, 3, 4, 7, 7, 9, 9) y=(6, 10, 10, 18)
+  realizations (2): [((1, 1, 4), (3, 7), (3, 7), (9, 9)), ((1, 9), (1, 9), (3, 3), (4, 7, 7))]
+  common classes: set()  sumfree=True reduced=True
+  |M|=10 |D|=47 |[W,y]|=46 ranks=(1, 8, 14, 14, 8, 1)
+  nontrivial fibres: [(True, 2)]
+  proper-part components: 2
+  triples in M and #pairs below: [((4, 7, 7), 2), ((1, 1, 4), 2)]
+  isomorphic to H_A: True
+A10: W=(1, 3, 3, 5, 7, 7, 9, 9, 13, 13) y=(6, 14, 16, 16, 18)
+  realizations (2): [((1, 5), (3, 13), (3, 13), (7, 7), (9, 9)), ((1, 13), (3, 3), (5, 13), (7, 9), (7, 9))]
+  common classes: set()  sumfree=True reduced=True
+  |M|=8 |D|=47 |[W,y]|=46 ranks=(1, 8, 14, 14, 8, 1)
+  nontrivial fibres: [(True, 2)]
+  proper-part components: 2
+  triples in M and #pairs below: []
+  isomorphic to H_A: True
+B9a: W=(1, 1, 3, 3, 4, 7, 8, 8, 10) y=(6, 11, 11, 17)
+  realizations (2): [((1, 1, 4), (3, 8), (3, 8), (7, 10)), ((1, 8, 8), (1, 10), (3, 3), (4, 7))]
+  common classes: set()  sumfree=True reduced=True
+  |M|=11 |D|=55 |[W,y]|=54 ranks=(1, 9, 17, 17, 9, 1)
+  nontrivial fibres: [(True, 2)]
+  proper-part components: 2
+  triples in M and #pairs below: [((1, 8, 8), 2), ((1, 1, 4), 2)]
+  isomorphic to H_B: True
+B9b: W=(2, 3, 4, 4, 6, 6, 6, 7, 7) y=(8, 9, 10, 18)
+  realizations (2): [((2, 6), (3, 6), (4, 6), (4, 7, 7)), ((2, 7), (3, 7), (4, 4), (6, 6, 6))]
+  common classes: set()  sumfree=True reduced=True
+  |M|=11 |D|=55 |[W,y]|=54 ranks=(1, 9, 17, 17, 9, 1)
+  nontrivial fibres: [(True, 2)]
+  proper-part components: 2
+  triples in M and #pairs below: [((6, 6, 6), 1), ((4, 7, 7), 2)]
+  isomorphic to H_B: True
+B10: W=(1, 3, 3, 5, 5, 7, 7, 9, 9, 11) y=(6, 8, 14, 14, 18)
+  realizations (2): [((1, 5), (3, 5), (3, 11), (7, 7), (9, 9)), ((1, 7), (3, 3), (5, 9), (5, 9), (7, 11))]
+  common classes: set()  sumfree=True reduced=True
+  |M|=9 |D|=55 |[W,y]|=54 ranks=(1, 9, 17, 17, 9, 1)
+  nontrivial fibres: [(True, 2)]
+  proper-part components: 2
+  triples in M and #pairs below: []
+  isomorphic to H_B: True
+C9: W=(1, 2, 3, 3, 5, 7, 7, 8, 8) y=(6, 9, 10, 19)
+  realizations (2): [((1, 5), (2, 7), (3, 7), (3, 8, 8)), ((1, 8), (2, 8), (3, 3), (5, 7, 7))]
+  common classes: set()  sumfree=True reduced=True
+  |M|=12 |D|=63 |[W,y]|=62 ranks=(1, 10, 20, 20, 10, 1)
+  nontrivial fibres: [(True, 2)]
+  proper-part components: 2
+  triples in M and #pairs below: [((5, 7, 7), 2), ((3, 8, 8), 2)]
+  isomorphic to H_C: True
+C10: W=(1, 3, 3, 5, 5, 7, 7, 9, 9, 11) y=(6, 8, 12, 16, 18)
+  realizations (2): [((1, 5), (3, 5), (3, 9), (7, 9), (7, 11)), ((1, 7), (3, 3), (5, 7), (5, 11), (9, 9))]
+  common classes: set()  sumfree=True reduced=True
+  |M|=10 |D|=63 |[W,y]|=62 ranks=(1, 10, 20, 20, 10, 1)
+  nontrivial fibres: [(True, 2)]
+  proper-part components: 2
+  triples in M and #pairs below: []
+  isomorphic to H_C: True
+pairwise isomorphism / size+inclusion bijections / local gluings:
+  A9-A10: iso=True |M|=10,8 incl-bij=0 local gluings=0
+  B9a-B9b: iso=True |M|=11,11 incl-bij=0 local gluings=0
+  B9a-B10: iso=True |M|=11,9 incl-bij=0 local gluings=0
+  B9b-B10: iso=True |M|=11,9 incl-bij=0 local gluings=0
+  C9-C10: iso=True |M|=12,10 incl-bij=0 local gluings=0
+  control A9 vs 2*A9: local gluings found=8 (automorphisms incl.)
+  control A10 vs 2*A10: local gluings found=10 (automorphisms incl.)
+  control B9a vs 2*B9a: local gluings found=10 (automorphisms incl.)
+  control B9b vs 2*B9b: local gluings found=10 (automorphisms incl.)
+  control B10 vs 2*B10: local gluings found=10 (automorphisms incl.)
+  control C9 vs 2*C9: local gluings found=10 (automorphisms incl.)
+  control C10 vs 2*C10: local gluings found=10 (automorphisms incl.)
+       39.74 real        39.51 user         0.21 sys
+            12861440  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2048  page reclaims
+                  20  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+                   1  voluntary context switches
+                 580  involuntary context switches
+            16681952  instructions retired
+             6185003  cycles elapsed
+             1163552  peak memory footprint

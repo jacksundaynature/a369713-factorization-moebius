@@ -1,13 +1,13 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 15, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 16, 2026-12-19). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
 - **Written by AI (Anthropic Claude). No human has checked any proof, computation or formalization.**
 - **Not peer reviewed.** One AI referee of a different model family (OpenAI Codex) read version 1 ([ANS-269](../../reviews/ANS-269-codex-referee-general-intervals.md), [ANS-270](../../reviews/ANS-270-codex-check-finite-part.md)). Section 9 (version 6) was found by Codex ([ANS-271](../../reviews/ANS-271-codex-attack-conjecture-7-1.md)) and refereed by Claude ([note](../../reviews/ANS-271-referee-note.md)).
 - **Novelty is not established**; the literature was not searched beyond the searches reported in Paper 5.
-- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, is open; it holds in rank at most three (Theorem 9.27, version 14) and in rank four by a computer-assisted proof (Theorem 9.30, version 15).
+- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, holds in rank at most three (Theorem 9.27, version 14) and in rank four by a computer-assisted proof (Theorem 9.30, version 15), and **is false in rank five** (Theorem 9.33, version 16). What replaces it is open (Question 9.35).
 
 ## Ledger: what supports each statement
 
@@ -45,7 +45,7 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Remark 9.19 | what remains of the conjecture; 69 final types in rank four | | computation only (Codex; table recomputed by the referee) | yes | |
 | Example 9.20 | two isomorphic intervals, final for steps 1–3, without a local gluing; steps 1–3 depend on the order | only the isomorphisms (Theorem 5.2) | three independent programs (`order_example.py`, `order/`, `referee275/`) | yes (OpenAI Codex, ANS-275) | computation, with certificates by hand |
 | Remark 9.21 | Definition 5.1 needs k in {3,4} | (the Lean theorem has it) | | yes (found by the referee) | hand |
-| Conjecture 9.22 | corrected statement | | not tested | | **conjecture, not proved** |
+| Conjecture 9.22 | corrected statement | | | | **true in rank at most four (9.27, 9.30), false in rank five (9.33)** |
 | Proposition 9.23 | inverse replacement terminates but gives no normal form | no | Codex | no (the example was checked by hand by the coordinating instance) | hand |
 | Theorem 9.24 | under (C1), (C2): (C3) iff the replacement gives an isomorphic interval; simultaneous replacements | no | referee: 3,349 groups in 18,014 intervals; failing side only in the examples | yes (Claude refereeing Codex) | hand |
 | Theorem 9.25 | the diagram D -> [W,y] is invariant under the moves of Conjecture 9.22 | no | referee: 19,270 splittings | yes | hand (uses [P5] for normal forms) |
@@ -55,6 +55,9 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 9.30 | rank four: 8,144 enriched types, 163 isomorphism types; Conjecture 9.22 holds there | no | finite part computed twice (Codex, referee); list of types from one program; bounded censuses by three programs | yes (Claude refereeing Codex) | **computer-assisted**: hand proof of completeness + finite computation |
 | Proposition 9.31 | rank at most four: (C1), (C2) imply value-injective | no | all replacements in the census | yes | hand |
 | Proposition 9.32 | rank four, not value-injective: equivalence = local gluing | no | referee's censuses | yes | hand |
+| Theorem 9.33 | **Conjecture 9.22 is false in rank five**: seven pairs in three isomorphism classes, pairwise not equivalent | no | recomputed by the coordinator and by the referee, independently | yes (Claude refereeing Codex, asked to break it) | hand |
+| Proposition 9.34 | under (C1), (C2): value-injective iff the remainder is; sharp examples; 9.32 fails in rank five | no | examples recomputed twice | yes | hand |
+| Question 9.35 | which moves to add | | census of rank five by Codex only, partly bounded | no | open |
 | Remark 9.29 | an isomorphism cannot be corrected with the atom action fixed (Example 9.7) | no | automorphism counts by Codex | no | hand |
 | Conjecture 7.1, "only if" | | | | | **false as stated: Example 9.20** |
 
@@ -71,4 +74,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 15, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 16, 2026-12-19, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
