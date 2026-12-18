@@ -1,0 +1,14 @@
+n=4: reduced sum-free pairs 919  t=0.0s
+n=5: reduced sum-free pairs 17310  t=1.0s
+n=6: reduced sum-free pairs 53090  t=5.5s
+total pairs 71319
+bijective pi verified to be an order isomorphism D->I in 0 pairs
+built all  t=18.1s
+interval classes 15 (interval iso tests 71304)  t=22.6s
+diagram classes 15; interval classes with >1 member 15; diagram iso tests 1378; pairs handled by bijective shortcut 69936
+interval classes containing two diagram classes: 0
+pairs with pi not injective 1383; with >=3 realizations 0; with a proper multiple fibre 0; max realizations 2
+isolated elementary presentations 60432 in 4 interval classes; classes with >1 signature multiset: 0
+  of these classes, with >=2 realizations: 1; classes containing >=2 distinct isolated elementary pairs: 4
+interval classes mixing isolated and non-isolated presentations: 0
+done t=377.5s

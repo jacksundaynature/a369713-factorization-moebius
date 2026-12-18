@@ -1,13 +1,13 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 16, 2026-12-19). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 17, 2026-12-19). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
 - **Written by AI (Anthropic Claude). No human has checked any proof, computation or formalization.**
 - **Not peer reviewed.** One AI referee of a different model family (OpenAI Codex) read version 1 ([ANS-269](../../reviews/ANS-269-codex-referee-general-intervals.md), [ANS-270](../../reviews/ANS-270-codex-check-finite-part.md)). Section 9 (version 6) was found by Codex ([ANS-271](../../reviews/ANS-271-codex-attack-conjecture-7-1.md)) and refereed by Claude ([note](../../reviews/ANS-271-referee-note.md)).
 - **Novelty is not established**; the literature was not searched beyond the searches reported in Paper 5.
-- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, holds in rank at most three (Theorem 9.27, version 14) and in rank four by a computer-assisted proof (Theorem 9.30, version 15), and **is false in rank five** (Theorem 9.33, version 16). What replaces it is open (Question 9.35).
+- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, holds in rank at most three (Theorem 9.27, version 14) and in rank four by a computer-assisted proof (Theorem 9.30, version 15), and **is false in rank five** (Theorem 9.33, version 16). Proposed replacement: Conjecture 9.39 (the interval determines the diagram D -> [W,y]; version 17), open.
 
 ## Ledger: what supports each statement
 
@@ -58,6 +58,10 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 9.33 | **Conjecture 9.22 is false in rank five**: seven pairs in three isomorphism classes, pairwise not equivalent | no | recomputed by the coordinator and by the referee, independently | yes (Claude refereeing Codex, asked to break it) | hand |
 | Proposition 9.34 | under (C1), (C2): value-injective iff the remainder is; sharp examples; 9.32 fails in rank five | no | examples recomputed twice | yes | hand |
 | Question 9.35 | which moves to add | | census of rank five by Codex only, partly bounded | no | open |
+| Proposition 9.36 | pairs isolated at their branches: the diagram is assembled from the branches, and recovered from the interval in rank at least three | no | referee's censuses | yes (Claude refereeing Codex) | hand |
+| Theorem 9.37 | move (B): elementary realizations with equal signatures give isomorphic diagrams; connects the pairs of Theorem 9.33 | no | seven pairs checked by the referee | yes | hand |
+| Example 9.38 | branches alone do not determine the interval; an automorphism that does not lift to the diagram | no | recomputed by the referee | yes | hand |
+| Conjecture 9.39 | isomorphic reduced sum-free intervals have isomorphic diagrams | | no counterexample: rank five values 1 to 7 (referee, diagram isomorphism), values 1 to 6 (coordinator, invariants), larger catalogues by Codex only | | **conjecture**; true in rank at most four |
 | Remark 9.29 | an isomorphism cannot be corrected with the atom action fixed (Example 9.7) | no | automorphism counts by Codex | no | hand |
 | Conjecture 7.1, "only if" | | | | | **false as stated: Example 9.20** |
 
@@ -74,4 +78,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 16, 2026-12-19, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 17, 2026-12-19, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.

@@ -1,0 +1,15 @@
+n=6: reduced sum-free pairs 65  t=0.0s
+n=7: reduced sum-free pairs 755  t=0.2s
+n=8: reduced sum-free pairs 2593  t=1.0s
+n=9: reduced sum-free pairs 3483  t=2.8s
+n=10: reduced sum-free pairs 2490  t=4.3s
+total pairs 9386
+built all  t=27.8s
+interval classes 467 (interval iso tests 8919)  t=30.1s
+diagram classes 467; interval classes with >1 member 317; diagram iso tests 910; pairs handled by bijective shortcut 8113
+interval classes containing two diagram classes: 0
+pairs with pi not injective 1273; with >=3 realizations 133; with a proper multiple fibre 1265; max realizations 5
+isolated elementary presentations 3946 in 7 interval classes; classes with >1 signature multiset: 0
+  of these classes, with >=2 realizations: 0; classes containing >=2 distinct isolated elementary pairs: 7
+interval classes mixing isolated and non-isolated presentations: 0
+done t=32.5s
