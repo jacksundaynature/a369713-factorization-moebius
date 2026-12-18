@@ -11,7 +11,7 @@ authors:
 url: "https://jacksundaynature.github.io/a369713/"
 repository-code: "https://github.com/jacksundaynature/a369713-factorization-moebius"
 license: Apache-2.0
-date-released: 2026-12-18
+date-released: 2026-12-19
 keywords:
   - "AI-produced; not peer reviewed; no human verification"
   - posets
@@ -23,8 +23,8 @@ preferred-citation:
   authors:
     - name: "jacksundaynature"
   number: "AMR-2026-006"
-  version: "8"
+  version: "18"
   year: 2026
   month: 12
   url: "https://jacksundaynature.github.io/a369713/papers/general-intervals/"
-  notes: "AI research report produced by AI systems (Anthropic Claude, OpenAI Codex); not peer reviewed; no human verification. Release AMR-2026-006-v8, commit 46f8101."
+  notes: "AI research report produced by AI systems (Anthropic Claude, OpenAI Codex); not peer reviewed; no human verification. Release AMR-2026-006-v18, commit 2da4ed3."
