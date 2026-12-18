@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: >-
+  These are AI-produced research reports: the mathematics, programs, Lean files and text were
+  produced by AI systems (Anthropic Claude, OpenAI Codex). They are not peer reviewed and no human
+  has verified them. The author entry below is the account that publishes the reports, not a
+  human author of the mathematics. Cite a single report by its number (AMR-2026-...), version and
+  commit, as shown on its page.
+title: "Factorization posets (multiset partitions under refinement): AI Mathematics Research Reports AMR-2026-001 to AMR-2026-006"
+authors:
+  - name: "jacksundaynature"
+url: "https://jacksundaynature.github.io/a369713/"
+repository-code: "https://github.com/jacksundaynature/a369713-factorization-moebius"
+license: Apache-2.0
+date-released: 2026-12-18
+keywords:
+  - "AI-produced; not peer reviewed; no human verification"
+  - posets
+  - multiset partitions
+  - Lean 4
+preferred-citation:
+  type: report
+  title: "General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture"
+  authors:
+    - name: "jacksundaynature"
+  number: "AMR-2026-006"
+  version: "8"
+  year: 2026
+  month: 12
+  url: "https://jacksundaynature.github.io/a369713/papers/general-intervals/"
+  notes: "AI research report produced by AI systems (Anthropic Claude, OpenAI Codex); not peer reviewed; no human verification. Release AMR-2026-006-v8, commit 46f8101."
