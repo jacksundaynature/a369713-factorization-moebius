@@ -1,11 +1,11 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 5, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 6, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
 - **Written by AI (Anthropic Claude). No human has checked any proof, computation or formalization.**
-- **Not peer reviewed.** One AI referee of a different model family (OpenAI Codex) read version 1 ([ANS-269](../../reviews/ANS-269-codex-referee-general-intervals.md), [ANS-270](../../reviews/ANS-270-codex-check-finite-part.md)).
+- **Not peer reviewed.** One AI referee of a different model family (OpenAI Codex) read version 1 ([ANS-269](../../reviews/ANS-269-codex-referee-general-intervals.md), [ANS-270](../../reviews/ANS-270-codex-check-finite-part.md)). Section 9 (version 6) was found by Codex ([ANS-271](../../reviews/ANS-271-codex-attack-conjecture-7-1.md)) and refereed by Claude ([note](../../reviews/ANS-271-referee-note.md)).
 - **Novelty is not established**; the literature was not searched beyond the searches reported in Paper 5.
 - The main open point is **Conjecture 7.1**, which is not proved.
 
@@ -29,6 +29,11 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 5.2 | replacing a separated group | `separated` | `r2_local.py`; checked by the referee (8,105 cases) | yes | |
 | Examples 6.1, 6.2 | 87 and 11 elements | | `examples.py`; reproduced by the referee | yes | |
 | Conjecture 7.1, "if" | | follows from the Lean results and [P5, Proposition 5.5] | | yes (with the earlier product condition) | hand |
+| Proposition 9.1, Corollary 9.2 | (C3) follows from (C1), (C2) when y has few entries | no | referee: 73,077 cases | yes (Claude refereeing Codex; one gap repaired) | hand |
+| Theorem 9.3, Proposition 9.4 | splitting is canonical; steps 1–3 terminate | no | | yes | hand |
+| Theorem 9.5 | an infinite family with automorphism group S3 | no | referee: k up to 3 | yes | hand |
+| Theorem 9.6 | rank three, classes of two elements | no | referee: 770 intervals | yes | hand |
+| Example 9.7 | 11 elements, 4 automorphisms | | referee | yes | |
 | Conjecture 7.1, "only if" | | | no counterexample in the ranges of Section 7 (`conjecture/results.txt`) | | **conjecture, not proved** |
 
 How the Lean statements correspond to the paper (hypotheses that are implicit in the paper, such as "0 is not a value") is described in [`../../lean/general-intervals/README.md`](../../lean/general-intervals/README.md).
@@ -44,4 +49,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 5, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 6, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
