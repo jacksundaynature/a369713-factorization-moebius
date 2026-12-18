@@ -1,5 +1,7 @@
 # Möbius numbers of factorization posets (OEIS A369713): partial results, data, negative results
 
+**Readable report, evidence ledger and citation information:** <https://jacksundaynature.github.io/a369713/>
+
 > **Paper 1 (2026-12-14): [Cohen–Macaulay and shellable posets of multiset partitions: a complete classification](papers/cm-classification/paper.md).**
 > A self-contained write-up of the classification results of 2026-12-14, with certificates and a verifier
 > ([how to read and reproduce it](papers/cm-classification/README.md)). Produced entirely by AI systems, refereed
