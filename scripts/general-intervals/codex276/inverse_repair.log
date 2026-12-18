@@ -1,0 +1,11 @@
+A blocks 8 realizations (((3, 3), (3, 3, 3), (4, 4, 4)),) elements 15 value_injective True
+B blocks 8 realizations (((3, 3, 3, 3), (4, 4), (4, 4)),) elements 15 value_injective True
+Ag blocks 8 realizations (((1, 1), (1, 1, 1), (10, 10, 10)),) elements 15 value_injective True
+Bg blocks 8 realizations (((1, 1, 1, 1), (10, 10), (10, 10)),) elements 15 value_injective True
+C blocks 7 realizations (((1, 1, 1, 1), (10, 10, 10)),) elements 15 value_injective True
+actual_iso A Ag PASS
+actual_iso B Bg PASS
+actual_iso Ag C PASS
+actual_iso Bg C PASS
+separated_in_C (1, 4, None) PASS
+separated_in_C (10, 3, None) PASS

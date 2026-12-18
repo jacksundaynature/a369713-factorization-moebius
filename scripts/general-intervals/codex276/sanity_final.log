@@ -1,0 +1,11 @@
+k 3 epsilon 0 elements 3 ordered_pair_checks 9 bridge_checks 0 PASS
+k 3 epsilon 1 elements 7 ordered_pair_checks 49 bridge_checks 2 PASS
+k 4 epsilon 0 elements 5 ordered_pair_checks 25 bridge_checks 0 PASS
+k 4 epsilon 1 elements 12 ordered_pair_checks 144 bridge_checks 3 PASS
+example 6.2 elements 11 ranks [1, 4, 5, 1] realizations 2
+example 9.7 elements 11 ranks [1, 4, 5, 1] realizations 2
+example 9.14 elements 29 ranks [1, 8, 12, 7, 1] realizations 2
+equal_rank_profile_nonisomorphism PASS
+realization_enumerators_agree 1163 PASS
+example_6.1 elements 87 87 realizations 2 2 resolution_invariant PASS
+k5_negative_control 7 8 PASS

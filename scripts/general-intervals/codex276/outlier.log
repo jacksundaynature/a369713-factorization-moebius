@@ -1,0 +1,2 @@
+OUTLIER {"draw": 7439, "w": [11, 12, 13, 14, 15, 15, 16, 17, 17, 18, 19, 20], "y": [29, 30, 35, 46, 47], "elements": 2738, "raw_families": 4206, "realizations": 41}
+COMPLETED_RANDOM {"distinct_pairs_completed": 9997, "isomorphism_classes_completed": 3084, "isomorphic_to_representative": 6913, "outliers": [{"draw": 7439, "w": [11, 12, 13, 14, 15, 15, 16, 17, 17, 18, 19, 20], "y": [29, 30, 35, 46, 47], "elements": 2738, "raw_families": 4206, "realizations": 41}]}

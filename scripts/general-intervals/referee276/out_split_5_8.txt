@@ -1,0 +1,12 @@
+k=3 eps=0 |src|=3 |tgt|=3 bijection=True order_iso=True bridge_equiv=True bridge_presence=True pairs=9
+k=3 eps=1 |src|=7 |tgt|=7 bijection=True order_iso=True bridge_equiv=True bridge_presence=True pairs=49
+k=4 eps=0 |src|=5 |tgt|=5 bijection=True order_iso=True bridge_equiv=True bridge_presence=True pairs=25
+k=4 eps=1 |src|=12 |tgt|=12 bijection=True order_iso=True bridge_equiv=True bridge_presence=True pairs=144
+ALL OK
+done blocks 4 {'pairs': 131, 'P1': 165, 'P1P2': 150, 'order_checked': 150}
+done blocks 5 {'pairs': 425, 'P1': 617, 'P1P2': 484, 'order_checked': 484}
+done blocks 6 {'pairs': 1314, 'P1': 3132, 'P1P2': 2292, 'order_checked': 2292}
+done blocks 7 {'pairs': 3220, 'P1': 9888, 'P1P2': 6198, 'order_checked': 6198}
+done blocks 8 {'pairs': 8030, 'P1': 34176, 'P1P2': 19270, 'order_checked': 19150}
+FINAL {'pairs': 8030, 'P1': 34176, 'P1P2': 19270, 'order_checked': 19150} failures 0
+       67.10 real        66.76 user         0.17 sys

@@ -1,0 +1,7 @@
+CASE 26 blocks 26 C1_C2 [(True, True), (True, True)]
+mask 0 {"blocks": 26, "realizations": 3, "standard": 3, "extra": 0, "groups": 194, "sumfree": true, "reduced": true, "ranks": [1, 48, 953, 10770], "raw_ranks": [1, 48, 953, 10770]}
+mask 1 {"blocks": 27, "realizations": 3, "standard": 3, "extra": 0, "groups": 192, "sumfree": true, "reduced": true, "ranks": [1, 48, 953, 10770], "raw_ranks": [1, 48, 953, 10770]}
+mask 2 {"blocks": 27, "realizations": 3, "standard": 3, "extra": 0, "groups": 192, "sumfree": true, "reduced": true, "ranks": [1, 48, 953, 10770], "raw_ranks": [1, 48, 953, 10770]}
+mask 3 {"blocks": 28, "realizations": 4, "standard": 3, "extra": 1, "groups": 241, "sumfree": true, "reduced": true, "ranks": [1, 66, 1365, 15035], "raw_ranks": [1, 66, 1365, 15035]}
+extra_realization ((56, 236, 285, 802, 1026), (56, 1714), (59, 802, 1026, 1477), (116, 462, 1026), (166, 166, 802, 1826), (166, 287, 462, 802, 1026), (236, 908, 908), (802, 1026))
+new_special_groups [(56, 1714), (116, 462, 1026), (166, 166, 802, 1826), (236, 908, 908)]

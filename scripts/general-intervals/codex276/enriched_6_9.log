@@ -1,0 +1,20 @@
+progress {'W': 250, 'intervals': 63, 'classes': 26, 'iso_tests': 37, 'isomorphic_to_representative': 37} seconds 0.17
+progress {'W': 500, 'intervals': 243, 'classes': 84, 'iso_tests': 159, 'isomorphic_to_representative': 159} seconds 0.62
+progress {'W': 750, 'intervals': 638, 'classes': 146, 'iso_tests': 492, 'isomorphic_to_representative': 492} seconds 1.69
+completed_n 7 {'W': 792, 'intervals': 695, 'classes': 146, 'iso_tests': 549, 'isomorphic_to_representative': 549}
+progress {'W': 1000, 'intervals': 717, 'classes': 164, 'iso_tests': 553, 'isomorphic_to_representative': 553} seconds 1.97
+progress {'W': 1250, 'intervals': 940, 'classes': 281, 'iso_tests': 659, 'isomorphic_to_representative': 659} seconds 3.02
+progress {'W': 1500, 'intervals': 1265, 'classes': 415, 'iso_tests': 850, 'isomorphic_to_representative': 850} seconds 4.59
+progress {'W': 1750, 'intervals': 1495, 'classes': 481, 'iso_tests': 1014, 'isomorphic_to_representative': 1014} seconds 5.71
+progress {'W': 2000, 'intervals': 2286, 'classes': 668, 'iso_tests': 1618, 'isomorphic_to_representative': 1618} seconds 9.61
+completed_n 8 {'W': 2079, 'intervals': 2874, 'classes': 811, 'iso_tests': 2063, 'isomorphic_to_representative': 2063}
+progress {'W': 2250, 'intervals': 2889, 'classes': 822, 'iso_tests': 2067, 'isomorphic_to_representative': 2067} seconds 13.25
+progress {'W': 2500, 'intervals': 3053, 'classes': 915, 'iso_tests': 2138, 'isomorphic_to_representative': 2138} seconds 14.53
+progress {'W': 2750, 'intervals': 3355, 'classes': 1045, 'iso_tests': 2310, 'isomorphic_to_representative': 2310} seconds 17.01
+progress {'W': 3000, 'intervals': 4009, 'classes': 1296, 'iso_tests': 2713, 'isomorphic_to_representative': 2713} seconds 21.86
+progress {'W': 3250, 'intervals': 4802, 'classes': 1512, 'iso_tests': 3290, 'isomorphic_to_representative': 3290} seconds 28.74
+progress {'W': 3500, 'intervals': 5307, 'classes': 1648, 'iso_tests': 3659, 'isomorphic_to_representative': 3659} seconds 32.65
+progress {'W': 3750, 'intervals': 5958, 'classes': 1770, 'iso_tests': 4188, 'isomorphic_to_representative': 4188} seconds 37.42
+progress {'W': 4000, 'intervals': 8121, 'classes': 2223, 'iso_tests': 5898, 'isomorphic_to_representative': 5898} seconds 54.91
+completed_n 9 {'W': 4081, 'intervals': 8898, 'classes': 2330, 'iso_tests': 6568, 'isomorphic_to_representative': 6568}
+FINAL {"counts": {"W": 4081, "intervals": 8898, "classes": 2330, "iso_tests": 6568, "isomorphic_to_representative": 6568}, "seconds": 60.612300958, "rss_bytes": 844611584}

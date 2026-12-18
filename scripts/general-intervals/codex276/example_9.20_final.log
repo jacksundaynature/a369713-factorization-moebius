@@ -1,0 +1,7 @@
+CASE 9.20 blocks 30 C1_C2 [(True, True), (True, True)]
+mask 0 {"blocks": 30, "realizations": 3, "standard": 3, "extra": 0, "groups": 556, "sumfree": true, "reduced": true, "ranks": [1, 70, 2172, 39658], "raw_ranks": [1, 70, 2172, 39658]}
+mask 1 {"blocks": 31, "realizations": 3, "standard": 3, "extra": 0, "groups": 554, "sumfree": true, "reduced": true, "ranks": [1, 70, 2172, 39658], "raw_ranks": [1, 70, 2172, 39658]}
+mask 2 {"blocks": 31, "realizations": 3, "standard": 3, "extra": 0, "groups": 554, "sumfree": true, "reduced": true, "ranks": [1, 70, 2172, 39658], "raw_ranks": [1, 70, 2172, 39658]}
+mask 3 {"blocks": 32, "realizations": 4, "standard": 3, "extra": 1, "groups": 691, "sumfree": true, "reduced": true, "ranks": [1, 90, 2894, 51591], "raw_ranks": [1, 90, 2894, 51591]}
+extra_realization ((376, 376, 2127, 7572, 9432), (376, 636, 3344, 8166, 9230, 9432, 12546), (636, 5028, 5034, 8166), (1678, 2520, 8166, 9230, 9432), (1678, 17562), (3344, 3346, 8166, 9432), (3551, 3551, 9230), (8166, 9432))
+new_special_groups [(376, 376, 2127, 7572, 9432), (636, 5028, 5034, 8166), (1678, 17562), (3551, 3551, 9230)]

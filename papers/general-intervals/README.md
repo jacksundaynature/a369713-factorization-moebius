@@ -1,6 +1,6 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 12, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 13, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
@@ -47,6 +47,9 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Remark 9.21 | Definition 5.1 needs k in {3,4} | (the Lean theorem has it) | | yes (found by the referee) | hand |
 | Conjecture 9.22 | corrected statement | | not tested | | **conjecture, not proved** |
 | Proposition 9.23 | inverse replacement terminates but gives no normal form | no | Codex | no (the example was checked by hand by the coordinating instance) | hand |
+| Theorem 9.24 | under (C1), (C2): (C3) iff the replacement gives an isomorphic interval; simultaneous replacements | no | referee: 3,349 groups in 18,014 intervals; failing side only in the examples | yes (Claude refereeing Codex) | hand |
+| Theorem 9.25 | the diagram D -> [W,y] is invariant under the moves of Conjecture 9.22 | no | referee: 19,270 splittings | yes | hand (uses [P5] for normal forms) |
+| Theorem 9.26 | the equivalence of Conjecture 9.22 is decidable | no | not implemented | yes | hand |
 | Conjecture 7.1, "only if" | | | | | **false as stated: Example 9.20** |
 
 How the Lean statements correspond to the paper (hypotheses that are implicit in the paper, such as "0 is not a value") is described in [`../../lean/general-intervals/README.md`](../../lean/general-intervals/README.md).
@@ -62,4 +65,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 12, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 13, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.

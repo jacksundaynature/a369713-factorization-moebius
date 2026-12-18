@@ -1,0 +1,20 @@
+done blocks 8 {'pairs': 44901} buckets 1660
+FINAL {'pairs': 44901} invariant buckets 1660 buckets with two (rho,|D|) values 82 members of those buckets 1320 exact iso tests 1786 isomorphic with different (rho,|D|) 0
+      161.71 real       161.00 user         0.42 sys
+           315031552  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               24398  page reclaims
+                  18  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               19072  involuntary context switches
+       3187975902256  instructions retired
+        662902567936  cycles elapsed
+           311509472  peak memory footprint

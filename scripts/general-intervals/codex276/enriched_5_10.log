@@ -1,0 +1,12 @@
+progress {'W': 250, 'intervals': 125, 'classes': 93, 'iso_tests': 32, 'isomorphic_to_representative': 32} seconds 0.54
+completed_n 8 {'W': 495, 'intervals': 686, 'classes': 319, 'iso_tests': 367, 'isomorphic_to_representative': 367}
+progress {'W': 500, 'intervals': 686, 'classes': 319, 'iso_tests': 367, 'isomorphic_to_representative': 367} seconds 2.9
+progress {'W': 750, 'intervals': 825, 'classes': 416, 'iso_tests': 409, 'isomorphic_to_representative': 409} seconds 3.86
+progress {'W': 1000, 'intervals': 1493, 'classes': 763, 'iso_tests': 730, 'isomorphic_to_representative': 730} seconds 8.33
+completed_n 9 {'W': 1210, 'intervals': 2738, 'classes': 1269, 'iso_tests': 1469, 'isomorphic_to_representative': 1469}
+progress {'W': 1250, 'intervals': 2738, 'classes': 1269, 'iso_tests': 1469, 'isomorphic_to_representative': 1469} seconds 18.55
+progress {'W': 1500, 'intervals': 2875, 'classes': 1383, 'iso_tests': 1492, 'isomorphic_to_representative': 1492} seconds 20.51
+progress {'W': 1750, 'intervals': 3732, 'classes': 1943, 'iso_tests': 1789, 'isomorphic_to_representative': 1789} seconds 29.95
+progress {'W': 2000, 'intervals': 4722, 'classes': 2469, 'iso_tests': 2253, 'isomorphic_to_representative': 2253} seconds 41.62
+completed_n 10 {'W': 2211, 'intervals': 7264, 'classes': 3477, 'iso_tests': 3787, 'isomorphic_to_representative': 3787}
+FINAL {"counts": {"W": 2211, "intervals": 7264, "classes": 3477, "iso_tests": 3787, "isomorphic_to_representative": 3787}, "seconds": 72.995047417, "rss_bytes": 1221312512}

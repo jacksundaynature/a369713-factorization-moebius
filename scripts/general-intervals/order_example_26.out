@@ -1,0 +1,47 @@
+(W,y) |W| 26 y [1828, 2405, 2572, 2743, 3364, 3986]
+   realizations 3 |M| 194 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=1026 k=3 v=908: C1,C2 = (True, True), C3 = True
+   candidate u=802 k=3 v=166: C1,C2 = (True, True), C3 = True
+   ordered splits with (P1): 30 ; every one has a group in both parts (so (P2) fails): True
+      [(56, 59, 166, 236, 462, 908, 1477), (56, 236, 287, 1826), (116, 166, 285, 462, 1714), (166, 802, 802, 802), (802, 1026), (908, 1026, 1026, 1026)]
+      [(56, 59, 236, 1477), (56, 236, 287, 1826), (116, 166, 285, 462, 1714), (166, 462, 802, 908, 1026), (166, 802, 802, 802), (908, 1026, 1026, 1026)]
+      [(56, 166, 236, 462, 908), (56, 236, 287, 1826), (59, 802, 1026, 1477), (116, 166, 285, 462, 1714), (166, 802, 802, 802), (908, 1026, 1026, 1026)]
+F1 |W| 27 y [1828, 2052, 2405, 2572, 2743, 2960, 3364]
+   realizations 3 |M| 192 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=1026 k=2 v=908: C1,C2 = (False, True), C3 = False
+   candidate u=1026 k=2 v=None: C1,C2 = (False, True), C3 = False
+   candidate u=802 k=3 v=166: C1,C2 = (True, True), C3 = False
+   ordered splits with (P1): 62 ; every one has a group in both parts (so (P2) fails): True
+      [(56, 59, 166, 236, 462, 908, 1477), (56, 236, 287, 1826), (116, 166, 285, 462, 1714), (166, 802, 802, 802), (802, 1026), (908, 1026, 1026), (1026, 1026)]
+      [(56, 59, 236, 1477), (56, 236, 287, 1826), (116, 166, 285, 462, 1714), (166, 462, 802, 908, 1026), (166, 802, 802, 802), (908, 1026, 1026), (1026, 1026)]
+      [(56, 166, 236, 462, 908), (56, 236, 287, 1826), (59, 802, 1026, 1477), (116, 166, 285, 462, 1714), (166, 802, 802, 802), (908, 1026, 1026), (1026, 1026)]
+F2 |W| 27 y [1604, 1770, 1828, 2405, 2743, 3364, 3986]
+   realizations 3 |M| 192 sum-free True reduced True one realization and all sums of groups distinct False
+   candidate u=1026 k=3 v=908: C1,C2 = (True, True), C3 = False
+   candidate u=802 k=2 v=166: C1,C2 = (False, True), C3 = False
+   candidate u=802 k=2 v=None: C1,C2 = (False, True), C3 = False
+   ordered splits with (P1): 62 ; every one has a group in both parts (so (P2) fails): True
+      [(56, 59, 166, 236, 462, 908, 1477), (56, 236, 287, 1826), (116, 166, 285, 462, 1714), (166, 802, 802), (802, 802), (802, 1026), (908, 1026, 1026, 1026)]
+      [(56, 59, 236, 1477), (56, 236, 287, 1826), (116, 166, 285, 462, 1714), (166, 462, 802, 908, 1026), (166, 802, 802), (802, 802), (908, 1026, 1026, 1026)]
+      [(56, 166, 236, 462, 908), (56, 236, 287, 1826), (59, 802, 1026, 1477), (116, 166, 285, 462, 1714), (166, 802, 802), (802, 802), (908, 1026, 1026, 1026)]
+class-size profiles F1: [(2, 2, 3, 4, 4, 5, 7), (2, 3, 4, 4, 4, 5, 5), (2, 3, 4, 4, 4, 5, 5)]
+class-size profiles F2: [(2, 2, 3, 4, 4, 5, 7), (2, 3, 4, 4, 4, 5, 5), (2, 3, 4, 4, 4, 5, 5)]
+groups by size F1: [(2, 48), (3, 65), (4, 48), (5, 23), (6, 7), (7, 1)] F2: [(2, 48), (3, 65), (4, 48), (5, 23), (6, 7), (7, 1)]
+refinement F1 vs F2:
+   round 0 colours 13 13 histograms equal: True
+   round 1 colours 36 36 histograms equal: True
+   round 2 colours 61 61 histograms equal: False
+   result: False
+refinement F1 vs F1 (sanity):
+   round 0 colours 13 13 histograms equal: True
+   round 1 colours 36 36 histograms equal: True
+   round 2 colours 61 61 histograms equal: True
+   round 3 colours 84 84 histograms equal: True
+   round 4 colours 93 93 histograms equal: True
+   round 5 colours 101 101 histograms equal: True
+   round 6 colours 107 107 histograms equal: True
+   round 7 colours 110 110 histograms equal: True
+   round 8 colours 111 111 histograms equal: True
+   stable, histograms equal: refinement does not exclude a local gluing
+   result: True
+elements of rank 1,2,3: [48, 953, 10770] [48, 953, 10770] [48, 953, 10770]

@@ -1,0 +1,8 @@
+done blocks 3 {'pairs': 47} buckets 3
+done blocks 4 {'pairs': 297} buckets 8
+done blocks 5 {'pairs': 942} buckets 24
+done blocks 6 {'pairs': 3111} buckets 108
+done blocks 7 {'pairs': 8351} buckets 337
+done blocks 8 {'pairs': 22820} buckets 1166
+FINAL {'pairs': 22820} invariant buckets 1166 buckets with two (rho,|D|) values 71 members of those buckets 1539 exact iso tests 2807 isomorphic with different (rho,|D|) 0
+       55.47 real        55.22 user         0.13 sys

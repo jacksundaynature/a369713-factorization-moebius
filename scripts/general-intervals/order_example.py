@@ -1,6 +1,7 @@
 # Example 9.20 of the paper: independent check by the coordinating instance, written from the definitions.
 # usage: python3 order_example.py        (30 blocks)
 #        python3 order_example.py 27     (the smaller example)
+#        python3 order_example.py 26     (the example with small values)
 import itertools, os, sys
 from collections import Counter
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'c3_counterexample.py')).read().split("R=reals(W,y)")[0]   # reals, groups, setparts, size from the parent's earlier checker
@@ -9,7 +10,11 @@ W = [376]*3 + [636]*2 + [1678]*2 + [2127, 2520] + [3344]*2 + [3346] + [3551]*2 +
 y = [17598, 24288, 28049, 28672, 31026, 43730]
 if len(sys.argv) > 1 and sys.argv[1] == '27':
     W = [376]*3 + [636] + [1678]*2 + [2127] + [3344]*2 + [3346] + [3551]*2 + [7572] + [8166]*4 + [9230]*2 + [9432]*4 + [10698, 11750, 12546, 17562]
-assert sum(W) == sum(y) and len(W) in (27, 30)
+G1 = (8166, 3, 3551); G2 = (9432, 3, 376)
+if len(sys.argv) > 1 and sys.argv[1] == '26':
+    W = [56]*2 + [59, 116] + [166]*3 + [236]*2 + [285, 287] + [462]*2 + [802]*4 + [908]*2 + [1026]*4 + [1477, 1714, 1826]
+    y = [1828, 2405, 2572, 2743, 3364, 3986]; G1 = (1026, 3, 908); G2 = (802, 3, 166)
+assert sum(W) == sum(y) and len(W) in (26, 27, 30)
 
 def typeG(g, u, k, v):
     # g a sorted tuple; of type G = u^k v^eps: g contained in G, g != uv, |g|>=2
@@ -120,7 +125,7 @@ def compare(RA, MA, RB, MB):
 
 R, M = describe("(W,y)", W, y); splits(W, y, R)
 for r in sorted(R): print("     ", [c for c in r if len(c) >= 2])
-W1, y1 = replace(W, y, 8166, 3, 3551); W2, y2 = replace(W, y, 9432, 3, 376)
+W1, y1 = replace(W, y, *G1); W2, y2 = replace(W, y, *G2)
 R1, M1 = describe("F1", W1, y1); splits(W1, y1, R1)
 for r in sorted(R1): print("     ", [c for c in r if len(c) >= 2])
 R2, M2 = describe("F2", W2, y2); splits(W2, y2, R2)

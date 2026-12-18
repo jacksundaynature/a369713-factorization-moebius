@@ -1,0 +1,27 @@
+done blocks 3 {'pairs': 29, 'C1C2': 5, 'iso_tested': 5, 'C3': 5}
+done blocks 4 {'pairs': 160, 'C1C2': 27, 'iso_tested': 27, 'C3': 27}
+done blocks 5 {'pairs': 454, 'C1C2': 86, 'iso_tested': 86, 'C3': 86}
+done blocks 6 {'pairs': 1343, 'C1C2': 269, 'iso_tested': 269, 'C3': 269}
+done blocks 7 {'pairs': 3249, 'C1C2': 672, 'iso_tested': 672, 'C3': 672}
+done blocks 8 {'pairs': 8059, 'C1C2': 1577, 'iso_tested': 1577, 'C3': 1577}
+done blocks 9 {'pairs': 18014, 'C1C2': 3349, 'iso_tested': 3349, 'C3': 3349}
+FINAL {'pairs': 18014, 'C1C2': 3349, 'iso_tested': 3349, 'C3': 3349}
+disagreements 0
+       51.72 real        51.47 user         0.12 sys
+           124993536  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               12987  page reclaims
+                  18  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                8289  involuntary context switches
+       1023074026829  instructions retired
+        205876870308  cycles elapsed
+           121389416  peak memory footprint

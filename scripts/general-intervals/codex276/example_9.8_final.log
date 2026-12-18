@@ -1,0 +1,5 @@
+CASE 9.8 blocks 14 C1_C2 [(True, True)]
+mask 0 {"blocks": 14, "realizations": 1, "standard": 1, "extra": 0, "groups": 19, "sumfree": true, "reduced": true, "elements": 900, "raw_families": 900}
+mask 1 {"blocks": 15, "realizations": 2, "standard": 1, "extra": 1, "groups": 31, "sumfree": true, "reduced": true, "elements": 1797, "raw_families": 1798}
+extra_realization ((38, 40, 116), (38, 116), (43, 70, 119), (76, 114, 116), (77, 155), (116, 118))
+new_special_groups [(43, 70, 119), (77, 155)]

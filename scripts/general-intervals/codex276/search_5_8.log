@@ -1,0 +1,19 @@
+completed_n 3 {'W': 35, 'intervals': 29, 'isomorphism_classes': 3, 'iso_tests': 26, 'isomorphic_to_representative': 26}
+progress {'W': 100, 'intervals': 149, 'isomorphism_classes': 7, 'iso_tests': 142, 'isomorphic_to_representative': 142} seconds 0.01
+completed_n 4 {'W': 105, 'intervals': 160, 'isomorphism_classes': 7, 'iso_tests': 153, 'isomorphic_to_representative': 153}
+progress {'W': 200, 'intervals': 340, 'isomorphism_classes': 20, 'iso_tests': 320, 'isomorphic_to_representative': 320} seconds 0.05
+completed_n 5 {'W': 231, 'intervals': 454, 'isomorphism_classes': 21, 'iso_tests': 433, 'isomorphic_to_representative': 433}
+progress {'W': 300, 'intervals': 648, 'isomorphism_classes': 50, 'iso_tests': 598, 'isomorphic_to_representative': 598} seconds 0.12
+progress {'W': 400, 'intervals': 1034, 'isomorphism_classes': 79, 'iso_tests': 955, 'isomorphic_to_representative': 955} seconds 0.24
+completed_n 6 {'W': 441, 'intervals': 1343, 'isomorphism_classes': 87, 'iso_tests': 1256, 'isomorphic_to_representative': 1256}
+progress {'W': 500, 'intervals': 1456, 'isomorphism_classes': 114, 'iso_tests': 1342, 'isomorphic_to_representative': 1342} seconds 0.38
+progress {'W': 600, 'intervals': 1895, 'isomorphism_classes': 164, 'iso_tests': 1731, 'isomorphic_to_representative': 1731} seconds 0.62
+progress {'W': 700, 'intervals': 2433, 'isomorphism_classes': 211, 'iso_tests': 2222, 'isomorphic_to_representative': 2222} seconds 0.92
+completed_n 7 {'W': 771, 'intervals': 3249, 'isomorphism_classes': 259, 'iso_tests': 2990, 'isomorphic_to_representative': 2990}
+progress {'W': 800, 'intervals': 3314, 'isomorphism_classes': 282, 'iso_tests': 3032, 'isomorphic_to_representative': 3032} seconds 1.46
+progress {'W': 900, 'intervals': 3807, 'isomorphism_classes': 361, 'iso_tests': 3446, 'isomorphic_to_representative': 3446} seconds 1.84
+progress {'W': 1000, 'intervals': 4551, 'isomorphism_classes': 450, 'iso_tests': 4101, 'isomorphic_to_representative': 4101} seconds 2.56
+progress {'W': 1100, 'intervals': 5562, 'isomorphism_classes': 561, 'iso_tests': 5001, 'isomorphic_to_representative': 5001} seconds 3.68
+progress {'W': 1200, 'intervals': 6444, 'isomorphism_classes': 629, 'iso_tests': 5815, 'isomorphic_to_representative': 5815} seconds 4.45
+completed_n 8 {'W': 1266, 'intervals': 7967, 'isomorphism_classes': 755, 'iso_tests': 7212, 'isomorphic_to_representative': 7212}
+FINAL {"counts": {"W": 1266, "intervals": 7967, "isomorphism_classes": 755, "iso_tests": 7212, "isomorphic_to_representative": 7212}, "realization_profile": {"1": 6977, "2": 913, "3": 74, "4": 3}, "seconds": 6.217097958, "rss_bytes": 92307456}

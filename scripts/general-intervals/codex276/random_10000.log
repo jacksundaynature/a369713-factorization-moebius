@@ -1,0 +1,201 @@
+progress {'draws': 1, 'distinct_pairs': 1, 'tested': 1, 'classes': 1} seconds 0.01
+progress {'draws': 51, 'distinct_pairs': 51, 'tested': 51, 'classes': 39, 'iso_tests': 12, 'isomorphic_to_representative': 12} seconds 0.73
+progress {'draws': 101, 'distinct_pairs': 101, 'tested': 101, 'classes': 79, 'iso_tests': 22, 'isomorphic_to_representative': 22} seconds 1.74
+progress {'draws': 151, 'distinct_pairs': 151, 'tested': 151, 'classes': 110, 'iso_tests': 41, 'isomorphic_to_representative': 41} seconds 2.51
+progress {'draws': 201, 'distinct_pairs': 201, 'tested': 201, 'classes': 139, 'iso_tests': 62, 'isomorphic_to_representative': 62} seconds 3.32
+progress {'draws': 251, 'distinct_pairs': 251, 'tested': 251, 'classes': 161, 'iso_tests': 90, 'isomorphic_to_representative': 90} seconds 5.05
+progress {'draws': 301, 'distinct_pairs': 301, 'tested': 301, 'classes': 190, 'iso_tests': 111, 'isomorphic_to_representative': 111} seconds 5.93
+progress {'draws': 351, 'distinct_pairs': 351, 'tested': 351, 'classes': 210, 'iso_tests': 141, 'isomorphic_to_representative': 141} seconds 7.15
+progress {'draws': 401, 'distinct_pairs': 401, 'tested': 401, 'classes': 230, 'iso_tests': 171, 'isomorphic_to_representative': 171} seconds 8.63
+progress {'draws': 451, 'distinct_pairs': 451, 'tested': 451, 'classes': 256, 'iso_tests': 195, 'isomorphic_to_representative': 195} seconds 10.2
+progress {'draws': 501, 'distinct_pairs': 501, 'tested': 501, 'classes': 281, 'iso_tests': 220, 'isomorphic_to_representative': 220} seconds 11.6
+progress {'draws': 551, 'distinct_pairs': 551, 'tested': 551, 'classes': 307, 'iso_tests': 244, 'isomorphic_to_representative': 244} seconds 13.02
+progress {'draws': 601, 'distinct_pairs': 601, 'tested': 601, 'classes': 330, 'iso_tests': 271, 'isomorphic_to_representative': 271} seconds 14.13
+progress {'draws': 651, 'distinct_pairs': 651, 'tested': 651, 'classes': 349, 'iso_tests': 302, 'isomorphic_to_representative': 302} seconds 15.37
+progress {'draws': 701, 'distinct_pairs': 701, 'tested': 701, 'classes': 370, 'iso_tests': 331, 'isomorphic_to_representative': 331} seconds 17.04
+progress {'draws': 751, 'distinct_pairs': 751, 'tested': 751, 'classes': 391, 'iso_tests': 360, 'isomorphic_to_representative': 360} seconds 18.47
+progress {'draws': 801, 'distinct_pairs': 801, 'tested': 801, 'classes': 415, 'iso_tests': 386, 'isomorphic_to_representative': 386} seconds 19.57
+progress {'draws': 851, 'distinct_pairs': 851, 'tested': 851, 'classes': 433, 'iso_tests': 418, 'isomorphic_to_representative': 418} seconds 21.41
+progress {'draws': 901, 'distinct_pairs': 901, 'tested': 901, 'classes': 448, 'iso_tests': 453, 'isomorphic_to_representative': 453} seconds 22.76
+progress {'draws': 951, 'distinct_pairs': 950, 'tested': 950, 'classes': 466, 'iso_tests': 484, 'isomorphic_to_representative': 484, 'duplicates': 1} seconds 24.16
+progress {'draws': 1001, 'distinct_pairs': 1000, 'tested': 1000, 'classes': 492, 'iso_tests': 508, 'isomorphic_to_representative': 508, 'duplicates': 1} seconds 25.63
+progress {'draws': 1051, 'distinct_pairs': 1050, 'tested': 1050, 'classes': 511, 'iso_tests': 539, 'isomorphic_to_representative': 539, 'duplicates': 1} seconds 27.44
+progress {'draws': 1101, 'distinct_pairs': 1100, 'tested': 1100, 'classes': 524, 'iso_tests': 576, 'isomorphic_to_representative': 576, 'duplicates': 1} seconds 28.56
+progress {'draws': 1151, 'distinct_pairs': 1150, 'tested': 1150, 'classes': 548, 'iso_tests': 602, 'isomorphic_to_representative': 602, 'duplicates': 1} seconds 29.88
+progress {'draws': 1201, 'distinct_pairs': 1200, 'tested': 1200, 'classes': 568, 'iso_tests': 632, 'isomorphic_to_representative': 632, 'duplicates': 1} seconds 31.32
+progress {'draws': 1251, 'distinct_pairs': 1250, 'tested': 1250, 'classes': 591, 'iso_tests': 659, 'isomorphic_to_representative': 659, 'duplicates': 1} seconds 32.32
+progress {'draws': 1301, 'distinct_pairs': 1300, 'tested': 1300, 'classes': 613, 'iso_tests': 687, 'isomorphic_to_representative': 687, 'duplicates': 1} seconds 34.38
+progress {'draws': 1351, 'distinct_pairs': 1350, 'tested': 1350, 'classes': 635, 'iso_tests': 715, 'isomorphic_to_representative': 715, 'duplicates': 1} seconds 35.91
+progress {'draws': 1401, 'distinct_pairs': 1400, 'tested': 1400, 'classes': 651, 'iso_tests': 749, 'isomorphic_to_representative': 749, 'duplicates': 1} seconds 38.22
+progress {'draws': 1451, 'distinct_pairs': 1450, 'tested': 1450, 'classes': 666, 'iso_tests': 784, 'isomorphic_to_representative': 784, 'duplicates': 1} seconds 41.07
+progress {'draws': 1501, 'distinct_pairs': 1500, 'tested': 1500, 'classes': 689, 'iso_tests': 811, 'isomorphic_to_representative': 811, 'duplicates': 1} seconds 42.41
+progress {'draws': 1551, 'distinct_pairs': 1550, 'tested': 1550, 'classes': 706, 'iso_tests': 844, 'isomorphic_to_representative': 844, 'duplicates': 1} seconds 43.68
+progress {'draws': 1601, 'distinct_pairs': 1600, 'tested': 1600, 'classes': 727, 'iso_tests': 873, 'isomorphic_to_representative': 873, 'duplicates': 1} seconds 45.73
+progress {'draws': 1651, 'distinct_pairs': 1650, 'tested': 1650, 'classes': 743, 'iso_tests': 907, 'isomorphic_to_representative': 907, 'duplicates': 1} seconds 51.25
+progress {'draws': 1701, 'distinct_pairs': 1700, 'tested': 1700, 'classes': 764, 'iso_tests': 936, 'isomorphic_to_representative': 936, 'duplicates': 1} seconds 53.27
+progress {'draws': 1751, 'distinct_pairs': 1750, 'tested': 1750, 'classes': 778, 'iso_tests': 972, 'isomorphic_to_representative': 972, 'duplicates': 1} seconds 58.37
+progress {'draws': 1801, 'distinct_pairs': 1800, 'tested': 1800, 'classes': 801, 'iso_tests': 999, 'isomorphic_to_representative': 999, 'duplicates': 1} seconds 59.71
+progress {'draws': 1851, 'distinct_pairs': 1850, 'tested': 1850, 'classes': 818, 'iso_tests': 1032, 'isomorphic_to_representative': 1032, 'duplicates': 1} seconds 61.51
+progress {'draws': 1901, 'distinct_pairs': 1900, 'tested': 1900, 'classes': 841, 'iso_tests': 1059, 'isomorphic_to_representative': 1059, 'duplicates': 1} seconds 65.32
+progress {'draws': 1951, 'distinct_pairs': 1950, 'tested': 1950, 'classes': 856, 'iso_tests': 1094, 'isomorphic_to_representative': 1094, 'duplicates': 1} seconds 66.5
+progress {'draws': 2001, 'distinct_pairs': 2000, 'tested': 2000, 'classes': 870, 'iso_tests': 1130, 'isomorphic_to_representative': 1130, 'duplicates': 1} seconds 68.89
+progress {'draws': 2051, 'distinct_pairs': 2050, 'tested': 2050, 'classes': 887, 'iso_tests': 1163, 'isomorphic_to_representative': 1163, 'duplicates': 1} seconds 71.51
+progress {'draws': 2101, 'distinct_pairs': 2100, 'tested': 2100, 'classes': 902, 'iso_tests': 1198, 'isomorphic_to_representative': 1198, 'duplicates': 1} seconds 73.34
+progress {'draws': 2151, 'distinct_pairs': 2150, 'tested': 2150, 'classes': 917, 'iso_tests': 1233, 'isomorphic_to_representative': 1233, 'duplicates': 1} seconds 76.05
+progress {'draws': 2201, 'distinct_pairs': 2200, 'tested': 2200, 'classes': 941, 'iso_tests': 1259, 'isomorphic_to_representative': 1259, 'duplicates': 1} seconds 78.3
+progress {'draws': 2251, 'distinct_pairs': 2250, 'tested': 2250, 'classes': 958, 'iso_tests': 1292, 'isomorphic_to_representative': 1292, 'duplicates': 1} seconds 79.72
+progress {'draws': 2301, 'distinct_pairs': 2300, 'tested': 2300, 'classes': 973, 'iso_tests': 1327, 'isomorphic_to_representative': 1327, 'duplicates': 1} seconds 83.69
+progress {'draws': 2351, 'distinct_pairs': 2350, 'tested': 2350, 'classes': 990, 'iso_tests': 1360, 'isomorphic_to_representative': 1360, 'duplicates': 1} seconds 86.7
+progress {'draws': 2401, 'distinct_pairs': 2400, 'tested': 2400, 'classes': 1008, 'iso_tests': 1392, 'isomorphic_to_representative': 1392, 'duplicates': 1} seconds 88.25
+progress {'draws': 2451, 'distinct_pairs': 2450, 'tested': 2450, 'classes': 1017, 'iso_tests': 1433, 'isomorphic_to_representative': 1433, 'duplicates': 1} seconds 89.73
+progress {'draws': 2501, 'distinct_pairs': 2500, 'tested': 2500, 'classes': 1036, 'iso_tests': 1464, 'isomorphic_to_representative': 1464, 'duplicates': 1} seconds 91.28
+progress {'draws': 2551, 'distinct_pairs': 2550, 'tested': 2550, 'classes': 1051, 'iso_tests': 1499, 'isomorphic_to_representative': 1499, 'duplicates': 1} seconds 92.46
+progress {'draws': 2601, 'distinct_pairs': 2600, 'tested': 2600, 'classes': 1067, 'iso_tests': 1533, 'isomorphic_to_representative': 1533, 'duplicates': 1} seconds 94.17
+progress {'draws': 2651, 'distinct_pairs': 2650, 'tested': 2650, 'classes': 1082, 'iso_tests': 1568, 'isomorphic_to_representative': 1568, 'duplicates': 1} seconds 95.36
+progress {'draws': 2701, 'distinct_pairs': 2700, 'tested': 2700, 'classes': 1100, 'iso_tests': 1600, 'isomorphic_to_representative': 1600, 'duplicates': 1} seconds 99.04
+progress {'draws': 2751, 'distinct_pairs': 2750, 'tested': 2750, 'classes': 1115, 'iso_tests': 1635, 'isomorphic_to_representative': 1635, 'duplicates': 1} seconds 100.15
+progress {'draws': 2801, 'distinct_pairs': 2800, 'tested': 2800, 'classes': 1127, 'iso_tests': 1673, 'isomorphic_to_representative': 1673, 'duplicates': 1} seconds 102.24
+progress {'draws': 2851, 'distinct_pairs': 2850, 'tested': 2850, 'classes': 1146, 'iso_tests': 1704, 'isomorphic_to_representative': 1704, 'duplicates': 1} seconds 104.6
+progress {'draws': 2901, 'distinct_pairs': 2900, 'tested': 2900, 'classes': 1163, 'iso_tests': 1737, 'isomorphic_to_representative': 1737, 'duplicates': 1} seconds 106.57
+progress {'draws': 2951, 'distinct_pairs': 2950, 'tested': 2950, 'classes': 1177, 'iso_tests': 1773, 'isomorphic_to_representative': 1773, 'duplicates': 1} seconds 108.78
+progress {'draws': 3001, 'distinct_pairs': 3000, 'tested': 3000, 'classes': 1196, 'iso_tests': 1804, 'isomorphic_to_representative': 1804, 'duplicates': 1} seconds 110.37
+progress {'draws': 3051, 'distinct_pairs': 3050, 'tested': 3050, 'classes': 1214, 'iso_tests': 1836, 'isomorphic_to_representative': 1836, 'duplicates': 1} seconds 113.89
+progress {'draws': 3101, 'distinct_pairs': 3100, 'tested': 3100, 'classes': 1228, 'iso_tests': 1872, 'isomorphic_to_representative': 1872, 'duplicates': 1} seconds 116.75
+progress {'draws': 3151, 'distinct_pairs': 3150, 'tested': 3150, 'classes': 1244, 'iso_tests': 1906, 'isomorphic_to_representative': 1906, 'duplicates': 1} seconds 119.02
+progress {'draws': 3201, 'distinct_pairs': 3200, 'tested': 3200, 'classes': 1257, 'iso_tests': 1943, 'isomorphic_to_representative': 1943, 'duplicates': 1} seconds 120.47
+progress {'draws': 3251, 'distinct_pairs': 3250, 'tested': 3250, 'classes': 1268, 'iso_tests': 1982, 'isomorphic_to_representative': 1982, 'duplicates': 1} seconds 122.26
+progress {'draws': 3301, 'distinct_pairs': 3300, 'tested': 3300, 'classes': 1277, 'iso_tests': 2023, 'isomorphic_to_representative': 2023, 'duplicates': 1} seconds 123.98
+progress {'draws': 3351, 'distinct_pairs': 3350, 'tested': 3350, 'classes': 1292, 'iso_tests': 2058, 'isomorphic_to_representative': 2058, 'duplicates': 1} seconds 127.05
+progress {'draws': 3401, 'distinct_pairs': 3400, 'tested': 3400, 'classes': 1302, 'iso_tests': 2098, 'isomorphic_to_representative': 2098, 'duplicates': 1} seconds 129.69
+progress {'draws': 3451, 'distinct_pairs': 3450, 'tested': 3450, 'classes': 1315, 'iso_tests': 2135, 'isomorphic_to_representative': 2135, 'duplicates': 1} seconds 132.79
+progress {'draws': 3501, 'distinct_pairs': 3500, 'tested': 3500, 'classes': 1332, 'iso_tests': 2168, 'isomorphic_to_representative': 2168, 'duplicates': 1} seconds 134.12
+progress {'draws': 3551, 'distinct_pairs': 3550, 'tested': 3550, 'classes': 1355, 'iso_tests': 2195, 'isomorphic_to_representative': 2195, 'duplicates': 1} seconds 135.97
+progress {'draws': 3601, 'distinct_pairs': 3600, 'tested': 3600, 'classes': 1373, 'iso_tests': 2227, 'isomorphic_to_representative': 2227, 'duplicates': 1} seconds 138.86
+progress {'draws': 3651, 'distinct_pairs': 3650, 'tested': 3650, 'classes': 1391, 'iso_tests': 2259, 'isomorphic_to_representative': 2259, 'duplicates': 1} seconds 139.93
+progress {'draws': 3701, 'distinct_pairs': 3700, 'tested': 3700, 'classes': 1407, 'iso_tests': 2293, 'isomorphic_to_representative': 2293, 'duplicates': 1} seconds 142.34
+progress {'draws': 3751, 'distinct_pairs': 3750, 'tested': 3750, 'classes': 1421, 'iso_tests': 2329, 'isomorphic_to_representative': 2329, 'duplicates': 1} seconds 144.56
+progress {'draws': 3801, 'distinct_pairs': 3800, 'tested': 3800, 'classes': 1438, 'iso_tests': 2362, 'isomorphic_to_representative': 2362, 'duplicates': 1} seconds 147.34
+progress {'draws': 3851, 'distinct_pairs': 3850, 'tested': 3850, 'classes': 1456, 'iso_tests': 2394, 'isomorphic_to_representative': 2394, 'duplicates': 1} seconds 149.57
+progress {'draws': 3901, 'distinct_pairs': 3900, 'tested': 3900, 'classes': 1477, 'iso_tests': 2423, 'isomorphic_to_representative': 2423, 'duplicates': 1} seconds 152.13
+progress {'draws': 3951, 'distinct_pairs': 3950, 'tested': 3950, 'classes': 1490, 'iso_tests': 2460, 'isomorphic_to_representative': 2460, 'duplicates': 1} seconds 154.59
+progress {'draws': 4001, 'distinct_pairs': 4000, 'tested': 4000, 'classes': 1502, 'iso_tests': 2498, 'isomorphic_to_representative': 2498, 'duplicates': 1} seconds 157.75
+progress {'draws': 4051, 'distinct_pairs': 4050, 'tested': 4050, 'classes': 1519, 'iso_tests': 2531, 'isomorphic_to_representative': 2531, 'duplicates': 1} seconds 159.05
+progress {'draws': 4101, 'distinct_pairs': 4100, 'tested': 4100, 'classes': 1531, 'iso_tests': 2569, 'isomorphic_to_representative': 2569, 'duplicates': 1} seconds 161.12
+progress {'draws': 4151, 'distinct_pairs': 4150, 'tested': 4150, 'classes': 1545, 'iso_tests': 2605, 'isomorphic_to_representative': 2605, 'duplicates': 1} seconds 162.52
+progress {'draws': 4201, 'distinct_pairs': 4200, 'tested': 4200, 'classes': 1559, 'iso_tests': 2641, 'isomorphic_to_representative': 2641, 'duplicates': 1} seconds 165.74
+progress {'draws': 4251, 'distinct_pairs': 4250, 'tested': 4250, 'classes': 1578, 'iso_tests': 2672, 'isomorphic_to_representative': 2672, 'duplicates': 1} seconds 166.83
+progress {'draws': 4301, 'distinct_pairs': 4300, 'tested': 4300, 'classes': 1589, 'iso_tests': 2711, 'isomorphic_to_representative': 2711, 'duplicates': 1} seconds 168.17
+progress {'draws': 4351, 'distinct_pairs': 4350, 'tested': 4350, 'classes': 1606, 'iso_tests': 2744, 'isomorphic_to_representative': 2744, 'duplicates': 1} seconds 172.3
+progress {'draws': 4401, 'distinct_pairs': 4400, 'tested': 4400, 'classes': 1619, 'iso_tests': 2781, 'isomorphic_to_representative': 2781, 'duplicates': 1} seconds 174.33
+progress {'draws': 4451, 'distinct_pairs': 4450, 'tested': 4450, 'classes': 1638, 'iso_tests': 2812, 'isomorphic_to_representative': 2812, 'duplicates': 1} seconds 176.24
+progress {'draws': 4501, 'distinct_pairs': 4500, 'tested': 4500, 'classes': 1655, 'iso_tests': 2845, 'isomorphic_to_representative': 2845, 'duplicates': 1} seconds 178.33
+progress {'draws': 4551, 'distinct_pairs': 4550, 'tested': 4550, 'classes': 1674, 'iso_tests': 2876, 'isomorphic_to_representative': 2876, 'duplicates': 1} seconds 180.01
+progress {'draws': 4601, 'distinct_pairs': 4600, 'tested': 4600, 'classes': 1682, 'iso_tests': 2918, 'isomorphic_to_representative': 2918, 'duplicates': 1} seconds 182.11
+progress {'draws': 4651, 'distinct_pairs': 4650, 'tested': 4650, 'classes': 1700, 'iso_tests': 2950, 'isomorphic_to_representative': 2950, 'duplicates': 1} seconds 183.88
+progress {'draws': 4701, 'distinct_pairs': 4700, 'tested': 4700, 'classes': 1718, 'iso_tests': 2982, 'isomorphic_to_representative': 2982, 'duplicates': 1} seconds 185.06
+progress {'draws': 4751, 'distinct_pairs': 4750, 'tested': 4750, 'classes': 1736, 'iso_tests': 3014, 'isomorphic_to_representative': 3014, 'duplicates': 1} seconds 187.25
+progress {'draws': 4801, 'distinct_pairs': 4800, 'tested': 4800, 'classes': 1753, 'iso_tests': 3047, 'isomorphic_to_representative': 3047, 'duplicates': 1} seconds 189.96
+progress {'draws': 4851, 'distinct_pairs': 4850, 'tested': 4850, 'classes': 1762, 'iso_tests': 3088, 'isomorphic_to_representative': 3088, 'duplicates': 1} seconds 193.6
+progress {'draws': 4901, 'distinct_pairs': 4900, 'tested': 4900, 'classes': 1775, 'iso_tests': 3125, 'isomorphic_to_representative': 3125, 'duplicates': 1} seconds 195.13
+progress {'draws': 4951, 'distinct_pairs': 4950, 'tested': 4950, 'classes': 1784, 'iso_tests': 3166, 'isomorphic_to_representative': 3166, 'duplicates': 1} seconds 196.41
+progress {'draws': 5001, 'distinct_pairs': 5000, 'tested': 5000, 'classes': 1793, 'iso_tests': 3207, 'isomorphic_to_representative': 3207, 'duplicates': 1} seconds 198.37
+progress {'draws': 5051, 'distinct_pairs': 5050, 'tested': 5050, 'classes': 1808, 'iso_tests': 3242, 'isomorphic_to_representative': 3242, 'duplicates': 1} seconds 199.45
+progress {'draws': 5101, 'distinct_pairs': 5100, 'tested': 5100, 'classes': 1820, 'iso_tests': 3280, 'isomorphic_to_representative': 3280, 'duplicates': 1} seconds 202.16
+progress {'draws': 5151, 'distinct_pairs': 5150, 'tested': 5150, 'classes': 1835, 'iso_tests': 3315, 'isomorphic_to_representative': 3315, 'duplicates': 1} seconds 204.78
+progress {'draws': 5201, 'distinct_pairs': 5200, 'tested': 5200, 'classes': 1853, 'iso_tests': 3347, 'isomorphic_to_representative': 3347, 'duplicates': 1} seconds 206.4
+progress {'draws': 5251, 'distinct_pairs': 5250, 'tested': 5250, 'classes': 1864, 'iso_tests': 3386, 'isomorphic_to_representative': 3386, 'duplicates': 1} seconds 207.49
+progress {'draws': 5301, 'distinct_pairs': 5300, 'tested': 5300, 'classes': 1872, 'iso_tests': 3428, 'isomorphic_to_representative': 3428, 'duplicates': 1} seconds 208.73
+progress {'draws': 5351, 'distinct_pairs': 5350, 'tested': 5350, 'classes': 1887, 'iso_tests': 3463, 'isomorphic_to_representative': 3463, 'duplicates': 1} seconds 211.23
+progress {'draws': 5401, 'distinct_pairs': 5400, 'tested': 5400, 'classes': 1900, 'iso_tests': 3500, 'isomorphic_to_representative': 3500, 'duplicates': 1} seconds 213.92
+progress {'draws': 5451, 'distinct_pairs': 5450, 'tested': 5450, 'classes': 1910, 'iso_tests': 3540, 'isomorphic_to_representative': 3540, 'duplicates': 1} seconds 216.12
+progress {'draws': 5501, 'distinct_pairs': 5500, 'tested': 5500, 'classes': 1918, 'iso_tests': 3582, 'isomorphic_to_representative': 3582, 'duplicates': 1} seconds 217.89
+progress {'draws': 5551, 'distinct_pairs': 5550, 'tested': 5550, 'classes': 1933, 'iso_tests': 3617, 'isomorphic_to_representative': 3617, 'duplicates': 1} seconds 219.32
+progress {'draws': 5601, 'distinct_pairs': 5600, 'tested': 5600, 'classes': 1948, 'iso_tests': 3652, 'isomorphic_to_representative': 3652, 'duplicates': 1} seconds 221.34
+progress {'draws': 5651, 'distinct_pairs': 5650, 'tested': 5650, 'classes': 1961, 'iso_tests': 3689, 'isomorphic_to_representative': 3689, 'duplicates': 1} seconds 226.3
+progress {'draws': 5701, 'distinct_pairs': 5700, 'tested': 5700, 'classes': 1977, 'iso_tests': 3723, 'isomorphic_to_representative': 3723, 'duplicates': 1} seconds 228.49
+progress {'draws': 5751, 'distinct_pairs': 5750, 'tested': 5750, 'classes': 1989, 'iso_tests': 3761, 'isomorphic_to_representative': 3761, 'duplicates': 1} seconds 229.81
+progress {'draws': 5801, 'distinct_pairs': 5800, 'tested': 5800, 'classes': 1999, 'iso_tests': 3801, 'isomorphic_to_representative': 3801, 'duplicates': 1} seconds 231.84
+progress {'draws': 5851, 'distinct_pairs': 5850, 'tested': 5850, 'classes': 2017, 'iso_tests': 3833, 'isomorphic_to_representative': 3833, 'duplicates': 1} seconds 235.59
+progress {'draws': 5901, 'distinct_pairs': 5900, 'tested': 5900, 'classes': 2034, 'iso_tests': 3866, 'isomorphic_to_representative': 3866, 'duplicates': 1} seconds 236.88
+progress {'draws': 5951, 'distinct_pairs': 5950, 'tested': 5950, 'classes': 2047, 'iso_tests': 3903, 'isomorphic_to_representative': 3903, 'duplicates': 1} seconds 240.94
+progress {'draws': 6001, 'distinct_pairs': 6000, 'tested': 6000, 'classes': 2055, 'iso_tests': 3945, 'isomorphic_to_representative': 3945, 'duplicates': 1} seconds 243.66
+progress {'draws': 6051, 'distinct_pairs': 6050, 'tested': 6050, 'classes': 2068, 'iso_tests': 3982, 'isomorphic_to_representative': 3982, 'duplicates': 1} seconds 245.26
+progress {'draws': 6101, 'distinct_pairs': 6100, 'tested': 6100, 'classes': 2084, 'iso_tests': 4016, 'isomorphic_to_representative': 4016, 'duplicates': 1} seconds 246.95
+progress {'draws': 6151, 'distinct_pairs': 6150, 'tested': 6150, 'classes': 2100, 'iso_tests': 4050, 'isomorphic_to_representative': 4050, 'duplicates': 1} seconds 249.1
+progress {'draws': 6201, 'distinct_pairs': 6200, 'tested': 6200, 'classes': 2114, 'iso_tests': 4086, 'isomorphic_to_representative': 4086, 'duplicates': 1} seconds 250.9
+progress {'draws': 6251, 'distinct_pairs': 6250, 'tested': 6250, 'classes': 2128, 'iso_tests': 4122, 'isomorphic_to_representative': 4122, 'duplicates': 1} seconds 252.47
+progress {'draws': 6301, 'distinct_pairs': 6300, 'tested': 6300, 'classes': 2149, 'iso_tests': 4151, 'isomorphic_to_representative': 4151, 'duplicates': 1} seconds 254.26
+progress {'draws': 6351, 'distinct_pairs': 6350, 'tested': 6350, 'classes': 2169, 'iso_tests': 4181, 'isomorphic_to_representative': 4181, 'duplicates': 1} seconds 256.74
+progress {'draws': 6401, 'distinct_pairs': 6400, 'tested': 6400, 'classes': 2187, 'iso_tests': 4213, 'isomorphic_to_representative': 4213, 'duplicates': 1} seconds 258.35
+progress {'draws': 6451, 'distinct_pairs': 6450, 'tested': 6450, 'classes': 2198, 'iso_tests': 4252, 'isomorphic_to_representative': 4252, 'duplicates': 1} seconds 262.1
+progress {'draws': 6501, 'distinct_pairs': 6500, 'tested': 6500, 'classes': 2212, 'iso_tests': 4288, 'isomorphic_to_representative': 4288, 'duplicates': 1} seconds 265.21
+progress {'draws': 6551, 'distinct_pairs': 6550, 'tested': 6550, 'classes': 2224, 'iso_tests': 4326, 'isomorphic_to_representative': 4326, 'duplicates': 1} seconds 270.67
+progress {'draws': 6601, 'distinct_pairs': 6600, 'tested': 6600, 'classes': 2238, 'iso_tests': 4362, 'isomorphic_to_representative': 4362, 'duplicates': 1} seconds 272.47
+progress {'draws': 6651, 'distinct_pairs': 6649, 'tested': 6649, 'classes': 2254, 'iso_tests': 4395, 'isomorphic_to_representative': 4395, 'duplicates': 2} seconds 273.72
+progress {'draws': 6701, 'distinct_pairs': 6699, 'tested': 6699, 'classes': 2271, 'iso_tests': 4428, 'isomorphic_to_representative': 4428, 'duplicates': 2} seconds 275.64
+progress {'draws': 6751, 'distinct_pairs': 6749, 'tested': 6749, 'classes': 2281, 'iso_tests': 4468, 'isomorphic_to_representative': 4468, 'duplicates': 2} seconds 278.03
+progress {'draws': 6801, 'distinct_pairs': 6799, 'tested': 6799, 'classes': 2298, 'iso_tests': 4501, 'isomorphic_to_representative': 4501, 'duplicates': 2} seconds 279.98
+progress {'draws': 6851, 'distinct_pairs': 6849, 'tested': 6849, 'classes': 2312, 'iso_tests': 4537, 'isomorphic_to_representative': 4537, 'duplicates': 2} seconds 282.23
+progress {'draws': 6901, 'distinct_pairs': 6899, 'tested': 6899, 'classes': 2323, 'iso_tests': 4576, 'isomorphic_to_representative': 4576, 'duplicates': 2} seconds 283.84
+progress {'draws': 6951, 'distinct_pairs': 6949, 'tested': 6949, 'classes': 2328, 'iso_tests': 4621, 'isomorphic_to_representative': 4621, 'duplicates': 2} seconds 286.78
+progress {'draws': 7001, 'distinct_pairs': 6999, 'tested': 6999, 'classes': 2341, 'iso_tests': 4658, 'isomorphic_to_representative': 4658, 'duplicates': 2} seconds 289.98
+progress {'draws': 7051, 'distinct_pairs': 7049, 'tested': 7049, 'classes': 2355, 'iso_tests': 4694, 'isomorphic_to_representative': 4694, 'duplicates': 2} seconds 291.91
+progress {'draws': 7101, 'distinct_pairs': 7099, 'tested': 7099, 'classes': 2366, 'iso_tests': 4733, 'isomorphic_to_representative': 4733, 'duplicates': 2} seconds 295.04
+progress {'draws': 7151, 'distinct_pairs': 7149, 'tested': 7149, 'classes': 2377, 'iso_tests': 4772, 'isomorphic_to_representative': 4772, 'duplicates': 2} seconds 298.05
+progress {'draws': 7201, 'distinct_pairs': 7199, 'tested': 7199, 'classes': 2389, 'iso_tests': 4810, 'isomorphic_to_representative': 4810, 'duplicates': 2} seconds 301.62
+progress {'draws': 7251, 'distinct_pairs': 7249, 'tested': 7249, 'classes': 2401, 'iso_tests': 4848, 'isomorphic_to_representative': 4848, 'duplicates': 2} seconds 303.66
+progress {'draws': 7301, 'distinct_pairs': 7299, 'tested': 7299, 'classes': 2417, 'iso_tests': 4882, 'isomorphic_to_representative': 4882, 'duplicates': 2} seconds 306.83
+progress {'draws': 7351, 'distinct_pairs': 7349, 'tested': 7349, 'classes': 2425, 'iso_tests': 4924, 'isomorphic_to_representative': 4924, 'duplicates': 2} seconds 308.1
+progress {'draws': 7401, 'distinct_pairs': 7399, 'tested': 7399, 'classes': 2434, 'iso_tests': 4965, 'isomorphic_to_representative': 4965, 'duplicates': 2} seconds 310.31
+progress {'draws': 7451, 'distinct_pairs': 7449, 'tested': 7448, 'classes': 2445, 'iso_tests': 5003, 'isomorphic_to_representative': 5003, 'duplicates': 2, 'poset_cap_skips': 1} seconds 311.98
+progress {'draws': 7501, 'distinct_pairs': 7499, 'tested': 7498, 'classes': 2460, 'iso_tests': 5038, 'isomorphic_to_representative': 5038, 'duplicates': 2, 'poset_cap_skips': 1} seconds 314.09
+progress {'draws': 7551, 'distinct_pairs': 7549, 'tested': 7548, 'classes': 2468, 'iso_tests': 5080, 'isomorphic_to_representative': 5080, 'duplicates': 2, 'poset_cap_skips': 1} seconds 317.02
+progress {'draws': 7601, 'distinct_pairs': 7599, 'tested': 7598, 'classes': 2478, 'iso_tests': 5120, 'isomorphic_to_representative': 5120, 'duplicates': 2, 'poset_cap_skips': 1} seconds 318.46
+progress {'draws': 7651, 'distinct_pairs': 7649, 'tested': 7648, 'classes': 2491, 'iso_tests': 5157, 'isomorphic_to_representative': 5157, 'duplicates': 2, 'poset_cap_skips': 1} seconds 320.6
+progress {'draws': 7701, 'distinct_pairs': 7699, 'tested': 7698, 'classes': 2508, 'iso_tests': 5190, 'isomorphic_to_representative': 5190, 'duplicates': 2, 'poset_cap_skips': 1} seconds 323.58
+progress {'draws': 7751, 'distinct_pairs': 7749, 'tested': 7748, 'classes': 2522, 'iso_tests': 5226, 'isomorphic_to_representative': 5226, 'duplicates': 2, 'poset_cap_skips': 1} seconds 325.68
+progress {'draws': 7801, 'distinct_pairs': 7799, 'tested': 7798, 'classes': 2543, 'iso_tests': 5255, 'isomorphic_to_representative': 5255, 'duplicates': 2, 'poset_cap_skips': 1} seconds 327.91
+progress {'draws': 7851, 'distinct_pairs': 7849, 'tested': 7848, 'classes': 2560, 'iso_tests': 5288, 'isomorphic_to_representative': 5288, 'duplicates': 2, 'poset_cap_skips': 1} seconds 329.35
+progress {'draws': 7901, 'distinct_pairs': 7899, 'tested': 7898, 'classes': 2570, 'iso_tests': 5328, 'isomorphic_to_representative': 5328, 'duplicates': 2, 'poset_cap_skips': 1} seconds 331.86
+progress {'draws': 7951, 'distinct_pairs': 7949, 'tested': 7948, 'classes': 2582, 'iso_tests': 5366, 'isomorphic_to_representative': 5366, 'duplicates': 2, 'poset_cap_skips': 1} seconds 334.25
+progress {'draws': 8001, 'distinct_pairs': 7999, 'tested': 7998, 'classes': 2592, 'iso_tests': 5406, 'isomorphic_to_representative': 5406, 'duplicates': 2, 'poset_cap_skips': 1} seconds 338.91
+progress {'draws': 8051, 'distinct_pairs': 8049, 'tested': 8048, 'classes': 2606, 'iso_tests': 5442, 'isomorphic_to_representative': 5442, 'duplicates': 2, 'poset_cap_skips': 1} seconds 340.37
+progress {'draws': 8101, 'distinct_pairs': 8099, 'tested': 8098, 'classes': 2616, 'iso_tests': 5482, 'isomorphic_to_representative': 5482, 'duplicates': 2, 'poset_cap_skips': 1} seconds 343.14
+progress {'draws': 8151, 'distinct_pairs': 8149, 'tested': 8148, 'classes': 2634, 'iso_tests': 5514, 'isomorphic_to_representative': 5514, 'duplicates': 2, 'poset_cap_skips': 1} seconds 345.42
+progress {'draws': 8201, 'distinct_pairs': 8199, 'tested': 8198, 'classes': 2644, 'iso_tests': 5554, 'isomorphic_to_representative': 5554, 'duplicates': 2, 'poset_cap_skips': 1} seconds 348.29
+progress {'draws': 8251, 'distinct_pairs': 8248, 'tested': 8247, 'classes': 2656, 'iso_tests': 5591, 'isomorphic_to_representative': 5591, 'duplicates': 3, 'poset_cap_skips': 1} seconds 350.39
+progress {'draws': 8301, 'distinct_pairs': 8298, 'tested': 8297, 'classes': 2672, 'iso_tests': 5625, 'isomorphic_to_representative': 5625, 'duplicates': 3, 'poset_cap_skips': 1} seconds 352.49
+progress {'draws': 8351, 'distinct_pairs': 8348, 'tested': 8347, 'classes': 2682, 'iso_tests': 5665, 'isomorphic_to_representative': 5665, 'duplicates': 3, 'poset_cap_skips': 1} seconds 354.55
+progress {'draws': 8401, 'distinct_pairs': 8398, 'tested': 8397, 'classes': 2695, 'iso_tests': 5702, 'isomorphic_to_representative': 5702, 'duplicates': 3, 'poset_cap_skips': 1} seconds 355.6
+progress {'draws': 8451, 'distinct_pairs': 8448, 'tested': 8447, 'classes': 2710, 'iso_tests': 5737, 'isomorphic_to_representative': 5737, 'duplicates': 3, 'poset_cap_skips': 1} seconds 357.23
+progress {'draws': 8501, 'distinct_pairs': 8498, 'tested': 8497, 'classes': 2718, 'iso_tests': 5779, 'isomorphic_to_representative': 5779, 'duplicates': 3, 'poset_cap_skips': 1} seconds 358.55
+progress {'draws': 8551, 'distinct_pairs': 8548, 'tested': 8547, 'classes': 2729, 'iso_tests': 5818, 'isomorphic_to_representative': 5818, 'duplicates': 3, 'poset_cap_skips': 1} seconds 363.04
+progress {'draws': 8601, 'distinct_pairs': 8598, 'tested': 8597, 'classes': 2741, 'iso_tests': 5856, 'isomorphic_to_representative': 5856, 'duplicates': 3, 'poset_cap_skips': 1} seconds 365.08
+progress {'draws': 8651, 'distinct_pairs': 8648, 'tested': 8647, 'classes': 2756, 'iso_tests': 5891, 'isomorphic_to_representative': 5891, 'duplicates': 3, 'poset_cap_skips': 1} seconds 367.58
+progress {'draws': 8701, 'distinct_pairs': 8698, 'tested': 8697, 'classes': 2769, 'iso_tests': 5928, 'isomorphic_to_representative': 5928, 'duplicates': 3, 'poset_cap_skips': 1} seconds 369.99
+progress {'draws': 8751, 'distinct_pairs': 8748, 'tested': 8747, 'classes': 2790, 'iso_tests': 5957, 'isomorphic_to_representative': 5957, 'duplicates': 3, 'poset_cap_skips': 1} seconds 371.71
+progress {'draws': 8801, 'distinct_pairs': 8798, 'tested': 8797, 'classes': 2803, 'iso_tests': 5994, 'isomorphic_to_representative': 5994, 'duplicates': 3, 'poset_cap_skips': 1} seconds 374.93
+progress {'draws': 8851, 'distinct_pairs': 8848, 'tested': 8847, 'classes': 2817, 'iso_tests': 6030, 'isomorphic_to_representative': 6030, 'duplicates': 3, 'poset_cap_skips': 1} seconds 376.99
+progress {'draws': 8901, 'distinct_pairs': 8898, 'tested': 8897, 'classes': 2824, 'iso_tests': 6073, 'isomorphic_to_representative': 6073, 'duplicates': 3, 'poset_cap_skips': 1} seconds 379.65
+progress {'draws': 8951, 'distinct_pairs': 8948, 'tested': 8947, 'classes': 2835, 'iso_tests': 6112, 'isomorphic_to_representative': 6112, 'duplicates': 3, 'poset_cap_skips': 1} seconds 381.6
+progress {'draws': 9001, 'distinct_pairs': 8998, 'tested': 8997, 'classes': 2849, 'iso_tests': 6148, 'isomorphic_to_representative': 6148, 'duplicates': 3, 'poset_cap_skips': 1} seconds 383.5
+progress {'draws': 9051, 'distinct_pairs': 9048, 'tested': 9047, 'classes': 2858, 'iso_tests': 6189, 'isomorphic_to_representative': 6189, 'duplicates': 3, 'poset_cap_skips': 1} seconds 386.56
+progress {'draws': 9101, 'distinct_pairs': 9098, 'tested': 9097, 'classes': 2870, 'iso_tests': 6227, 'isomorphic_to_representative': 6227, 'duplicates': 3, 'poset_cap_skips': 1} seconds 388.73
+progress {'draws': 9151, 'distinct_pairs': 9148, 'tested': 9147, 'classes': 2883, 'iso_tests': 6264, 'isomorphic_to_representative': 6264, 'duplicates': 3, 'poset_cap_skips': 1} seconds 390.14
+progress {'draws': 9201, 'distinct_pairs': 9198, 'tested': 9197, 'classes': 2892, 'iso_tests': 6305, 'isomorphic_to_representative': 6305, 'duplicates': 3, 'poset_cap_skips': 1} seconds 405.93
+progress {'draws': 9251, 'distinct_pairs': 9248, 'tested': 9247, 'classes': 2904, 'iso_tests': 6343, 'isomorphic_to_representative': 6343, 'duplicates': 3, 'poset_cap_skips': 1} seconds 408.8
+progress {'draws': 9301, 'distinct_pairs': 9298, 'tested': 9297, 'classes': 2918, 'iso_tests': 6379, 'isomorphic_to_representative': 6379, 'duplicates': 3, 'poset_cap_skips': 1} seconds 410.69
+progress {'draws': 9351, 'distinct_pairs': 9348, 'tested': 9347, 'classes': 2927, 'iso_tests': 6420, 'isomorphic_to_representative': 6420, 'duplicates': 3, 'poset_cap_skips': 1} seconds 413.95
+progress {'draws': 9401, 'distinct_pairs': 9398, 'tested': 9397, 'classes': 2942, 'iso_tests': 6455, 'isomorphic_to_representative': 6455, 'duplicates': 3, 'poset_cap_skips': 1} seconds 417.12
+progress {'draws': 9451, 'distinct_pairs': 9448, 'tested': 9447, 'classes': 2958, 'iso_tests': 6489, 'isomorphic_to_representative': 6489, 'duplicates': 3, 'poset_cap_skips': 1} seconds 419.28
+progress {'draws': 9501, 'distinct_pairs': 9498, 'tested': 9497, 'classes': 2966, 'iso_tests': 6531, 'isomorphic_to_representative': 6531, 'duplicates': 3, 'poset_cap_skips': 1} seconds 420.91
+progress {'draws': 9551, 'distinct_pairs': 9548, 'tested': 9547, 'classes': 2978, 'iso_tests': 6569, 'isomorphic_to_representative': 6569, 'duplicates': 3, 'poset_cap_skips': 1} seconds 423.58
+progress {'draws': 9601, 'distinct_pairs': 9598, 'tested': 9597, 'classes': 2985, 'iso_tests': 6612, 'isomorphic_to_representative': 6612, 'duplicates': 3, 'poset_cap_skips': 1} seconds 427.18
+progress {'draws': 9651, 'distinct_pairs': 9648, 'tested': 9647, 'classes': 2999, 'iso_tests': 6648, 'isomorphic_to_representative': 6648, 'duplicates': 3, 'poset_cap_skips': 1} seconds 428.58
+progress {'draws': 9701, 'distinct_pairs': 9698, 'tested': 9697, 'classes': 3013, 'iso_tests': 6684, 'isomorphic_to_representative': 6684, 'duplicates': 3, 'poset_cap_skips': 1} seconds 429.85
+progress {'draws': 9751, 'distinct_pairs': 9748, 'tested': 9747, 'classes': 3024, 'iso_tests': 6723, 'isomorphic_to_representative': 6723, 'duplicates': 3, 'poset_cap_skips': 1} seconds 431.23
+progress {'draws': 9801, 'distinct_pairs': 9798, 'tested': 9797, 'classes': 3035, 'iso_tests': 6762, 'isomorphic_to_representative': 6762, 'duplicates': 3, 'poset_cap_skips': 1} seconds 432.56
+progress {'draws': 9851, 'distinct_pairs': 9848, 'tested': 9847, 'classes': 3049, 'iso_tests': 6798, 'isomorphic_to_representative': 6798, 'duplicates': 3, 'poset_cap_skips': 1} seconds 434.77
+progress {'draws': 9901, 'distinct_pairs': 9898, 'tested': 9897, 'classes': 3065, 'iso_tests': 6832, 'isomorphic_to_representative': 6832, 'duplicates': 3, 'poset_cap_skips': 1} seconds 438.3
+progress {'draws': 9951, 'distinct_pairs': 9948, 'tested': 9947, 'classes': 3075, 'iso_tests': 6872, 'isomorphic_to_representative': 6872, 'duplicates': 3, 'poset_cap_skips': 1} seconds 441.82
+FINAL {"counts": {"draws": 10000, "distinct_pairs": 9997, "tested": 9996, "classes": 3083, "iso_tests": 6913, "isomorphic_to_representative": 6913, "duplicates": 3, "poset_cap_skips": 1}, "blocks_profile": {"8": 2038, "9": 1977, "10": 1974, "11": 1976, "12": 2031}, "max_realizations": 29, "seconds": 443.901877958, "rss_bytes": 1614888960}

@@ -1,0 +1,7 @@
+CASE 9.16 blocks 18 C1_C2 [(True, True), (True, True)]
+mask 0 {"blocks": 18, "realizations": 1, "standard": 1, "extra": 0, "groups": 27, "sumfree": true, "reduced": true, "elements": 9840, "raw_families": 9900}
+mask 1 {"blocks": 19, "realizations": 1, "standard": 1, "extra": 0, "groups": 26, "sumfree": true, "reduced": true, "elements": 9840, "raw_families": 9900}
+mask 2 {"blocks": 19, "realizations": 1, "standard": 1, "extra": 0, "groups": 26, "sumfree": true, "reduced": true, "elements": 9840, "raw_families": 9900}
+mask 3 {"blocks": 20, "realizations": 2, "standard": 1, "extra": 1, "groups": 47, "sumfree": true, "reduced": true, "elements": 29037, "raw_families": 29898}
+extra_realization ((10, 119, 505), (11, 119, 504), (40, 42, 119, 317), (40, 198), (40, 317), (119, 160, 317), (119, 160, 317))
+new_special_groups [(10, 119, 505), (11, 119, 504), (40, 198), (40, 317)]
