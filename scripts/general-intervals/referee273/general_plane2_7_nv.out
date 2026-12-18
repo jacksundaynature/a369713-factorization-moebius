@@ -1,0 +1,9 @@
+completed_n 2 {'intervals': 36}
+completed_n 3 {'intervals': 145, 'u3_trivial_whole': 8}
+completed_n 4 {'intervals': 723, 'u3_trivial_whole': 8}
+completed_n 5 {'intervals': 3593, 'u3_trivial_whole': 8, 'u3_C1_C2': 239, 'non_value_injective': 98, 'automorphisms': 440, 'simple_preserving': 420, 'local_gluings': 400, 'nv_simple_preserving': 420, 'nv_preserves_realizations': 400, 'kernel_nontrivial': 0}
+completed_n 6 {'intervals': 12718, 'u3_trivial_whole': 8, 'u3_C1_C2': 827, 'non_value_injective': 365, 'automorphisms': 2962, 'simple_preserving': 2902, 'local_gluings': 2882, 'nv_simple_preserving': 2902, 'nv_preserves_realizations': 2882, 'kernel_nontrivial': 0}
+completed_n 7 {'intervals': 49252, 'u3_trivial_whole': 8, 'u3_C1_C2': 4085, 'non_value_injective': 2652, 'automorphisms': 13842, 'simple_preserving': 11246, 'local_gluings': 10824, 'nv_simple_preserving': 11246, 'nv_preserves_realizations': 10824, 'kernel_nontrivial': 0}
+COUNTS {'intervals': 49252, 'u3_trivial_whole': 8, 'u3_C1_C2': 4085, 'non_value_injective': 2652, 'automorphisms': 13842, 'simple_preserving': 11246, 'local_gluings': 10824, 'nv_simple_preserving': 11246, 'nv_preserves_realizations': 10824, 'kernel_nontrivial': 0}
+MISMATCHES 0
+SECONDS 77.743

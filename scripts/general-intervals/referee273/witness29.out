@@ -1,0 +1,24 @@
+== 2.2 witness W [1, 2, 3, 4, 4, 6, 6] y [5, 7, 14]
+sumfree True reduced True value_injective False
+realizations [['14', '266', '34'], ['16', '23', '446']]
+M ['14', '16', '23', '26', '266', '34', '44', '446', '46', '66'] sums [5, 7, 8, 10, 12, 14]
+size 29 rank_sizes ((0, 1), (1, 8), (2, 12), (3, 7), (4, 1)) covers 63
+automorphisms 72 simple_preserving 8 local(via iso) 8 local(direct psi search) 8
+simple_preserving_and_realization_preserving 8
+element_orders [(1, 1), (2, 21), (3, 8), (4, 18), (6, 24)]
+splittings(P1,P2) []
+coatoms [(((1,), (4,), (7,), (14,)), 3), (((1,), (5,), (6,), (14,)), 3), (((2,), (3,), (7,), (14,)), 3), (((2,), (5,), (7,), (12,)), 3), (((3,), (4,), (5,), (14,)), 3), (((4,), (5,), (7,), (10,)), 3), (((5,), (6,), (7,), (8,)), 6)]
+z [((5,), (6,), (7,), (8,))]
+components_after_deleting_bottom_top_z [13, 13]
+rank3_subinterval_sizes [(8, 14), (14, 1)]
+non_simple_preserving_automorphisms 64
+== 2.1 example W [1, 3, 3, 3, 5] y [6, 9]
+sumfree True reduced True value_injective False
+realizations [['135', '33'], ['15', '333']]
+M ['13', '135', '15', '33', '333', '35'] sums [4, 6, 8, 9]
+size 11 rank_sizes ((0, 1), (1, 4), (2, 5), (3, 1)) covers 19
+automorphisms 6 simple_preserving 6 local(via iso) 2 local(direct psi search) 2
+simple_preserving_and_realization_preserving 2
+element_orders [(1, 1), (2, 3), (3, 2)]
+splittings(P1,P2) []
+SECONDS 19.29

@@ -1,0 +1,14 @@
+counts_by_(blocks,value_injective) [((5, False), 153), ((5, True), 2094), ((6, False), 40), ((6, True), 4652)]
+non_VI_5block 153 types [('A', 34), ('B', 53), ('C', 36), ('D', 10), ('E', 20)]
+isomorphism_classes_total 12
+classes_containing_nonVI_5block 4
+  class size 20 kinds {(5, False): 20} types {'E': 20} elems 11
+    pairs 190 without_local_gluing 0
+  class size 89 kinds {(5, False): 89} types {'B': 53, 'C': 36} elems 13
+    pairs 3916 without_local_gluing 0
+  class size 34 kinds {(5, False): 34} types {'A': 34} elems 15
+    pairs 561 without_local_gluing 0
+  class size 10 kinds {(5, False): 10} types {'D': 10} elems 11
+    pairs 45 without_local_gluing 0
+MISMATCHES 0
+SECONDS 4.52
