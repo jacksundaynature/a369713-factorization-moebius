@@ -1,6 +1,6 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 10, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 11, 2026-12-18). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
@@ -40,6 +40,9 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 9.13 | rank three, classes of two or three elements: the conjecture holds; five types | no | referee: all five-block cases for values 1 to 12 and in N^2 | yes (Claude refereeing Codex) | hand |
 | Example 9.14, Remark 9.15 | 29 elements, 72 automorphisms, 8 local gluings | | referee | yes | |
 | Example 9.16 | after one replacement a second separated group need not be separated | | `two_groups_example.py` (found by one AI instance, recomputed by another with its own program) | no | 18 blocks; 9,840 against 29,037 elements |
+| Theorem 9.17 | an isomorphism comes from a local gluing iff it preserves simple elements (both directions) and realizations | no | referee: four exhaustive ranges, about 146,000 isomorphisms | yes (Claude refereeing Codex) | hand |
+| Theorem 9.18 | rank at most four, classes of two or three elements | no | referee | yes | hand |
+| Remark 9.19 | what remains of the conjecture; 69 final types in rank four | | computation only (Codex; table recomputed by the referee) | yes | |
 | Conjecture 7.1, "only if" | | | no counterexample in the ranges of Section 7 (`conjecture/results.txt`) | | **conjecture, not proved** |
 
 How the Lean statements correspond to the paper (hypotheses that are implicit in the paper, such as "0 is not a value") is described in [`../../lean/general-intervals/README.md`](../../lean/general-intervals/README.md).
@@ -55,4 +58,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 10, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 11, 2026-12-18, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.

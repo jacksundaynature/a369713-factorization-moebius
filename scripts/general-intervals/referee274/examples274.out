@@ -1,0 +1,7 @@
+6.2 size 11 sumfree True reals 2 (Aut,SP,RP,local)= (6, 6, 2, 2)
+9.5 k=1 size 17 sumfree True reals 2 (Aut,SP,RP,local)= (6, 6, 2, 2)
+9.5 k=2 size 23 sumfree True reals 2 (Aut,SP,RP,local)= (6, 6, 2, 2)
+9.7 size 11 sumfree True reals 2 (Aut,SP,RP,local)= (4, 2, 2, 2)
+9.14 size 29 sumfree True reals 2 (Aut,SP,RP,local)= (72, 8, 8, 8)
+pitfall size 11 sumfree True reals 1 (Aut,SP,RP,local)= (1, 1, 1, 1)
+pitfall: L<Y True L<X True LC(Y) [((1,), (2,), (3,))] LC(X) [((1,), (1,), (4,)), ((1,), (2,), (3,)), ((2,), (2,), (2,))]
