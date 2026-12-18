@@ -1,0 +1,9 @@
+witnesses read 8144 distinct 8144
+valid 8144 invalid 0 noninjective 3958
+isomorphism classes 163 noninjective classes 123 value-injective classes 40
+classes mixing VI and non-VI 0
+noninjective classes by |W| {5: 8, 6: 56, 7: 51, 8: 8} with nonconstant |W| 0
+gluing tests 3835 found and verified 3835 verify failures 0
+noninjective classes by number of local-gluing components {1: 123}
+realization-count distribution over classes {1: 52, 2: 73, 3: 36, 4: 2}
+elapsed 8.1 s

@@ -1,0 +1,1 @@
+RESULT {"n": 5, "start": 0, "stop": null, "stats": {"base_realizations": 16, "admissible_spaces": 40, "spaces_tried": 338, "rejected_sumfree": 126}, "elapsed": 0.147, "maxrss": 17399808} records 40

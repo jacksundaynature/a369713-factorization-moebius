@@ -1,0 +1,31 @@
+TOTAL {"presentations": 8144, "injective": 4186, "noninjective": 3958, "iso_classes": 163, "components": 163, "unresolved": 0, "base_realizations": 4186, "admissible_spaces": 18167}
+SHAPE ((2, 2, 2, 2),) {"presentations": 3540, "noninjective": 1330, "classes": 13, "noninjective_classes": 8, "components": 13}
+SHAPE ((3, 2, 2),) {"presentations": 3837, "noninjective": 2213, "classes": 64, "noninjective_classes": 51, "components": 64}
+SHAPE ((3, 3),) {"presentations": 221, "noninjective": 93, "classes": 28, "noninjective_classes": 15, "components": 28}
+SHAPE ((3, 3), (4, 2)) {"presentations": 176, "noninjective": 176, "classes": 17, "noninjective_classes": 17, "components": 17}
+SHAPE ((4, 2),) {"presentations": 330, "noninjective": 122, "classes": 38, "noninjective_classes": 24, "components": 38}
+SHAPE ((5,),) {"presentations": 40, "noninjective": 24, "classes": 15, "noninjective_classes": 8, "components": 15}
+LOCAL_GLUING_COMPONENTS 176
+DIAGRAM_INVARIANTS_CONSTANT_ON_ALL_CLASSES 163
+CLASSES_BY_INJECTIVITY {'injective': 40, 'noninjective': 123}
+CLASSES_BY_RHO {1: 52, 2: 73, 3: 36, 4: 2}
+PRESENTATIONS_BY_RHO {1: 4226, 2: 3388, 3: 521, 4: 9}
+PROPER_NONTRIVIAL_FIBERS 2828
+FIVE_BLOCK_MULTIPLICITIES [((5,), 1), ((4, 1), 1), ((3, 2), 1), ((3, 1, 1), 2), ((2, 2, 1), 2), ((2, 1, 1, 1), 4), ((1, 1, 1, 1, 1), 4)]
+NONINJECTIVE_CLASS_BLOCK_COUNTS {(5,): 8, (6,): 56, (7,): 51, (8,): 8}
+REALIZATION_TYPES 8066 WITH_MULTIPLE_FIBER_TYPES 52 MAX_FIBER_TYPES_PER_REALIZATION_TYPE 12
+ALL_COUNTS {"iso_tests": 9852, "glue_tests": 14268, "edges_i": 7968, "nf_tests": 13, "edges_iv-i-iv": 13, "replacement_candidates": 319, "legal_replacements": 144, "legal_splittings": 20029}
+FIBER_EXAMPLE {"w": [11, 12, 12, 13, 30], "y": [78], "reduced": true, "sumfree": true, "rho": 1, "D": 36, "profile": [1, 7, 16, 10, 1], "nontrivial": [{"z": [24, 54], "families": [[[11, 13, 30], [12, 12]], [[11, 13], [12, 12, 30]]]}]}
+FIBER_EXAMPLE {"w": [11, 12, 12, 14, 30], "y": [79], "reduced": true, "sumfree": true, "rho": 1, "D": 36, "profile": [1, 7, 16, 11, 1], "nontrivial": []}
+CLASS_REP_NONSEQUALITY_PASS 83
+NOT_SEEN_IN_1_TO_12 {"w": [1, 21026, 3069651, 3069796, 6118421, 6139446], "y": [6139447, 12278894], "rho": 3, "D": 74, "profile": [1, 15, 33, 16, 1], "iso": 21, "injective": false, "key": [[1, 1, 1, 1, 1, 1], [[[0, 1, 4, 5], [2, 3]], [[0, 2, 3, 5], [1, 4]], [[0, 5], [1, 2, 3, 4]]], [[[[0, 1, 4], [2, 3]], [[0, 2, 3], [1, 4]]], [[[0, 1, 5], [2, 3]], [[0, 5], [1, 2, 3]]], [[[0, 2, 5], [1, 4]], [[0, 5], [1, 2, 4]]], [[[0, 3, 5], [1, 4]], [[0, 5], [1, 3, 4]]], [[[0, 4, 5], [2, 3]], [[0, 5], [2, 3, 4]]], [[[1, 4], [2, 3, 5]], [[1, 4, 5], [2, 3]]]]]}
+ENUM_RESOURCES 5 0.147 17399808
+ENUM_RESOURCES 6 2.635 50348032
+ENUM_RESOURCES 7 155.709 166100992
+ENUM_RESOURCES 8 77.336 153567232
+RESOURCES rank4-census.json 22.775 386301952
+RESOURCES rank4-audit-initial.json 26.135 231473152
+RESOURCES rank4-audit.json 26.497 232357888
+RESOURCES rank4-catalog-check.json 4.066 73498624
+RESOURCES crosscheck-1-8.json 14.493 77676544
+RESOURCES crosscheck-1-12.json 305.974 99090432

@@ -1,0 +1,14 @@
+PROGRESS 6 24 records 110 elapsed 1.401
+PROGRESS 6 49 records 171 elapsed 1.575
+PROGRESS 6 74 records 224 elapsed 1.71
+PROGRESS 6 99 records 295 elapsed 1.943
+PROGRESS 6 124 records 346 elapsed 2.084
+PROGRESS 6 149 records 407 elapsed 2.22
+PROGRESS 6 174 records 458 elapsed 2.283
+PROGRESS 6 199 records 500 elapsed 2.312
+PROGRESS 6 224 records 559 elapsed 2.481
+PROGRESS 6 249 records 600 elapsed 2.538
+PROGRESS 6 274 records 643 elapsed 2.582
+PROGRESS 6 299 records 680 elapsed 2.616
+PROGRESS 6 324 records 715 elapsed 2.633
+RESULT {"n": 6, "start": 0, "stop": null, "stats": {"base_realizations": 336, "admissible_spaces": 1186, "spaces_tried": 14999, "rejected_sumfree": 2642}, "elapsed": 2.635, "maxrss": 50348032} records 727

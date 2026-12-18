@@ -1,0 +1,6 @@
+LOADED 8144
+ISO 163 {'iso_tests': 9852}
+AFTER_LOCAL_NORMAL 163 {'iso_tests': 9852, 'glue_tests': 14268, 'edges_i': 7968, 'nf_tests': 13, 'edges_iv-i-iv': 13}
+AFTER_REPLACEMENTS 163 {'iso_tests': 9852, 'glue_tests': 14268, 'edges_i': 7968, 'nf_tests': 13, 'edges_iv-i-iv': 13, 'replacement_candidates': 319, 'legal_replacements': 144}
+AFTER_SPLITTINGS 163 {'iso_tests': 9852, 'glue_tests': 14268, 'edges_i': 7968, 'nf_tests': 13, 'edges_iv-i-iv': 13, 'replacement_candidates': 319, 'legal_replacements': 144, 'legal_splittings': 20029}
+RESULT {"table": [{"n": 5, "presentations": 40, "noninjective": 24, "iso_classes": 15, "components": 15}, {"n": 6, "presentations": 727, "noninjective": 391, "iso_classes": 83, "components": 83}, {"n": 7, "presentations": 3837, "noninjective": 2213, "iso_classes": 64, "components": 64}, {"n": 8, "presentations": 3540, "noninjective": 1330, "iso_classes": 13, "components": 13}], "counts": {"iso_tests": 9852, "glue_tests": 14268, "edges_i": 7968, "nf_tests": 13, "edges_iv-i-iv": 13, "replacement_candidates": 319, "legal_replacements": 144, "legal_splittings": 20029}, "iso_classes": 163, "components": 163, "unresolved": [], "elapsed": 22.775, "maxrss": 386301952}

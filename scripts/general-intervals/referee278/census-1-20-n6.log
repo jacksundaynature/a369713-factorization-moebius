@@ -1,0 +1,11 @@
+done n=6 elapsed 965.1 s
+RANGE values 1..20, |W| 6..6
+n=6 valid 1444008 noninjective 172940 multiple-realizations 163148 classes-encountered 83 noninjective-classes 56
+TOTAL valid 1444008 classes 83 noninjective classes 56 value-injective classes 27
+classes mixing VI and non-VI: 0
+noninjective classes whose |W| is not constant: 0
+Lemma 1 fibre-size violations: 0
+iso tests 1443925 gluing tests 172884 gluings found and verified 172884 verification failures 0
+noninjective classes by number of local-gluing components: {1: 56}
+realization-count distribution over classes: {1: 31, 2: 44, 3: 8}
+elapsed 965.1 s maxrss 17072128
