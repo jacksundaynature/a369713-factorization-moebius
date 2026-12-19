@@ -32,6 +32,9 @@
 > classification remain open. AI-produced and AI-refereed (Claude); **no human has verified it; novelty is not
 > established** (the family (a,1^j) and its recurrences are known from Griffiths–Mező 2010).
 
+> **Paper 7 (2026-12-19): [Incense games and partitions of multisets: counting the answers of kumikō](papers/kumiko/paper.md).**
+> An application paper: the Japanese incense games (kumikō) modelled as words on a multiset, with answer counts, the reading of an answer as a factorization (the known quotient of the partition lattice by a Young subgroup), the probabilities of the 52 Genji-kō diagrams and a theorem on the most probable diagram. Most tools are standard and are credited as such in the paper. AI-written, refereed once by an AI system of a different model family (OpenAI Codex, `reviews/ANS-284-codex-kumiko.md`); nothing is in Lean; **no human has verified it**, including the descriptions of the rules, which come from public sources and are not an official statement of any school. Programs: `scripts/kumiko/`.
+
 For n > 1, order the factorizations of n (multisets of integers > 1 with product n) by refinement, with the
 one-factor factorization {n} on top, and let μ_n(x) := μ(x, {n}) be the Möbius function. OEIS A369713 lists
 a(n) = Σ_x |μ_n(x)|. The open question (as posed in the Left to Solve statement `oeis-a369713`) is whether
