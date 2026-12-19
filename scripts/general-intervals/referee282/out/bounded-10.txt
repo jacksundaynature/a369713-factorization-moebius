@@ -1,0 +1,8 @@
+5 {'pairs': 816, 'types_found': 35, 'not_in_mine': 0, 'examples': []} t=1
+6 {'pairs': 20518, 'types_found': 645, 'not_in_mine': 0, 'examples': []} t=3
+7 {'pairs': 109785, 'types_found': 2983, 'not_in_mine': 0, 'examples': []} t=15
+8 {'pairs': 165743, 'types_found': 3054, 'not_in_mine': 0, 'examples': []} t=33
+
+real	0m32.819s
+user	0m32.468s
+sys	0m0.334s

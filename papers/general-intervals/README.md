@@ -1,6 +1,6 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 18, 2026-12-19). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 19, 2026-12-19). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
@@ -52,7 +52,7 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 9.26 | the equivalence of Conjecture 9.22 is decidable | no | not implemented | yes | hand |
 | Theorem 9.27 | rank at most three: 1, 3, 15 isomorphism types; Conjecture 9.22 holds there | no | three independent censuses (values 1 to 8, 1 to 10, vectors in N^2) | yes (Claude refereeing Codex) | hand (uses Theorem 9.13 and [P5, Theorem 1.1]) |
 | Example 9.28 | search for counterexamples where (C3) fails: none in 4,774 intervals | | 19-block example recomputed by the coordinator; the rest by Codex only | no | numerical, structured samples |
-| Theorem 9.30 | rank four: 8,144 enriched types, 163 isomorphism types; Conjecture 9.22 holds there | no | finite part computed twice (Codex, referee); list of types from one program; bounded censuses by three programs | yes (Claude refereeing Codex) | **computer-assisted**: hand proof of completeness + finite computation |
+| Theorem 9.30 | rank four: 8,144 enriched types, 163 isomorphism types; Conjecture 9.22 holds there | no | finite part computed twice (Codex, referee); list of types enumerated by two programs written independently (Codex; Claude, version 19); bounded censuses by three programs | yes (Claude refereeing Codex) | **computer-assisted**: hand proof of completeness + finite computation |
 | Proposition 9.31 | rank at most four: (C1), (C2) imply value-injective | no | all replacements in the census | yes | hand |
 | Proposition 9.32 | rank four, not value-injective: equivalence = local gluing | no | referee's censuses | yes | hand |
 | Theorem 9.33 | **Conjecture 9.22 is false in rank five**: seven pairs in three isomorphism classes, pairwise not equivalent | no | recomputed by the coordinator and by the referee, independently | yes (Claude refereeing Codex, asked to break it) | hand |
@@ -83,4 +83,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 18, 2026-12-19, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 19, 2026-12-19, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.

@@ -1,0 +1,5 @@
+5 {'codex_records': 40, 'codex_bad': [], 'codex_bad_count': 0, 'codex_distinct_types': 40, 'codex_nonVI': 24, 'mine': 40, 'mine_distinct': 40, 'only_codex': 0, 'only_mine': 0}
+6 {'codex_records': 727, 'codex_bad': [], 'codex_bad_count': 0, 'codex_distinct_types': 727, 'codex_nonVI': 391, 'mine': 727, 'mine_distinct': 727, 'only_codex': 0, 'only_mine': 0}
+7 {'codex_records': 3837, 'codex_bad': [], 'codex_bad_count': 0, 'codex_distinct_types': 3837, 'codex_nonVI': 2213, 'mine': 3837, 'mine_distinct': 3837, 'only_codex': 0, 'only_mine': 0}
+8 {'codex_records': 3540, 'codex_bad': [], 'codex_bad_count': 0, 'codex_distinct_types': 3540, 'codex_nonVI': 1330, 'mine': 3540, 'mine_distinct': 3540, 'only_codex': 0, 'only_mine': 0}
+TOTAL {'codex': 8144, 'mine': 8144, 'common': 8144}
