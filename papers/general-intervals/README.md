@@ -1,13 +1,13 @@
 # General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture
 
-Read [paper.md](paper.md) (version 20, 2026-12-22). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
+Read [paper.md](paper.md) (version 21, 2026-12-22). GitHub-flavoured Markdown with MathJax. This is the sixth paper of the series; it continues [Paper 5](../intervals/paper.md).
 
 ## Status: read this first
 
 - **Written by AI (Anthropic Claude). No human has checked any proof, computation or formalization.**
 - **Not peer reviewed.** One AI referee of a different model family (OpenAI Codex) read version 1 ([ANS-269](../../reviews/ANS-269-codex-referee-general-intervals.md), [ANS-270](../../reviews/ANS-270-codex-check-finite-part.md)). Section 9 (version 6) was found by Codex ([ANS-271](../../reviews/ANS-271-codex-attack-conjecture-7-1.md)) and refereed by Claude ([note](../../reviews/ANS-271-referee-note.md)).
 - **Novelty is not established**; the literature was not searched beyond the searches reported in Paper 5.
-- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, holds in rank at most three (Theorem 9.27, version 14) and in rank four by a computer-assisted proof (Theorem 9.30, version 15), and **is false in rank five** (Theorem 9.33, version 16). Proposed replacement: Conjecture 9.39 (the interval determines the diagram D -> [W,y]; version 17), true in rank at most five (Theorem 9.45, computer-assisted, version 20) and in every rank for pairs without groups of five special shapes (Corollary 9.47); open in general.
+- **Conjecture 7.1 is false as stated** ("only if"; Example 9.20, version 12). The corrected statement, Conjecture 9.22, holds in rank at most three (Theorem 9.27, version 14) and in rank four by a computer-assisted proof (Theorem 9.30, version 15), and **is false in rank five** (Theorem 9.33, version 16). Proposed replacement: Conjecture 9.39 (the interval determines the diagram D -> [W,y]; version 17), true in rank at most five (Theorem 9.45, computer-assisted, version 20) and in every rank for pairs without groups of five special shapes (Corollary 9.47) or without lower intervals of type $\Delta$ (Corollary 9.50, version 21); open in general, and equivalent to the alignment of marks.
 
 ## Ledger: what supports each statement
 
@@ -61,7 +61,7 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Proposition 9.36 | pairs isolated at their branches: the diagram is assembled from the branches, and recovered from the interval in rank at least three | no | referee's censuses | yes (Claude refereeing Codex) | hand |
 | Theorem 9.37 | move (B): elementary realizations with equal signatures give isomorphic diagrams; connects the pairs of Theorem 9.33 | no | seven pairs checked by the referee | yes | hand |
 | Example 9.38 | branches alone do not determine the interval; an automorphism that does not lift to the diagram | no | recomputed by the referee | yes | hand |
-| Conjecture 9.39 | isomorphic reduced sum-free intervals have isomorphic diagrams | | no counterexample: rank five values 1 to 7 (referee, diagram isomorphism), values 1 to 6 (coordinator, invariants), larger catalogues by Codex only; complete in rank five (Theorem 9.45) | | **conjecture**; true in rank at most five |
+| Conjecture 9.39 | isomorphic reduced sum-free intervals have isomorphic diagrams | | no counterexample: rank five values 1 to 7 (referee, diagram isomorphism), values 1 to 6 (coordinator, invariants), larger catalogues by Codex only; complete in rank five (Theorem 9.45) | | **conjecture**; true in rank at most five and for intervals without lower intervals of type Delta |
 | Proposition 9.40 | lower intervals are diagrams of smaller pairs; in rank five isomorphisms preserve the sizes of proper fibres | no | referee: rank five, values 1 to 6 | yes (Claude refereeing Codex) | hand; the rank-five statement is computer-assisted (via 9.30) |
 | Theorem 9.41 | a lift of an interval isomorphism to the diagram is unique; local lifts glue | no | referee: 11,675 pairs | yes | hand |
 | Theorem 9.42 | flag simplicial sources: the interval determines the diagram | no | examples | yes | hand |
@@ -71,6 +71,11 @@ Levels: **Lean** (statement and proof checked by Lean 4 with Mathlib, standard a
 | Theorem 9.46 | an isomorphism comes from a local gluing iff it and its inverse preserve simple elements and it preserves marks (every rank) | no | 290 isomorphisms by Codex, about 660,000 by the author | yes (Codex, gaps of the first draft filled; [ANS-323](../../reviews/ANS-323-codex-lifting-theorem.md)) | hand; computer-assisted via 4.1 and 9.43 |
 | Corollary 9.47 | no groups aab, aaa, aaaa, aaab, aaaab: every isomorphism comes from a local gluing (every rank) | no | 157 isomorphisms by Codex | yes | as 9.46 |
 | Remark 9.48 | two statements that would imply Conjecture 9.39 | | ranks three to five, by the author only | partly | open |
+| Theorem 9.49 | an isomorphism lifts to the diagrams iff it preserves the marks (every rank); proof in [lifting.md](lifting.md) | no | four finite statements, by the author and again by Codex; tests in ranks five and six by Codex | yes (Codex, 14 corrections, then confirmed: [ANS-326](../../reviews/ANS-326-codex-referee-S.md), [ANS-328](../../reviews/ANS-328-codex-confirm-S.md)) | hand, with a small finite computation; computer-assisted via 4.1 and 9.43 |
+| Corollary 9.50 | Conjecture 9.39 is equivalent to the alignment of marks, and holds without lower intervals of type Delta (every rank) | no | | yes | as 9.49 |
+| Theorem 9.51 | two conditions under which a mark is preserved by every isomorphism | no | bounded ranges by the referee | yes (Claude refereeing Codex: [note](../../reviews/ANS-325-referee-note.md)) | (a) hand (via 9.27); (b) computer-assisted (via 9.30, 9.43) |
+| Theorem 9.52 | products of the intervals F_k: marks can be aligned | no | small cases by the referee | yes (Claude refereeing Codex) | hand, with 9.49 |
+| Remark 9.53 | the remaining configuration for Conjecture 9.39 | | | partly | open |
 | Remark 9.29 | an isomorphism cannot be corrected with the atom action fixed (Example 9.7) | no | automorphism counts by Codex | no | hand |
 | Conjecture 7.1, "only if" | | | | | **false as stated: Example 9.20** |
 
@@ -87,4 +92,4 @@ Section 8 of the paper lists the errors found before and after the review (an ea
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 20, 2026-12-22, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *General intervals of the factorization posets: a sufficient condition, one block against several, and a conjecture*, version 21, 2026-12-22, repository `jacksundaynature/a369713-factorization-moebius`, file `papers/general-intervals/paper.md`, with the commit hash of the version you read.
