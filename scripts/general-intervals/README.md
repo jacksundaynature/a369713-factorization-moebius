@@ -12,3 +12,5 @@ Paper: [`../../papers/general-intervals/paper.md`](../../papers/general-interval
 | `conjecture/` | tests of Conjecture 7.1: `sh run_all.sh` (about 25 minutes) writes `results.txt`, the output reported in the paper; `results_1d.txt` is the output of `python3 search2.py 1 3 7 7 1 4 3600` | |
 
 In `conjecture/`, "S" is an earlier form of the conjecture without the replacement of separated groups (it fails for Example 6.1), "S'" is Conjecture 7.1, "weak SF" is sum-freeness, and `P3MODE=INJ` (the default) is condition (P2) of Proposition 2.6. The programs also use the rule "replace an isolated group uuv by uu and uv", which is a special case of splitting off a factor and normalizing it.
+
+- `rank5_diagram/`: Theorem 9.45 (all reduced sum-free pairs of rank five; see its README) and the programs of the referees of Theorems 9.45 and 9.46.
