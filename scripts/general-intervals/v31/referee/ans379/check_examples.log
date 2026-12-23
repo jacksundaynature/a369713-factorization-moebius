@@ -1,0 +1,13 @@
+T6 A families 112 realizations [((2, 5), (3, 4, 31), (9, 9, 9, 11)), ((2, 5, 31), (3, 4), (9, 9, 9, 11))]
+T6 B families 112 realizations [((2, 5), (3, 4, 31), (9, 9), (9, 9, 11)), ((2, 5, 31), (3, 4), (9, 9), (9, 9, 11))]
+T6 expansion: bijection, covers, equivalence in both directions verified
+T2 A families 84 realizations [((7, 7, 23), (7, 10, 10), (7, 10, 10, 10))]
+T2 C1 families 117 realizations [((7, 7), (7, 7, 23), (7, 10, 10), (10, 10, 10)), ((7, 7), (7, 10, 10), (7, 10, 10, 10), (7, 23))]
+T2 U2 violation verified ((7, 7, 23), (10, 10, 10)) ((7, 10, 10, 10), (7, 23))
+Claim2 v4u A families 78 realizations [((2, 2, 2, 2, 3), (2, 3, 3, 3))]
+Claim2 v4u rewritten B families 115 realizations [((2, 2, 2), (2, 3, 3), (2, 3, 3, 3)), ((2, 2, 2, 2), (2, 3, 3, 3), (3, 3)), ((2, 2, 2, 2, 3), (2, 3, 3), (3, 3))]
+Claim2 C=v4u C1 and proper collision verified
+Claim2 v4u local R2 two-versus-three images verified; unique isomorphism
+Claim1 candidate 12 12 diagram isomorphisms 2
+Claim1 nonsimple image ((2, 2, 7), (2, 7)) uu ((2, 7),) uv ((2, 2),) uuv ((2, 2, 7),)
+PASS examples

@@ -1,0 +1,13 @@
+U1 bijection on all 11873 families; realizations matched
+renaming class table
+(15, 54, 62) -> (2, 69, 87)
+(15, 63, 112) -> (2, 51, 84)
+(26, 31, 74) -> (41, 84, 88)
+(26, 59, 171) -> (27, 41, 69)
+(27, 59, 114) -> (54, 67, 87)
+(54, 63, 171) -> (27, 47, 84)
+(62, 112, 114) -> (51, 69, 88)
+(27, 31, 62, 70) -> (30, 47, 67, 69)
+equivalence follows from the independently enumerated singleton proper fibers
+all admissible* conditions A, B, N2, N3 pass
+elapsed seconds 0.019465

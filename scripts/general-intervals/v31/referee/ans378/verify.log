@@ -1,0 +1,5 @@
+{"Q3": {"families": [127, 127], "realizations": [2, 2], "isos": 1, "source_units": []}}
+{"second_factor": {"families": [12, 12], "isos": 1, "top_image": [[1000, 1000], [1000, 1000, 1000, 1700]]}}
+{"S4": {"families": [1524, 1524, 1524], "realizations": [2, 2, 2], "isos": 1, "source_units": [[[1000, 1000, 1000, 1000, 1700]]], "image_second_top": [[1000, 1000], [1000, 1000, 1000, 1700]], "image_g": [[16, 16], [16, 16, 27]]}}
+{"chain_isomorphisms": [1, 1]}
+{"lemma_on_S4": {"('unequal', 'other', -1)": 169, "('unequal', 'other', 0)": 300, "('unequal', 'other', 1)": 169}}

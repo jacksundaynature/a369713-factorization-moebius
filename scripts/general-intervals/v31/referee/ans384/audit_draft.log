@@ -1,0 +1,83 @@
+candidate subsets {131: 4, 190: 10, 200: 7, 256: 20, 288: 21}
+U1A W size 16 rank 11 reduced True
+R 0 ((15, 54, 62), (26, 59, 171), (27, 31, 62, 70), (62, 112, 114), (63, 63, 74))
+R 1 ((15, 63, 112), (26, 31, 74), (27, 59, 114), (54, 63, 171), (62, 62, 62, 70))
+groups 46 sum-free violations []
+branch sizes [7500, 4375] families 11873
+branch intersection [(), ((62, 70),)]
+interval size 11872 nontrivial fibers 1
+fiber [((15, 54, 62), (26, 59, 171), (27, 31, 62, 70), (62, 112, 114), (63, 63, 74)), ((15, 63, 112), (26, 31, 74), (27, 59, 114), (54, 63, 171), (62, 62, 62, 70))]
+rank distribution [(0, 1), (1, 30), (2, 207), (3, 783), (4, 1857), (5, 2885), (6, 2972), (7, 2008), (8, 867), (9, 228), (10, 33), (11, 2)]
+PASS full enumeration equality with REQ-381: U1A
+candidate subsets {137: 5, 138: 5, 158: 5, 168: 9, 208: 11, 213: 9}
+U1B W size 17 rank 11 reduced True
+R 0 ((2, 51, 84), (27, 47, 84), (30, 69, 69), (41, 84, 88), (54, 67, 87), (69, 69))
+R 1 ((2, 69, 87), (27, 41, 69), (30, 47, 67, 69), (51, 69, 88), (54, 84), (84, 84))
+groups 43 sum-free violations []
+branch sizes [4375, 7500] families 11873
+branch intersection [(), ((30, 69),)]
+interval size 11872 nontrivial fibers 1
+fiber [((2, 51, 84), (27, 47, 84), (30, 69, 69), (41, 84, 88), (54, 67, 87), (69, 69)), ((2, 69, 87), (27, 41, 69), (30, 47, 67, 69), (51, 69, 88), (54, 84), (84, 84))]
+rank distribution [(0, 1), (1, 30), (2, 207), (3, 783), (4, 1857), (5, 2885), (6, 2972), (7, 2008), (8, 867), (9, 228), (10, 33), (11, 2)]
+PASS full enumeration equality with REQ-381: U1B
+candidate subsets {391: 10, 434: 12, 454: 12, 463: 14, 527: 25, 532: 23, 734: 99}
+U2A W size 23 rank 16 reduced True
+R 0 ((19, 161, 254), (25, 90, 167, 181), (50, 159, 159, 159), (56, 161, 174), (71, 161, 222), (101, 161, 270), (139, 286, 309))
+R 1 ((19, 222, 286), (25, 159, 270), (50, 159, 254), (56, 167, 309), (71, 139, 181), (90, 161, 161, 161, 161), (101, 159, 174))
+groups 66 sum-free violations []
+branch sizes [328125, 187500] families 515623
+branch intersection [(), ((50, 159),)]
+interval size 515622 nontrivial fibers 1
+fiber [((19, 161, 254), (25, 90, 167, 181), (50, 159, 159, 159), (56, 161, 174), (71, 161, 222), (101, 161, 270), (139, 286, 309)), ((19, 222, 286), (25, 159, 270), (50, 159, 254), (56, 167, 309), (71, 139, 181), (90, 161, 161, 161, 161), (101, 159, 174))]
+rank distribution [(0, 1), (1, 42), (2, 418), (3, 2442), (4, 9621), (5, 27188), (6, 57111), (7, 90819), (8, 109791), (9, 100238), (10, 68213), (11, 34019), (12, 12163), (13, 3017), (14, 491), (15, 47), (16, 2)]
+PASS full enumeration equality with REQ-381: U2A
+candidate subsets {537: 5, 538: 7, 572: 4, 577: 8, 633: 11, 753: 21, 777: 12, 878: 26}
+U2B W size 24 rank 16 reduced True
+R 0 ((20, 100, 147, 305), (55, 196, 286), (141, 150, 286), (168, 179, 286), (214, 253, 286), (242, 249, 286), (269, 269), (269, 269, 340))
+R 1 ((20, 286, 286, 286), (55, 253, 269), (100, 196, 242), (141, 147, 249), (150, 214, 269), (168, 269, 340), (179, 269, 305), (286, 286))
+groups 62 sum-free violations []
+branch sizes [328125, 187500] families 515623
+branch intersection [(), ((269, 340),)]
+interval size 515622 nontrivial fibers 1
+fiber [((20, 100, 147, 305), (55, 196, 286), (141, 150, 286), (168, 179, 286), (214, 253, 286), (242, 249, 286), (269, 269), (269, 269, 340)), ((20, 286, 286, 286), (55, 253, 269), (100, 196, 242), (141, 147, 249), (150, 214, 269), (168, 269, 340), (179, 269, 305), (286, 286))]
+rank distribution [(0, 1), (1, 42), (2, 418), (3, 2442), (4, 9621), (5, 27188), (6, 57111), (7, 90819), (8, 109791), (9, 100238), (10, 68213), (11, 34019), (12, 12163), (13, 3017), (14, 491), (15, 47), (16, 2)]
+PASS full enumeration equality with REQ-381: U2B
+PASS all displayed realizations
+PASS every entry and every induced subgroup map: U1 8 pairs
+PASS every entry and every induced subgroup map: U2 12 pairs
+PASS twelve-state unit table and all its lower covers
+U1 bijection on all 11873 families; realizations matched
+renaming class table
+(15, 54, 62) -> (2, 69, 87)
+(15, 63, 112) -> (2, 51, 84)
+(26, 31, 74) -> (41, 84, 88)
+(26, 59, 171) -> (27, 41, 69)
+(27, 59, 114) -> (54, 67, 87)
+(54, 63, 171) -> (27, 47, 84)
+(62, 112, 114) -> (51, 69, 88)
+(27, 31, 62, 70) -> (30, 47, 67, 69)
+equivalence follows from the independently enumerated singleton proper fibers
+all admissible* conditions A, B, N2, N3 pass
+core group bijection and all packing tests into each core group pass; 43 core groups
+U2 bijection on all 515623 families; realizations matched
+renaming class table
+(19, 161, 254) -> (168, 179, 286)
+(19, 222, 286) -> (179, 269, 305)
+(25, 159, 270) -> (55, 253, 269)
+(50, 159, 254) -> (168, 269, 340)
+(56, 161, 174) -> (141, 150, 286)
+(56, 167, 309) -> (141, 147, 249)
+(71, 139, 181) -> (100, 196, 242)
+(71, 161, 222) -> (55, 196, 286)
+(101, 159, 174) -> (150, 214, 269)
+(101, 161, 270) -> (214, 253, 286)
+(139, 286, 309) -> (242, 249, 286)
+(25, 90, 167, 181) -> (20, 100, 147, 305)
+equivalence follows from the independently enumerated singleton proper fibers
+all admissible* conditions A, B, N2, N3 pass
+core group bijection and all packing tests into each core group pass; 57 core groups
+unit U1 passes in both rewritten systems; U2 and c_full hold since proper fibers are singletons
+PASS saved exhaustive cover coverage: U1 11873 77249
+PASS saved exhaustive cover coverage: U2 515623 4809374
+PASS Step 1 local certificates and branch formulas
+ALL AUDITS PASS; elapsed seconds 14.780891042

@@ -1,0 +1,28 @@
+AH random presentations 3361 PASS
+AH equal non-fourth-power cases 29407 PASS
+AH such cases with non-simple simple-family image 8095 PASS
+AH unequal-sum DIFF 16365 PASS
+AH fourth-power DIFF 91045 PASS
+AH kernel T4a with units 4974 PASS
+AH kernel T4a with units and multiple realizations 351 PASS
+AH census kernel T4a 8 PASS
+AD random moves 21132 PASS
+AD random collisions 126 PASS
+AC presentations 21 PASS
+AC not single B-prime 9 PASS
+AL unit cases 7949 PASS
+AL multiple realizations 681 PASS
+AL unit collisions 22 PASS
+AK unit cases not single B-prime 184 PASS
+AK positive remaining gluing 171 PASS
+AK non-separated 3 PASS
+AK no tested remaining factorization 10 PASS
+AK census cases 29 PASS
+AK census with units 8 PASS
+AM qualifying groups 2598 PASS
+AM qualifying groups with several realizations 24 PASS
+AM controls with other collision 1967 PASS
+AM controls with C2 166 PASS
+AN positive C3 checks 297 PASS
+AN control C3 checks 2556 PASS
+PASS: saved totals; no legacy random or census search executed

@@ -1,0 +1,9 @@
+ORIGINAL raises [3, 3, 3, 5, 7] [9, 12] TypeError '<' not supported between instances of 'NoneType' and 'int'
+REPAIRED replacements [((3, 3, 3), (3, 3, 3, 3, 5, 7), (6, 6, 12), 6)]
+ORIGINAL raises [3, 3, 3, 3, 5, 8] [12, 13] TypeError '<' not supported between instances of 'NoneType' and 'int'
+REPAIRED replacements [((3, 3, 3, 3), (3, 3, 3, 3, 3, 5, 8), (6, 9, 13), 10)]
+ORIGINAL raises [3, 3, 3, 3, 5, 7] [12, 12] TypeError '<' not supported between instances of 'NoneType' and 'int'
+REPAIRED replacements []
+REPAIRED replacements [((7, 7, 7, 11), (7, 7, 7, 7, 11), (14, 25), 7)]
+REPAIRED replacements [((7, 7, 7, 7, 11), (7, 7, 7, 7, 7, 11), (14, 32), 12)]
+PASS original failures and repair

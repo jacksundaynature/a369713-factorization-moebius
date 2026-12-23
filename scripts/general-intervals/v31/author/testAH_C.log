@@ -1,0 +1,9 @@
+482 pairs
+472 ('C', 'L', 'different sums', 'other', 'map memberwise', 'ok')
+369 ('C', 'L', 'different sums', 'other', 'not memberwise', 'DIFF')
+1592 ('C', 'L', 'different sums', 'other', 'not memberwise', 'ok')
+44 ('C', 'L', 'equal sums', 'other', 'map memberwise', 'ok')
+237 ('C', 'L', 'equal sums', 'zzzz', 'not memberwise', 'DIFF')
+44 ('C', 'L', 'equal sums', 'zzzz', 'not memberwise', 'ok')
+8 ('C', 'T', 'in units', 'units', "single (B')", True, 'realizations>1', True)
+8 ('C', 'T', 'uu,uuu kernel', 'no units', "single (B')", True, 'realizations>1', True)

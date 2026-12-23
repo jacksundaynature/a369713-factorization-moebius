@@ -1,0 +1,19 @@
+U2 bijection on all 515623 families; realizations matched
+renaming class table
+(19, 161, 254) -> (168, 179, 286)
+(19, 222, 286) -> (179, 269, 305)
+(25, 159, 270) -> (55, 253, 269)
+(50, 159, 254) -> (168, 269, 340)
+(56, 161, 174) -> (141, 150, 286)
+(56, 167, 309) -> (141, 147, 249)
+(71, 139, 181) -> (100, 196, 242)
+(71, 161, 222) -> (55, 196, 286)
+(101, 159, 174) -> (150, 214, 269)
+(101, 161, 270) -> (214, 253, 286)
+(139, 286, 309) -> (242, 249, 286)
+(25, 90, 167, 181) -> (20, 100, 147, 305)
+equivalence follows from the independently enumerated singleton proper fibers
+all admissible* conditions A, B, N2, N3 pass
+core group bijection and all packing tests into each core group pass; 57 core groups
+unit U1 passes in both rewritten systems; U2 and c_full hold since proper fibers are singletons
+elapsed seconds 3.4423345839999997

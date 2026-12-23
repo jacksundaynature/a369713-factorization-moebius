@@ -1,6 +1,6 @@
 # Presentations of isomorphic intervals, and moves between them (supplement to paper 6, version 22)
 
-This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status. Section 32 (version 27: the move (R+)) was added after them, also with its own status, and so was Section 33 (version 28: moves (R) that expand on one side), Section 34 (version 29: expansions on both sides, and flips) and Section 35 (version 30: criteria for single moves (B′) and (R)).
+This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status. Section 32 (version 27: the move (R+)) was added after them, also with its own status, and so was Section 33 (version 28: moves (R) that expand on one side), Section 34 (version 29: expansions on both sides, and flips), Section 35 (version 30: criteria for single moves (B′) and (R)), Section 36 (version 31: one-sided moves with shapes T4a and T3b) and Section 37 (version 31: a pair that needs a move (R)).
 
 **Status.** Everything here was produced by AI systems. Statements, proofs and programs are by Anthropic Claude; the referee was a system of a different model family (OpenAI Codex). No human has checked any of it, and nothing in these sections is formalized in Lean. Every item carries one of these labels:
 
@@ -489,8 +489,8 @@ Take $X=\lbrace27{\cdot}33{\cdot}33,\ 30{\cdot}30{\cdot}33,\ 37^4\rbrace$, $X'=\
 
 ## 30. What is open
 
-1. **Sufficiency in every rank.** Question 9.35 is not answered. We do not know whether the moves (i)–(iv), (B′) and (N\*) connect all presentations with isomorphic diagrams, and we have no counterexample. The same is true with (R) in place of (B′) and (N\*). By Theorem 26.2, only isomorphisms for which $X_0$ or $X_0'$ is not admissible\* remain to be treated. On each branch an isomorphism is known: by [P5, Theorem 1.2] it is, after passing to normal forms, a gluing composed with automorphisms of nine kinds of small components. It is not known how to choose the normal forms consistently in all branches.
-2. **Whether (R) connects more presentations.** We know no two presentations that are joined by a move (R) but by no chain of (i)–(iv), (B′) and (N\*). A move (R) can be divided into a move (N\*) and a move (B′) only if a suitable intermediate pair $(W'',y'')$ exists, and we do not know when it does. (Version 28: by Theorem 33.20, such a move (R) expands on both sides, or expands a group of shape T3b or T4a.)
+1. **Sufficiency in every rank.** Question 9.35 is not answered. We do not know whether the moves (i)–(iv), (B′) and (N\*) connect all presentations with isomorphic diagrams, and we have no counterexample. The same is true with (R) in place of (B′) and (N\*). (Version 31: these moves do not suffice, for chains of reduced sum-free presentations; see Theorem 37.4. The question with (R) and (R+) is open.) By Theorem 26.2, only isomorphisms for which $X_0$ or $X_0'$ is not admissible\* remain to be treated. On each branch an isomorphism is known: by [P5, Theorem 1.2] it is, after passing to normal forms, a gluing composed with automorphisms of nine kinds of small components. It is not known how to choose the normal forms consistently in all branches.
+2. **Whether (R) connects more presentations.** We know no two presentations that are joined by a move (R) but by no chain of (i)–(iv), (B′) and (N\*). A move (R) can be divided into a move (N\*) and a move (B′) only if a suitable intermediate pair $(W'',y'')$ exists, and we do not know when it does. (Version 28: by Theorem 33.20, such a move (R) expands on both sides, or expands a group of shape T3b or T4a.) (Version 31: there are such presentations, if all pairs in a chain are reduced and sum-free; see Theorem 37.4.)
 3. **What (N\*), as defined in Section 25, does not cover.**
    - Isomorphisms for which (N2) fails, such as 720 of the 1,440 in the case with 117 elements. In the rank-seven comparison of item 5, all but one pair admit a single move (N\*) or (B′) **[not refereed]**; Example 29.6 gives a further failure of connection by either single move, but its presentations are joined by a chain. The exceptional rank-seven pair **[not refereed]** is $W=\lbrace5,18^4,31^6\rbrace$, $y=\lbrace36,54,62,111\rbrace$ and $W'=\lbrace5,18^4,31^5\rbrace$, $y'=\lbrace36,54,142\rbrace$. Here the diagrams have only one isomorphism. The two pairs are joined by a replacement (ii) at the class $18{\cdot}31^4$, which lies in all realizations. (Version 27: see Example 32.6.)
    - Rule R2 with $k=4$, that is, groups $u^4$ and $u^4v$. If such a class belongs to a unit, (B′) applies. For $u^4$ see also Section 29.
@@ -827,7 +827,7 @@ In particular, a set $\lbrace P,Q\rbrace$ of two pairs, possibly equal, that lie
 
 A weaker form was refereed in ANS-365 and ANS-367. It assumes (K): each member of $\varepsilon(g)$ is a kernel group or, for shape T2, the only member of a unit. Then the components $\kappa$ with a $g\in X$ are the $\lbrace g\rbrace$ with their one-member units, and $\tilde U_\kappa=\lbrace g\rbrace$.
 
-**33.21 Consequences.** A pair of presentations that is joined by a move (R) but by no chain of the other moves cannot come from a move as in Theorem 33.20. It needs expansions on both sides, or shapes T3b or T4a. In particular, the following design is impossible for every number of realizations: $X=\lbrace ppq\rbrace$, $X'=\varnothing$, a unit $\lbrace u^4v\rbrace$ in one realization, and a class of that realization that overlaps $ppq$ (Proposition 33.14). A first version (moveH.md, Proposition 2.3; ANS-364) excluded it only for exactly two realizations and under an assumption on the number of classes that are not common.
+**33.21 Consequences.** A pair of presentations that is joined by a move (R) but by no chain of the other moves cannot come from a move as in Theorem 33.20. It needs expansions on both sides, or shapes T3b or T4a. In particular, the following design is impossible for every number of realizations: $X=\lbrace ppq\rbrace$, $X'=\varnothing$, a unit $\lbrace u^4v\rbrace$ in one realization, and a class of that realization that overlaps $ppq$ (Proposition 33.14). A first version (moveH.md, Proposition 2.3; ANS-364) excluded it only for exactly two realizations and under an assumption on the number of classes that are not common. (Version 31: for expansions on one side only, shape T4a is excluded as well, by Theorem 36.3; shape T3b remains.) (Version 31: a pair of this kind exists, for chains of reduced sum-free presentations. Its move expands on one side only, with shapes T3a and T3b; see Theorem 37.4.)
 
 ### Computations and open questions
 
@@ -844,9 +844,9 @@ A weaker form was refereed in ANS-365 and ANS-367. It assumes (K): each member o
 **Open.**
 
 1. *Expansions on both sides.* For $X\ne\varnothing\ne X'$, (\*) and the uniqueness of sources can fail (33.22). By Proposition 33.6, crossings of class type occur only here. Lemma 33.9 carries a crossing to the other side, but we know no quantity that decreases, and crossings of shared type are not analyzed. (Version 29: 34.6.)
-2. *Shape T4a in Theorem 33.20.* Allow shapes T2, T3a and T4a in $X$, with $X'=\varnothing$. (\*) holds (Proposition 33.15). If every expansion $\lbrace uu,uuu\rbrace$ of a group of shape T4a in $X$ has a member in a unit, then both members lie in that unit, and the proof extends (ANS-368, Section 4.2). The gap is the case in which $uu$ and $uuu$ are kernel groups. Their images $tt,ttt$ overlap, so they are not two blocks, and (U2) for $\lbrace tt,ttt\rbrace$ is not proved. (Version 30: without units the conclusion holds, Theorem 35.15. With units it remains open.)
+2. *Shape T4a in Theorem 33.20.* Allow shapes T2, T3a and T4a in $X$, with $X'=\varnothing$. (\*) holds (Proposition 33.15). If every expansion $\lbrace uu,uuu\rbrace$ of a group of shape T4a in $X$ has a member in a unit, then both members lie in that unit, and the proof extends (ANS-368, Section 4.2). The gap is the case in which $uu$ and $uuu$ are kernel groups. Their images $tt,ttt$ overlap, so they are not two blocks, and (U2) for $\lbrace tt,ttt\rbrace$ is not proved. (Version 30: without units the conclusion holds, Theorem 35.15. With units it remains open.) (Version 31: settled by Theorem 36.3.)
 3. *Shape T3b.* The question whether (\*) holds is settled: it is false (Examples 33.16). So the proof of Theorem 33.20 does not apply. These examples do not show that the conclusion of the theorem fails for T3b. (Version 30: the conclusion is false for T3b, Example 35.14.)
-4. Items 1 and 2 of Section 30 remain open.
+4. Items 1 and 2 of Section 30 remain open. (Version 31: for item 2 see Theorem 37.4.)
 
 **Programs.** [`v28/`](../../scripts/general-intervals/v28/README.md), in `author/`: `testI.py`, `testI2.py` (33.10, crossings), `testU2.py`, `testU2lib.py` (Lemma 33.17, Theorem 33.20), `testJ2.py` (Lemma 33.12), `testK.py`, `testK3.py`, `testK4.py` (Lemma 33.17, Theorem 33.20), `ex33.py` (the fixed examples 33.4, 33.10, 33.16 and 33.19). They use `lib.py`, `moveN.py` and `combo.py` of Section 31. The programs of the referees are in `referee/` and `review366/`.
 
@@ -862,7 +862,7 @@ Section 33 treats moves (R) that expand groups on one side only. Here both sets 
 - For moves without units and with shapes T2 and T3a, there are two sufficient conditions for a single move (B′): an intermediate pair (Theorem 34.8), and the absence of partial matches (Theorem 34.12). Without such a condition the conclusion is false for the given map (Example 34.10).
 - There are automorphisms of diagrams that are no moves (R) or (R+). We describe one family, the flips below a class $uuuv$ (34.17–34.22). That such isomorphisms exist is not new: see Section 30, item 3, and 34.21.
 
-Question 9.35 remains open. No pair of presentations is known that needs a move (R).
+Question 9.35 remains open. No pair of presentations is known that needs a move (R). (Version 31: such a pair is given in Example 37.3, for chains of reduced sum-free presentations; see Theorem 37.4. Question 9.35 remains open.)
 
 **34.1 Conventions.** Those of 33.1. $\alpha\colon A\to B$ is a move (R), $A=(W,y)$, $B=(W',y')$, with sets $X,X'$, units $U_j,U'_j$ and kernel bijection $\psi$, and $\Phi$ is the map of Definition 29.2, so $\alpha=c_{X'}\circ\Phi\circ e_X$. For a realization $R$ of $A$, $R'$ is the corresponding realization of $B$. By (b), $\Phi(e_X(R))=e_{X'}(R')$. The *source* of a member $m$ of $e_X(R)$ is the class $s$ of $R$ it comes from: $s=m\notin X$, or $s\in X$ and $\varepsilon(s)=\lbrace m,m^\*\rbrace$. (\*) is the condition of Section 33 that no class $C\ne g$ of any realization overlaps $g$.
 
@@ -1096,7 +1096,7 @@ Sections 33 and 34 give sufficient conditions for a move (R) to be a single move
 - For moves (R) with units and expansions on both sides, there is a sufficient condition that generalizes Theorems 33.20 and 34.12 (Theorem 35.11), and one of its two hypotheses cannot be dropped (Example 35.12).
 - The conclusion of Theorem 33.20 is false for shape T3b (Example 35.14), and it holds for shape T4a if there are no units (Theorem 35.15). See the open questions 2 and 3 of Section 33.
 
-Question 9.35 remains open. No pair of presentations is known that needs a move (R).
+Question 9.35 remains open. No pair of presentations is known that needs a move (R). (Version 31: such a pair is given in Example 37.3, for chains of reduced sum-free presentations; see Theorem 37.4. Question 9.35 remains open.)
 
 **35.1 Conventions.** Those of 33.1 and 34.1. $A=(W,y)$ and $B=(W',y')$ are reduced and sum-free, $D,D'$ are their sets of families and $M,M'$ their sets of groups. "$\alpha$ is a single move (B′)" means that the given map $\alpha$ itself is the map of one move (B′), not only that some move (B′) joins $A$ and $B$.
 
@@ -1251,7 +1251,7 @@ Write $u=16$, $v=27$, $w=38$. The realizations are
 $$\lbrace uuuv,\ uvw,\ vv,\ vv\rbrace,\ \lbrace uuuv,\ uw,\ vv,\ vvv\rbrace\quad\text{and}\quad\lbrace uu,\ uuv,\ uvw,\ vv,\ vv\rbrace,\ \lbrace uu,\ uuv,\ uw,\ vv,\ vvv\rbrace .$$
 There are 127 families on each side. With $X=\lbrace uuu,uuuv\rbrace$, $X'=\varnothing$ and $\psi$ the identity, this is a move (N\*), so a move (R) without units that expands on one side only. It is not a single move (B′). Indeed $uuuv$ has a non-simple image. If it lay in a class of a unit $U$, then $uuuv\in U$ and $U$ would be contained in both realizations, by (U1). In the first realization $uvw$ overlaps $uuuv$, so $uvw\in U$. But $uvw$ is not a class of the second realization. ($A$ has no units at all.) By computation, repeated by the referee with an independent program, $\alpha$ is the only isomorphism of the two diagrams. So the two presentations are not joined by one move (B′) by any isomorphism.
 
-This settles item 3 of the open questions of Section 33: for T3b not only (\*) but also the conclusion of Theorem 33.20 fails. The reason is that (A) allows another class to contain $uv$. The pair is joined by the move (N\*), so it needs no (R).
+This settles item 3 of the open questions of Section 33: for T3b not only (\*) but also the conclusion of Theorem 33.20 fails. The reason is that (A) allows another class to contain $uv$. The pair is joined by the move (N\*), so it needs no (R). (Version 31: the pair is also joined by one replacement (ii), at the class $uuuv$; see 36.10.)
 
 **Theorem 35.15 [refereed, ANS-376].** Let $\alpha\colon A\to B$ be a move (N\*) with $X'=\varnothing$ in which all $g\in X$ have shape T2, T3a or T4a. Then $\alpha$ itself is a single move (B′), with the units $\lbrace g\rbrace\leftrightarrow\psi(\varepsilon(g))$, $g\in X$.
 
@@ -1279,7 +1279,7 @@ Let $f\approx h$ be not realizations, $a=f|_V$, $b=h|_V$, and suppose $a\ne b$ a
 
 These are all cases. So (U2) holds for $\lbrace g\rbrace$, and Theorem 35.4 applies. $\square$
 
-This treats the case that item 2 of the open questions of Section 33 left open, in which $uu$ and $uuu$ are kernel groups, for moves without units. If there are units, the counting in (v) and (vi) must also take into account that unit maps can change the number of members. This has not been done.
+This treats the case that item 2 of the open questions of Section 33 left open, in which $uu$ and $uuu$ are kernel groups, for moves without units. If there are units, the counting in (v) and (vi) must also take into account that unit maps can change the number of members. This has not been done. (Version 31: done in Theorem 36.3, with Lemma 36.2 in place of the counting.)
 
 ### Computations and open questions
 
@@ -1330,10 +1330,348 @@ This treats the case that item 2 of the open questions of Section 33 left open, 
 
 **Open.**
 
-1. *Shape T4a with units.* Theorem 35.15 for moves (R) with $X'=\varnothing$ and units, if $uu$ and $uuu$ are kernel groups.
+1. *Shape T4a with units.* Theorem 35.15 for moves (R) with $X'=\varnothing$ and units, if $uu$ and $uuu$ are kernel groups. (Version 31: yes; the given map is a single move (B′), Theorem 36.3.)
 2. *An explicit description for moves (R).* Theorem 35.5 decides whether a given map is a move (R), but an explicit description of the components, as in Theorem 35.7, is known only for moves (N\*) with shapes T2 and T3a. Unchecked idea: use the units $U_j$ as further vertices of the match graph, as in the proof of Theorem 35.11. The proof of Theorem 35.7 does not carry over directly, because it uses that every group contained in a class of $\tilde U_\kappa$ is a pair or in $X$, which is false if units are included.
-3. *Shape T3b.* A necessary and sufficient condition for one-sided moves with shape T3b in terms of the presentation is not known. Theorem 35.4 decides each given map.
-4. *Question 9.35.* Theorem 35.5 decides whether a given isomorphism is a move (R), but not whether two presentations are joined by a chain of other moves. It is not known whether there is a pair of presentations that needs (R). A single candidate would have to have only isomorphisms that are neither (N\*) nor single moves (B′), and chains through other presentations would have to be excluded as well.
-5. Items 1 and 2 of Section 30 remain open.
+3. *Shape T3b.* A necessary and sufficient condition for one-sided moves with shape T3b in terms of the presentation is not known. Theorem 35.4 decides each given map. (Version 31: partial results in 36.5–36.14, for a group $uuuv$ in every realization.)
+4. *Question 9.35.* Theorem 35.5 decides whether a given isomorphism is a move (R), but not whether two presentations are joined by a chain of other moves. It is not known whether there is a pair of presentations that needs (R). A single candidate would have to have only isomorphisms that are neither (N\*) nor single moves (B′), and chains through other presentations would have to be excluded as well. (Version 31: there is such a pair, for chains of reduced sum-free presentations; see Theorem 37.4.)
+5. Items 1 and 2 of Section 30 remain open. (Version 31: for item 2 see Theorem 37.4.)
 
 **Programs.** [`v30/`](../../scripts/general-intervals/v30/README.md), in `author/`: `crit.py` (Theorems 35.4 and 35.5), `testX.py`, `exX2.py`, `ex35.py` (35.6, 35.7, 35.9), `testW.py`, `exX.py`, `ex80.py` (35.11–35.13), `testZ.py`, `exZ.py` (35.14, 35.15), `testY.py`, `testAA.py`, `testAB.py`, `sumAA.py` (35.16). They use `lib.py`, `moveN.py` and `combo.py` of Section 31, and `testP.py` of Section 34; `testV.py` (35.16, item 3) is also in the folder of Section 34. The referee's programs are in `referee/`.
+
+## One-sided moves with shapes T4a and T3b (supplement to paper 6, version 31; Question 9.35)
+
+**Status.** Everything here was produced by AI systems. No human has checked any of it, and nothing here is formalized in Lean. Statements, proofs and programs are by Anthropic Claude; the referee was a system of a different model family (OpenAI Codex), in reports [`ANS-378`](../../reviews/ANS-378-codex-moveS.md), [`ANS-379`](../../reviews/ANS-379-codex-moveT.md) and [`ANS-380`](../../reviews/ANS-380-codex-moveT9.md). Due to Codex are the locality formulas in the proofs of Lemma 36.2 and Theorem 36.3, the remarks marked with a report number, and the proof in 36.14 that the map is not a single (B′). The label [refereed, ANS-37x] names the report in which the statement and a proof were checked. The assembled Section 36 and its proposed cross-reference notes were confirmed in [`ANS-382`](../../reviews/ANS-382-codex-moves36.md), with corrections of wording, which are made.
+
+**History of one statement.** A first version of Proposition 36.8 (1) claimed that $m$ is a class of *every* realization. ANS-378 marked this as correct. It is false, by Example 36.9, which the author found later. ANS-379 reproduced the example independently, withdrew that verdict of ANS-378, and accepted the corrected statement. The wrong sentence was never published. The other results accepted in ANS-378 do not use it.
+
+## 36. One-sided moves with shapes T4a and T3b
+
+Theorem 33.20 says that a move (R) that expands on one side only, with shapes T2 and T3a, is a single move (B′). Section 35 extends this to shape T4a without units and shows that it fails for shape T3b.
+
+- With shape T4a it holds for arbitrary units (Theorem 36.3).
+- For shape T3b, let $g=uuuv$ be expanded and contained in every realization. The conditions (C1) and, up to one kind of exception, (C2) of the replacement (ii) hold, with arbitrary units (Proposition 36.5, Theorem 36.6, Corollary 36.7). Condition (C3) need not hold, but in the examples it holds after a local gluing (36.14).
+- The pair of Example 35.14 is joined by one replacement (ii) (36.10).
+
+**36.1 Conventions.** Those of 33.1 and 35.1. $A=(W,y)$ and $B=(W',y')$ are reduced and sum-free. "Replacement (ii)" and "separated" are as in general-intervals, Definition 5.1. For $G=u^kv^\varepsilon$, $k\in\lbrace3,4\rbrace$, a group contained in $G$ is *of type $G$* if it contains $u$ at least twice. $G$ is separated if
+
+- (C1) every realization contains $G$ exactly once, and its other classes contain $u$ at most once;
+- (C2) no group of type $G$ has the same sum as a group of $M$ that is not of type $G$;
+- (C3) every realization of $(W+\lbrace u\rbrace,\ y-\lbrace\sigma(G)\rbrace+\lbrace2u,\sigma(G)-u\rbrace)$ contains $uu$ and $G-u$, its other classes contain $u$ at most once, and the sums of the groups contained in $uu$ or $G-u$ that contain $u$ twice are different from the sums of the other groups.
+
+[P5] is `../intervals/paper.md`; its Theorem 1.2 is proved partly by a finite computation.
+
+### Shape T4a with units
+
+**Lemma 36.2 (merging two members of equal sum) [refereed, ANS-378; uses P5, Theorem 1.2].** Let $\alpha\colon D\to D'$ be an isomorphism of diagrams, $R$ a realization of $A$, and $G$ a class of $R$ with $G=m_1+m_2$ for two groups with $\sigma(m_1)=\sigma(m_2)$. Suppose $G$ is not of the form $zzzz$. If $\lbrace G\rbrace+k\preceq R$, then $\alpha(\lbrace m_1,m_2\rbrace+k)$ has exactly one member more than $\alpha(\lbrace G\rbrace+k)$.
+
+*Proof.* Put $R'=\alpha(R)$; $\alpha$ restricts to an isomorphism ${\downarrow}R\to{\downarrow}R'$. Let $N$ be the normal form of [P5, Definition 1.0′], with the isomorphisms ${\downarrow}R\cong{\downarrow}N(R)$ and ${\downarrow}R'\cong{\downarrow}N(R')$ composed of those of [P5, Theorem 5.2, Lemma 5.3]. By [P5, Theorem 1.2] the resulting isomorphism ${\downarrow}N(R)\to{\downarrow}N(R')$ is an automorphism of exceptional components, followed by a gluing $\theta$, which acts member by member. We follow $G,m_1,m_2$ through the steps.
+
+(1) *$G$ is not rewritten and does not lie in an exceptional component.* $G$ has at least four elements. If it is rewritten by $N$, it is $u^3v$, $u^4$ or $u^4v$. If it is a member of an exceptional component, it is $u^4$ or $u^5$, the only members with at least four elements in the list of [P5, Theorem 1.2]. The form $u^4$ is excluded. The decompositions of the others into two groups are $uu+uv$ for $u^3v$; $uu+uuv$ and $uuu+uv$ for $u^4v$; $uu+uuu$ for $u^5$. Equal sums would give $u=v$; $v=0$ or $v=2u=\sigma(uu)$; $u=0$. All are impossible, since the values are positive and the pair is sum-free.
+
+(2) *The rewriting in $A$.* Let $T\ne G$ be a class of $R$ that is rewritten by rule R2 at the value $u$. Then $G$ contains $u$ at most once, and so do $m_1,m_2$. The isomorphism of [P5, Theorem 5.2] changes only the part of a family that consists of members with $u$ at least twice; the other members, including members $uv$, are carried along unchanged, by equivariance. In formulas: let $P_u(f)$ be the part of $f$ of members containing $u$ at least twice. The isomorphism has the form $F(f)=S_u(P_u(f))+(f-P_u(f))$, so every member with $u$ at most once, including every copy of a shared $uv$, is kept. $P_u$ is the same for $\lbrace G\rbrace+k$, $\lbrace m_1,m_2\rbrace+k$ and $k$. So $m_1,m_2$ and $G$ are fixed, and $k$ has the same image in both families. (This formula is from ANS-378.) In Lemma 5.3 the rewritten class overlaps no other class, so the same holds. The images of the two families are $\lbrace m_1,m_2\rbrace+k_1$ and $\lbrace G\rbrace+k_1$ with the same $k_1$.
+
+(3) *The automorphism and the gluing.* By (1) the automorphism is the identity on the component of $G$, in which $m_1$ and $m_2$ lie as well. So it gives $\lbrace m_1,m_2\rbrace+k_2$ and $\lbrace G\rbrace+k_2$ with the same $k_2$, and $\theta$ gives $\lbrace\theta(m_1),\theta(m_2)\rbrace+\theta(k_2)$ and $\lbrace\theta(G)\rbrace+\theta(k_2)$.
+
+(4) *The rewriting in $B$, backwards.* On a class with at least four elements a gluing is given by a bijection of the values [P5, Proposition 3.7]. So $\theta(G)$ has the same multiplicities as $G$, and $\theta(G)=\theta(m_1)+\theta(m_2)$. If $\theta(G)$ came from a rewritten class of $R'$, it would be a member $u^{k-1}v^\varepsilon$ with at least four elements, so $u^3v$. Then $G=x^3y$, which (1) excludes. So $\theta(G)$ is a class of $R'$ that is not rewritten, and the argument of (2) applies to the inverse maps. The results are $\lbrace\theta(m_1),\theta(m_2)\rbrace+k'$ and $\lbrace\theta(G)\rbrace+k'$ with the same $k'$. $\square$
+
+For $G=zzzz$ the lemma is false: for $W=\lbrace7^4\rbrace$, $y=\lbrace28\rbrace$ an automorphism exchanges $\langle7^3\rangle$ and $\langle7^2,7^2\rangle$ and fixes the top (ANS-378). Equal sums are needed as well: in Example 35.14 the splitting $uuuv=uu+uv$ gives the difference 0 (ANS-378).
+
+**Theorem 36.3 (T4a with units) [refereed, ANS-378].** Let $\alpha$ be a move (R) with $X'=\varnothing$ in which all $g\in X$ have shape T2, T3a or T4a. Then $\alpha$ itself is a single move (B′). There is no restriction on the units.
+
+This contains Theorems 33.20 and 35.15, and it settles item 1 of the open questions of Section 35. As there, the statement is about the given map $\alpha$.
+
+*Proof.* Every $g\in X$ is a class of a realization, by (N2). (\*) holds for all $g\in X$ by Proposition 33.15 (2), and sources are unique by Lemma 33.12. If $g=uuuu\in X$ and one of $uu,uuu$ lies in a member of a unit, then both are members of the same unit, by Lemma 33.2 (1) and (U1), because they overlap. Otherwise both are kernel groups. Form the graph and the sets $\tilde U_\kappa,\tilde V_\kappa$ as in Theorem 33.20. If $g=uuuu$ has kernel members, its component is $\kappa=\lbrace g\rbrace$. In all other components the kernel groups among the members of expansions come from shapes T2 and T3a, so they are pairs, and the proof of Theorem 33.20 applies (ANS-368, Section 4.2).
+
+Let $\kappa=\lbrace g\rbrace$, $g=uuuu$, with kernel groups $uu,uuu$, and put $V=\lbrace g\rbrace$, $V'=\lbrace\psi(uu),\psi(uuu)\rbrace$. No group contained in $\psi(uuu)$ lies in a member of a unit, since otherwise $\psi(uuu)$ would be a member of that unit. So by (a) the groups contained in $\psi(uuu)$ are $\psi(uu)$ and $\psi(uuu)$, hence $\psi(uu)=tt$ and $\psi(uuu)=ttt$. Steps 1–3 and 5 of Theorem 33.20 hold for $\kappa$: in Step 3, a class $T$ of $S'$ that contains $tt$ is a kernel group $\psi(C)$ with $uu\subseteq C$, the source of $C$ is $g$ by (\*), and so $T\in V'$. So $V$ and $V'$ satisfy (U1). In Step 5, $ttt$ is not a pair, but its only proper group is $tt$, so a kernel image contained in a class of $V'$ comes from $uu$ or $uuu$. Hence $\alpha(f)|_{V'}=\alpha(f|_V)$. More precisely, let $a_g$ be the map ${\downarrow}\lbrace g\rbrace\to{\downarrow}V'$ in the proof of Theorem 35.15. Then
+$$\alpha(f)=a_g(f|_V)+\alpha(f-f|_V).$$
+Indeed the local part consists of kernel groups and gives no input to a unit. So the unit maps, which need not act member by member, receive the same input from the rest (ANS-378).
+
+It remains to show (U2) for $V$. Let $f\approx h$ be not realizations, $a=f|_V$, $b=h|_V$. Cases (i)–(iv) in the proof of Theorem 35.15 use only (E), (\*), that is (U1) for $V$, (U1) for $V'$, that $g,tt,ttt$ occur at most once, and the restriction formula. So they hold here. The other two cases are replaced by the following. By ($\mathrm c_{\mathrm{full}}$) and (E), equivalent families of $A$, also realizations, have images with the same number of members; call this (C).
+
+(v) $a=\lbrace uu,uu\rbrace$, $b=\varnothing$. As there, write $f=a+f_0\preceq R$ and $h=\lbrace m_1,m_2\rbrace+h_0\preceq R^\*$, with the partners $m_1,m_2$ of the two members $uu$. Then $G=m_1+m_2$ is a class of $R^\*$, and $F=\lbrace g\rbrace+f_0\approx H=\lbrace G\rbrace+h_0$. By the restriction formula $\alpha(F)$ is $\alpha(f)$ with $\lbrace tt,tt\rbrace$ replaced by $\lbrace tt,ttt\rbrace$. So $\alpha(f)$ and $\alpha(F)$ have the same number of members, and by (C) so do $\alpha(h)$ and $\alpha(H)$. By Lemma 36.2, $G=zzzz$. Then $m_1=m_2=zz$ and $2z=2u$, so $m_1=uu$, against $b=\varnothing$.
+
+(vi) $a=g$, $b=\lbrace uu,uu\rbrace$. As there, let $R^\*$ be the realization obtained from $R$ by the exchange for $f\approx h$, let $n_1,n_2$ be the partners in $f$ of the two members $uu$ of $h$, and $N=n_1+n_2$, a class of $R$. Let $F$ be $f$ with $n_1,n_2$ replaced by $N$, and $H$ be $h$ with $\lbrace uu,uu\rbrace$ replaced by $g$; then $F\approx H$. As in (v), $\alpha(h)$ and $\alpha(H)$ have the same number of members, so $\alpha(f)$ and $\alpha(F)$ do. By Lemma 36.2, $N=zzzz$, and $z=u$. The classes $N$ and $a=g$ of $R$ are different, because $\sigma(n_i)=2u\ne\sigma(g)$. So $N$ is a second copy of $g$ in $R$, against (A).
+
+So $\lbrace g\rbrace$ is a unit. The $\tilde U_\kappa$ of all components and the units without a member of an expansion are the units of a move (B′), and its map is $\alpha$, as in Step 7 of Theorem 33.20. $\square$
+
+### Shape T3b
+
+**36.4 Shape T3b.** In Example 35.14 a group $uuuv\in X$ shares the pair $uv$ with another class, and the move is not a single (B′). So one can only ask which other moves replace it. The candidate is the replacement (ii) at $uuuv$.
+
+**Proposition 36.5 [refereed, ANS-379; without units also ANS-378].** Let $\alpha$ be a move (R) with $X'=\varnothing$, all four shapes allowed in $X$, and arbitrary units. Let $g=uuuv\in X$. Then in every realization of $A$, every class that contains $uu$ is $g$.
+
+*Proof.* $g$ is a class of some $R_2$, by (N2). Sources are unique (Lemma 33.12). Let $C\ne g$ be a class of $R_0$ with $uu\subseteq C$. By (A), $g\notin R_0$. The source of $uu$ and of $uuv$ is always $g$, so neither is a member of $e_X(R_0)$. If $C\in X$, its apex is $u$ and $uu\in\varepsilon(C)$ has the source $C\ne g$, a contradiction. So $C$ is a member of $e_X(R_0)$ with source $C$, and $uu\subsetneq C$.
+
+*$C$ and $uu$ are kernel groups.* If $C$ were a member of a unit $U$, then $uu\in e_X(R_2)$ overlaps $C$, so $C\in U\subseteq e_X(R_2)$ by (U1). By unique sources $C$ is a class of $R_2$. It contains $u$ twice and is not $g$, against (A). So $C$ is a kernel group, by Lemma 33.2 (1). If $uu$ lay in a member of a unit, that member would overlap $C\in e_X(R_0)$, and $C$ would be a member of the unit by (U1).
+
+*Exchange in $B$.* Put $T=\psi(C)$, $H=\psi(uu)$. By (a) $H\subsetneq T$; $T$ is a class of $R'_0$, and $H$ is a class of $R'_2$ and, by (b), not of $R'_0$. As in the proof of Proposition 33.14, Lemma 33.5 gives a class $D\ne T$ of $R'_0$ and a realization $S'=R'_0-\lbrace T,D\rbrace+\lbrace H,E\rbrace$, $D\subsetneq E$, with the same units as $R'_0$, and $D,E$ are kernel groups. With $d=\psi^{-1}(D)$, $e'=\psi^{-1}(E)$ and the corresponding realization $S$ of $A$,
+$$e_X(S)=e_X(R_0)-\lbrace C,d\rbrace+\lbrace uu,e'\rbrace,\qquad d\subsetneq e' .$$
+*End.* The content of $e_X(R)$ is $W$ and one more apex for each class of $R$ in $X$; each $s\in X$ occurs at most once in $R$, by (A). The source of $uu$ in $S$ is $g$. So $g\in S$, and $uuv$ is a member of $e_X(S)$ but not of $e_X(R_0)$. So $e'=uuv$, and $d=uv$, since $d=uu$ is not a member of $e_X(R_0)$. Let $s\in X$, $s\ne g$. No expansion consists of $C$ and $uv$, because $uu\subsetneq C$, and only that of $g$ consists of $uu$ and $uuv$. So if $s$ is a class of $R_0$ or of $S$, some member of $\varepsilon(s)$ is common to $e_X(R_0)$ and $e_X(S)$, and by unique sources $s$ is a class of both. So $S$ has exactly one more class in $X$ than $R_0$, namely $g$, and the content of $e_X(S)$ is that of $e_X(R_0)$ and one more $u$. By the formula, $uu+uuv=C+uv+u$, so $C=uu$, a contradiction. $\square$
+
+So, if $g$ lies in every realization, (C1) holds, by (A) and Proposition 36.5. Another class may contain $uv$ (Example 35.14).
+
+**Theorem 36.6 [refereed, ANS-379; uses P5, Theorem 1.2].** Let $g=uuuv\in M$, $u\ne v$. Suppose every realization of $A$ contains $g$ exactly once, and its other classes contain $u$ at most once (this is (C1)). Suppose there are a pair $B$ and an isomorphism of diagrams $\alpha\colon A\to B$ such that $\alpha\langle g\rangle$ is not simple. If $t$ is of type $g$, $m\in M$ is not, and $\sigma(m)=\sigma(t)$, then $t=g$, and every class of a realization that contains $m$ is $m$ itself.
+
+$\alpha$ need not be a move. In particular units are allowed.
+
+*Proof.* If $m\subseteq g$, then $m=uv$. $\sigma(uv)=\sigma(t)$ is possible only for $t=uu$, with $u=v$, or $t=uuu$, with $v=2u=\sigma(uu)$, against sum-freeness. So $m$ is contained in a class $C\ne g$ of a realization $R$, and $g\in R$. Exchanging $t$ and $m$ gives a realization $R-\lbrace g,C\rbrace+\lbrace g-t+m,\ C-m+t\rbrace$. The class $C-m+t$ contains $uu$, so it is $g$ by (C1), and $C=(g-t)+m$. This holds for every realization $R$ and every class $C$ of $R$ that contains $m$. If $t=g$, then $C=m$, as claimed. Let $t\ne g$. We derive a contradiction. $C$ contains $u$ at most once.
+
+*Structure.* Use the isomorphisms $\Phi_A\colon{\downarrow}R\to{\downarrow}N(R)$ and $\Phi_B\colon{\downarrow}R'\to{\downarrow}N(R')$, $R'=\alpha(R)$, and write $\Phi_B\alpha\Phi_A^{-1}=\theta\beta$ with a gluing $\theta$ and an automorphism $\beta$ of exceptional components, as in Lemma 36.2. By (C1), $g$ is rewritten as $\lbrace uu,uuv\rbrace$. Here $\Phi_A$ maps $\langle uuu\rangle$ to $\langle uu,uu\rangle$ and $\langle g\rangle$ to $\langle uu,uuv\rangle$, and fixes $uu,uv,uuv$. Let $K$ be the component of $uu,uuv$ in $N(R)$. By the list in [P5, Theorem 1.2] it is exceptional only if $K=\lbrace uu,uuv\rbrace$. Then no other class overlaps $g$, and $\beta$ is on ${\downarrow}K$ the identity or the *flip*, which exchanges $\langle uuv\rangle$ and $\langle uu,uv\rangle$. Put $U=\theta(uu)$, $V=\theta(uuv)$, $P=\theta(uv)$. These are two pairs $U,P$ and a group $V$ with three elements that contains both.
+
+*Claim 1.* $\Phi_B^{-1}$ carries members $U,V,P$ along unchanged, except possibly if $P=ww$, $V=wwx$, $U=wx$; in this case $uv$ is a member of $N(R)$, no member of $N(R)$ except $uv$ and $uuv$ contains $uv$, and the inverse R2 step at $w$ still fixes every family with at most one member $P$ and not both $P$ and $V$; other steps may change the rest of the family. *Proof.* Let $w$ be the value at which a class of $R'$ is rewritten by R2, with the pieces $ww$ and $Z=w^{k-1}x^\varepsilon$. All other members of $N(R')$ contain $w$ at most once. (Pieces of Lemma 5.3 overlap no other member, so $V$, $U\subset V$ and $P\subset V$ are not concerned.) If $U=ww$, then $V$ contains $ww$, so $V=Z$, and $\alpha\langle g\rangle=\Phi_B^{-1}\langle U,V\rangle$ is simple, against the assumption. If $V$ does not contain $ww$, nothing is changed. Otherwise $V=Z$ has three elements and a pair $U\ne ww$, so $V=wwx$, $U=wx$, $P=ww$. The member $ww$ of $N(R')$ is $\theta(uv)$, so $uv$ is a member of $N(R)$, and a further member that contains $uv$ would be mapped to one that contains $ww$. The rewriting for $w^3x$ maps only $\langle www\rangle$ and $\langle wwwx\rangle$ to families with other members, $\langle ww,ww\rangle$ and $\langle ww,wwx\rangle$. $\square$
+
+*Claim 2 ($t=uu$ is impossible).* Here $C=uv+m$, $\sigma(m)=2u$, and $C$ overlaps $g$. So $K$ is not exceptional. $C$, or its larger piece in $N(R)$, contains $uv$ properly, so the exceptional case of Claim 1 does not occur. Let
+$$l=\lbrace uu,uv,m\rbrace,\quad f=\lbrace g,m\rbrace,\quad h=\lbrace uu,C\rbrace .$$
+$f\approx h$ by (E), so $\alpha(f)$ and $\alpha(h)$ have the same number of members. By Claim 1, $\alpha(f)=\lbrace U,V\rbrace+\Lambda$ and $\alpha(l)=\lbrace U,P\rbrace+\Lambda$, where $\Lambda$ comes from $m$. So $\alpha(l)$ has this number as well. On the other hand $h$ arises from $l$ by merging $uv$ and $m$ into $C$, and this lowers the number by one:
+
+ - *$C$ is not rewritten in $A$.* $\theta$ maps $C$ by a bijection of the values. If $\theta(C)$ were a piece of a rewritten class, it would be $w^3x$, so $C=z^3y$ with $uv=zy$, $m=zz$ (as $u\ne v$), and $2z=2u$; but $C$ contains $u$ once. So $\theta(C)$ is a class of $R'$ that is not rewritten, and $C,uv,m$ go to $\theta(C),P,\theta(m)$.
+ - *$C$ is rewritten in $A$.* $C$ has at least four elements and contains $v$, and $u$ once. So $C=v^3u$, $m=vv$, against $2v\ne2u$, or $C=v^4u$, $m=vvv$. In the second case $\langle C\rangle\mapsto\langle vv,vvvu\rangle$ and $\langle uv,vvv\rangle\mapsto\langle uv,vv,vv\rangle$ under $\Phi_A$. $\theta$ gives $\langle ww,wwwx\rangle$ and $\langle wx,ww,ww\rangle$, with two and three members. If $\Phi_B^{-1}$ combines $ww$ and $wwwx$, they become $\langle w^4x\rangle$ and $\langle wx,www\rangle$, with one and two.
+
+This is a contradiction.
+
+*Claim 3.* Let $t=uuu$ or $t=uuv$. Then $C$ does not contain $uv$. For $t=uuu$, $C=v+m$: if $u\in m$, then $m=u+m_1$ with $\sigma(m_1)=2u$. $m_1$ is not a single element, by sum-freeness, so it is a group with $\sigma(m_1)=\sigma(uu)$, not of type $g$, against Claim 2. For $t=uuv$, $C=u+m$: if $v\in m$, the same holds with $m=v+m_1$. So for $k=\lbrace m\rbrace$ and $k=\lbrace C\rbrace$ no member of $k$ contains $uv$ or $uu$, and there is a family $\Lambda(k)$ with
+$$\alpha(s+k)=s'+\Lambda(k),\qquad\begin{array}{l|ccccc}s&uu&uuu&\lbrace uu,uv\rbrace&uuv&g\\\hline s'\text{ (no flip)}&U&\lbrace U,U\rbrace&\lbrace U,P\rbrace&V&\lbrace U,V\rbrace\\s'\text{ (flip)}&U&\lbrace U,U\rbrace&V&\lbrace U,P\rbrace&\lbrace U,V\rbrace\end{array}$$
+and also $\alpha(\lbrace uv\rbrace+k)=\lbrace P\rbrace+\Lambda(k)$ and $\alpha(k)=\Lambda(k)$. Indeed the rewriting in $A$ carries $k$ along independently of $s$. If $K$ is exceptional, $k$ lies in other components; otherwise $\beta$ is the identity on $K$. In $B$ use Claim 1; $\theta(k)$ has no member $P$.
+
+*The case $t=uuu$.* $\lbrace g,m\rbrace\approx\lbrace uuu,C\rbrace$ by (E). So $\lbrace U,V\rbrace+\Lambda(m)\approx\lbrace U,U\rbrace+\Lambda(C)$. By (E), $\lbrace V\rbrace+\Lambda(m)$ and $\lbrace U\rbrace+\Lambda(C)$ have the same content and sums, and they are the images of $s+\lbrace m\rbrace$ and $\lbrace uu,C\rbrace$ with $s=uuv$ (no flip) or $s=\lbrace uu,uv\rbrace$ (flip). So these are equivalent. In the first case the sums are $\lbrace2u+v,3u\rbrace$ and $\lbrace2u,3u+v\rbrace$, which are different. In the second the numbers of members are $3$ and $2$.
+
+*The case $t=uuv$.* $\lbrace g,m\rbrace\approx\lbrace uuv,C\rbrace$. Without flip, cancelling $V$ gives $\lbrace U\rbrace+\Lambda(m)\approx\Lambda(C)$, so $\lbrace uu,m\rbrace\approx\lbrace C\rbrace$. With flip, cancelling $U$ gives $\lbrace V\rbrace+\Lambda(m)\approx\lbrace P\rbrace+\Lambda(C)$, so $\lbrace uu,uv,m\rbrace\approx\lbrace uv,C\rbrace$. In both cases the numbers of members differ. $\square$
+
+The exception in Claim 1 occurs, for example between $(\lbrace3^4,5^2\rbrace,\lbrace8,14\rbrace)$ and $(\lbrace2^4,7^2\rbrace,\lbrace9,13\rbrace)$ (ANS-379). The case $C=v^4u$ in Claim 2 also occurs as a configuration: $A=(\lbrace3^4,2^5\rbrace,\lbrace11^2\rbrace)$ satisfies (C1), and $\sigma(3^2)=\sigma(2^3)$; the rewriting at $3^3{\cdot}2$ changes the diagram (78 and 115 families, ANS-379).
+
+**Corollary 36.7 [refereed, ANS-379].** Let $\alpha$ be a move (R) with $X'=\varnothing$ and arbitrary units, $g=uuuv\in X$ a class of every realization of $A$, and $\alpha\langle g\rangle$ not simple. Then $g$ satisfies (C1), and (C2) can fail only through a class with the sum $\sigma(g)$.
+
+*Proof.* (A), Proposition 36.5 and Theorem 36.6. $\square$
+
+If $\alpha\langle g\rangle$ is simple, the expansion of $g$ is undone by a unit. Such $g$ occur.
+
+**Proposition 36.8 (moves without units) [refereed, ANS-379; part 2 also ANS-378].** Let $\alpha$ be a move (N\*) with $X'=\varnothing$, and let $g=uuuv\in X$ be a class of every realization of $A$.
+
+1. Let $t$ be of type $g$ and $m\in M$ not, with $\sigma(m)=\sigma(t)$. Then $t=g$, and every class of a realization that contains $m$ is $m$ itself.
+2. Let $B=(W+\lbrace u\rbrace,\ y-\lbrace\sigma(g)\rbrace+\lbrace2u,\sigma(g)-u\rbrace)$, and suppose that $X=\lbrace uuu,g\rbrace$ and $\psi=\mathrm{id}$, and that no other class of a realization of $A$ has the sum $\sigma(g)$. Then $g$ is separated, and $B$ is obtained from $A$ by the replacement (ii) at $g$.
+
+*Proof.* 1. Without units $\alpha\langle g\rangle=\langle\psi(uu),\psi(uuv)\rangle$, because $X'=\varnothing$. This is not simple. Apply Corollary 36.7 and Theorem 36.6. (The refereed proof in the working notes does not use [P5]. It counts expanded members.)
+
+2. (C1) holds by Corollary 36.7. If (C2) failed, then by 1 a group $m$ with $\sigma(m)=\sigma(g)$ would be a class of some realization. This is excluded. The realizations of $B$ are the $e_X(R)=R-\lbrace g\rbrace+\lbrace uu,uuv\rbrace$, and $M'\subseteq M$, so (C3) follows from (C1) and (C2). $\square$
+
+**Example 36.9 ($m$ need not be a class of every realization) [refereed, ANS-379].** $W=\lbrace2,3,4,5,9^3,11,31\rbrace$, $y=\lbrace7,38^2\rbrace$ has the realizations
+$$\lbrace2{\cdot}5,\ 3{\cdot}4{\cdot}31,\ 9^3{\cdot}11\rbrace,\qquad\lbrace2{\cdot}5{\cdot}31,\ 3{\cdot}4,\ 9^3{\cdot}11\rbrace$$
+and 112 families. With $g=9^3{\cdot}11$, $X=\lbrace9^3,g\rbrace$ and $X'=\varnothing$ the expansion is a move (N\*) to $(\lbrace2,3,4,5,9^4,11,31\rbrace,\lbrace7,18,29,38\rbrace)$. The group $m=3{\cdot}4{\cdot}31$ has the sum $38=\sigma(g)$, but it is a class of the first realization only.
+
+**36.10 Example 35.14 is a replacement (ii) [refereed, ANS-378].** There put $G=uuuv$, $u=16$, $v=27$, $w=38$, $\sigma(G)=75$. Then $W+\lbrace u\rbrace=W'$ and $y-\lbrace75\rbrace+\lbrace32,59\rbrace=y'$. $G$ is separated:
+
+- (C1) Both realizations contain $G$, and the other classes $uvw,uw,vv,vvv$ contain $u$ at most once.
+- (C2) The groups $uu,uuu,uuv,uuuv$ of type $G$ have the sums $32,48,59,75$. The other groups $uv,uw,vv,vw,uvw,vvv$ have the sums $43,54,54,65,81,81$.
+- (C3) Both realizations of $(W',y')$ contain $uu$ and $uuv$, the other classes contain $u$ at most once, and the sums $32,59$ are different from those of the other groups, since $M'\subseteq M$.
+
+So this pair is joined by one replacement (ii), although not by a single move (B′).
+
+**Example 36.11 (the condition on the sum) [refereed, ANS-378].** Multiply the pair of Example 35.14 by 100 and add the class $\lbrace3701,3799\rbrace$, whose sum is $7500=\sigma(g)$, on both sides. There are 254 families and two realizations on each side and only one isomorphism. It is a move (N\*) and not a single (B′). (C2) fails, so the replacement (ii) cannot be applied directly. If $3799$ is replaced by $3805$, a local gluing on each side, then $g$ is separated. So the pair is joined by the chain gluing, (ii), gluing.
+
+**Example 36.12 (shape $u^2v$: no overlap is not enough) [refereed, ANS-379].** For a class $G=u^2v$ in every realization that overlaps no other class one might expect that $G\mapsto\lbrace uu,uv\rbrace$ preserves the diagram, because it preserves lower intervals [P5, Lemma 5.3]. This is false. Let $W=\lbrace7^4,10^5,23\rbrace$, $y=\lbrace27,37^2\rbrace$. The only realization is $\lbrace7{\cdot}7{\cdot}23,\ 7{\cdot}10{\cdot}10,\ 7{\cdot}10^3\rbrace$, and there are 84 families. No other class overlaps $G=7{\cdot}7{\cdot}23$. But $(\lbrace7^5,10^5,23\rbrace,\lbrace14,27,30,37\rbrace)$ has two realizations and 117 families. The reason is that $\lbrace G\rbrace$ violates (U2):
+$$\lbrace7{\cdot}7{\cdot}23,\ 10^3\rbrace\approx\lbrace7{\cdot}10^3,\ 7{\cdot}23\rbrace,$$
+with the same content and the sums $30,37$.
+
+**Example 36.13 (one isomorphism, which is only a move (R), and a chain of two moves) [refereed, ANS-378].** Put side by side the pair of Example 35.14 and the pair $\lbrace p^4q\rbrace$, $\lbrace p^2,p^3q\rbrace$ with $p=1000$, $q=1700$:
+$$W=\lbrace16^4,27^6,38,1000^4,1700\rbrace,\quad y=\lbrace54^2,75,81,5700\rbrace,$$
+$$W'=\lbrace16^5,27^6,38,1000^5,1700\rbrace,\quad y'=\lbrace32,54^2,59,81,2000,4700\rbrace .$$
+Both diagrams have 1,524 families and two realizations, and there is exactly one isomorphism. It is a move (R) with $X=\lbrace16^3,16^3{\cdot}27\rbrace$, $X'=\varnothing$ and the unit $\lbrace1000^4{\cdot}1700\rbrace\leftrightarrow\lbrace1000^2,1000^3{\cdot}1700\rbrace$. It is neither a move (N\*) nor a single move (B′). The pair does not need (R): it is joined by a chain of two moves, (N\*) on the first part and (B′) on the second, through
+$$(\lbrace16^5,27^6,38,1000^4,1700\rbrace,\ \lbrace32,54^2,59,81,5700\rbrace).$$
+The phenomenon is known from Example 29.6, where there are 16 isomorphisms.
+
+### Condition (C3)
+
+**36.14 (C3) does not follow [refereed, ANS-380].** Let $g=uuuv$ satisfy (C1) and (C2), and let $\alpha$ be an isomorphism such that $\alpha\langle g\rangle$ is not simple. Then (C3) can fail. Write $C_1$ for the pair in (C3) with $G=g$. Both examples use the four classes
+$$\mathcal E=\bigl\lbrace\lbrace38,43,70,155\rbrace,\lbrace38,77,119\rbrace,\lbrace40,114\rbrace,\lbrace76,118\rbrace\bigr\rbrace$$
+of general-intervals, Example 9.8, with $u=116$. There $u^3$ satisfies (C1) and (C2) but not (C3).
+
+(1) *A single (B′).* Let $A$ have the only realization $\mathcal E+\lbrace g\rbrace+\lbrace pp,ppq\rbrace$ with $g=uuuv$, $u=116$, $v=1009$, $p=20011$, $q=300007$. It has 14,700 families. (C1) and (C2) hold for $g$. The exchange of $\langle g\rangle$ and $\langle pp,ppq\rangle$ is an automorphism of the diagram and a single (B′). $C_1$ has three realizations, and two of them do not contain $uu$. One of these is
+$$\lbrace38,40,u\rbrace,\lbrace38,u\rbrace,\lbrace76,114,u\rbrace,\lbrace u,118\rbrace,\lbrace43,70,119\rbrace,\lbrace77,155,v\rbrace,\ pp,\ ppq .$$
+So (C3) fails.
+
+(2) *Not a single (B′).* Let $u=116$, $v=10007$, $w=2v-u=19898$, and let $A$ be given by the classes $\mathcal E$ and $uuuv,uvw,uw,vv,vvv$. This is an enlargement of the construction of Example 35.14, with different values and an additional class $uvw$, and with $\mathcal E$ added. $A$ is sum-free and has 127,200 families. Besides $\mathcal E$ and $g=uuuv$, its three realizations contain
+$$uvw,uvw,vv,vv;\qquad uvw,uw,vv,vvv;\qquad uw,uw,vvv,vvv .$$
+Let $B$ be $C_1$ with new values in $\mathcal E$:
+$$\begin{array}{l|cccccccccc}\text{old}&38&40&43&70&76&77&114&118&119&155\\\hline\text{new}&380003&400031&430007&700027&760043&770039&1140053&1180049&1190029&1550081\end{array}$$
+
+- The map $\alpha\colon A\to B$ that expands $uuu\mapsto\lbrace uu,uu\rbrace$, $g\mapsto\lbrace uu,uuv\rbrace$ and renames $\mathcal E$ is an isomorphism of diagrams. It is a one-sided move (N\*) with $X=\lbrace uuu,g\rbrace$, so a move (R) without units.
+- $\alpha$ is not a single (B′). Otherwise $g$ would be in a unit $U$, since $\alpha\langle g\rangle$ is not simple. As $g$ is in every realization, so is $U$, by (U1). In the first realization $uvw$ overlaps $g$, so $uvw\in U$. But the third realization does not contain $uvw$ (ANS-380).
+- (C1) and (C2) hold for $g$ in $A$. $C_1$ has nine realizations, and six of them do not contain $uu$. So (C3) fails. $C_1$ has 394,368 families, so its diagram is not isomorphic to that of $A$.
+- Let $A_1$ be $A$ with the new values in $\mathcal E$. The renaming $A\to A_1$ is a local gluing, $g$ is separated in $A_1$, and $B$ is obtained from $A_1$ by the replacement (ii) at $g$.
+
+So a one-sided move with shape T3b is not always a replacement (ii) at $g$ followed by a gluing; here a gluing has to come first. This does not contradict Proposition 36.8 (2), where the move goes to $C_1$ itself. In (1), too, new values in $\mathcal E$ make $g$ separated. The examples do not show that a move (R) is needed.
+
+### Computations and open questions
+
+**36.15 Computations [logs audited in ANS-378 and ANS-379 where stated, and the saved totals again in ANS-382; the two searches of item 8 were run again in ANS-382 with the supplied programs; the older random searches and the censuses were not repeated by the referee].** They are not used in the proofs. "Census" means the 482 comparisons in rank seven of Remark 32.8. A census run goes through all comparisons, but not through all presentations of a move in them, because of the limits below. The legacy random runs were time-limited as specified in their programs. The AP searches in item 8 instead use fixed budgets of 60,000 trials, without an elapsed-time limit. Random instances need not be distinct.
+
+1. *Lemma 36.2* (`testAH.py`; logs audited in ANS-378). 3,361 random presentations built with a class $uuuu$, at most 400 families, at most 6 automorphisms each; census with at most 3 isomorphisms, in one direction. In all 29,407 cases with equal sums and $G\ne zzzz$ the difference is 1. In 8,095 of them some simple family has a non-simple image, so the map does not act member by member. Controls: the difference is not 1 in 16,365 cases with different sums and in 91,045 cases with $G=zzzz$.
+2. *Theorem 36.3* (`testAH.py`; logs audited in ANS-378). In the random runs $B$ is obtained by replacing $uuuu$ by $uu,uuu$, only if $uuuu$ lies in every realization; at most 12 isomorphisms. Presentations with more than 16 admissible\* sets were skipped. 4,974 presentations of moves have a group $uuuu\in X$ with kernel members $uu,uuu$ and a nonempty system of units, 351 of them with several realizations. All are single moves (B′). Only the smallest system of units that the map forces was used. In the census (at most 4 isomorphisms, both directions) only 8 presentations have kernel members, and these have no units. The case that $uuuu$ is not in every realization is covered by the proof but was not tested.
+3. *Proposition 36.8* (`testAD.py`; log audited in ANS-378). 21,132 random expansions with $X=\lbrace uuu,g\rbrace$, $\psi=\mathrm{id}$, $g$ in every realization, no units, at most 400 families. In 126 another class has the sum of $g$; in all others $g$ is separated. For the 126 the program tested only that $m$ is a class of some realization.
+4. *Census, shape T3b without units* (`testAC.py`; log checked in ANS-379). At most 4 isomorphisms, both directions: 21 presentations. In all of them $g$ lies in every realization and is separated, and the result of the replacement is a local gluing of $B$. 9 of them are not single moves (B′).
+5. *Shape T3b with units* (`testAK.py`, `testAL.py`; totals audited in ANS-379). Random $A$ with a class $uuuv$, at most 700 families, at most 12 isomorphisms; $g$ is in every realization by construction. Presentations with more than 16 admissible\* sets were skipped. Proposition 36.5 had no violation. In 7,949 cases with units, 681 of them with several realizations, (C2) fails in 22, only because another class has the sum of $g$. In another run 184 cases with units are not single moves (B′). In 171 of these $g$ is separated, and for one of the at most 24 tested isomorphisms to the result of the replacement the remaining map is a local gluing. Since $B$ was built as the result of the rewriting at $g$, this is almost built in. In 3, $g$ is not separated. In 10, $g$ is separated, but for none of the at most 24 tested isomorphisms was the remaining map a gluing or a single (B′). In the census (at most 8 isomorphisms) there are 29 cases, 8 of them with units, and these 8 are single moves (B′).
+6. *Theorem 36.6* (`testAM.py`; totals audited in ANS-379). 2,598 groups $g$ with (C1) and an isomorphism such that $\alpha\langle g\rangle$ is not simple: no violation. Only 24 of them have several realizations. For collisions with $t=g$ the program tested only that $m$ is a class of some realization. Control: among the groups with (C1) for which no such isomorphism was found, (C2) fails in another way in 1,967 cases and holds in 166.
+7. *(C3)* (`testAN.py`; totals audited in ANS-379). In 297 groups with (C1), (C2) and an automorphism such that $\alpha\langle g\rangle$ is not simple, (C3) holds. It also holds in all 2,556 controls, so this test says nothing about (C3).
+8. *(C3), search* (`testAP0.py`, `testAP.py`, saved logs; programs and logs audited, and saved counts reproduced with the supplied programs in ANS-382). Two runs with different random numbers, 60,000 trials each, with three classes, one of them $uuuv$, $u,v\le13$, at most 300 families. They gave 13,125 and 12,805 presentations. In 7,560 and 7,490 of them $g$ satisfies (C1) and (C2). (C3) holds in all. So the examples of 36.14, which were built from a known example, are not of a kind that these searches find. These searches cannot detect a failure of (C3): every generated presentation has three classes, so (C3) follows from (C1),(C2) by general-intervals, Proposition 9.1. Their zero-failure totals therefore provide no additional evidence beyond that theorem.
+
+The referee recomputed Examples 35.14, 36.9, 36.11, 36.12, 36.13 and 36.14 with independent programs.
+
+**Open.**
+
+1. *Separation after a gluing.* Let (C1) and (C2) hold for $g=uuuv$ in $A$, and let $\alpha\langle g\rangle$ be not simple for some isomorphism $\alpha$. Is there a local gluing $A\to A_1$ such that $g$ is separated in $A_1$? We have no proof and no counterexample.
+2. *$g$ not in every realization.* Theorem 36.6, Corollary 36.7 and Proposition 36.8 assume that $g=uuuv$ is a class of every realization. The latter two additionally assume $g\in X$. The non-common-class case is not treated here. (This case occurs: see Examples 37.2 and 37.3.)
+3. *Question 9.35.* It remains open. By Theorem 36.3 and the symmetry of the definition, a move (R) that expands on one side only and is not a single move (B′) has a group of shape T3b in $X$. Such a pair, for chains of reduced sum-free presentations, is given in Section 37 (Theorem 37.4).
+
+**Programs.** [`v31/`](../../scripts/general-intervals/v31/README.md), in `author/`: `testAH.py` (36.2, 36.3), `exQ3ii.py` (36.10), `exAO.py` (36.9), `exAD.py` (36.11), `exT2.py` (36.12), `exAE.py` (36.13), `exAP.py`, `exAQ.py`, `exAR.py`, `exAS.py` (36.14), `testAC.py`, `testAD.py`, `testAK.py`, `testAL.py`, `testAM.py`, `testAN.py`, `testAP0.py`, `testAP.py` (36.15). They use `lib.py`, `crit.py`, `moveN.py`, `combo.py`, `testP.py` and `repl2.py` of the earlier versions. The referee's programs are in `referee/`. The published `repl2.py` (version 27) stops with a `TypeError` for $G=u^3$ and $G=u^4$ as soon as (C1) holds, because it sorts a missing value; it gives no wrong answer. Repair in `typeG`: `(v is None or g!=T((u,v)))`.
+
+## A pair that needs a move (R) (supplement to paper 6, version 31; Question 9.35)
+
+**Status.** Everything here was produced by AI systems. No human has checked any of it, and nothing in this section is formalized in Lean. Statements, proofs and programs are by Anthropic Claude; the referee was a system of a different model family (OpenAI Codex), in report [`ANS-381`](../../reviews/ANS-381-codex-moveU.md). The label [refereed, ANS-381] means that the statement and a proof were accepted there, or that the data were recomputed there with independent programs. Due to Codex are: the completion of Step 1 of the proof of Theorem 37.4 (the first version had a gap there, see 37.5), the full product argument in Step 0, the exclusion of (R+) in both directions in the form given here, and the exact scope in 37.7. The assembled Section 37 and its proposed cross-reference notes were confirmed in [`ANS-384`](../../reviews/ANS-384-codex-moves37.md).
+
+## 37. A pair that needs a move (R)
+
+Item 2 of Section 30 asks whether there are two presentations that are joined by a move (R) but by no chain of the moves (i)–(iv), (B′) and (N\*). There are, if all presentations in the chain are required to be reduced and sum-free (Theorem 37.4). The move expands on one side only, with $X=\lbrace uuu,uuuv\rbrace$, and has one unit. By Theorems 33.20 and 36.3, a one-sided example must have a group of shape T3b in $X$.
+
+**37.1 Conventions.** *Presentation* means a reduced sum-free pair $(W,y)$. This holds for every intermediate pair in a chain as well. (i)–(iv) are the moves of general-intervals, Conjecture 9.22; (B′), (N\*), (R), (R+) are those of Definitions 19.2, 25.3, 29.2 and 32.2. Two groups *overlap* if they share at least two elements. ${\downarrow}f$ is the set of families below $f$. [P5] is `../intervals/paper.md`, and $N(\cdot)$ is its normal form (Definition 1.0′). A class is *squarefree* if its elements are different values. $F_j$ stands for a squarefree class of size $j$, and $5F_3$ for five such classes, not necessarily equal.
+
+### Two examples
+
+**Example 37.2 (an expanded group $uuuv$ that is not in every realization) [refereed, ANS-381; computer-assisted].** Let
+$$W_A=\lbrace15,26,27,31,54,59,62^3,63^2,70,74,112,114,171\rbrace,\quad y_A=\lbrace131,190,200,256,288\rbrace,$$
+$$W_B=\lbrace2,27,30,41,47,51,54,67,69^4,84^3,87,88\rbrace,\quad y_B=\lbrace137,138,158,168,208,213\rbrace .$$
+Both are reduced and sum-free, with $|W_A|=16$, $|W_B|=17$ and rank 11. The realizations of $A$ are
+$$\lbrace62^3,70\rbrace,\lbrace15,63,112\rbrace,\lbrace26,31,74\rbrace,\lbrace27,59,114\rbrace,\lbrace54,63,171\rbrace;$$
+$$\lbrace27,31,62,70\rbrace,\lbrace63,63,74\rbrace,\lbrace15,54,62\rbrace,\lbrace26,59,171\rbrace,\lbrace62,112,114\rbrace .$$
+$B$ also has two realizations. Each diagram has 11,873 families, and each interval 11,872 elements. Put $u=62$, $v=70$, $x=63$, $y=74$. Then $g=uuuv$ is a class of the first realization only.
+
+Let $\alpha$ expand
+$$uuu\mapsto\lbrace69^2\rbrace,\lbrace69^2\rbrace;\qquad g\mapsto\lbrace69^2\rbrace,\lbrace69^2,30\rbrace;\qquad xxy\mapsto\lbrace84^2\rbrace,\lbrace84,54\rbrace,$$
+also $uu\mapsto\lbrace69^2\rbrace$, $uuv\mapsto\lbrace69^2,30\rbrace$, $xx\mapsto\lbrace84^2\rbrace$, $xy\mapsto\lbrace84,54\rbrace$, and rename the groups contained in the other classes class by class, in the order written:
+
+| class of $A$ | class of $B$ | class of $A$ | class of $B$ |
+|---|---|---|---|
+| $62,70,31,27$ | $69,30,47,67$ | $63,15,112$ | $84,2,51$ |
+| $62,15,54$ | $69,2,87$ | $63,54,171$ | $84,47,27$ |
+| $62,112,114$ | $69,51,88$ | $74,31,26$ | $84,88,41$ |
+| $171,26,59$ | $69,27,41$ | $27,114,59$ | $54,87,67$ |
+
+$\alpha$ is an isomorphism of diagrams; the bijection, the equivalence and all 77,249 cover relations were checked. It is a move (N\*) with $X=\lbrace uuu,g,xxy\rbrace$, $X'=\varnothing$, so a one-sided move (R) without units.
+
+$\alpha$ is not a single (B′). Otherwise $g$ would be in a unit $U$, since $\alpha\langle g\rangle$ is not simple. The class $\lbrace27,31,u,v\rbrace$ of the second realization overlaps $g$, so by (U1) $U$ would be contained in the second realization, which does not contain $g$.
+
+**Example 37.3 (the pair of the theorem) [refereed, ANS-381; computer-assisted].** Let
+$$W_A=\lbrace19,25,50,56,71,90,101,139,159^3,161^4,167,174,181,222,254,270,286,309\rbrace,$$
+$$y_A=\lbrace391,434,454,463,527,532,734\rbrace,$$
+$$W_B=\lbrace20,55,100,141,147,150,168,179,196,214,242,249,253,269^4,286^5,305,340\rbrace,$$
+$$y_B=\lbrace537,538,572,577,633,753,777,878\rbrace .$$
+Here $|W_A|=23$, $|W_B|=24$, and both ranks are 16. Both pairs are reduced and sum-free, and each has exactly two realizations:
+
+| | $R_1$ | $R_0$ |
+|---|---|---|
+| $A$ | $\lbrace159^3,50\rbrace$, $\lbrace25,90,167,181\rbrace$, $\lbrace19,161,254\rbrace$, $\lbrace56,161,174\rbrace$, $\lbrace71,161,222\rbrace$, $\lbrace101,161,270\rbrace$, $\lbrace139,286,309\rbrace$ | $\lbrace161^4,90\rbrace$, $\lbrace50,159,254\rbrace$, $\lbrace25,159,270\rbrace$, $\lbrace101,159,174\rbrace$, $\lbrace19,222,286\rbrace$, $\lbrace56,167,309\rbrace$, $\lbrace71,139,181\rbrace$ |
+| $B$ | $\lbrace269^2\rbrace$, $\lbrace269^2,340\rbrace$, $\lbrace20,100,147,305\rbrace$, $\lbrace168,179,286\rbrace$, $\lbrace141,150,286\rbrace$, $\lbrace55,196,286\rbrace$, $\lbrace214,253,286\rbrace$, $\lbrace242,249,286\rbrace$ | $\lbrace286^2\rbrace$, $\lbrace286^3,20\rbrace$, $\lbrace168,269,340\rbrace$, $\lbrace55,253,269\rbrace$, $\lbrace150,214,269\rbrace$, $\lbrace179,269,305\rbrace$, $\lbrace141,147,249\rbrace$, $\lbrace100,196,242\rbrace$ |
+
+*Sizes.* On both sides $|{\downarrow}R_1|=7\cdot15\cdot5^5=328{,}125$ and $|{\downarrow}R_0|=12\cdot5^6=187{,}500$. The only families below both realizations are $\varnothing$ and one pair, $\langle50,159\rangle$ in $A$ and $\langle269,340\rangle$ in $B$. So each diagram has $328{,}125+187{,}500-2=515{,}623$ families. The only nontrivial equivalence is between the two realizations, so each interval has 515,622 elements. There are 66 groups in $A$ and 62 in $B$.
+
+*The map.* Put $u=159$, $v=50$, $x=161$, $y=90$ and $p=269$, $q=340$, $z=286$, $t=20$. The map $\alpha$ is given by:
+
+1. *Expansions.* $uuu\mapsto\lbrace pp,pp\rbrace$ and $uuuv\mapsto\lbrace pp,ppq\rbrace$; also $uu\mapsto pp$, $uuv\mapsto ppq$.
+2. *Unit.* ${\downarrow}\lbrace x^4y\rbrace$ is mapped to ${\downarrow}\lbrace zz,zzzt\rbrace$ by the isomorphism of [P5, Theorem 5.2]:
+
+| family | image | family | image |
+|---|---|---|---|
+| $\varnothing$ | $\varnothing$ | $xx,xy$ | $zz,zt$ |
+| $xx$ | $zz$ | $xxx,xy$ | $zz,zz,zt$ |
+| $xy$ | $zt$ | $xx,xxy$ | $zzzt$ |
+| $xxx$ | $zz,zz$ | $xxxy$ | $zz,zzt$ |
+| $xxy$ | $zzt$ | $xxxx$ | $zz,zzz$ |
+| $xx,xx$ | $zzz$ | $xxxxy$ | $zz,zzzt$ |
+
+3. *Renaming.* The groups contained in the other twelve classes are renamed class by class, in the order written:
+
+| class of $A$ | class of $B$ | class of $A$ | class of $B$ |
+|---|---|---|---|
+| $159,50,254$ | $269,340,168$ | $161,101,270$ | $286,214,253$ |
+| $159,101,174$ | $269,214,150$ | $161,254,19$ | $286,168,179$ |
+| $159,270,25$ | $269,253,55$ | $161,174,56$ | $286,150,141$ |
+| $19,222,286$ | $269,179,305$ | $161,222,71$ | $286,55,196$ |
+| $56,167,309$ | $141,249,147$ | $286,309,139$ | $286,249,242$ |
+| $71,181,139$ | $196,242,100$ | $90,25,181,167$ | $20,305,147,100$ |
+
+The renaming is not induced by one map of the values; for example $25$ goes to $55$ in one class and to $305$ in another. It is well defined on groups.
+
+$\alpha$ is an isomorphism of diagrams. The bijection, the equivalence and all 4,809,374 cover relations were checked. It is a one-sided move (R) with
+$$X=\lbrace uuu,uuuv\rbrace,\quad X'=\varnothing,\qquad\text{unit }\lbrace x^4y\rbrace\leftrightarrow\lbrace zz,zzzt\rbrace .$$
+$X$ is admissible\*. After the rewriting there are 57 core groups, and the conditions of Definition 29.2 were checked for all of them. Condition (U2) and the equivalence condition $(c_{\mathrm{full}})$ hold because all equivalence classes of proper families are singletons.
+
+### The theorem
+
+**Theorem 37.4 [refereed, ANS-381, with the repair in Step 1; the finite data by computer].** The presentations $A$ and $B$ of Example 37.3 are joined by one move (R). They are not joined by any chain of moves (i)–(iv), (B′) and (N\*) in which all presentations are reduced and sum-free. This remains true if moves (R+) are allowed as well.
+
+*Proof.* The first statement is Example 37.3. Let $\mathcal Q$ be the diagram of $A$, $b=\langle uv\rangle$ the common atom of its two branches ${\downarrow}R_1$ and ${\downarrow}R_0$, and $I$ the interval of $A$.
+
+*Step 0: every presentation in a chain has the diagram $\mathcal Q$.* (B′), (N\*) and (R+) preserve the diagram. (i)–(iv) preserve the interval, and for reduced sum-free pairs isomorphic intervals imply isomorphic diagrams (general-intervals, Theorem 9.84; for (i)–(iv) also Theorem 9.25). Only the existence of an isomorphism is used, not that a given isomorphism of intervals lifts.
+
+The moves (i)–(iv) are defined for lists, which stand for products. We show that $I$ is not a product of two nontrivial posets. Let $A_1$ and $A_0$ be the sets of atoms that lie only below $R_1$, and only below $R_0$. Both are nonempty. For $a\in A_1$ and $c\in A_0$ the only common upper bound is the top, because a proper common upper bound would be a single family in one of the branches, and that branch would contain both atoms. Suppose $I=P\times Q$ with both factors nontrivial. Every atom belongs to one factor. If $a$ and $c$ belonged to different factors, they would have a common upper bound of rank two; but the top has rank 16. So all atoms of $A_1\cup A_0$ belong to the same factor. The top of this factor is a common upper bound of some $a\in A_1$ and $c\in A_0$, so it is the top of $I$, and the other factor is trivial, a contradiction.
+
+So every list in a chain has exactly one member with a nontrivial interval, and we may speak of single presentations. Move (iii) never separates or joins two nontrivial parts. Move (iv) does not apply in either direction, because a presentation with diagram $\mathcal Q$ is not value-injective: its top has two realizations.
+
+*Step 1: there are two types.* Let $C=(W_C,y_C)$ be a presentation with diagram $\mathcal Q$. Fix an isomorphism, and let $S_1,S_0$ be the realizations of $C$ that correspond to $R_1,R_0$, and $b_C$ the common atom. We have
+$$N(R_1)=\lbrace uu,uuv\rbrace+F_4+5F_3,\qquad N(R_0)=\lbrace xx,xxxy\rbrace+6F_3 .$$
+By [P5, Theorem 1.2 and Proposition 3.7], $N(S_i)$ has classes of the same sizes and, for size at least three, the same multiplicities as $N(R_i)$, and the isomorphism of the normalized branches is a gluing composed with an automorphism from the list of nine exceptional kinds of components. For $N(S_0)$ this gives $\lbrace rr,rrrs\rbrace+6F_3$. For $N(S_1)$ there are two possibilities. A gluing may exchange $ww$ and $wt$ below $wwt$, so the special component is $\lbrace ww,wwt\rbrace$ or $\lbrace wt,wwt\rbrace$.
+
+The second possibility is excluded by the common atom.
+
+- *In the second branch.* $b$ lies in the squarefree class $\lbrace254,u,v\rbrace$ of $R_0$. No component of $N(R_0)$ is of one of the nine exceptional kinds. So the isomorphism of the normalized second branches is induced by a gluing, and it maps this class to a squarefree class. Hence $b_C$ is a pair of two different values.
+- *In the first branch.* $b=\langle uv\rangle$ lies below the component $\lbrace uu,uuv\rbrace$. Every automorphism of the lower set of this component fixes both of its atoms, because $\langle uu\rangle$ has three elements of rank two above it and $\langle uv\rangle$ has two. If the special component of $N(S_1)$ were $\lbrace wt,wwt\rbrace$, the gluing would map the class $uu$ to $wt$, and therefore $uv$ to $ww$. Then $b_C=\langle ww\rangle$, a contradiction.
+
+The normalization maps fix the atoms, so $b_C$ is the same pair in both normalized branches. We obtain
+$$N(S_1)=\lbrace ww,wwt\rbrace+F_4+5F_3,\qquad N(S_0)=\lbrace rr,rrrs\rbrace+6F_3,\qquad b_C=\langle wt\rangle .$$
+
+Each step of the normalization adds one element and creates at least one class of size two, and classes of size two are never removed. $N(S_1)$ and $N(S_0)$ have one such class each, so at most one step was made in each. The steps $w^2t\mapsto\lbrace ww,wt\rbrace$ and $w^3\mapsto\lbrace ww,ww\rbrace$ would give two classes of size two, and $w^4\mapsto\lbrace ww,www\rbrace$ would give a class $www$. There remains $w^4t\mapsto\lbrace ww,wwwt\rbrace$ for $S_0$ and $w^3t\mapsto\lbrace ww,wwt\rbrace$ for $S_1$. So
+
+| | 23 elements | 24 elements |
+|---|---|---|
+| $S_1$ | $\lbrace w^3t\rbrace+F_4+5F_3$ | $\lbrace ww,wwt\rbrace+F_4+5F_3$ |
+| $S_0$ | $\lbrace r^4s\rbrace+6F_3$ | $\lbrace rr,rrrs\rbrace+6F_3$ |
+
+Since $C$ is reduced, both realizations use all of $W_C$. So they have the same number of elements, and $C$ is of
+
+- **type I**: $|W_C|=23$, with $g_C=w^3t\in S_1$ and $h_C=r^4s\in S_0$; or
+- **type II**: $|W_C|=24$, with $ww,wwt\in S_1$ and $rr,rrrs\in S_0$.
+
+$A$ is of type I and $B$ of type II. The branches have different sizes, 328,125 and 187,500, so every isomorphism between diagrams of such presentations maps $S_1$ to $S'_1$ and $S_0$ to $S'_0$. A chain from $A$ to $B$ contains a step between a presentation $C$ of type I and a presentation $D$ of type II, with realizations $S'_1,S'_0$. We show that no such step exists. We use that *a presentation of type I has no class that lies in both realizations*: for such a class $K$ the element $\langle K\rangle$ would be below both, so $\langle K\rangle=b_C$ and $K$ would be a pair; but $S_1$ has no class of size two.
+
+*Step 2: (i)–(iv).* A local gluing (i) preserves the sizes of the classes, so $|W|$. A replacement (ii), in either direction, needs a class common to all realizations of $C$, and there is none. (iii) and (iv) were treated in Step 0.
+
+*Step 3: (B′).* Suppose a move (B′) between $C$ and $D$ gives the isomorphism $\beta$ from the diagram of $C$ to that of $D$. ((B′) is symmetric.) The element $\beta\langle g_C\rangle$ has rank 3 and lies below $S'_1$. If it were simple, it would be a group with four elements, so the class $F_4$ of $S'_1$, whose lower set has 15 elements. But $|{\downarrow}\langle g_C\rangle|=7$. So $\beta\langle g_C\rangle$ is not simple. Core groups have simple images, so $g_C$ is contained in a class of a unit, and by (U1) for $S_1$ there is a unit $U$ with $g_C\in U\subseteq S_1$. The pair $wt$ of $b_C$ is contained in $g_C$ and in a class $E$ of $S_0$. So $E$ overlaps $g_C$, and (U1) for $S_0$ gives $U\subseteq S_0$. Then $g_C$ lies in both realizations, a contradiction.
+
+*Step 4: (N\*).* (N\*) is symmetric, so let $\beta$ go from $C$ to $D$, with admissible\* sets $X_C$, $X_D$. The class $h_C=r^4s$ has none of the shapes T2, T3a, T3b, T4a. So $h_C\notin X_C$, and $\beta\langle h_C\rangle$ is obtained from the family $\lbrace\psi(h_C)\rbrace$ by undoing the expansions of $X_D$. Every expansion has two members, so a family with one member is not changed. Hence $\beta\langle h_C\rangle=\langle\psi(h_C)\rangle$ is simple of rank 4, and $\psi(h_C)$ is a group with five elements. But the classes of $D$ have at most four elements, a contradiction.
+
+*Step 5: (R+).* On one of its two sides, a move (R+) has a common member $a^4b$, which lies in every rewritten realization (Definition 32.1). No expansion produces a member with five elements, so $a^4b$ is a class of every realization of that side. A presentation of type I has no common class, and one of type II has no class with five elements. So neither $C$ nor $D$ can be this side. $\square$
+
+**37.5 Remark (the gap in the first version) [refereed, ANS-381].** The first version of Step 1 took $\lbrace ww,wwt\rbrace$ as the special component of $N(S_1)$ without excluding $\lbrace wt,wwt\rbrace$. The first branch alone does not exclude it: $\lbrace aa,aab\rbrace\leftrightarrow\lbrace ab,aab\rbrace$ is a gluing. The referee found this and gave the argument with the common atom that is used above.
+
+**37.6 Why (R) is needed here.** In $R_1$ the class $uuuv$ has to be expanded: the pair $uv$ also lies in a class of $R_0$, so $uuuv$ cannot be in a unit, and (B′) cannot change it. In $R_0$ the class $x^4y$ has to be exchanged by a unit, because it has no expandable shape, and (N\*) cannot change it. Each change adds one element. If only one of them were made, the two realizations would have different numbers of elements. So there is no presentation in between. In Example 29.6 there is one.
+
+**37.7 What the examples do and do not refute [refereed, ANS-381].** Theorems 33.20 and 36.3 reduce one-sided moves with shapes T2, T3a and T4a to one move (B′). For shape T3b two natural expectations are false.
+
+- *"If a one-sided move (R) expands $g=uuuv$, then $g$ is a class of every realization."* Example 37.2 refutes this, and so does Example 37.3.
+- *"Every one-sided move (R) is a chain of local gluings, replacements (ii) and one move (B′)."* Theorem 37.4 refutes this, for chains of reduced sum-free presentations.
+
+The examples do not refute the second statement under the additional assumption that $g$ is a class of every realization. In both of them $g$ lies in one realization only. So they say nothing about Open 1 of Section 36. They also do not affect the results of Section 36 that assume that $g$ is in every realization.
+
+**37.8 Scope and dependencies.**
+
+1. *Only reduced sum-free presentations.* Step 0 uses Theorem 9.84, which is stated for them. Chains through pairs that are not sum-free or not reduced are not excluded.
+2. *Cited results.* The proof uses [P5, Theorem 1.2 and Proposition 3.7] and Theorem 9.84, with the dependencies on computations stated there. They were not checked again in ANS-381.
+3. *Finite data.* The realizations, the numbers of families, sum-freeness, the equivalences, the maps and the kinds of the moves in 37.2 and 37.3 were computed from the definitions with the programs below, and recomputed in ANS-381 with programs written independently. The counts of cover relations and of core groups are from ANS-381.
+4. *How the examples were found.* The shapes of the classes were fixed first, so that the changes in the two realizations add the same number of elements. Then the sums of the two realizations were matched, and values were chosen that solve the resulting linear equations and give no further realization. This was not an exhaustive search.
+
+**Open.**
+
+1. *Intermediate pairs that are not sum-free.* Are $A$ and $B$ of Example 37.3 joined by a chain of (i)–(iv), (B′) and (N\*) if such pairs are allowed?
+2. *The smallest example.* What is the smallest pair of presentations that needs a move (R)? The example has 23 and 24 elements and rank 16. We do not claim that it is minimal.
+3. *Question 9.35.* Do the moves (i)–(iv), (B′), (N\*), (R) and (R+) connect all presentations with isomorphic diagrams? ((B′) and (N\*) are special cases of (R).) By Theorem 37.4, (R) cannot be left out of this list, if all presentations in a chain are reduced and sum-free. Whether the list is sufficient is not known.
+
+**Programs.** [`v31/`](../../scripts/general-intervals/v31/README.md), in `author/`: `exBG.py`, `exBH.py` (37.2: values, check), `exBL.py`, `exBM.py` (37.3: shapes, values), `exBN.py` (37.3: check). They use `lib.py`, `crit.py`, `testP.py` and `exBD.py`. The programs of the referee are in `referee/ans381/`.

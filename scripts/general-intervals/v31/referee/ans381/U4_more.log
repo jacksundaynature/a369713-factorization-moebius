@@ -1,0 +1,6 @@
+{"name": "T7.A1.only_E", "realizations": 1, "families": 14700, "groups": 25, "sum_free": true, "C1": true, "C2": true, "collisions": [], "without_uu": 1}
+{"name": "T7.gluing.only_E", "quotient": 14700, "separated": {"C1": true, "C2": true, "C3": true, "split_realizations": 1}}
+{"name": "T7.A1.exAQ", "realizations": 1, "families": 14700, "groups": 25, "sum_free": true, "C1": true, "C2": true, "collisions": [], "without_uu": 1}
+{"name": "T7.gluing.exAQ", "quotient": 14700, "separated": {"C1": true, "C2": true, "C3": true, "split_realizations": 1}}
+{"name": "T7.local_order", "ordered_pairs": 49, "valid": true}
+{"elapsed_seconds": 0.192}

@@ -1,0 +1,5 @@
+{"shared_uv": {"k": 3, "families": [101, 101], "realizations": [1, 1], "isos": 4, "forward_counts": {"('equal', 'other', 1)": 28, "('unequal', 'other', 0)": 60, "('unequal', 'other', 1)": 56}, "reverse_counts": {"('equal', 'other', 1)": 28, "('unequal', 'other', 1)": 56}, "explicit_shared_context_checked": true}}
+{"shared_uv": {"k": 4, "families": [174, 174], "realizations": [1, 1], "isos": 4, "forward_counts": {"('equal', 'other', 1)": 48, "('unequal', 'other', -1)": 60, "('unequal', 'other', 1)": 156}, "reverse_counts": {"('equal', 'other', 1)": 48, "('unequal', 'other', 0)": 60, "('unequal', 'other', 1)": 156}, "explicit_shared_context_checked": true}}
+{"pure_four_control": {"automorphisms": 2, "counts": {"('equal', 'four_equal', 0)": 1, "('equal', 'four_equal', 1)": 1}}}
+{"S3": {"shift": 0, "families": [254, 254], "realizations": [2, 2], "isos": 1, "C2_collisions": [[[1600, 1600, 1600, 2700], [3701, 3799]]]}}
+{"S3": {"shift": 6, "families": [254, 254], "realizations": [2, 2], "isos": 1, "C2_collisions": []}}

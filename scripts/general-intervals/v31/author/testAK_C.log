@@ -1,0 +1,6 @@
+482 comparisons
+9 ('C', 'no units', 'g kernel', "single (B')", False, 'common', True, 'uv elsewhere', True, 'separated', True, 'rest', 'gluing', 'realizations>1', True)
+8 ('C', 'no units', 'g kernel', "single (B')", True, 'common', True, 'uv elsewhere', False, 'separated', True, 'rest', 'gluing', 'realizations>1', True)
+4 ('C', 'no units', 'g kernel', "single (B')", True, 'common', True, 'uv elsewhere', True, 'separated', True, 'rest', 'gluing', 'realizations>1', True)
+8 ('C', 'units', 'g in units', "single (B')", True, 'common', True, 'uv elsewhere', False, 'separated', True, 'rest', 'gluing', 'realizations>1', True)
+EX ('C', 'no units', 'g kernel', "single (B')", False, 'common', True, 'uv elsewhere', True, 'separated', True, 'rest', 'gluing', 'realizations>1', True) (127, (16, 16, 16, 16, 27, 27, 27, 27, 27, 27, 38), (54, 54, 75, 81), [((16, 16, 16, 27), (16, 27, 38), (27, 27), (27, 27)), ((16, 16, 16, 27), (16, 38), (27, 27), (27, 27, 27))], (16, 16, 16, 16, 16, 27, 27, 27, 27, 27, 27, 38), (32, 54, 54, 59, 81), [(16, 16, 16), (16, 16, 16, 27)], [])
