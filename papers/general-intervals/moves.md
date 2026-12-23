@@ -1,6 +1,6 @@
 # Presentations of isomorphic intervals, and moves between them (supplement to paper 6, version 22)
 
-This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status. Section 32 (version 27: the move (R+)) was added after them, also with its own status.
+This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status. Section 32 (version 27: the move (R+)) was added after them, also with its own status, and so was Section 33 (version 28: moves (R) that expand on one side).
 
 **Status.** Everything here was produced by AI systems. Statements, proofs and programs are by Anthropic Claude; the referee was a system of a different model family (OpenAI Codex). No human has checked any of it, and nothing in these sections is formalized in Lean. Every item carries one of these labels:
 
@@ -490,7 +490,7 @@ Take $X=\lbrace27{\cdot}33{\cdot}33,\ 30{\cdot}30{\cdot}33,\ 37^4\rbrace$, $X'=\
 ## 30. What is open
 
 1. **Sufficiency in every rank.** Question 9.35 is not answered. We do not know whether the moves (i)–(iv), (B′) and (N\*) connect all presentations with isomorphic diagrams, and we have no counterexample. The same is true with (R) in place of (B′) and (N\*). By Theorem 26.2, only isomorphisms for which $X_0$ or $X_0'$ is not admissible\* remain to be treated. On each branch an isomorphism is known: by [P5, Theorem 1.2] it is, after passing to normal forms, a gluing composed with automorphisms of nine kinds of small components. It is not known how to choose the normal forms consistently in all branches.
-2. **Whether (R) connects more presentations.** We know no two presentations that are joined by a move (R) but by no chain of (i)–(iv), (B′) and (N\*). A move (R) can be divided into a move (N\*) and a move (B′) only if a suitable intermediate pair $(W'',y'')$ exists, and we do not know when it does.
+2. **Whether (R) connects more presentations.** We know no two presentations that are joined by a move (R) but by no chain of (i)–(iv), (B′) and (N\*). A move (R) can be divided into a move (N\*) and a move (B′) only if a suitable intermediate pair $(W'',y'')$ exists, and we do not know when it does. (Version 28: by Theorem 33.20, such a move (R) expands on both sides, or expands a group of shape T3b or T4a.)
 3. **What (N\*), as defined in Section 25, does not cover.**
    - Isomorphisms for which (N2) fails, such as 720 of the 1,440 in the case with 117 elements. In the rank-seven comparison of item 5, all but one pair admit a single move (N\*) or (B′) **[not refereed]**; Example 29.6 gives a further failure of connection by either single move, but its presentations are joined by a chain. The exceptional rank-seven pair **[not refereed]** is $W=\lbrace5,18^4,31^6\rbrace$, $y=\lbrace36,54,62,111\rbrace$ and $W'=\lbrace5,18^4,31^5\rbrace$, $y'=\lbrace36,54,142\rbrace$. Here the diagrams have only one isomorphism. The two pairs are joined by a replacement (ii) at the class $18{\cdot}31^4$, which lies in all realizations. (Version 27: see Example 32.6.)
    - Rule R2 with $k=4$, that is, groups $u^4$ and $u^4v$. If such a class belongs to a unit, (B′) applies. For $u^4$ see also Section 29.
@@ -591,3 +591,261 @@ The pair is one of the 482 pairs of classes found in the comparison of the compl
 **Open.** Several common members, or common members together with units of the same apex, are not written out. Whether the other separated replacements ($k=3$, or $k=4$ with $\varepsilon=0$) are always moves (N\*) is not known. Whether (R+) and (i)–(iv) connect all presentations with isomorphic diagrams is Question 9.35.
 
 **Programs.** [`v27/`](../../scripts/general-intervals/v27/README.md): `rplus/rplus.py` (test of (R+) for a given isomorphism), `rplus/commonG.py`, `rplus/rplus_ex.py` (Example 32.7), `rplus/repl2.py` (replacement (ii) with (C1)–(C3)), `rplus/r7stage2.py`, `rplus/r7sum.py` and the saved records in `census/` (Remark 32.8). The referee's programs are in `referee/`.
+
+## Moves (R) that expand on one side (supplement to paper 6, version 28; Question 9.35)
+
+**Status.** Everything here was produced by AI systems. No human has checked any of it, and nothing here is formalized in Lean. Unless stated otherwise, statements, proofs and programs are by Anthropic Claude, and the referee was a system of a different model family (OpenAI Codex), in reports [`ANS-364`](../../reviews/ANS-364-codex-moveH.md), [`ANS-365`](../../reviews/ANS-365-codex-moveI.md), [`ANS-367`](../../reviews/ANS-367-codex-moveJ.md) and [`ANS-368`](../../reviews/ANS-368-codex-moveK.md). Due to Codex are: Example 33.4, which refutes an earlier statement; the case $X=\lbrace g\rbrace$ of shape T2 in Proposition 33.14 (ANS-364, Section 9); Theorem 33.13 ([`ANS-366`](../../reviews/ANS-366-codex-condSS.md)); part 1 of Proposition 33.15 and Examples 33.16 (ANS-367, Sections 7 and 6). Theorem 33.13 was refereed by a separate instance of Claude ([`ANS-366-claude-review`](../../reviews/ANS-366-claude-review.md)). The text of this section was confirmed in [`ANS-369`](../../reviews/ANS-369-codex-moves33.md). The files moveH.md and moveJ.md named below are working notes that are not included; the reports discuss them. The label [refereed, ANS-36x] names the report in which the statement and a proof were checked. The proofs were rearranged for this section; where the arrangement differs from the text that was checked, this is said. The labels are those of moves.md.
+
+## 33. Moves (R) that expand on one side
+
+Item 2 of Section 30 asks whether moves (R) connect presentations that no chain of the other moves connects. This section treats moves (R) that expand groups on one side only, that is, with $X'=\varnothing$. The main result is Theorem 33.20: if all expanded groups have shape T2 or T3a, then the move is a single move (B′).
+
+### Conventions and three lemmas
+
+**33.1 Conventions.** The values in $W$ are positive integers. All pairs are reduced and sum-free. Then every class of a realization has at least two elements, and no entry of $y$ is a value in $W$. A *group* is a submultiset of $W$ with at least two elements, and a *pair* is a group with exactly two. Groups are written as words; different letters are different values. Two groups *overlap* if they have at least two elements in common, so a group overlaps itself. $C(f)$ is the content of a family $f$. By general-intervals Lemma 2.5, $f\approx f'$ if and only if $C(f)=C(f')$ and the multisets of sums of the members agree. We call this fact (E).
+
+A move (R) is as in Definition 29.2, from $A=(W,y)$ to $B=(W',y')$, with sets $X,X'$, units $U_j,U'_j$ and the bijection $R\mapsto R'$ of (b). The *members* of $e_X(R)$ are the classes of $R$ not in $X$ and the groups in the expansions $\varepsilon(g)$ of the classes $g\in X$ of $R$. *Kernel groups* are the core groups of Definition 29.2: the groups of the rewritten system that lie in no member of a unit. $T-H$ is the difference of multisets. Conditions (A), (B), (N2), (N3) are those of Definition 25.2, with T4a allowed as in Section 29. Two facts are read off from the shapes.
+
+- (O) If $G$ has a shape and $S\subseteq G$ is a group, then $S$ overlaps a member of $\varepsilon(G)$.
+- (S) If $C+x$ has a shape, $C$ is a group and $x$ is one element, then $\varepsilon(C+x)=\lbrace C,e\rbrace$ with a pair $e$, except for $C=aaa$, $C+x=aaab$.
+
+**Lemma 33.2 [refereed, ANS-364].** (1) Every member of $e_X(R)$ is a kernel group or a member of a unit contained in $e_X(R)$. (2) If $\lbrace P\rbrace$ is a unit and $P$ is a pair, then its image is $\lbrace P'\rbrace$ with a pair $P'$. (3) If a kernel group $T$ is a pair and a member of some $e_X(R)$, then $\psi(T)$ is a pair.
+
+*Proof.* (1) If a member $m$ lies in a member $E$ of a unit $U$, then $m$ overlaps $E$. By (U1), $U\subseteq e_X(R)$ and $m\in U$. (2) ${\downarrow}\lbrace P\rbrace$ has two elements, $\varnothing$ and $\lbrace P\rbrace$. Every other nonempty family except a single pair has a larger lower set. (3) Let $S\subseteq\psi(T)$ be a group. If $S$ lay in a member $E'$ of a unit, $\psi(T)$ would overlap $E'$ and be a member of a unit by (1). So $S$ is a kernel group, $S=\psi(S_0)$, and $S_0\subseteq T$ by (a). Since $T$ is a pair, $S_0=T$ and $S=\psi(T)$. $\square$
+
+**Lemma 33.3 (balance) [refereed, ANS-364].** For a move (R) and every realization $R$,
+$$\lvert X\cap R\rvert-\lvert X'\cap R'\rvert+\sum_{U_j\subseteq e_X(R)}\bigl(\lvert U'_j\rvert-\lvert U_j\rvert\bigr)=\lvert y'\rvert-\lvert y\rvert .$$
+So the left-hand side does not depend on $R$. For a move (R+), $1$ is added to the left-hand side.
+
+*Proof.* Each class of $R$ in $X$ is replaced by two members, so $\lvert e_X(R)\rvert=\lvert y\rvert+\lvert X\cap R\rvert$, and likewise on the other side. Count the members on both sides of (b); $\psi$ maps members to members one to one. In (R+) the common member $G$ is replaced by the two members of $H'$. $\square$
+
+**Example 33.4 (only the total is constant) [refereed, ANS-364, ANS-365].** An earlier version claimed more: if a unit changes the number of members and does not lie in every realization, then every realization without it contains another change of the same size. This is false. Let $W=\lbrace3,12^2,15,16^2,21,22,23\rbrace$ and $y=\lbrace24,35,38,43\rbrace$ on both sides. The realizations are
+$$R=\lbrace3{\cdot}16{\cdot}16,\ 12{\cdot}12,\ 15{\cdot}23,\ 21{\cdot}22\rbrace,\qquad S=\lbrace3{\cdot}21,\ 12{\cdot}15{\cdot}16,\ 12{\cdot}23,\ 16{\cdot}22\rbrace .$$
+The units $\lbrace3{\cdot}16{\cdot}16\rbrace$ and $\lbrace12{\cdot}12,\ 15{\cdot}23\rbrace$ are exchanged by $3{\cdot}16\leftrightarrow12{\cdot}12$, $16{\cdot}16\leftrightarrow15{\cdot}23$, and all kernel groups are fixed. This is a move (B′). On $R$ the changes are $+1$ and $-1$; on $S$ there is none. The diagram has 13 groups and 71 families.
+
+**Lemma 33.5 (exchange) [refereed, ANS-364].** Let $R,S$ be realizations of $(W,y)$, $D$ a class of $S$, $C$ a class of $R$ and $D\subsetneq C$. Then some class $C'\ne C$ of $R$ has $\sigma(C')=\sigma(D)$, and
+$$R-\lbrace C,C'\rbrace+\lbrace D,\ C'+(C-D)\rbrace$$
+is a realization. It is different from $R$ unless $D$ is a class of $R$.
+
+*Proof.* $\sigma(D)$ is an entry of $y$, so it is the sum of a class $C'$ of $R$, and $C'\ne C$ because $\sigma(D)<\sigma(C)$. The two new classes have the content of $C+C'$ and the sums $\sigma(C')$ and $\sigma(C)$. The result is $R$ only if $\lbrace D,C'+(C-D)\rbrace=\lbrace C,C'\rbrace$, that is, $D=C'$. $\square$
+
+### Members of an expansion that are classes elsewhere
+
+In this part $X'$ is arbitrary.
+
+**Proposition 33.6 [refereed, ANS-364 for T2, ANS-365 for all shapes].** Let $g\in X$ have shape T2, T3a, T3b or T4a and be a class of a realization $R_2$. Let $\varepsilon(g)=\lbrace h,\bar h\rbrace$, let $h$ be a class of some realization, and put $z=g-h$. By Lemma 33.5 there is a class $C''\ne g$ of $R_2$ with $\sigma(C'')=\sigma(h)$, and
+$$R_4=R_2-\lbrace g,C''\rbrace+\lbrace h,\ C''+z\rbrace$$
+is a realization. Then:
+
+1. $\lvert X'\cap R'_4\rvert-\lvert X'\cap R'_2\rvert=-1-[C''\in X]+[C''+z\in X]\in\lbrace-1,0\rbrace$. If $\lvert z\rvert=2$, the value is $-1$.
+2. $R'_2$ and $R'_4$ are not both free of classes in $X'$.
+3. If the value in 1 is $0$, then $e_{X'}(R'_2)=Z+P$ and $e_{X'}(R'_4)=Z+Q$ with pairs $P\ne Q$, and $X'\cap R'_2\ne X'\cap R'_4$.
+
+*Proof.* *Setting.* By (A), $h$ is not a class of $R_2$: for T2 it overlaps $g$, and for the other shapes it contains the apex twice. So $R_4\ne R_2$. Also $h\notin X$: a pair has no shape, and $uuv\subsetneq uuuv$, $uuu\subsetneq uuuu$ are excluded by (N2). For the same reasons $C''$ does not contain the apex of $g$ twice, and for T2 it does not overlap $g$. Write
+$$e_X(R_2)=K+\lbrace h,\bar h\rbrace+E_2,\qquad e_X(R_4)=K+\lbrace h\rbrace+E_4,$$
+where $K$ comes from the common classes, and $E_2$, $E_4$ come from $C''$ and $C''+z$.
+
+*Case $\lvert z\rvert=1$.* Here $\bar h$ is a pair. If $C''\in X$, then (N2) for $C''\subsetneq C''+z$ gives $C''=www$ and $C''+z=wwwx\in X$.
+
+*Units.* Let a unit $U$ lie in $e_X(R_2)$ and not in $e_X(R_4)$. By (U1) no member of $U$ overlaps, or occurs in, $e_X(R_4)$. Every member of $E_2$ lies in $C''+z$, so it overlaps $C''+z$ or, by (O), a member of $\varepsilon(C''+z)$. Members of $K+\lbrace h\rbrace$ occur in $e_X(R_4)$. Hence the only member of $U$ is the remaining copy of $\bar h$, and $U=\lbrace\bar h\rbrace$. (For T3a, $\bar h=h$ occurs in $e_X(R_4)$, and there is no such unit.) Now let $U$ lie in $e_X(R_4)$ and not in $e_X(R_2)$. Its members belong to $E_4$ and overlap no member of $e_X(R_2)$. If $C''+z\notin X$, then $C''\notin X$, and $C''+z$ overlaps $C''\in e_X(R_2)$. If $C''=www\in X$, both members $ww,wwx$ of $E_4$ overlap $ww\in E_2$. So $C''\notin X$ and $C''+z\in X$. The exception in (S) does not occur, by (N3). So $E_4=\lbrace C'',e\rbrace$ with a pair $e$, and $U=\lbrace e\rbrace$. This proves:
+
+- (D) A unit that lies in exactly one of the two families is $\lbrace\bar h\rbrace$ or $\lbrace e\rbrace$. A member whose number of copies in the two families is different lies in no unit common to both, because by (U1) such a unit contains all copies in both families. So it is a kernel group or the only member of a unit $\lbrace\bar h\rbrace$ or $\lbrace e\rbrace$.
+
+*Item 1.* Subtract the equations of Lemma 33.3 for $R_2$ and $R_4$. Common units cancel, and the units in (D) contribute $0$ by Lemma 33.2 (2). So the difference in 1 equals $\lvert X\cap R_4\rvert-\lvert X\cap R_2\rvert$, which is the stated number, and $C''\in X$ implies $C''+z\in X$.
+
+*Item 3.* If the value is $0$, then $C''\notin X$ and $C''+z\in X$, so with $K_0=K+\lbrace h,C''\rbrace$
+$$e_X(R_2)=K_0+\lbrace\bar h\rbrace,\qquad e_X(R_4)=K_0+\lbrace e\rbrace .$$
+If $e=\bar h$, then (b) gives $e_{X'}(R'_2)=e_{X'}(R'_4)$, hence $R'_2=R'_4$ by Lemma 25.4, and $R_2=R_4$, which is false. So $e\ne\bar h$, and (D) applies to $\bar h$ and $e$. Let $P,Q$ be their images under $\psi$ or under the maps of the units. They are pairs by Lemma 33.2. By (b), $e_{X'}(R'_2)=Z+P$ and $e_{X'}(R'_4)=Z+Q$, and $P\ne Q$ as before. The content of $e_{X'}(S')$ is $W'$ plus one apex for each class of $S'$ in $X'$. Since $P\ne Q$, the multisets of these apices are different for $R'_2$ and $R'_4$. So $X'\cap R'_2\ne X'\cap R'_4$.
+
+*Item 2.* If the value is $-1$, $R'_2$ contains a class in $X'$. If it is $0$, item 3 applies.
+
+*Case $\lvert z\rvert=2$.* This is T3b with $h=uu$, $\bar h=uuv$, $z=uv$, or T4a with $h=uu$, $\bar h=uuu$, $z=uu$. In both, $\sigma(C'')=2u$, and $C''$ contains $u$ at most once. A shape of $C''+z$ would be $aaaa$ or $aaab$. For T3b, $aaaa$ is impossible, and $aaab$ gives $C''=uu$ or $C''=vv$; the first contains $u$ twice, and the second has sum $2u$ only if $u=v$. For T4a, $aaaa$ gives $C''=uu$, and $aaab$ gives $C''=ub$, whose sum is $2u$ only if $b=u$. So $C''+z\notin X$, and then $C''\notin X$ by (N2). Therefore
+$$e_X(R_2)=K+\lbrace h,\bar h,C''\rbrace,\qquad e_X(R_4)=K+\lbrace h,\ C''+z\rbrace .$$
+Both $\bar h$ and $C''$ overlap $C''+z$, so every unit lies in both families or in neither. Lemma 33.3 gives the value $-1$, and 2 follows. $\square$
+
+**Corollary 33.7 [refereed, ANS-364, ANS-365].** If $X'=\varnothing$, no member of an expansion $\varepsilon(g)$, where $g\in X$ is a class of a realization, is a class of a realization.
+
+This closes a construction that we had tried for a pair that needs (R): $X=\lbrace ppq\rbrace$, $X'=\varnothing$, and a member of $\varepsilon(ppq)$ that is a class of another realization. A first version of the statement (moveH.md, Proposition 2.7) assumed that no units occur in $R_2$ and $R_4$, and had a proof by cases.
+
+**Definition 33.8.** Let $S,T$ be realizations. A *crossing from $S$ to $T$* is a class $g\in X$ of $S$ that is not a class of $T$, such that some member of $\varepsilon(g)$ is a member of $e_X(T)$. It is of *class type* if that member is a class of $T$, and of *shared type* if it belongs to $\varepsilon(g'')$ for a class $g''\in X$ of $T$.
+
+**Lemma 33.9 (propagation) [refereed, ANS-365].** In the situation of Proposition 33.6 there is a crossing, for $X'$, from $R'_2$ to $R'_4$ or from $R'_4$ to $R'_2$.
+
+*Proof.* By (A) a class in $X'$ occurs only once in a realization. Let $A_2$ be the set of classes of $R'_2$ in $X'$ that are not classes of $R'_4$, and define $A_4$ with the roles exchanged. Suppose there is no crossing. Then the expansions of the classes in $A_2$ lie in the multiset difference $\Delta_2=e_{X'}(R'_2)-e_{X'}(R'_4)$, so $\lvert\Delta_2\rvert\ge2\lvert A_2\rvert$. Likewise $\lvert\Delta_4\rvert\ge2\lvert A_4\rvert$ for $\Delta_4=e_{X'}(R'_4)-e_{X'}(R'_2)$.
+
+*Value $0$.* Then $\lvert\Delta_2\rvert=\lvert\Delta_4\rvert=1$, so $A_2=A_4=\varnothing$, against item 3.
+
+*Value $-1$.* The differences on the side of $A$ are
+$$e_X(R_2)-e_X(R_4)=\lbrace\bar h,C''\rbrace\ \text{or}\ \lbrace\bar h,ww\rbrace,\qquad e_X(R_4)-e_X(R_2)=\lbrace C''+z\rbrace\ \text{or}\ \lbrace wwx\rbrace ,$$
+where the second forms belong to $C''=www\in X$. By (D), or because no unit distinguishes the families if $\lvert z\rvert=2$, each of these members is a kernel group or the only member of the unit $\lbrace\bar h\rbrace$. So (b) gives $e_{X'}(R'_2)=Z+\lbrace P_1,P_2\rbrace$ and $e_{X'}(R'_4)=Z+\lbrace Q\rbrace$. By item 1, $\lvert A_2\rvert=\lvert A_4\rvert+1$. With $\lvert\Delta_2\rvert\le2$ and $\lvert\Delta_4\rvert\le1$ this gives $A_4=\varnothing$, $A_2=\lbrace g'\rbrace$ and $\varepsilon(g')=\lbrace P_1,P_2\rbrace$. Let $N_2,N_4$ be the families of the classes of $R'_2,R'_4$ that are not in $X'$. Cancelling the expansions of the common classes in $X'$ gives $N_4=N_2+\lbrace Q\rbrace$. So $R'_4$ is obtained from $R'_2$ by replacing $g'$ by $Q$. Both are partitions of $W'$, so $Q=g'$. But $g'\in X'$ and $Q\in N_4$, a contradiction. $\square$
+
+**Example 33.10 [refereed, ANS-365].** A small pair with a crossing is $W=\lbrace3^2,5^2,7\rbrace$, $y=\lbrace10,13\rbrace$, with the realizations $\lbrace3{\cdot}5{\cdot}5,\ 3{\cdot}7\rbrace$ and $\lbrace5{\cdot}5,\ 3{\cdot}3{\cdot}7\rbrace$. Its diagram has four automorphisms. All are moves (N\*), two of them with $X=X'=\lbrace3{\cdot}5{\cdot}5,\ 3{\cdot}3{\cdot}7\rbrace$. Minimality was not checked.
+
+### One-sided moves: every member has one source
+
+From here on $X'=\varnothing$, so $e_{X'}(R')=R'$ and $\alpha=\Phi\circ e_X$. The set $X$ may contain all four shapes unless a restriction is stated.
+
+**Lemma 33.11 (deletion of a common member) [refereed, [Claude review of ANS-366](../../reviews/ANS-366-claude-review.md), ANS-367].** Let $X'=\varnothing$, and let $k$ be a member of $e_X(R)$ and of $e_X(S)$. Let $f_1,f_2\in D$ be families that are not realizations, with $e_X(f_1)=e_X(R)-\lbrace k\rbrace$ and $e_X(f_2)=e_X(S)-\lbrace k\rbrace$. Then $f_1\approx f_2$.
+
+*Proof.* If $k$ is a kernel group, then $\alpha(f_1)=R'-\lbrace\psi(k)\rbrace$ and $\alpha(f_2)=S'-\lbrace\psi(k)\rbrace$. Both have the content $W'-\psi(k)$ and the sums $y'-\lbrace\sigma(\psi(k))\rbrace$. By (E) they are equivalent.
+
+Otherwise $k$ lies in a member of a unit $U$. This unit is the same for $R$ and $S$, because members of different units do not overlap. By (U1), $U$ lies in $e_X(R)$ and in $e_X(S)$, every copy of $k$ in these families belongs to $U$, and the restriction of each family to $U$ is $U$. Put $V=a_U(U-\lbrace k\rbrace)$, with $V=\varnothing$ if $U=\lbrace k\rbrace$. The kernel parts and the other units are not changed by the deletion. So $\alpha(f_1)=R'-U'+V$ and $\alpha(f_2)=S'-U'+V$. Again contents and sums agree, and the families are equivalent.
+
+By ($\mathrm c_{\mathrm{full}}$), $e_X(f_1)$ and $e_X(f_2)$ are equivalent in the rewritten system, that is, $f_1\approx f_2$. $\square$
+
+In the second case the restriction to $U$ is in general neither $\varnothing$ nor $U$. So condition (c) of Definition 19.2 would not be enough here; compare Remark 29.4.
+
+The *source* of a member $m$ of $e_X(R)$ is the class $s$ of $R$ it comes from: $s=m\notin X$, or $s\in X$ and $\varepsilon(s)=\lbrace m,m^\*\rbrace$.
+
+**Lemma 33.12 (unique sources) [refereed, ANS-367].** Let $X'=\varnothing$. If $m$ is a member of $e_X(R)$ with source $s$ and a member of $e_X(S)$ with source $s'$, then $s=s'$.
+
+*Proof.* If $s=m$, put $f_1=R-\lbrace m\rbrace$. If $s\in X$, put $f_1=R-\lbrace s\rbrace+\lbrace m^\*\rbrace$. In the second case $m^\*\notin X$, because $m^\*$ is a pair, or $uuv\subsetneq uuuv$, or $uuu\subsetneq uuuu$, and the last two are excluded by (N2). So $e_X(f_1)=e_X(R)-\lbrace m\rbrace$ in both cases. $f_1$ is not a realization, since it leaves elements of $W$ single. Define $f_2$ in the same way from $S$ and $s'$. By Lemma 33.11, $f_1\approx f_2$, so contents and sums agree by (E).
+
+The elements missing in $C(f_1)$ form $m$ if $s=m$, and $s-m^\*$ if $s\in X$. The latter has $\lvert m\rvert-1$ elements. So $s=m$ if and only if $s'=m$. Let $s,s'\in X$. Then $s-m^\*=s'-m'^\*=:\delta$, and the sums give $\lbrace\sigma(s),\sigma(m'^\*)\rbrace=\lbrace\sigma(s'),\sigma(m^\*)\rbrace$. Since $\sigma(m^\*)<\sigma(s)$, it follows that $\sigma(s)=\sigma(s')$ and $\sigma(m^\*)=\sigma(m'^\*)$. The possible sources are:
+
+| $m$ | $s$ | $m^\*$ | $\delta$ |
+|---|---|---|---|
+| $aa$ | $aab,\ aaa,\ aaaa,\ aaab$ | $ab,\ aa,\ aaa,\ aab$ | $a$ |
+| $ab$, $a\ne b$ | $aab,\ bba$ | $aa,\ bb$ | $b,\ a$ |
+| $aab$, $a\ne b$ | $aaab$ | $aa$ | $ab$ |
+| $aaa$ | $aaaa$ | $aa$ | $aa$ |
+
+For $m=ab$, $\delta$ determines $s$. For $m=aab$ and $m=aaa$ there is only one $s$. Let $m=aa$ and $s\ne s'$. Equal sums of the complements $m^\*,m'^\*$ give, for the complements
+
+- $ab,ab'$ or $aab,aab'$: $b=b'$, so $s=s'$;
+- $ab,aa$ or $aaa,aab$: $b=a$;
+- $aa,aaa$: $a=0$; $aa,aab$: $b=0$;
+- $ab,aaa$: $b=2a=\sigma(aa)$ with $aa\subseteq aaaa\in M$;
+- $ab,aab'$: $b=a+b'=\sigma(ab')$ with $ab'\subseteq aaab'\in M$.
+
+The last two contradict sum-freeness, because $b\in W$. The others contradict $a\ne b$, positivity or $s\ne s'$. $\square$
+
+**Theorem 33.13 (condition (\*\*)) [proved in ANS-366; refereed, [Claude review of ANS-366](../../reviews/ANS-366-claude-review.md)].** Let $X'=\varnothing$ and let all $g\in X$ have shape T2 or T3a. Then
+
+- (\*\*) no two different groups in $X$ overlap.
+
+*Proof.* Every $g\in X$ is a class of a realization. Indeed $g$ lies in a class $C$ of some realization, and by (N2) $C=g$, or $g=uuu$ and $C=uuuv\in X$. The latter has shape T3b, which is excluded. Suppose that $g\ne g'$ in $X$ overlap. Every pair contained in a group of shape T2 or T3a is a member of its expansion. So $\varepsilon(g)=\lbrace k,a\rbrace$ and $\varepsilon(g')=\lbrace k,b\rbrace$ with a common pair $k$; for T3a, $a=k$ or $b=k$. Choose realizations $R\ni g$ and $S\ni g'$, and put
+$$f_1=R-\lbrace g\rbrace+\lbrace a\rbrace,\qquad f_2=S-\lbrace g'\rbrace+\lbrace b\rbrace .$$
+Pairs are not in $X$, so $e_X(f_1)=e_X(R)-\lbrace k\rbrace$ and $e_X(f_2)=e_X(S)-\lbrace k\rbrace$. Each of $f_1,f_2$ leaves one element of $W$ single. So it is not a realization, because no entry of $y$ is a value in $W$. By Lemma 33.11, $f_1\approx f_2$. Write $g=a+x$, $g'=b+x'$, $s=\sigma(g)$, $t=\sigma(g')$. The represented partitions are $y-\lbrace s\rbrace+\lbrace\sigma(a),x\rbrace$ and $y-\lbrace t\rbrace+\lbrace\sigma(b),x'\rbrace$. They are equal, so
+$$\lbrace\sigma(a),x,t\rbrace=\lbrace\sigma(b),x',s\rbrace .$$
+Here $s\ne\sigma(a)$ and $s\ne x$, because $s=\sigma(a)+x$ and both terms are nonzero. So $s=t$. Since $g=k+r$ and $g'=k+r'$ with single elements $r,r'$, it follows that $r=r'$ and $g=g'$, a contradiction. $\square$
+
+Lemma 33.12 gives a second proof, because a common member $k$ would have the two sources $g$ and $g'$. Lemma 33.12 and Theorem 33.13 were found independently, with the same deletion argument. For all four shapes, Lemma 33.12 shows that two different groups in $X$ *that are classes of realizations* have no common member of their expansions. Without the words in italics this is false, by Example 33.16 (1).
+
+### Overlaps with an expanded class
+
+For $g\in X$ we consider the condition
+
+- (\*) no class $C\ne g$ of any realization overlaps $g$.
+
+**Proposition 33.14 [refereed, ANS-367].** Let $X'=\varnothing$ and let all $g\in X$ have shape T2 or T3a. Then (\*) holds for every $g\in X$.
+
+*Proof.* Let $g$ be a class of $R_2$, and let a class $C\ne g$ of a realization $R_0$ overlap $g$. By (\*\*), $C\notin X$, so $C$ is a member of $e_X(R_0)$. By (A), $g$ is not a class of $R_0$. By Lemma 33.12, the source of each member of $\varepsilon(g)$ is always $g$, so
+
+(1) no member of $\varepsilon(g)$ is a member of $e_X(R_0)$.
+
+$C$ contains a member $h$ of $\varepsilon(g)=\lbrace h,\bar h\rbrace$, and $h\subsetneq C$ by (1).
+
+*$C$ and $h$ are kernel groups.* If $C$ were a member of a unit $U$, then $h\in e_X(R_2)$ overlaps $C$, so $U\subseteq e_X(R_2)$ by (U1). Then $C$ is a member of $e_X(R_2)$ with at least three elements. It is not in an expansion, since these consist of pairs, so it is a class of $R_2$ that overlaps $g$, against (A). If $h$ were a member of a unit, then $C\in e_X(R_0)$ overlaps $h$ and would lie in the same unit. Now use Lemma 33.2 (1).
+
+*Exchange in $B$.* Put $T=\psi(C)$ and $H=\psi(h)$. By (a), $H\subsetneq T$. $T$ is a class of $R'_0$, and $H$ is a class of $R'_2$. $H$ is not a class of $R'_0$, because otherwise $h\in e_X(R_0)$ by (b), against (1). By Lemma 33.5 there are a class $D\ne T$ of $R'_0$ and a realization
+$$S'=R'_0-\lbrace T,D\rbrace+\lbrace H,E\rbrace,\qquad E=D+(T-H)\supsetneq D .$$
+$R'_0$ and $S'$ contain the same units. A unit in only one of them contains no class of the other, so its members are among $T,D$, or among $H,E$. But $T,H$ are kernel groups, and $D,E$ overlap each other. $D$ and $E$ are kernel groups as well: a unit containing one of them lies in both realizations and, by (U1), contains all its copies in both, but the numbers of copies differ. Let $S$ be the realization of $A$ that corresponds to $S'$, and $d=\psi^{-1}(D)$, $e'=\psi^{-1}(E)$. Then $d\subsetneq e'$ by (a), and
+
+(2) $e_X(S)=e_X(R_0)-\lbrace C,d\rbrace+\lbrace h,e'\rbrace .$
+
+*End.* The source of $h$ in $S$ is $g$. So $g$ is a class of $S$, and $e_X(S)$ contains $\varepsilon(g)=\lbrace h,\bar h\rbrace$; for T3a these are two copies of $uu$. By (1), $e_X(R_0)$ contains neither $h$ nor $\bar h$. So $\bar h=e'$ by (2). But $e'$ is not a pair, since $d\subsetneq e'$, and $\bar h$ is a pair. $\square$
+
+The refereed text (moveJ.md, Proposition J.1) proves that (\*) for all $g\in X$ is equivalent to (\*\*), without Lemma 33.12. The proof above uses the shorter steps of its Remark (1), which ANS-367 confirms. For $X=\lbrace g\rbrace$ of shape T2 the result was first proved in ANS-364, Section 9, and for T3a in moveI.md, Proposition I.5 (ANS-365).
+
+**Proposition 33.15 (sets with T4a).** Let $X'=\varnothing$.
+
+1. [refereed: proof by Codex (ANS-367), checked by Claude] If all four shapes are allowed in $X$, then (\*) holds for every $g=uuuu\in X$.
+2. [refereed, ANS-368] If $X$ contains only the shapes T2, T3a and T4a, then (\*) holds for every $g\in X$.
+
+Neither part contains the other: part 1 allows T3b in $X$, and part 2 covers the groups of shape T2 and T3a in a set that also contains T4a.
+
+*Proof.* Let $g$ be as in 1 or 2. By (N2), $g$ is a class of some realization $R_2$. Let a class $C\ne g$ of $R_0$ overlap $g$. By (A), $g\notin R_0$. $C$ contains a pair $h\in\varepsilon(g)$, and $h=uu$ if $g=uuu$ or $g=uuuu$. Let $\bar h$ be the other member of $\varepsilon(g)$. By Lemma 33.12, the source of $h$ and of $\bar h$ is always $g$, so $h,\bar h\notin e_X(R_0)$.
+
+If $C\in X$, then $h\in\varepsilon(C)$. In 1 this holds because $C$ contains $u$ twice, so $u$ is its apex. In 2 it holds because every pair contained in a group of shape T2, T3a or T4a belongs to its expansion. By Lemma 33.12, $C=g$, a contradiction. So $C\notin X$, $C\in e_X(R_0)$ and $h\subsetneq C$.
+
+If $C$ were a member of a unit $U$, then $U\subseteq e_X(R_2)$ by (U1), because $h\in e_X(R_2)$ overlaps $C$. By Lemma 33.12 the source of $C$ in $R_2$ is $C$. So $C$ would be a class of $R_2$ that overlaps $g$, and that contains $u$ twice if $g=uuu$ or $g=uuuu$, against (A). As in the previous proof, $h$ is also a kernel group, and the exchange in $B$ gives (2) of that proof with $d\subsetneq e'$. The source of $h$ in $S$ is $g$. So $g$ is a class of $S$, and $e_X(S)$ contains $\lbrace h,\bar h\rbrace$. Since $h,\bar h\notin e_X(R_0)$, it follows that $\bar h=e'$. So $\bar h$ is not a pair. This leaves $g=uuuu$, $h=uu$ and $\bar h=e'=uuu$. Then $d=uu=h$, against $h\notin e_X(R_0)$. $\square$
+
+**Examples 33.16 (T3b) [refereed: found by Codex (ANS-367), recomputed by Claude; the second again in ANS-368].** For shape T3b, (\*) is false in general, and (\*\*) is false for sets $X$ with a group of shape T3b. In both examples $X=\lbrace111,1114\rbrace$, $X'=\varnothing$, there are no units, and $\psi$ is the identity.
+
+1. $A=(\lbrace1^3,4\rbrace,\lbrace7\rbrace)$ and $B=(\lbrace1^4,4\rbrace,\lbrace2,6\rbrace)$, each with one realization, $\lbrace1114\rbrace$ and $\lbrace11,114\rbrace$, and 7 families. Here $111$ and $1114$ overlap, and their expansions $\lbrace11,11\rbrace$ and $\lbrace11,114\rbrace$ share $11$. By (N3), every $X$ with a group $uuuv$ contains such a pair.
+2. $A=(\lbrace1^4,4^2\rbrace,\lbrace5,7\rbrace)$ and $B=(\lbrace1^5,4^2\rbrace,\lbrace2,5,6\rbrace)$, each with one realization, $\lbrace1114,14\rbrace$ and $\lbrace11,114,14\rbrace$, and 12 families. Here the class $1114$ of shape T3b overlaps the class $14$ of the same realization, which (A) permits.
+
+Both are moves (N\*). So (\*) fails for T3b even for groups that are classes of a realization.
+
+### The move is a single move (B′)
+
+**Lemma 33.17 (a union of units is a unit) [refereed, ANS-368].** Let $V$ be a nonempty submultiset of the classes of a realization of $(W,y)$ that satisfies (U1). Suppose $V$ is the disjoint union of blocks $B_1,\ldots,B_n$, classes in different blocks do not overlap, and each block is
+
+- a *unit block*: $B_i$ satisfies (U2); or
+- a *pair block*: $B_i$ consists of $n_i\ge1$ copies of one pair $P_i$.
+
+Then $V$ satisfies (U2), so it is a unit.
+
+*Proof.* A member of a family that lies in a class of $V$ belongs to exactly one block, so $f|_V=\sum_if|_{B_i}$. For a pair block, $f|_{B_i}$ consists of $j$ copies of $P_i$, $0\le j\le n_i$.
+
+*Reduction.* Let $f\approx h$, both not realizations. Let $r$ consist of the restrictions $f|_{B_i}=h|_{B_i}$ for the unit blocks where they agree, and of the common copies of $P_i$ for the pair blocks. Write $f=r+f_1$ and $h=r+h_1$. By (E), $f_1\approx h_1$. By (U2) for the unit blocks, in every block at least one of $f_1|_{B_i},h_1|_{B_i}$ is empty, and for a unit block the other is $\varnothing$ or $B_i$.
+
+*Claim: $f_1|_V$ is $\varnothing$ or $V$.* Suppose not, and fix a packing of $f_1$ into a realization $R$. A member of $f_1|_V$ lies in a class of $R$ that overlaps $V$. By (U1), $R=V+Z$, and no class of $Z$ overlaps $V$. The members of $f_1|_{B_i}$ are exactly the members packed into classes of $B_i$. So the classes of a unit block with $f_1|_{B_i}=B_i$ are filled completely; those of a block with $f_1|_{B_i}=\varnothing$ consist of single elements; and in a pair block with $j$ copies, $n_i-j$ classes consist of single elements. Since $f_1|_V\ne V$, some class $Q$ of $V$ consists of single elements. By (E) there is a bijection from the members of $f_1$ to those of $h_1$ that preserves sums, and the single elements are the same. Replace in $R$ every member of $f_1$ by its partner, and keep the single elements in their classes. The result $T$ is a realization with the class $Q$, so $V\subseteq T$ by (U1).
+
+Choose a block with $f_1|_{B_i}\ne\varnothing$ and a class $E$ in it, and let $n_E$ be the multiplicity of $E$ in $V$. All these copies lie in $B_i$, and $T$ has at least $n_E$ classes $E$. None of them contains a member of $h_1$, since $h_1|_{B_i}=\varnothing$. So they consist of single elements and are classes of $R$ that consist of single elements. $R$ has no copy of $E$ in $Z$. So there are $0$ such classes for a unit block, and $n_i-j<n_i=n_E$ for a pair block, a contradiction.
+
+*End.* By symmetry $h_1|_V$ is $\varnothing$ or $V$. If both are empty, then $f|_V=r|_V=h|_V$. If $f_1|_V=V$, then $h_1|_V=\varnothing$, because one of the two is empty in every block. Moreover $r|_V=\varnothing$, since in a packing of $f$ the members $f_1|_V$ fill the classes of $V$. So $f|_V=V$ and $h|_V=\varnothing$. The case $h_1|_V=V$ is the same. $\square$
+
+In particular, a set $\lbrace P,Q\rbrace$ of two pairs, possibly equal, that lies in a realization and satisfies (U1) is a unit. This case was refereed separately in ANS-365.
+
+**Corollary 33.18 [refereed, ANS-368].** If two units of $(W,y)$ do not overlap and occur in exactly the same realizations, then their union is a unit.
+
+*Proof.* A realization with a class that overlaps one of the two units contains both. They have no common class, so it contains their sum, and by (U1) for each of them no other class overlaps it. So the union satisfies (U1), and Lemma 33.17 applies with two unit blocks. $\square$
+
+**Example 33.19 [refereed, ANS-365].** For a single class of shape T2, (U1) does not imply (U2). Let $W=\lbrace4,7^2,10^2,24^2,27\rbrace$, $y=\lbrace14,44,55\rbrace$ and $U=\lbrace10{\cdot}10{\cdot}24\rbrace$. There are two realizations, 16 groups and 79 families, and (U1) holds. The families $\lbrace4{\cdot}10,\ 7{\cdot}24,\ 7{\cdot}27\rbrace$ and $\lbrace4{\cdot}27,\ 7{\cdot}7,\ 10{\cdot}24\rbrace$ are equivalent, and their restrictions to $U$ are $\varnothing$ and $\lbrace10{\cdot}24\rbrace$.
+
+**Theorem 33.20 [refereed, ANS-368].** Let $\alpha$ be a move (R) with $X'=\varnothing$ in which all $g\in X$ have shape T2 or T3a. Then $\alpha$ itself is a single move (B′). There is no restriction on the number of groups in $X$ or on the units. By symmetry, the same holds with the two sides exchanged.
+
+*The units.* Take the graph whose vertices are the $g\in X$ and the units $U_j$ of $\alpha$, and join $g$ and $U_j$ if $U_j$ contains a member of $\varepsilon(g)$. For a connected component $\kappa$ that contains some $g\in X$, let $\tilde U_\kappa$ consist of the $g\in\kappa$ and of the members of the $U_j\in\kappa$ that lie in no expansion. Let $\tilde V_\kappa$ be the sum of the $U'_j$, $U_j\in\kappa$, and of the $\psi(p)$ for the members $p$ (with multiplicity) of the $\varepsilon(g)$, $g\in\kappa$, that are kernel groups. So $\alpha(\tilde U_\kappa)=\tilde V_\kappa$. The units of the move (B′) are the $\tilde U_\kappa\leftrightarrow\tilde V_\kappa$ and those $U_j\leftrightarrow U'_j$ that contain no member of an expansion.
+
+*Proof.* As in the proof of Theorem 33.13, every $g\in X$ is a class of a realization. (\*) holds by Proposition 33.14.
+
+*Step 1 (occurrence).* Let $U_j$ contain $m\in\varepsilon(g)$. If $g$ is a class of $S$, then $m\in e_X(S)$, and $U_j\subseteq e_X(S)$ by (U1). If $U_j\subseteq e_X(S)$, then $m\in e_X(S)$, and $g$ is a class of $S$ by Lemma 33.12. So all vertices of $\kappa$ occur in the same realizations.
+
+*Step 2 ((U1) in $A$).* Let a class $C$ of $S$ overlap a class $E$ of $\tilde U_\kappa$. If $E=g\in X$, then $C=g$ by (\*). Otherwise $E\notin X$ is a member of some $U_j\in\kappa$ and a class of a realization. Then $C\notin X$ by (\*), so $C\in e_X(S)$, and $C\in U_j$ by (U1). $C$ lies in no expansion, by Lemma 33.12. So a vertex of $\kappa$ occurs in $S$, hence all do, $\tilde U_\kappa\subseteq S$, and $C$ belongs to $\tilde U_\kappa$. A further copy of $C$ outside $\tilde U_\kappa$ is excluded by (A) or by (U1) for $U_j$.
+
+*Step 3 ((U1) in $B$).* Let a class $T$ of $S'$ overlap a class of $\tilde V_\kappa$. If this is a member of $U'_j$, then $T\in U'_j\subseteq S'$ by (U1). If it is $\psi(p)$ with $p\in\varepsilon(g)$, then $\psi(p)$ is a pair by Lemma 33.2, so $\psi(p)\subseteq T$, and $T$ is not a member of a unit. So $T=\psi(C)$ with a member $C\supseteq p$ of $e_X(S)$. By (\*), the source of $C$ is $g$, so $C=p$ and $T=\psi(p)$. In both cases a vertex of $\kappa$ occurs in $S$, so $\tilde V_\kappa\subseteq S'$. A further copy of $T$ outside $\tilde V_\kappa$ would be a further member of $U'_j$, or come from a further copy of $p$, with source $g$. Neither exists.
+
+*Step 4 ((U2) in $B$).* $\tilde V_\kappa$ is the disjoint union of units $U'_j$ of $B$ and of pair blocks, each consisting of the copies of one $\psi(p)$; there are two copies if $g$ has shape T3a. Different $g$ have no common $p$, by (\*\*). Classes in different blocks do not overlap: units by definition, a unit and $\psi(p)$ because $\psi(p)$ is a kernel group, and two different pairs trivially. Lemma 33.17 gives (U2).
+
+*Step 5 (restrictions).* For $f\in D$ we have $\alpha(f)|_{\tilde V_\kappa}=\alpha(f|_{\tilde U_\kappa})$. The members of $f|_{\tilde U_\kappa}$ have images in classes of $\tilde V_\kappa$. Let $m$ be another member of $f$. If $m\in X$, then no member of $\varepsilon(m)$ lies in a $U_j\in\kappa$, since otherwise $m\in\kappa$, and none is a $p$, by (\*\*). If $m\notin X$, then $m$ lies in no $g\in\kappa$ and in no member of a $U_j\in\kappa$. So the image of $m$ consists of images of other kernel groups or lies in classes of other units $U'_i$, and none of these is contained in a class of $\tilde V_\kappa$. Therefore $\alpha$ restricts to an order isomorphism $a_\kappa\colon{\downarrow}\tilde U_\kappa\to{\downarrow}\tilde V_\kappa$.
+
+*Step 6 ((U2) in $A$).* Let $f\approx h$ be not realizations. By Theorem 29.3 the same holds for $\alpha(f)$ and $\alpha(h)$. By Steps 4 and 5, $a_\kappa(f|_{\tilde U_\kappa})$ and $a_\kappa(h|_{\tilde U_\kappa})$ are equal, or both are in $\lbrace\varnothing,\tilde V_\kappa\rbrace$. Applying $a_\kappa^{-1}$ gives (U2) for $\tilde U_\kappa$.
+
+*Step 7 (the remaining conditions).* A unit $U_j$ without a member of an expansion consists of classes not in $X$, which overlap no $g\in X$ by (\*). So $e_X(f)|_{U_j}=f|_{U_j}$, and $U_j$ is a unit of $A$. $U'_j$ is a unit of $B$ because $X'=\varnothing$. Classes of different new units do not overlap, by (\*) and as in Step 4. The groups in no class of a new unit are the old kernel groups without the $p$, and in $B$ without the $\psi(p)$. So $\psi$ restricts to a bijection, and (a) and (b) are inherited. The formula of Definition 19.2 is $\alpha$, by Step 5, and (c) holds by Theorem 29.3. $\square$
+
+A weaker form was refereed in ANS-365 and ANS-367. It assumes (K): each member of $\varepsilon(g)$ is a kernel group or, for shape T2, the only member of a unit. Then the components $\kappa$ with a $g\in X$ are the $\lbrace g\rbrace$ with their one-member units, and $\tilde U_\kappa=\lbrace g\rbrace$.
+
+**33.21 Consequences.** A pair of presentations that is joined by a move (R) but by no chain of the other moves cannot come from a move as in Theorem 33.20. It needs expansions on both sides, or shapes T3b or T4a. In particular, the following design is impossible for every number of realizations: $X=\lbrace ppq\rbrace$, $X'=\varnothing$, a unit $\lbrace u^4v\rbrace$ in one realization, and a class of that realization that overlaps $ppq$ (Proposition 33.14). A first version (moveH.md, Proposition 2.3; ANS-364) excluded it only for exactly two realizations and under an assumption on the number of classes that are not common.
+
+### Computations and open questions
+
+**33.22 Computations [not refereed, except where stated].** They support the statements above and are not used in the proofs. The referee checked the fixed examples 33.4, 33.10, 33.16 and 33.19 with independent programs. For the counts, the methods or logs of `testJ2.py`, `testK.py`, `testK3.py` and `testK4.py` were audited, but no count below was repeated. Where a time limit is mentioned, the run ended there and does not cover all pairs. For Lemma 33.17 the referee made a separate exhaustive check: in all 2,107 reduced sum-free pairs with values at most 4 and $2\le\lvert W\rvert\le8$, all 5,341 sets $V$ that satisfy the hypotheses satisfy (U2); all of them are common to all realizations (ANS-368, Section 7).
+
+- *Proposition 33.6 and Lemma 33.9.* In two runs, 3,594 and 1,429 random small pairs with 6,662 and 1,826 automorphisms that are moves (N\*) contained 456 and 52 crossings of class type. There was no violation. All these crossings have shape T2 and the value $0$ in item 1. So the shapes T3a, T3b, T4a and the value $-1$ were not tested, and only moves from a pair to itself were.
+- *Lemma 33.17.* Among 3,150 random pairs, 109 sets of two pairs satisfied (U1), 36 of them not common to all realizations. All satisfied (U2). For single classes of shape T2 or T3a with (U1), (U2) failed in 29 of 139 cases.
+- *Lemma 33.12.* For all 482 pairs of the comparison in rank seven (Remark 32.8), at most 6 isomorphisms per pair were taken, in both directions. Among the moves (N\*) found, 1,835 have $X\ne\varnothing=X'$: 1,312 with shape T2 only, 276 with T3a, 218 with T2 and T3a, 21 with T3a and T3b, and 8 with T4a. In all of them every member had a unique source. The overlap condition was tested only for expanded groups that are classes of a realization and do not have shape T3b, and there it held. In the 21 cases with T3b the full condition (\*) fails, by (N3). Among 822 moves with $X\ne\varnothing\ne X'$, sources were not unique in 50, and the tested overlap condition failed in 312.
+- *Theorem 33.20.* For 276 of these 482 pairs (the run stopped at its time limit), at most 6 isomorphisms each, 1,243 isomorphisms have $X\ne\varnothing=X'$ and only shapes T2 and T3a. All are moves (B′) with the units $\lbrace g\rbrace$, $g\in X$. In all 475 of them with $\lvert X\rvert=1$, the group $g$ is common to all realizations.
+- *Lemma 33.17, two blocks.* Pairs in rank seven, in random order with a time limit; 951 pairs were reached. Only unions of two blocks were formed, and equal unions $V$ in one pair were counted once. All 5,095 that satisfy (U1) satisfied (U2); 4,932 of them are not common to all realizations, and 1,496 contain a class with more than two elements. All blocks that occurred are units.
+- *Theorem 33.20 with units that violate (K).* 471 comparisons in rank seven, at most two isomorphisms each, both directions, gave 747 moves (N\*) with $X'=\varnothing$; the shape filter admits T4a. From the rewritten systems 4,213 units were kept that contain a member of an expansion. Units contained in a single expansion were partly skipped by the filter, so these are not all units that violate (K). For all of them $\tilde U_\kappa$ and $\tilde V_\kappa$ are units. This includes 2,668 units that contain only a part of an expansion.
+- *Theorem 33.20 with a changed map.* From the same list, with at most one isomorphism per pair, both directions, and a limited number of units, moves were selected and followed by the exchange of two pairs of such a unit. One trial was skipped, because one of the two pairs lies in another member of the unit. In the 564 accepted trials, which need not be different maps, the map was a bijection of the families that respects realizations and equivalence, the new units were units on both sides, and the formula of (B′) gave the map on all families. The order was not compared directly.
+
+**Open.**
+
+1. *Expansions on both sides.* For $X\ne\varnothing\ne X'$, (\*) and the uniqueness of sources can fail (33.22). By Proposition 33.6, crossings of class type occur only here. Lemma 33.9 carries a crossing to the other side, but we know no quantity that decreases, and crossings of shared type are not analyzed.
+2. *Shape T4a in Theorem 33.20.* Allow shapes T2, T3a and T4a in $X$, with $X'=\varnothing$. (\*) holds (Proposition 33.15). If every expansion $\lbrace uu,uuu\rbrace$ of a group of shape T4a in $X$ has a member in a unit, then both members lie in that unit, and the proof extends (ANS-368, Section 4.2). The gap is the case in which $uu$ and $uuu$ are kernel groups. Their images $tt,ttt$ overlap, so they are not two blocks, and (U2) for $\lbrace tt,ttt\rbrace$ is not proved.
+3. *Shape T3b.* The question whether (\*) holds is settled: it is false (Examples 33.16). So the proof of Theorem 33.20 does not apply. These examples do not show that the conclusion of the theorem fails for T3b.
+4. Items 1 and 2 of Section 30 remain open.
+
+**Programs.** [`v28/`](../../scripts/general-intervals/v28/README.md), in `author/`: `testI.py`, `testI2.py` (33.10, crossings), `testU2.py`, `testU2lib.py` (Lemma 33.17, Theorem 33.20), `testJ2.py` (Lemma 33.12), `testK.py`, `testK3.py`, `testK4.py` (Lemma 33.17, Theorem 33.20), `ex33.py` (the fixed examples 33.4, 33.10, 33.16 and 33.19). They use `lib.py`, `moveN.py` and `combo.py` of Section 31. The programs of the referees are in `referee/` and `review366/`.

@@ -1,0 +1,10 @@
+pairs 3150
+('T2', 'common', 'U2', True) 92
+('two pairs', 'common', 'U2', True) 68
+('two pairs', 'not common', 'U2', True) 36
+('T2', 'not common', 'U2', False) 20
+('T2', 'common', 'U2', False) 2
+('T3a', 'common', 'U2', True) 18
+('T3a', 'not common', 'U2', False) 7
+('two pairs equal', 'common', 'U2', True) 5
+[((10, 11, 11, 11, 11, 12, 12, 13, 13), (22, 22, 24, 36), ((10, 13, 13),)), ((15, 15, 20, 22, 22, 22, 24, 24, 24, 26), (30, 44, 70, 70), ((22, 24, 24),)), ((4, 7, 7, 10, 10, 24, 24, 27), (14, 44, 55), ((10, 10, 24),))]

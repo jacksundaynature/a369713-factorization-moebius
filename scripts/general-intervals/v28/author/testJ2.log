@@ -1,0 +1,12 @@
+pairs 482
+('X1 empty', 'principle', True, '(*)', True, 'shapes', ('T2', 'T3a')) 218
+('X1 empty', 'principle', True, '(*)', True, 'shapes', ('T2',)) 1312
+('X1 empty', 'principle', True, '(*)', True, 'shapes', ('T3a', 'T3b')) 21
+('X1 empty', 'principle', True, '(*)', True, 'shapes', ('T3a',)) 276
+('X1 empty', 'principle', True, '(*)', True, 'shapes', ('T4a',)) 8
+('X1 nonempty', 'principle', False, '(*)', False, 'shapes', ('T2',)) 50
+('X1 nonempty', 'principle', True, '(*)', False, 'shapes', ('T2', 'T3a')) 28
+('X1 nonempty', 'principle', True, '(*)', False, 'shapes', ('T2',)) 234
+('X1 nonempty', 'principle', True, '(*)', True, 'shapes', ('T2', 'T3a')) 50
+('X1 nonempty', 'principle', True, '(*)', True, 'shapes', ('T2',)) 368
+('X1 nonempty', 'principle', True, '(*)', True, 'shapes', ('T3a',)) 92

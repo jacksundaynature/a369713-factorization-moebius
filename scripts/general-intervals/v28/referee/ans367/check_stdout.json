@@ -1,0 +1,428 @@
+{
+  "local_origins": {
+    "entry_range": [
+      1,
+      12
+    ],
+    "shaped_groups": 288,
+    "distinct_origin_collisions": 66,
+    "collisions_compatible_with_sum_freeness": 0
+  },
+  "T3b_nested": {
+    "source_realizations": [
+      [
+        [
+          1,
+          1,
+          1,
+          4
+        ]
+      ]
+    ],
+    "target_realizations": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          4
+        ]
+      ]
+    ],
+    "source_groups": 5,
+    "target_groups": 3,
+    "source_families": 7,
+    "target_families": 7,
+    "ordered_family_pairs": 49,
+    "canonical_X": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "star_failures": [
+      [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          4
+        ]
+      ]
+    ]
+  },
+  "T3b_actual_class_overlap": {
+    "source_realizations": [
+      [
+        [
+          1,
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    ],
+    "target_realizations": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    ],
+    "source_groups": 5,
+    "target_groups": 3,
+    "source_families": 12,
+    "target_families": 12,
+    "ordered_family_pairs": 144,
+    "canonical_X": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        4
+      ]
+    ],
+    "star_failures": [
+      [
+        [
+          1,
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          4
+        ]
+      ]
+    ]
+  },
+  "T4a_one_sided": {
+    "source_realizations": [
+      [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "target_realizations": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "source_groups": 3,
+    "target_groups": 2,
+    "source_families": 5,
+    "target_families": 5,
+    "ordered_family_pairs": 25,
+    "canonical_X": [
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "star_failures": []
+  },
+  "J_line_51": {
+    "source_realizations": [
+      [
+        [
+          19,
+          19,
+          21
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          21,
+          21
+        ]
+      ],
+      [
+        [
+          19,
+          20,
+          20
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          20,
+          21,
+          21
+        ]
+      ]
+    ],
+    "target_realizations": [
+      [
+        [
+          19,
+          19,
+          21
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          21,
+          21
+        ]
+      ],
+      [
+        [
+          19,
+          20,
+          20
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          20,
+          21,
+          21
+        ]
+      ]
+    ],
+    "source_groups": 9,
+    "target_groups": 9,
+    "source_families": 48,
+    "target_families": 48,
+    "ordered_family_pairs": 2304,
+    "canonical_X": [
+      [
+        19,
+        19,
+        21
+      ],
+      [
+        19,
+        20,
+        20
+      ]
+    ],
+    "star_failures": [
+      [
+        [
+          19,
+          19,
+          21
+        ],
+        [
+          19,
+          21
+        ]
+      ],
+      [
+        [
+          19,
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ]
+      ]
+    ]
+  },
+  "J_line_52": {
+    "source_realizations": [
+      [
+        [
+          9,
+          9,
+          35
+        ],
+        [
+          22,
+          22,
+          35
+        ]
+      ],
+      [
+        [
+          9,
+          22,
+          22
+        ],
+        [
+          9,
+          35,
+          35
+        ]
+      ]
+    ],
+    "target_realizations": [
+      [
+        [
+          9,
+          9,
+          35
+        ],
+        [
+          22,
+          22,
+          35
+        ]
+      ],
+      [
+        [
+          9,
+          22,
+          22
+        ],
+        [
+          9,
+          35,
+          35
+        ]
+      ]
+    ],
+    "source_groups": 10,
+    "target_groups": 10,
+    "source_families": 28,
+    "target_families": 28,
+    "ordered_family_pairs": 784,
+    "canonical_X": [
+      [
+        9,
+        9,
+        35
+      ],
+      [
+        9,
+        22,
+        22
+      ],
+      [
+        9,
+        35,
+        35
+      ],
+      [
+        22,
+        22,
+        35
+      ]
+    ],
+    "star_failures": [
+      [
+        [
+          9,
+          9,
+          35
+        ],
+        [
+          9,
+          35,
+          35
+        ]
+      ],
+      [
+        [
+          9,
+          22,
+          22
+        ],
+        [
+          22,
+          22,
+          35
+        ]
+      ],
+      [
+        [
+          22,
+          22,
+          35
+        ],
+        [
+          9,
+          22,
+          22
+        ]
+      ],
+      [
+        [
+          9,
+          35,
+          35
+        ],
+        [
+          9,
+          9,
+          35
+        ]
+      ]
+    ]
+  }
+}

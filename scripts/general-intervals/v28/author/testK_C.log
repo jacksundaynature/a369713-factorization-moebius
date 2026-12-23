@@ -1,0 +1,7 @@
+moves 747
+pairs 471
+stopped 1
+('K fails', 'full eps', 'common', 'closure unit in A', True, 'image unit in B', True) 49
+('K fails', 'full eps', 'not common', 'closure unit in A', True, 'image unit in B', True) 1496
+('K fails', 'partial eps', 'common', 'closure unit in A', True, 'image unit in B', True) 64
+('K fails', 'partial eps', 'not common', 'closure unit in A', True, 'image unit in B', True) 2604

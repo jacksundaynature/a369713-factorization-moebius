@@ -1,0 +1,11 @@
+pairs 276
+(('T2', 'T2'), '(*)', True, 'units {g}', True, 'common', False, "B'", True) 716
+(('T2',), '(*)', True, 'units {g}', True, 'common', True, "B'", True) 400
+(('T2', 'T2'), '(*)', True, 'units {g}', True, 'common', True, "B'", True) 6
+(('T3a',), '(*)', True, 'units {g}', True, 'common', True, "B'", True) 75
+(('T2', 'T3a'), '(*)', True, 'units {g}', True, 'common', True, "B'", True) 4
+(('T2', 'T3a'), '(*)', True, 'units {g}', True, 'common', False, "B'", True) 38
+(('T3a', 'T3b'), '(*)', False, 'units {g}', False, 'common', False, "B'", True) 3
+(('T3a', 'T3a'), '(*)', True, 'units {g}', True, 'common', True, "B'", True) 4
+stopped 1
+[]

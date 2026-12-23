@@ -1,0 +1,5 @@
+skipped: pair inside another member 1
+('full eps', 'common', 'isomorphism', True, 'closures units', True, 'formula', True) 4
+('full eps', 'not common', 'isomorphism', True, 'closures units', True, 'formula', True) 22
+('partial eps', 'common', 'isomorphism', True, 'closures units', True, 'formula', True) 11
+('partial eps', 'not common', 'isomorphism', True, 'closures units', True, 'formula', True) 527

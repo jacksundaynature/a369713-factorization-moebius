@@ -1,0 +1,221 @@
+{
+  "two_sources_one_unit": {
+    "source_realizations": 1,
+    "families": 64,
+    "ordered_comparisons": 4096,
+    "source_closure": [
+      [
+        10,
+        10,
+        13
+      ],
+      [
+        100,
+        100,
+        103
+      ],
+      [
+        1000,
+        10000
+      ]
+    ],
+    "target_closure": [
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        100,
+        103
+      ],
+      [
+        1000,
+        10000
+      ]
+    ],
+    "locality_checks": 64,
+    "formula_checks": 64
+  },
+  "T3a_double_pair_kernel": {
+    "families": 12,
+    "ordered_comparisons": 144,
+    "source_closure": [
+      [
+        10,
+        10,
+        10
+      ]
+    ],
+    "target_closure": [
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        10
+      ]
+    ],
+    "locality_checks": 12
+  },
+  "non_common_pair_unions": {
+    "realizations": [
+      [
+        [
+          101,
+          104
+        ],
+        [
+          102,
+          105
+        ],
+        [
+          103,
+          106
+        ]
+      ],
+      [
+        [
+          101,
+          106
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          104,
+          105
+        ]
+      ]
+    ],
+    "families": 15,
+    "U1_non_common_unions": 14
+  },
+  "T3b_actual_class_counterexample": {
+    "source_realizations": [
+      [
+        [
+          1,
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    ],
+    "target_realizations": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    ],
+    "families": 12,
+    "ordered_comparisons": 144
+  },
+  "U1_does_not_imply_U2_for_T2": {
+    "realizations": [
+      [
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          10,
+          27
+        ],
+        [
+          7,
+          24,
+          24
+        ]
+      ],
+      [
+        [
+          4,
+          24,
+          27
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          10,
+          10,
+          24
+        ]
+      ]
+    ],
+    "families": 79,
+    "witness": [
+      [
+        [
+          4,
+          27
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          10,
+          24
+        ]
+      ],
+      [
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          24
+        ],
+        [
+          7,
+          27
+        ]
+      ]
+    ],
+    "restrictions": [
+      [
+        [
+          10,
+          24
+        ]
+      ],
+      []
+    ],
+    "represented": [
+      10,
+      14,
+      24,
+      31,
+      34
+    ]
+  }
+}

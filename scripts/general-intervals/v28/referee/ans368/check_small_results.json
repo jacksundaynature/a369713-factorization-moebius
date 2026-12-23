@@ -1,0 +1,25 @@
+{
+  "range": {
+    "values": [
+      1,
+      4
+    ],
+    "multiset_size": [
+      2,
+      8
+    ]
+  },
+  "stats": {
+    "pairs": 2107,
+    "multiple_realization_pairs": 173,
+    "U1_candidates": 5462,
+    "K1_candidates": 5341,
+    "K1_multiple_blocks": 2081,
+    "K1_at_least_three_blocks": 370,
+    "K1_repeated_pair_block": 945,
+    "K1_not_common": 0,
+    "max_completed_n": 8
+  },
+  "seconds": 0.5957475,
+  "failures": 0
+}

@@ -1,0 +1,8 @@
+pairs 951
+('control', False) 76
+('control', True) 1647
+('tt,ttt', True, 'common') 12
+('union', 'units', 'common', 'big class', 'U2', True) 29
+('union', 'units', 'common', 'pairs only', 'U2', True) 134
+('union', 'units', 'not common', 'big class', 'U2', True) 1467
+('union', 'units', 'not common', 'pairs only', 'U2', True) 3465
