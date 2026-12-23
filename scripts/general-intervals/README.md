@@ -13,6 +13,7 @@ Paper: [`../../papers/general-intervals/paper.md`](../../papers/general-interval
 
 In `conjecture/`, "S" is an earlier form of the conjecture without the replacement of separated groups (it fails for Example 6.1), "S'" is Conjecture 7.1, "weak SF" is sum-freeness, and `P3MODE=INJ` (the default) is condition (P2) of Proposition 2.6. The programs also use the rule "replace an isolated group uuv by uu and uv", which is a special case of splitting off a factor and normalizing it.
 
+- `v27/`: the move (R+) and the comparison of the rank-seven list (Section 32 of `moves.md`; see its README).
 - `v26/`: checks for version 26 (rank at most four, property L, the moves (N\*) and (R); see its README). Unlike the programs at the top of this folder, some of them need numpy, scipy or sympy.
 - `v25/`: Theorems 9.76–9.89 of version 25 (checks and examples; a sample in rank seven; see its README).
 - `v24/`: Theorems 9.63–9.75 of version 24 (lifting one branch, twists, Observations 9.70 and 9.72; see its README).

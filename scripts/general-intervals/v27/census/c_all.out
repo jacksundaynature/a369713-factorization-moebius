@@ -1,0 +1,1189 @@
+COUNTEREXAMPLE out7/cmp/reps.txt:1 out7/cmp/reps.txt:273
+SPLIT out7/cmp/reps.txt:1 out7/cmp/reps.txt:273
+COUNTEREXAMPLE out7/cmp/reps.txt:8561 out7/cmp/reps.txt:8562
+SPLIT out7/cmp/reps.txt:8561 out7/cmp/reps.txt:8562
+groups 6 diagram classes 8 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:28153 out7/cmp/reps.txt:28160
+SPLIT out7/cmp/reps.txt:28153 out7/cmp/reps.txt:28160
+COUNTEREXAMPLE out7/cmp/reps.txt:29842 out7/cmp/reps.txt:30249
+SPLIT out7/cmp/reps.txt:29842 out7/cmp/reps.txt:30249
+groups 9 diagram classes 11 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:34643 out7/cmp/reps.txt:34644
+SPLIT out7/cmp/reps.txt:34643 out7/cmp/reps.txt:34644
+COUNTEREXAMPLE out7/cmp/reps.txt:42169 out7/cmp/reps.txt:42320
+SPLIT out7/cmp/reps.txt:42169 out7/cmp/reps.txt:42320
+COUNTEREXAMPLE out7/cmp/reps.txt:44908 out7/cmp/reps.txt:45210
+SPLIT out7/cmp/reps.txt:44908 out7/cmp/reps.txt:45210
+groups 11 diagram classes 14 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:53107 out7/cmp/reps.txt:53119
+SPLIT out7/cmp/reps.txt:53107 out7/cmp/reps.txt:53119
+COUNTEREXAMPLE out7/cmp/reps.txt:57393 out7/cmp/reps.txt:57394
+SPLIT out7/cmp/reps.txt:57393 out7/cmp/reps.txt:57394
+groups 14 diagram classes 16 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:67201 out7/cmp/reps.txt:67205
+SPLIT out7/cmp/reps.txt:67201 out7/cmp/reps.txt:67205
+COUNTEREXAMPLE out7/cmp/reps.txt:69938 out7/cmp/reps.txt:69944
+SPLIT out7/cmp/reps.txt:69938 out7/cmp/reps.txt:69944
+groups 17 diagram classes 19 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:77665 out7/cmp/reps.txt:77667
+COUNTEREXAMPLE out7/cmp/reps.txt:77665 out7/cmp/reps.txt:77671
+COUNTEREXAMPLE out7/cmp/reps.txt:77667 out7/cmp/reps.txt:77671
+SPLIT out7/cmp/reps.txt:77665 out7/cmp/reps.txt:77667 out7/cmp/reps.txt:77671
+COUNTEREXAMPLE out7/cmp/reps.txt:78454 out7/cmp/reps.txt:78466
+SPLIT out7/cmp/reps.txt:78454 out7/cmp/reps.txt:78466
+COUNTEREXAMPLE out7/cmp/reps.txt:80029 out7/cmp/reps.txt:80055
+SPLIT out7/cmp/reps.txt:80029 out7/cmp/reps.txt:80055
+COUNTEREXAMPLE out7/cmp/reps.txt:80814 out7/cmp/reps.txt:80850
+SPLIT out7/cmp/reps.txt:80814 out7/cmp/reps.txt:80850
+COUNTEREXAMPLE out7/cmp/reps.txt:83142 out7/cmp/reps.txt:83149
+SPLIT out7/cmp/reps.txt:83142 out7/cmp/reps.txt:83149
+COUNTEREXAMPLE out7/cmp/reps.txt:84671 out7/cmp/reps.txt:85340
+SPLIT out7/cmp/reps.txt:84671 out7/cmp/reps.txt:85340
+COUNTEREXAMPLE out7/cmp/reps.txt:89709 out7/cmp/reps.txt:89710
+SPLIT out7/cmp/reps.txt:89709 out7/cmp/reps.txt:89710
+COUNTEREXAMPLE out7/cmp/reps.txt:91110 out7/cmp/reps.txt:91169
+SPLIT out7/cmp/reps.txt:91110 out7/cmp/reps.txt:91169
+groups 21 diagram classes 30 counterexamples 10
+COUNTEREXAMPLE out7/cmp/reps.txt:95851 out7/cmp/reps.txt:95852
+SPLIT out7/cmp/reps.txt:95851 out7/cmp/reps.txt:95852
+COUNTEREXAMPLE out7/cmp/reps.txt:102078 out7/cmp/reps.txt:102113
+SPLIT out7/cmp/reps.txt:102078 out7/cmp/reps.txt:102113
+COUNTEREXAMPLE out7/cmp/reps.txt:103278 out7/cmp/reps.txt:103281
+SPLIT out7/cmp/reps.txt:103278 out7/cmp/reps.txt:103281
+groups 25 diagram classes 28 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:109045 out7/cmp/reps.txt:109227
+SPLIT out7/cmp/reps.txt:109045 out7/cmp/reps.txt:109227
+COUNTEREXAMPLE out7/cmp/reps.txt:111238 out7/cmp/reps.txt:111294
+SPLIT out7/cmp/reps.txt:111238 out7/cmp/reps.txt:111294
+COUNTEREXAMPLE out7/cmp/reps.txt:112296 out7/cmp/reps.txt:112338
+SPLIT out7/cmp/reps.txt:112296 out7/cmp/reps.txt:112338
+COUNTEREXAMPLE out7/cmp/reps.txt:115416 out7/cmp/reps.txt:115418
+SPLIT out7/cmp/reps.txt:115416 out7/cmp/reps.txt:115418
+COUNTEREXAMPLE out7/cmp/reps.txt:115932 out7/cmp/reps.txt:115992
+SPLIT out7/cmp/reps.txt:115932 out7/cmp/reps.txt:115992
+COUNTEREXAMPLE out7/cmp/reps.txt:116955 out7/cmp/reps.txt:116978
+SPLIT out7/cmp/reps.txt:116955 out7/cmp/reps.txt:116978
+COUNTEREXAMPLE out7/cmp/reps.txt:119474 out7/cmp/reps.txt:119504
+SPLIT out7/cmp/reps.txt:119474 out7/cmp/reps.txt:119504
+COUNTEREXAMPLE out7/cmp/reps.txt:119972 out7/cmp/reps.txt:119987
+SPLIT out7/cmp/reps.txt:119972 out7/cmp/reps.txt:119987
+COUNTEREXAMPLE out7/cmp/reps.txt:120468 out7/cmp/reps.txt:120469
+SPLIT out7/cmp/reps.txt:120468 out7/cmp/reps.txt:120469
+groups 30 diagram classes 39 counterexamples 9
+COUNTEREXAMPLE out7/cmp/reps.txt:126222 out7/cmp/reps.txt:126227
+SPLIT out7/cmp/reps.txt:126222 out7/cmp/reps.txt:126227
+COUNTEREXAMPLE out7/cmp/reps.txt:135949 out7/cmp/reps.txt:136027
+SPLIT out7/cmp/reps.txt:135949 out7/cmp/reps.txt:136027
+COUNTEREXAMPLE out7/cmp/reps.txt:137621 out7/cmp/reps.txt:137635
+SPLIT out7/cmp/reps.txt:137621 out7/cmp/reps.txt:137635
+groups 35 diagram classes 38 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:139281 out7/cmp/reps.txt:139284
+COUNTEREXAMPLE out7/cmp/reps.txt:139281 out7/cmp/reps.txt:139297
+COUNTEREXAMPLE out7/cmp/reps.txt:139281 out7/cmp/reps.txt:139306
+COUNTEREXAMPLE out7/cmp/reps.txt:139284 out7/cmp/reps.txt:139297
+COUNTEREXAMPLE out7/cmp/reps.txt:139284 out7/cmp/reps.txt:139306
+COUNTEREXAMPLE out7/cmp/reps.txt:139297 out7/cmp/reps.txt:139306
+SPLIT out7/cmp/reps.txt:139281 out7/cmp/reps.txt:139284 out7/cmp/reps.txt:139297 out7/cmp/reps.txt:139306
+COUNTEREXAMPLE out7/cmp/reps.txt:140927 out7/cmp/reps.txt:140936
+SPLIT out7/cmp/reps.txt:140927 out7/cmp/reps.txt:140936
+COUNTEREXAMPLE out7/cmp/reps.txt:141746 out7/cmp/reps.txt:141765
+SPLIT out7/cmp/reps.txt:141746 out7/cmp/reps.txt:141765
+COUNTEREXAMPLE out7/cmp/reps.txt:145765 out7/cmp/reps.txt:145775
+SPLIT out7/cmp/reps.txt:145765 out7/cmp/reps.txt:145775
+COUNTEREXAMPLE out7/cmp/reps.txt:148904 out7/cmp/reps.txt:149113
+SPLIT out7/cmp/reps.txt:148904 out7/cmp/reps.txt:149113
+COUNTEREXAMPLE out7/cmp/reps.txt:151211 out7/cmp/reps.txt:151247
+SPLIT out7/cmp/reps.txt:151211 out7/cmp/reps.txt:151247
+COUNTEREXAMPLE out7/cmp/reps.txt:151970 out7/cmp/reps.txt:151973
+SPLIT out7/cmp/reps.txt:151970 out7/cmp/reps.txt:151973
+groups 39 diagram classes 48 counterexamples 12
+COUNTEREXAMPLE out7/cmp/reps.txt:158665 out7/cmp/reps.txt:158692
+SPLIT out7/cmp/reps.txt:158665 out7/cmp/reps.txt:158692
+groups 43 diagram classes 44 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:176529 out7/cmp/reps.txt:176530
+SPLIT out7/cmp/reps.txt:176529 out7/cmp/reps.txt:176530
+COUNTEREXAMPLE out7/cmp/reps.txt:177157 out7/cmp/reps.txt:177165
+SPLIT out7/cmp/reps.txt:177157 out7/cmp/reps.txt:177165
+COUNTEREXAMPLE out7/cmp/reps.txt:177471 out7/cmp/reps.txt:177481
+SPLIT out7/cmp/reps.txt:177471 out7/cmp/reps.txt:177481
+COUNTEREXAMPLE out7/cmp/reps.txt:179976 out7/cmp/reps.txt:179983
+SPLIT out7/cmp/reps.txt:179976 out7/cmp/reps.txt:179983
+COUNTEREXAMPLE out7/cmp/reps.txt:182454 out7/cmp/reps.txt:182461
+SPLIT out7/cmp/reps.txt:182454 out7/cmp/reps.txt:182461
+COUNTEREXAMPLE out7/cmp/reps.txt:183068 out7/cmp/reps.txt:183069
+SPLIT out7/cmp/reps.txt:183068 out7/cmp/reps.txt:183069
+groups 48 diagram classes 54 counterexamples 6
+COUNTEREXAMPLE out7/cmp/reps.txt:187588 out7/cmp/reps.txt:187589
+SPLIT out7/cmp/reps.txt:187588 out7/cmp/reps.txt:187589
+COUNTEREXAMPLE out7/cmp/reps.txt:188760 out7/cmp/reps.txt:188766
+SPLIT out7/cmp/reps.txt:188760 out7/cmp/reps.txt:188766
+COUNTEREXAMPLE out7/cmp/reps.txt:189636 out7/cmp/reps.txt:189738
+SPLIT out7/cmp/reps.txt:189636 out7/cmp/reps.txt:189738
+COUNTEREXAMPLE out7/cmp/reps.txt:190220 out7/cmp/reps.txt:190224
+SPLIT out7/cmp/reps.txt:190220 out7/cmp/reps.txt:190224
+COUNTEREXAMPLE out7/cmp/reps.txt:193108 out7/cmp/reps.txt:193373
+SPLIT out7/cmp/reps.txt:193108 out7/cmp/reps.txt:193373
+COUNTEREXAMPLE out7/cmp/reps.txt:193393 out7/cmp/reps.txt:193456
+SPLIT out7/cmp/reps.txt:193393 out7/cmp/reps.txt:193456
+COUNTEREXAMPLE out7/cmp/reps.txt:193960 out7/cmp/reps.txt:194051
+SPLIT out7/cmp/reps.txt:193960 out7/cmp/reps.txt:194051
+COUNTEREXAMPLE out7/cmp/reps.txt:197026 out7/cmp/reps.txt:197049
+SPLIT out7/cmp/reps.txt:197026 out7/cmp/reps.txt:197049
+COUNTEREXAMPLE out7/cmp/reps.txt:197852 out7/cmp/reps.txt:197853
+SPLIT out7/cmp/reps.txt:197852 out7/cmp/reps.txt:197853
+groups 53 diagram classes 62 counterexamples 9
+COUNTEREXAMPLE out7/cmp/reps.txt:200832 out7/cmp/reps.txt:200833
+SPLIT out7/cmp/reps.txt:200832 out7/cmp/reps.txt:200833
+COUNTEREXAMPLE out7/cmp/reps.txt:202163 out7/cmp/reps.txt:202165
+SPLIT out7/cmp/reps.txt:202163 out7/cmp/reps.txt:202165
+COUNTEREXAMPLE out7/cmp/reps.txt:202689 out7/cmp/reps.txt:202894
+SPLIT out7/cmp/reps.txt:202689 out7/cmp/reps.txt:202894
+COUNTEREXAMPLE out7/cmp/reps.txt:206591 out7/cmp/reps.txt:206606
+SPLIT out7/cmp/reps.txt:206591 out7/cmp/reps.txt:206606
+COUNTEREXAMPLE out7/cmp/reps.txt:208134 out7/cmp/reps.txt:208147
+SPLIT out7/cmp/reps.txt:208134 out7/cmp/reps.txt:208147
+COUNTEREXAMPLE out7/cmp/reps.txt:208390 out7/cmp/reps.txt:208397
+SPLIT out7/cmp/reps.txt:208390 out7/cmp/reps.txt:208397
+COUNTEREXAMPLE out7/cmp/reps.txt:210423 out7/cmp/reps.txt:210442
+SPLIT out7/cmp/reps.txt:210423 out7/cmp/reps.txt:210442
+COUNTEREXAMPLE out7/cmp/reps.txt:210674 out7/cmp/reps.txt:210862
+SPLIT out7/cmp/reps.txt:210674 out7/cmp/reps.txt:210862
+COUNTEREXAMPLE out7/cmp/reps.txt:212422 out7/cmp/reps.txt:212434
+SPLIT out7/cmp/reps.txt:212422 out7/cmp/reps.txt:212434
+COUNTEREXAMPLE out7/cmp/reps.txt:213908 out7/cmp/reps.txt:213927
+SPLIT out7/cmp/reps.txt:213908 out7/cmp/reps.txt:213927
+groups 59 diagram classes 69 counterexamples 10
+COUNTEREXAMPLE out7/cmp/reps.txt:216120 out7/cmp/reps.txt:216121
+SPLIT out7/cmp/reps.txt:216120 out7/cmp/reps.txt:216121
+COUNTEREXAMPLE out7/cmp/reps.txt:220957 out7/cmp/reps.txt:220960
+SPLIT out7/cmp/reps.txt:220957 out7/cmp/reps.txt:220960
+COUNTEREXAMPLE out7/cmp/reps.txt:223067 out7/cmp/reps.txt:223112
+SPLIT out7/cmp/reps.txt:223067 out7/cmp/reps.txt:223112
+COUNTEREXAMPLE out7/cmp/reps.txt:225387 out7/cmp/reps.txt:225389
+SPLIT out7/cmp/reps.txt:225387 out7/cmp/reps.txt:225389
+COUNTEREXAMPLE out7/cmp/reps.txt:226986 out7/cmp/reps.txt:226988
+COUNTEREXAMPLE out7/cmp/reps.txt:226986 out7/cmp/reps.txt:226992
+COUNTEREXAMPLE out7/cmp/reps.txt:226988 out7/cmp/reps.txt:226992
+SPLIT out7/cmp/reps.txt:226986 out7/cmp/reps.txt:226988 out7/cmp/reps.txt:226992
+COUNTEREXAMPLE out7/cmp/reps.txt:227897 out7/cmp/reps.txt:227982
+SPLIT out7/cmp/reps.txt:227897 out7/cmp/reps.txt:227982
+COUNTEREXAMPLE out7/cmp/reps.txt:229705 out7/cmp/reps.txt:229769
+SPLIT out7/cmp/reps.txt:229705 out7/cmp/reps.txt:229769
+groups 64 diagram classes 72 counterexamples 9
+COUNTEREXAMPLE out7/cmp/reps.txt:230155 out7/cmp/reps.txt:230156
+SPLIT out7/cmp/reps.txt:230155 out7/cmp/reps.txt:230156
+COUNTEREXAMPLE out7/cmp/reps.txt:230380 out7/cmp/reps.txt:230385
+SPLIT out7/cmp/reps.txt:230380 out7/cmp/reps.txt:230385
+COUNTEREXAMPLE out7/cmp/reps.txt:230605 out7/cmp/reps.txt:230610
+SPLIT out7/cmp/reps.txt:230605 out7/cmp/reps.txt:230610
+COUNTEREXAMPLE out7/cmp/reps.txt:233514 out7/cmp/reps.txt:233559
+SPLIT out7/cmp/reps.txt:233514 out7/cmp/reps.txt:233559
+COUNTEREXAMPLE out7/cmp/reps.txt:236803 out7/cmp/reps.txt:236975
+SPLIT out7/cmp/reps.txt:236803 out7/cmp/reps.txt:236975
+COUNTEREXAMPLE out7/cmp/reps.txt:237665 out7/cmp/reps.txt:237666
+SPLIT out7/cmp/reps.txt:237665 out7/cmp/reps.txt:237666
+COUNTEREXAMPLE out7/cmp/reps.txt:241474 out7/cmp/reps.txt:241475
+SPLIT out7/cmp/reps.txt:241474 out7/cmp/reps.txt:241475
+COUNTEREXAMPLE out7/cmp/reps.txt:244586 out7/cmp/reps.txt:244626
+SPLIT out7/cmp/reps.txt:244586 out7/cmp/reps.txt:244626
+groups 70 diagram classes 78 counterexamples 8
+COUNTEREXAMPLE out7/cmp/reps.txt:245815 out7/cmp/reps.txt:245833
+SPLIT out7/cmp/reps.txt:245815 out7/cmp/reps.txt:245833
+COUNTEREXAMPLE out7/cmp/reps.txt:251831 out7/cmp/reps.txt:251905
+SPLIT out7/cmp/reps.txt:251831 out7/cmp/reps.txt:251905
+COUNTEREXAMPLE out7/cmp/reps.txt:252028 out7/cmp/reps.txt:252030
+SPLIT out7/cmp/reps.txt:252028 out7/cmp/reps.txt:252030
+COUNTEREXAMPLE out7/cmp/reps.txt:254171 out7/cmp/reps.txt:254190
+SPLIT out7/cmp/reps.txt:254171 out7/cmp/reps.txt:254190
+COUNTEREXAMPLE out7/cmp/reps.txt:259485 out7/cmp/reps.txt:259663
+SPLIT out7/cmp/reps.txt:259485 out7/cmp/reps.txt:259663
+groups 77 diagram classes 82 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:263898 out7/cmp/reps.txt:263941
+SPLIT out7/cmp/reps.txt:263898 out7/cmp/reps.txt:263941
+COUNTEREXAMPLE out7/cmp/reps.txt:265160 out7/cmp/reps.txt:265267
+SPLIT out7/cmp/reps.txt:265160 out7/cmp/reps.txt:265267
+COUNTEREXAMPLE out7/cmp/reps.txt:265878 out7/cmp/reps.txt:265984
+SPLIT out7/cmp/reps.txt:265878 out7/cmp/reps.txt:265984
+COUNTEREXAMPLE out7/cmp/reps.txt:267131 out7/cmp/reps.txt:267148
+SPLIT out7/cmp/reps.txt:267131 out7/cmp/reps.txt:267148
+COUNTEREXAMPLE out7/cmp/reps.txt:271719 out7/cmp/reps.txt:271727
+SPLIT out7/cmp/reps.txt:271719 out7/cmp/reps.txt:271727
+COUNTEREXAMPLE out7/cmp/reps.txt:273628 out7/cmp/reps.txt:273648
+SPLIT out7/cmp/reps.txt:273628 out7/cmp/reps.txt:273648
+COUNTEREXAMPLE out7/cmp/reps.txt:274661 out7/cmp/reps.txt:274663
+SPLIT out7/cmp/reps.txt:274661 out7/cmp/reps.txt:274663
+groups 85 diagram classes 92 counterexamples 7
+COUNTEREXAMPLE out7/cmp/reps.txt:282538 out7/cmp/reps.txt:282585
+SPLIT out7/cmp/reps.txt:282538 out7/cmp/reps.txt:282585
+COUNTEREXAMPLE out7/cmp/reps.txt:284489 out7/cmp/reps.txt:284504
+SPLIT out7/cmp/reps.txt:284489 out7/cmp/reps.txt:284504
+COUNTEREXAMPLE out7/cmp/reps.txt:285455 out7/cmp/reps.txt:285456
+SPLIT out7/cmp/reps.txt:285455 out7/cmp/reps.txt:285456
+COUNTEREXAMPLE out7/cmp/reps.txt:285775 out7/cmp/reps.txt:285777
+SPLIT out7/cmp/reps.txt:285775 out7/cmp/reps.txt:285777
+COUNTEREXAMPLE out7/cmp/reps.txt:286413 out7/cmp/reps.txt:286416
+SPLIT out7/cmp/reps.txt:286413 out7/cmp/reps.txt:286416
+COUNTEREXAMPLE out7/cmp/reps.txt:287676 out7/cmp/reps.txt:287687
+SPLIT out7/cmp/reps.txt:287676 out7/cmp/reps.txt:287687
+COUNTEREXAMPLE out7/cmp/reps.txt:289552 out7/cmp/reps.txt:289617
+SPLIT out7/cmp/reps.txt:289552 out7/cmp/reps.txt:289617
+COUNTEREXAMPLE out7/cmp/reps.txt:290327 out7/cmp/reps.txt:290338
+SPLIT out7/cmp/reps.txt:290327 out7/cmp/reps.txt:290338
+groups 93 diagram classes 101 counterexamples 8
+COUNTEREXAMPLE out7/cmp/reps.txt:291098 out7/cmp/reps.txt:291104
+SPLIT out7/cmp/reps.txt:291098 out7/cmp/reps.txt:291104
+COUNTEREXAMPLE out7/cmp/reps.txt:295369 out7/cmp/reps.txt:295370
+SPLIT out7/cmp/reps.txt:295369 out7/cmp/reps.txt:295370
+COUNTEREXAMPLE out7/cmp/reps.txt:296426 out7/cmp/reps.txt:296429
+SPLIT out7/cmp/reps.txt:296426 out7/cmp/reps.txt:296429
+COUNTEREXAMPLE out7/cmp/reps.txt:298835 out7/cmp/reps.txt:298846
+SPLIT out7/cmp/reps.txt:298835 out7/cmp/reps.txt:298846
+COUNTEREXAMPLE out7/cmp/reps.txt:301352 out7/cmp/reps.txt:301355
+SPLIT out7/cmp/reps.txt:301352 out7/cmp/reps.txt:301355
+groups 101 diagram classes 106 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:306834 out7/cmp/reps.txt:306969
+SPLIT out7/cmp/reps.txt:306834 out7/cmp/reps.txt:306969
+COUNTEREXAMPLE out7/cmp/reps.txt:307401 out7/cmp/reps.txt:307418
+SPLIT out7/cmp/reps.txt:307401 out7/cmp/reps.txt:307418
+COUNTEREXAMPLE out7/cmp/reps.txt:307965 out7/cmp/reps.txt:307989
+SPLIT out7/cmp/reps.txt:307965 out7/cmp/reps.txt:307989
+COUNTEREXAMPLE out7/cmp/reps.txt:308106 out7/cmp/reps.txt:308127
+SPLIT out7/cmp/reps.txt:308106 out7/cmp/reps.txt:308127
+COUNTEREXAMPLE out7/cmp/reps.txt:308247 out7/cmp/reps.txt:308249
+SPLIT out7/cmp/reps.txt:308247 out7/cmp/reps.txt:308249
+COUNTEREXAMPLE out7/cmp/reps.txt:308388 out7/cmp/reps.txt:308394
+SPLIT out7/cmp/reps.txt:308388 out7/cmp/reps.txt:308394
+COUNTEREXAMPLE out7/cmp/reps.txt:308952 out7/cmp/reps.txt:308958
+SPLIT out7/cmp/reps.txt:308952 out7/cmp/reps.txt:308958
+COUNTEREXAMPLE out7/cmp/reps.txt:310358 out7/cmp/reps.txt:310396
+SPLIT out7/cmp/reps.txt:310358 out7/cmp/reps.txt:310396
+COUNTEREXAMPLE out7/cmp/reps.txt:312581 out7/cmp/reps.txt:312618
+SPLIT out7/cmp/reps.txt:312581 out7/cmp/reps.txt:312618
+COUNTEREXAMPLE out7/cmp/reps.txt:313271 out7/cmp/reps.txt:313272
+SPLIT out7/cmp/reps.txt:313271 out7/cmp/reps.txt:313272
+COUNTEREXAMPLE out7/cmp/reps.txt:314641 out7/cmp/reps.txt:314654
+SPLIT out7/cmp/reps.txt:314641 out7/cmp/reps.txt:314654
+COUNTEREXAMPLE out7/cmp/reps.txt:318836 out7/cmp/reps.txt:318840
+SPLIT out7/cmp/reps.txt:318836 out7/cmp/reps.txt:318840
+groups 109 diagram classes 121 counterexamples 12
+COUNTEREXAMPLE out7/cmp/reps.txt:320958 out7/cmp/reps.txt:320960
+SPLIT out7/cmp/reps.txt:320958 out7/cmp/reps.txt:320960
+COUNTEREXAMPLE out7/cmp/reps.txt:321882 out7/cmp/reps.txt:321889
+SPLIT out7/cmp/reps.txt:321882 out7/cmp/reps.txt:321889
+COUNTEREXAMPLE out7/cmp/reps.txt:322146 out7/cmp/reps.txt:322256
+SPLIT out7/cmp/reps.txt:322146 out7/cmp/reps.txt:322256
+COUNTEREXAMPLE out7/cmp/reps.txt:325136 out7/cmp/reps.txt:325140
+SPLIT out7/cmp/reps.txt:325136 out7/cmp/reps.txt:325140
+COUNTEREXAMPLE out7/cmp/reps.txt:326033 out7/cmp/reps.txt:326054
+SPLIT out7/cmp/reps.txt:326033 out7/cmp/reps.txt:326054
+COUNTEREXAMPLE out7/cmp/reps.txt:327689 out7/cmp/reps.txt:327696
+SPLIT out7/cmp/reps.txt:327689 out7/cmp/reps.txt:327696
+COUNTEREXAMPLE out7/cmp/reps.txt:329461 out7/cmp/reps.txt:329471
+SPLIT out7/cmp/reps.txt:329461 out7/cmp/reps.txt:329471
+COUNTEREXAMPLE out7/cmp/reps.txt:329587 out7/cmp/reps.txt:329588
+SPLIT out7/cmp/reps.txt:329587 out7/cmp/reps.txt:329588
+COUNTEREXAMPLE out7/cmp/reps.txt:333944 out7/cmp/reps.txt:334033
+SPLIT out7/cmp/reps.txt:333944 out7/cmp/reps.txt:334033
+groups 119 diagram classes 128 counterexamples 9
+COUNTEREXAMPLE out7/cmp/reps.txt:342008 out7/cmp/reps.txt:342013
+COUNTEREXAMPLE out7/cmp/reps.txt:342008 out7/cmp/reps.txt:342038
+COUNTEREXAMPLE out7/cmp/reps.txt:342013 out7/cmp/reps.txt:342038
+SPLIT out7/cmp/reps.txt:342008 out7/cmp/reps.txt:342013 out7/cmp/reps.txt:342038
+COUNTEREXAMPLE out7/cmp/reps.txt:343778 out7/cmp/reps.txt:343779
+SPLIT out7/cmp/reps.txt:343778 out7/cmp/reps.txt:343779
+COUNTEREXAMPLE out7/cmp/reps.txt:344948 out7/cmp/reps.txt:344967
+SPLIT out7/cmp/reps.txt:344948 out7/cmp/reps.txt:344967
+COUNTEREXAMPLE out7/cmp/reps.txt:345065 out7/cmp/reps.txt:345067
+SPLIT out7/cmp/reps.txt:345065 out7/cmp/reps.txt:345067
+COUNTEREXAMPLE out7/cmp/reps.txt:345182 out7/cmp/reps.txt:345238
+SPLIT out7/cmp/reps.txt:345182 out7/cmp/reps.txt:345238
+COUNTEREXAMPLE out7/cmp/reps.txt:345767 out7/cmp/reps.txt:345773
+SPLIT out7/cmp/reps.txt:345767 out7/cmp/reps.txt:345773
+COUNTEREXAMPLE out7/cmp/reps.txt:347856 out7/cmp/reps.txt:347862
+SPLIT out7/cmp/reps.txt:347856 out7/cmp/reps.txt:347862
+COUNTEREXAMPLE out7/cmp/reps.txt:348546 out7/cmp/reps.txt:348559
+SPLIT out7/cmp/reps.txt:348546 out7/cmp/reps.txt:348559
+COUNTEREXAMPLE out7/cmp/reps.txt:349346 out7/cmp/reps.txt:349393
+SPLIT out7/cmp/reps.txt:349346 out7/cmp/reps.txt:349393
+COUNTEREXAMPLE out7/cmp/reps.txt:350258 out7/cmp/reps.txt:350259
+SPLIT out7/cmp/reps.txt:350258 out7/cmp/reps.txt:350259
+groups 128 diagram classes 139 counterexamples 12
+COUNTEREXAMPLE out7/cmp/reps.txt:351847 out7/cmp/reps.txt:351872
+SPLIT out7/cmp/reps.txt:351847 out7/cmp/reps.txt:351872
+COUNTEREXAMPLE out7/cmp/reps.txt:353084 out7/cmp/reps.txt:353085
+SPLIT out7/cmp/reps.txt:353084 out7/cmp/reps.txt:353085
+COUNTEREXAMPLE out7/cmp/reps.txt:362201 out7/cmp/reps.txt:362212
+SPLIT out7/cmp/reps.txt:362201 out7/cmp/reps.txt:362212
+COUNTEREXAMPLE out7/cmp/reps.txt:364662 out7/cmp/reps.txt:364670
+SPLIT out7/cmp/reps.txt:364662 out7/cmp/reps.txt:364670
+COUNTEREXAMPLE out7/cmp/reps.txt:365298 out7/cmp/reps.txt:365302
+SPLIT out7/cmp/reps.txt:365298 out7/cmp/reps.txt:365302
+groups 137 diagram classes 142 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:371460 out7/cmp/reps.txt:371476
+SPLIT out7/cmp/reps.txt:371460 out7/cmp/reps.txt:371476
+COUNTEREXAMPLE out7/cmp/reps.txt:374835 out7/cmp/reps.txt:374876
+SPLIT out7/cmp/reps.txt:374835 out7/cmp/reps.txt:374876
+COUNTEREXAMPLE out7/cmp/reps.txt:379858 out7/cmp/reps.txt:379861
+SPLIT out7/cmp/reps.txt:379858 out7/cmp/reps.txt:379861
+COUNTEREXAMPLE out7/cmp/reps.txt:379957 out7/cmp/reps.txt:379959
+SPLIT out7/cmp/reps.txt:379957 out7/cmp/reps.txt:379959
+COUNTEREXAMPLE out7/cmp/reps.txt:380551 out7/cmp/reps.txt:380558
+SPLIT out7/cmp/reps.txt:380551 out7/cmp/reps.txt:380558
+COUNTEREXAMPLE out7/cmp/reps.txt:380650 out7/cmp/reps.txt:380653
+SPLIT out7/cmp/reps.txt:380650 out7/cmp/reps.txt:380653
+groups 147 diagram classes 153 counterexamples 6
+COUNTEREXAMPLE out7/cmp/reps.txt:380749 out7/cmp/reps.txt:380752
+SPLIT out7/cmp/reps.txt:380749 out7/cmp/reps.txt:380752
+COUNTEREXAMPLE out7/cmp/reps.txt:380947 out7/cmp/reps.txt:380955
+SPLIT out7/cmp/reps.txt:380947 out7/cmp/reps.txt:380955
+COUNTEREXAMPLE out7/cmp/reps.txt:382233 out7/cmp/reps.txt:382235
+SPLIT out7/cmp/reps.txt:382233 out7/cmp/reps.txt:382235
+COUNTEREXAMPLE out7/cmp/reps.txt:385164 out7/cmp/reps.txt:385175
+SPLIT out7/cmp/reps.txt:385164 out7/cmp/reps.txt:385175
+COUNTEREXAMPLE out7/cmp/reps.txt:385552 out7/cmp/reps.txt:385568
+SPLIT out7/cmp/reps.txt:385552 out7/cmp/reps.txt:385568
+COUNTEREXAMPLE out7/cmp/reps.txt:387768 out7/cmp/reps.txt:387791
+SPLIT out7/cmp/reps.txt:387768 out7/cmp/reps.txt:387791
+COUNTEREXAMPLE out7/cmp/reps.txt:388344 out7/cmp/reps.txt:388352
+SPLIT out7/cmp/reps.txt:388344 out7/cmp/reps.txt:388352
+COUNTEREXAMPLE out7/cmp/reps.txt:390339 out7/cmp/reps.txt:390340
+SPLIT out7/cmp/reps.txt:390339 out7/cmp/reps.txt:390340
+COUNTEREXAMPLE out7/cmp/reps.txt:390527 out7/cmp/reps.txt:390541
+SPLIT out7/cmp/reps.txt:390527 out7/cmp/reps.txt:390541
+COUNTEREXAMPLE out7/cmp/reps.txt:391279 out7/cmp/reps.txt:391280
+SPLIT out7/cmp/reps.txt:391279 out7/cmp/reps.txt:391280
+COUNTEREXAMPLE out7/cmp/reps.txt:391843 out7/cmp/reps.txt:391844
+SPLIT out7/cmp/reps.txt:391843 out7/cmp/reps.txt:391844
+COUNTEREXAMPLE out7/cmp/reps.txt:393246 out7/cmp/reps.txt:393247
+SPLIT out7/cmp/reps.txt:393246 out7/cmp/reps.txt:393247
+groups 158 diagram classes 170 counterexamples 12
+COUNTEREXAMPLE out7/cmp/reps.txt:397303 out7/cmp/reps.txt:397304
+SPLIT out7/cmp/reps.txt:397303 out7/cmp/reps.txt:397304
+COUNTEREXAMPLE out7/cmp/reps.txt:398395 out7/cmp/reps.txt:398396
+SPLIT out7/cmp/reps.txt:398395 out7/cmp/reps.txt:398396
+COUNTEREXAMPLE out7/cmp/reps.txt:400212 out7/cmp/reps.txt:400213
+SPLIT out7/cmp/reps.txt:400212 out7/cmp/reps.txt:400213
+COUNTEREXAMPLE out7/cmp/reps.txt:402552 out7/cmp/reps.txt:402567
+SPLIT out7/cmp/reps.txt:402552 out7/cmp/reps.txt:402567
+COUNTEREXAMPLE out7/cmp/reps.txt:403267 out7/cmp/reps.txt:403275
+SPLIT out7/cmp/reps.txt:403267 out7/cmp/reps.txt:403275
+COUNTEREXAMPLE out7/cmp/reps.txt:404869 out7/cmp/reps.txt:404870
+SPLIT out7/cmp/reps.txt:404869 out7/cmp/reps.txt:404870
+COUNTEREXAMPLE out7/cmp/reps.txt:408287 out7/cmp/reps.txt:408315
+SPLIT out7/cmp/reps.txt:408287 out7/cmp/reps.txt:408315
+groups 169 diagram classes 176 counterexamples 7
+COUNTEREXAMPLE out7/cmp/reps.txt:414382 out7/cmp/reps.txt:414384
+SPLIT out7/cmp/reps.txt:414382 out7/cmp/reps.txt:414384
+COUNTEREXAMPLE out7/cmp/reps.txt:415894 out7/cmp/reps.txt:415947
+SPLIT out7/cmp/reps.txt:415894 out7/cmp/reps.txt:415947
+COUNTEREXAMPLE out7/cmp/reps.txt:417403 out7/cmp/reps.txt:417405
+SPLIT out7/cmp/reps.txt:417403 out7/cmp/reps.txt:417405
+COUNTEREXAMPLE out7/cmp/reps.txt:417735 out7/cmp/reps.txt:417736
+SPLIT out7/cmp/reps.txt:417735 out7/cmp/reps.txt:417736
+COUNTEREXAMPLE out7/cmp/reps.txt:418067 out7/cmp/reps.txt:418071
+SPLIT out7/cmp/reps.txt:418067 out7/cmp/reps.txt:418071
+COUNTEREXAMPLE out7/cmp/reps.txt:418648 out7/cmp/reps.txt:418658
+SPLIT out7/cmp/reps.txt:418648 out7/cmp/reps.txt:418658
+COUNTEREXAMPLE out7/cmp/reps.txt:422029 out7/cmp/reps.txt:422039
+SPLIT out7/cmp/reps.txt:422029 out7/cmp/reps.txt:422039
+COUNTEREXAMPLE out7/cmp/reps.txt:423907 out7/cmp/reps.txt:423924
+SPLIT out7/cmp/reps.txt:423907 out7/cmp/reps.txt:423924
+groups 181 diagram classes 189 counterexamples 8
+COUNTEREXAMPLE out7/cmp/reps.txt:430321 out7/cmp/reps.txt:430323
+SPLIT out7/cmp/reps.txt:430321 out7/cmp/reps.txt:430323
+COUNTEREXAMPLE out7/cmp/reps.txt:430400 out7/cmp/reps.txt:430403
+SPLIT out7/cmp/reps.txt:430400 out7/cmp/reps.txt:430403
+COUNTEREXAMPLE out7/cmp/reps.txt:430795 out7/cmp/reps.txt:430797
+SPLIT out7/cmp/reps.txt:430795 out7/cmp/reps.txt:430797
+COUNTEREXAMPLE out7/cmp/reps.txt:431111 out7/cmp/reps.txt:431142
+SPLIT out7/cmp/reps.txt:431111 out7/cmp/reps.txt:431142
+COUNTEREXAMPLE out7/cmp/reps.txt:436041 out7/cmp/reps.txt:436042
+SPLIT out7/cmp/reps.txt:436041 out7/cmp/reps.txt:436042
+COUNTEREXAMPLE out7/cmp/reps.txt:436195 out7/cmp/reps.txt:436196
+SPLIT out7/cmp/reps.txt:436195 out7/cmp/reps.txt:436196
+groups 192 diagram classes 198 counterexamples 6
+COUNTEREXAMPLE out7/cmp/reps.txt:442314 out7/cmp/reps.txt:442331
+SPLIT out7/cmp/reps.txt:442314 out7/cmp/reps.txt:442331
+COUNTEREXAMPLE out7/cmp/reps.txt:444714 out7/cmp/reps.txt:444719
+SPLIT out7/cmp/reps.txt:444714 out7/cmp/reps.txt:444719
+COUNTEREXAMPLE out7/cmp/reps.txt:447382 out7/cmp/reps.txt:447399
+SPLIT out7/cmp/reps.txt:447382 out7/cmp/reps.txt:447399
+COUNTEREXAMPLE out7/cmp/reps.txt:448120 out7/cmp/reps.txt:448134
+SPLIT out7/cmp/reps.txt:448120 out7/cmp/reps.txt:448134
+COUNTEREXAMPLE out7/cmp/reps.txt:454651 out7/cmp/reps.txt:454672
+SPLIT out7/cmp/reps.txt:454651 out7/cmp/reps.txt:454672
+COUNTEREXAMPLE out7/cmp/reps.txt:455443 out7/cmp/reps.txt:455450
+SPLIT out7/cmp/reps.txt:455443 out7/cmp/reps.txt:455450
+groups 204 diagram classes 210 counterexamples 6
+COUNTEREXAMPLE out7/cmp/reps.txt:458858 out7/cmp/reps.txt:458899
+SPLIT out7/cmp/reps.txt:458858 out7/cmp/reps.txt:458899
+COUNTEREXAMPLE out7/cmp/reps.txt:463186 out7/cmp/reps.txt:463216
+SPLIT out7/cmp/reps.txt:463186 out7/cmp/reps.txt:463216
+COUNTEREXAMPLE out7/cmp/reps.txt:463807 out7/cmp/reps.txt:463839
+SPLIT out7/cmp/reps.txt:463807 out7/cmp/reps.txt:463839
+COUNTEREXAMPLE out7/cmp/reps.txt:470918 out7/cmp/reps.txt:470919
+SPLIT out7/cmp/reps.txt:470918 out7/cmp/reps.txt:470919
+groups 217 diagram classes 221 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:474536 out7/cmp/reps.txt:474537
+SPLIT out7/cmp/reps.txt:474536 out7/cmp/reps.txt:474537
+COUNTEREXAMPLE out7/cmp/reps.txt:474734 out7/cmp/reps.txt:474737
+SPLIT out7/cmp/reps.txt:474734 out7/cmp/reps.txt:474737
+COUNTEREXAMPLE out7/cmp/reps.txt:476054 out7/cmp/reps.txt:476057
+SPLIT out7/cmp/reps.txt:476054 out7/cmp/reps.txt:476057
+COUNTEREXAMPLE out7/cmp/reps.txt:476516 out7/cmp/reps.txt:476558
+SPLIT out7/cmp/reps.txt:476516 out7/cmp/reps.txt:476558
+COUNTEREXAMPLE out7/cmp/reps.txt:476912 out7/cmp/reps.txt:476916
+SPLIT out7/cmp/reps.txt:476912 out7/cmp/reps.txt:476916
+COUNTEREXAMPLE out7/cmp/reps.txt:483383 out7/cmp/reps.txt:483403
+SPLIT out7/cmp/reps.txt:483383 out7/cmp/reps.txt:483403
+groups 229 diagram classes 235 counterexamples 6
+COUNTEREXAMPLE out7/cmp/reps.txt:488662 out7/cmp/reps.txt:488670
+SPLIT out7/cmp/reps.txt:488662 out7/cmp/reps.txt:488670
+COUNTEREXAMPLE out7/cmp/reps.txt:495338 out7/cmp/reps.txt:495352
+SPLIT out7/cmp/reps.txt:495338 out7/cmp/reps.txt:495352
+COUNTEREXAMPLE out7/cmp/reps.txt:497048 out7/cmp/reps.txt:497061
+SPLIT out7/cmp/reps.txt:497048 out7/cmp/reps.txt:497061
+groups 243 diagram classes 246 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:502661 out7/cmp/reps.txt:502678
+SPLIT out7/cmp/reps.txt:502661 out7/cmp/reps.txt:502678
+COUNTEREXAMPLE out7/cmp/reps.txt:511876 out7/cmp/reps.txt:511877
+SPLIT out7/cmp/reps.txt:511876 out7/cmp/reps.txt:511877
+COUNTEREXAMPLE out7/cmp/reps.txt:511933 out7/cmp/reps.txt:511938
+SPLIT out7/cmp/reps.txt:511933 out7/cmp/reps.txt:511938
+COUNTEREXAMPLE out7/cmp/reps.txt:514042 out7/cmp/reps.txt:514052
+SPLIT out7/cmp/reps.txt:514042 out7/cmp/reps.txt:514052
+groups 258 diagram classes 262 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:516093 out7/cmp/reps.txt:516095
+SPLIT out7/cmp/reps.txt:516093 out7/cmp/reps.txt:516095
+COUNTEREXAMPLE out7/cmp/reps.txt:516205 out7/cmp/reps.txt:516217
+SPLIT out7/cmp/reps.txt:516205 out7/cmp/reps.txt:516217
+COUNTEREXAMPLE out7/cmp/reps.txt:518669 out7/cmp/reps.txt:518683
+SPLIT out7/cmp/reps.txt:518669 out7/cmp/reps.txt:518683
+COUNTEREXAMPLE out7/cmp/reps.txt:518781 out7/cmp/reps.txt:518792
+SPLIT out7/cmp/reps.txt:518781 out7/cmp/reps.txt:518792
+COUNTEREXAMPLE out7/cmp/reps.txt:519285 out7/cmp/reps.txt:519305
+SPLIT out7/cmp/reps.txt:519285 out7/cmp/reps.txt:519305
+COUNTEREXAMPLE out7/cmp/reps.txt:521245 out7/cmp/reps.txt:521249
+SPLIT out7/cmp/reps.txt:521245 out7/cmp/reps.txt:521249
+COUNTEREXAMPLE out7/cmp/reps.txt:521300 out7/cmp/reps.txt:521301
+COUNTEREXAMPLE out7/cmp/reps.txt:521300 out7/cmp/reps.txt:521307
+COUNTEREXAMPLE out7/cmp/reps.txt:521301 out7/cmp/reps.txt:521307
+SPLIT out7/cmp/reps.txt:521300 out7/cmp/reps.txt:521301 out7/cmp/reps.txt:521307
+COUNTEREXAMPLE out7/cmp/reps.txt:522180 out7/cmp/reps.txt:522196
+SPLIT out7/cmp/reps.txt:522180 out7/cmp/reps.txt:522196
+COUNTEREXAMPLE out7/cmp/reps.txt:523335 out7/cmp/reps.txt:523336
+SPLIT out7/cmp/reps.txt:523335 out7/cmp/reps.txt:523336
+COUNTEREXAMPLE out7/cmp/reps.txt:529044 out7/cmp/reps.txt:529089
+SPLIT out7/cmp/reps.txt:529044 out7/cmp/reps.txt:529089
+groups 273 diagram classes 284 counterexamples 12
+COUNTEREXAMPLE out7/cmp/reps.txt:541393 out7/cmp/reps.txt:541395
+SPLIT out7/cmp/reps.txt:541393 out7/cmp/reps.txt:541395
+groups 289 diagram classes 290 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:546187 out7/cmp/reps.txt:546195
+SPLIT out7/cmp/reps.txt:546187 out7/cmp/reps.txt:546195
+COUNTEREXAMPLE out7/cmp/reps.txt:546737 out7/cmp/reps.txt:546738
+SPLIT out7/cmp/reps.txt:546737 out7/cmp/reps.txt:546738
+COUNTEREXAMPLE out7/cmp/reps.txt:548237 out7/cmp/reps.txt:548258
+SPLIT out7/cmp/reps.txt:548237 out7/cmp/reps.txt:548258
+COUNTEREXAMPLE out7/cmp/reps.txt:558299 out7/cmp/reps.txt:558335
+SPLIT out7/cmp/reps.txt:558299 out7/cmp/reps.txt:558335
+COUNTEREXAMPLE out7/cmp/reps.txt:558495 out7/cmp/reps.txt:558539
+SPLIT out7/cmp/reps.txt:558495 out7/cmp/reps.txt:558539
+COUNTEREXAMPLE out7/cmp/reps.txt:558593 out7/cmp/reps.txt:558600
+COUNTEREXAMPLE out7/cmp/reps.txt:558593 out7/cmp/reps.txt:558613
+COUNTEREXAMPLE out7/cmp/reps.txt:558600 out7/cmp/reps.txt:558613
+SPLIT out7/cmp/reps.txt:558593 out7/cmp/reps.txt:558600 out7/cmp/reps.txt:558613
+COUNTEREXAMPLE out7/cmp/reps.txt:559426 out7/cmp/reps.txt:559443
+SPLIT out7/cmp/reps.txt:559426 out7/cmp/reps.txt:559443
+COUNTEREXAMPLE out7/cmp/reps.txt:560651 out7/cmp/reps.txt:560656
+SPLIT out7/cmp/reps.txt:560651 out7/cmp/reps.txt:560656
+groups 304 diagram classes 313 counterexamples 10
+COUNTEREXAMPLE out7/cmp/reps.txt:572974 out7/cmp/reps.txt:572981
+SPLIT out7/cmp/reps.txt:572974 out7/cmp/reps.txt:572981
+COUNTEREXAMPLE out7/cmp/reps.txt:575790 out7/cmp/reps.txt:575791
+SPLIT out7/cmp/reps.txt:575790 out7/cmp/reps.txt:575791
+groups 317 diagram classes 319 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:583988 out7/cmp/reps.txt:584021
+SPLIT out7/cmp/reps.txt:583988 out7/cmp/reps.txt:584021
+COUNTEREXAMPLE out7/cmp/reps.txt:588803 out7/cmp/reps.txt:588841
+SPLIT out7/cmp/reps.txt:588803 out7/cmp/reps.txt:588841
+groups 332 diagram classes 334 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:597619 out7/cmp/reps.txt:597620
+SPLIT out7/cmp/reps.txt:597619 out7/cmp/reps.txt:597620
+COUNTEREXAMPLE out7/cmp/reps.txt:601317 out7/cmp/reps.txt:601324
+SPLIT out7/cmp/reps.txt:601317 out7/cmp/reps.txt:601324
+COUNTEREXAMPLE out7/cmp/reps.txt:601661 out7/cmp/reps.txt:601662
+SPLIT out7/cmp/reps.txt:601661 out7/cmp/reps.txt:601662
+COUNTEREXAMPLE out7/cmp/reps.txt:601962 out7/cmp/reps.txt:601968
+SPLIT out7/cmp/reps.txt:601962 out7/cmp/reps.txt:601968
+COUNTEREXAMPLE out7/cmp/reps.txt:602005 out7/cmp/reps.txt:602011
+SPLIT out7/cmp/reps.txt:602005 out7/cmp/reps.txt:602011
+groups 347 diagram classes 352 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:608240 out7/cmp/reps.txt:608241
+COUNTEREXAMPLE out7/cmp/reps.txt:608240 out7/cmp/reps.txt:608243
+COUNTEREXAMPLE out7/cmp/reps.txt:608241 out7/cmp/reps.txt:608243
+SPLIT out7/cmp/reps.txt:608240 out7/cmp/reps.txt:608241 out7/cmp/reps.txt:608243
+COUNTEREXAMPLE out7/cmp/reps.txt:608786 out7/cmp/reps.txt:608790
+SPLIT out7/cmp/reps.txt:608786 out7/cmp/reps.txt:608790
+COUNTEREXAMPLE out7/cmp/reps.txt:614557 out7/cmp/reps.txt:614573
+SPLIT out7/cmp/reps.txt:614557 out7/cmp/reps.txt:614573
+COUNTEREXAMPLE out7/cmp/reps.txt:615459 out7/cmp/reps.txt:615463
+SPLIT out7/cmp/reps.txt:615459 out7/cmp/reps.txt:615463
+COUNTEREXAMPLE out7/cmp/reps.txt:618288 out7/cmp/reps.txt:618312
+SPLIT out7/cmp/reps.txt:618288 out7/cmp/reps.txt:618312
+groups 364 diagram classes 370 counterexamples 7
+COUNTEREXAMPLE out7/cmp/reps.txt:631525 out7/cmp/reps.txt:631535
+SPLIT out7/cmp/reps.txt:631525 out7/cmp/reps.txt:631535
+COUNTEREXAMPLE out7/cmp/reps.txt:636159 out7/cmp/reps.txt:636162
+SPLIT out7/cmp/reps.txt:636159 out7/cmp/reps.txt:636162
+groups 381 diagram classes 383 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:640909 out7/cmp/reps.txt:640912
+SPLIT out7/cmp/reps.txt:640909 out7/cmp/reps.txt:640912
+COUNTEREXAMPLE out7/cmp/reps.txt:648734 out7/cmp/reps.txt:648743
+COUNTEREXAMPLE out7/cmp/reps.txt:648734 out7/cmp/reps.txt:648744
+COUNTEREXAMPLE out7/cmp/reps.txt:648743 out7/cmp/reps.txt:648744
+SPLIT out7/cmp/reps.txt:648734 out7/cmp/reps.txt:648743 out7/cmp/reps.txt:648744
+COUNTEREXAMPLE out7/cmp/reps.txt:650436 out7/cmp/reps.txt:650437
+SPLIT out7/cmp/reps.txt:650436 out7/cmp/reps.txt:650437
+groups 400 diagram classes 404 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:652027 out7/cmp/reps.txt:652035
+SPLIT out7/cmp/reps.txt:652027 out7/cmp/reps.txt:652035
+COUNTEREXAMPLE out7/cmp/reps.txt:654390 out7/cmp/reps.txt:654395
+SPLIT out7/cmp/reps.txt:654390 out7/cmp/reps.txt:654395
+COUNTEREXAMPLE out7/cmp/reps.txt:659106 out7/cmp/reps.txt:659113
+SPLIT out7/cmp/reps.txt:659106 out7/cmp/reps.txt:659113
+COUNTEREXAMPLE out7/cmp/reps.txt:659178 out7/cmp/reps.txt:659182
+SPLIT out7/cmp/reps.txt:659178 out7/cmp/reps.txt:659182
+COUNTEREXAMPLE out7/cmp/reps.txt:659610 out7/cmp/reps.txt:659615
+SPLIT out7/cmp/reps.txt:659610 out7/cmp/reps.txt:659615
+COUNTEREXAMPLE out7/cmp/reps.txt:659646 out7/cmp/reps.txt:659660
+SPLIT out7/cmp/reps.txt:659646 out7/cmp/reps.txt:659660
+groups 417 diagram classes 423 counterexamples 6
+COUNTEREXAMPLE out7/cmp/reps.txt:676705 out7/cmp/reps.txt:676713
+SPLIT out7/cmp/reps.txt:676705 out7/cmp/reps.txt:676713
+groups 436 diagram classes 437 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:682247 out7/cmp/reps.txt:682259
+SPLIT out7/cmp/reps.txt:682247 out7/cmp/reps.txt:682259
+COUNTEREXAMPLE out7/cmp/reps.txt:684114 out7/cmp/reps.txt:684120
+SPLIT out7/cmp/reps.txt:684114 out7/cmp/reps.txt:684120
+COUNTEREXAMPLE out7/cmp/reps.txt:687744 out7/cmp/reps.txt:687745
+SPLIT out7/cmp/reps.txt:687744 out7/cmp/reps.txt:687745
+COUNTEREXAMPLE out7/cmp/reps.txt:690582 out7/cmp/reps.txt:690599
+SPLIT out7/cmp/reps.txt:690582 out7/cmp/reps.txt:690599
+groups 455 diagram classes 459 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:699784 out7/cmp/reps.txt:699806
+SPLIT out7/cmp/reps.txt:699784 out7/cmp/reps.txt:699806
+COUNTEREXAMPLE out7/cmp/reps.txt:700424 out7/cmp/reps.txt:700427
+SPLIT out7/cmp/reps.txt:700424 out7/cmp/reps.txt:700427
+COUNTEREXAMPLE out7/cmp/reps.txt:700456 out7/cmp/reps.txt:700458
+SPLIT out7/cmp/reps.txt:700456 out7/cmp/reps.txt:700458
+COUNTEREXAMPLE out7/cmp/reps.txt:700488 out7/cmp/reps.txt:700494
+SPLIT out7/cmp/reps.txt:700488 out7/cmp/reps.txt:700494
+COUNTEREXAMPLE out7/cmp/reps.txt:700520 out7/cmp/reps.txt:700521
+SPLIT out7/cmp/reps.txt:700520 out7/cmp/reps.txt:700521
+groups 474 diagram classes 479 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:718299 out7/cmp/reps.txt:718300
+SPLIT out7/cmp/reps.txt:718299 out7/cmp/reps.txt:718300
+groups 493 diagram classes 494 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:731827 out7/cmp/reps.txt:731828
+SPLIT out7/cmp/reps.txt:731827 out7/cmp/reps.txt:731828
+COUNTEREXAMPLE out7/cmp/reps.txt:738816 out7/cmp/reps.txt:738833
+SPLIT out7/cmp/reps.txt:738816 out7/cmp/reps.txt:738833
+groups 512 diagram classes 514 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:744674 out7/cmp/reps.txt:744679
+SPLIT out7/cmp/reps.txt:744674 out7/cmp/reps.txt:744679
+COUNTEREXAMPLE out7/cmp/reps.txt:750302 out7/cmp/reps.txt:750304
+SPLIT out7/cmp/reps.txt:750302 out7/cmp/reps.txt:750304
+COUNTEREXAMPLE out7/cmp/reps.txt:752010 out7/cmp/reps.txt:752032
+SPLIT out7/cmp/reps.txt:752010 out7/cmp/reps.txt:752032
+COUNTEREXAMPLE out7/cmp/reps.txt:753662 out7/cmp/reps.txt:753665
+SPLIT out7/cmp/reps.txt:753662 out7/cmp/reps.txt:753665
+groups 532 diagram classes 536 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:767469 out7/cmp/reps.txt:767470
+SPLIT out7/cmp/reps.txt:767469 out7/cmp/reps.txt:767470
+groups 553 diagram classes 554 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:781263 out7/cmp/reps.txt:781264
+SPLIT out7/cmp/reps.txt:781263 out7/cmp/reps.txt:781264
+groups 575 diagram classes 576 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:789766 out7/cmp/reps.txt:789767
+SPLIT out7/cmp/reps.txt:789766 out7/cmp/reps.txt:789767
+COUNTEREXAMPLE out7/cmp/reps.txt:798316 out7/cmp/reps.txt:798328
+SPLIT out7/cmp/reps.txt:798316 out7/cmp/reps.txt:798328
+COUNTEREXAMPLE out7/cmp/reps.txt:798991 out7/cmp/reps.txt:799000
+SPLIT out7/cmp/reps.txt:798991 out7/cmp/reps.txt:799000
+COUNTEREXAMPLE out7/cmp/reps.txt:800241 out7/cmp/reps.txt:800243
+SPLIT out7/cmp/reps.txt:800241 out7/cmp/reps.txt:800243
+COUNTEREXAMPLE out7/cmp/reps.txt:800591 out7/cmp/reps.txt:800599
+SPLIT out7/cmp/reps.txt:800591 out7/cmp/reps.txt:800599
+groups 597 diagram classes 602 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:805591 out7/cmp/reps.txt:805611
+SPLIT out7/cmp/reps.txt:805591 out7/cmp/reps.txt:805611
+COUNTEREXAMPLE out7/cmp/reps.txt:806266 out7/cmp/reps.txt:806268
+SPLIT out7/cmp/reps.txt:806266 out7/cmp/reps.txt:806268
+COUNTEREXAMPLE out7/cmp/reps.txt:806290 out7/cmp/reps.txt:806291
+SPLIT out7/cmp/reps.txt:806290 out7/cmp/reps.txt:806291
+COUNTEREXAMPLE out7/cmp/reps.txt:806722 out7/cmp/reps.txt:806723
+SPLIT out7/cmp/reps.txt:806722 out7/cmp/reps.txt:806723
+groups 617 diagram classes 621 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:817930 out7/cmp/reps.txt:817933
+SPLIT out7/cmp/reps.txt:817930 out7/cmp/reps.txt:817933
+COUNTEREXAMPLE out7/cmp/reps.txt:817954 out7/cmp/reps.txt:817958
+SPLIT out7/cmp/reps.txt:817954 out7/cmp/reps.txt:817958
+COUNTEREXAMPLE out7/cmp/reps.txt:817978 out7/cmp/reps.txt:817980
+SPLIT out7/cmp/reps.txt:817978 out7/cmp/reps.txt:817980
+COUNTEREXAMPLE out7/cmp/reps.txt:827489 out7/cmp/reps.txt:827490
+SPLIT out7/cmp/reps.txt:827489 out7/cmp/reps.txt:827490
+groups 634 diagram classes 638 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:837333 out7/cmp/reps.txt:837334
+SPLIT out7/cmp/reps.txt:837333 out7/cmp/reps.txt:837334
+COUNTEREXAMPLE out7/cmp/reps.txt:837402 out7/cmp/reps.txt:837405
+SPLIT out7/cmp/reps.txt:837402 out7/cmp/reps.txt:837405
+groups 653 diagram classes 655 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:847102 out7/cmp/reps.txt:847105
+SPLIT out7/cmp/reps.txt:847102 out7/cmp/reps.txt:847105
+COUNTEREXAMPLE out7/cmp/reps.txt:860324 out7/cmp/reps.txt:860325
+SPLIT out7/cmp/reps.txt:860324 out7/cmp/reps.txt:860325
+groups 682 diagram classes 684 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:871030 out7/cmp/reps.txt:871031
+SPLIT out7/cmp/reps.txt:871030 out7/cmp/reps.txt:871031
+groups 697 diagram classes 698 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:883231 out7/cmp/reps.txt:883242
+SPLIT out7/cmp/reps.txt:883231 out7/cmp/reps.txt:883242
+COUNTEREXAMPLE out7/cmp/reps.txt:890140 out7/cmp/reps.txt:890160
+SPLIT out7/cmp/reps.txt:890140 out7/cmp/reps.txt:890160
+groups 715 diagram classes 717 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:899679 out7/cmp/reps.txt:899681
+SPLIT out7/cmp/reps.txt:899679 out7/cmp/reps.txt:899681
+groups 747 diagram classes 748 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:909039 out7/cmp/reps.txt:909041
+SPLIT out7/cmp/reps.txt:909039 out7/cmp/reps.txt:909041
+COUNTEREXAMPLE out7/cmp/reps.txt:909919 out7/cmp/reps.txt:909920
+SPLIT out7/cmp/reps.txt:909919 out7/cmp/reps.txt:909920
+COUNTEREXAMPLE out7/cmp/reps.txt:912099 out7/cmp/reps.txt:912102
+SPLIT out7/cmp/reps.txt:912099 out7/cmp/reps.txt:912102
+groups 750 diagram classes 753 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:922405 out7/cmp/reps.txt:922407
+SPLIT out7/cmp/reps.txt:922405 out7/cmp/reps.txt:922407
+COUNTEREXAMPLE out7/cmp/reps.txt:922462 out7/cmp/reps.txt:922463
+SPLIT out7/cmp/reps.txt:922462 out7/cmp/reps.txt:922463
+COUNTEREXAMPLE out7/cmp/reps.txt:922481 out7/cmp/reps.txt:922482
+SPLIT out7/cmp/reps.txt:922481 out7/cmp/reps.txt:922482
+groups 789 diagram classes 792 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:938878 out7/cmp/reps.txt:938879
+SPLIT out7/cmp/reps.txt:938878 out7/cmp/reps.txt:938879
+COUNTEREXAMPLE out7/cmp/reps.txt:940569 out7/cmp/reps.txt:940577
+SPLIT out7/cmp/reps.txt:940569 out7/cmp/reps.txt:940577
+COUNTEREXAMPLE out7/cmp/reps.txt:950582 out7/cmp/reps.txt:950583
+SPLIT out7/cmp/reps.txt:950582 out7/cmp/reps.txt:950583
+COUNTEREXAMPLE out7/cmp/reps.txt:951086 out7/cmp/reps.txt:951088
+SPLIT out7/cmp/reps.txt:951086 out7/cmp/reps.txt:951088
+groups 793 diagram classes 797 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:953822 out7/cmp/reps.txt:953824
+SPLIT out7/cmp/reps.txt:953822 out7/cmp/reps.txt:953824
+COUNTEREXAMPLE out7/cmp/reps.txt:953858 out7/cmp/reps.txt:953859
+SPLIT out7/cmp/reps.txt:953858 out7/cmp/reps.txt:953859
+groups 834 diagram classes 836 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:975458 out7/cmp/reps.txt:975460
+SPLIT out7/cmp/reps.txt:975458 out7/cmp/reps.txt:975460
+groups 834 diagram classes 835 counterexamples 1
+groups 883 diagram classes 883 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1001914 out7/cmp/reps.txt:1001916
+SPLIT out7/cmp/reps.txt:1001914 out7/cmp/reps.txt:1001916
+COUNTEREXAMPLE out7/cmp/reps.txt:1002781 out7/cmp/reps.txt:1002787
+SPLIT out7/cmp/reps.txt:1002781 out7/cmp/reps.txt:1002787
+COUNTEREXAMPLE out7/cmp/reps.txt:1002798 out7/cmp/reps.txt:1002800
+SPLIT out7/cmp/reps.txt:1002798 out7/cmp/reps.txt:1002800
+COUNTEREXAMPLE out7/cmp/reps.txt:1003070 out7/cmp/reps.txt:1003073
+SPLIT out7/cmp/reps.txt:1003070 out7/cmp/reps.txt:1003073
+COUNTEREXAMPLE out7/cmp/reps.txt:1004328 out7/cmp/reps.txt:1004334
+SPLIT out7/cmp/reps.txt:1004328 out7/cmp/reps.txt:1004334
+groups 883 diagram classes 888 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:1016018 out7/cmp/reps.txt:1016019
+COUNTEREXAMPLE out7/cmp/reps.txt:1016018 out7/cmp/reps.txt:1016020
+COUNTEREXAMPLE out7/cmp/reps.txt:1016019 out7/cmp/reps.txt:1016020
+SPLIT out7/cmp/reps.txt:1016018 out7/cmp/reps.txt:1016019 out7/cmp/reps.txt:1016020
+COUNTEREXAMPLE out7/cmp/reps.txt:1016674 out7/cmp/reps.txt:1016676
+SPLIT out7/cmp/reps.txt:1016674 out7/cmp/reps.txt:1016676
+COUNTEREXAMPLE out7/cmp/reps.txt:1019330 out7/cmp/reps.txt:1019331
+SPLIT out7/cmp/reps.txt:1019330 out7/cmp/reps.txt:1019331
+groups 926 diagram classes 930 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:1037586 out7/cmp/reps.txt:1037594
+SPLIT out7/cmp/reps.txt:1037586 out7/cmp/reps.txt:1037594
+COUNTEREXAMPLE out7/cmp/reps.txt:1040578 out7/cmp/reps.txt:1040591
+SPLIT out7/cmp/reps.txt:1040578 out7/cmp/reps.txt:1040591
+COUNTEREXAMPLE out7/cmp/reps.txt:1041202 out7/cmp/reps.txt:1041210
+SPLIT out7/cmp/reps.txt:1041202 out7/cmp/reps.txt:1041210
+groups 938 diagram classes 941 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:1045634 out7/cmp/reps.txt:1045635
+SPLIT out7/cmp/reps.txt:1045634 out7/cmp/reps.txt:1045635
+COUNTEREXAMPLE out7/cmp/reps.txt:1050146 out7/cmp/reps.txt:1050157
+SPLIT out7/cmp/reps.txt:1050146 out7/cmp/reps.txt:1050157
+COUNTEREXAMPLE out7/cmp/reps.txt:1051266 out7/cmp/reps.txt:1051267
+SPLIT out7/cmp/reps.txt:1051266 out7/cmp/reps.txt:1051267
+COUNTEREXAMPLE out7/cmp/reps.txt:1051281 out7/cmp/reps.txt:1051282
+SPLIT out7/cmp/reps.txt:1051281 out7/cmp/reps.txt:1051282
+COUNTEREXAMPLE out7/cmp/reps.txt:1051986 out7/cmp/reps.txt:1051987
+SPLIT out7/cmp/reps.txt:1051986 out7/cmp/reps.txt:1051987
+COUNTEREXAMPLE out7/cmp/reps.txt:1052016 out7/cmp/reps.txt:1052019
+SPLIT out7/cmp/reps.txt:1052016 out7/cmp/reps.txt:1052019
+COUNTEREXAMPLE out7/cmp/reps.txt:1052046 out7/cmp/reps.txt:1052053
+SPLIT out7/cmp/reps.txt:1052046 out7/cmp/reps.txt:1052053
+groups 960 diagram classes 967 counterexamples 7
+COUNTEREXAMPLE out7/cmp/reps.txt:1063086 out7/cmp/reps.txt:1063092
+SPLIT out7/cmp/reps.txt:1063086 out7/cmp/reps.txt:1063092
+COUNTEREXAMPLE out7/cmp/reps.txt:1071246 out7/cmp/reps.txt:1071250
+SPLIT out7/cmp/reps.txt:1071246 out7/cmp/reps.txt:1071250
+COUNTEREXAMPLE out7/cmp/reps.txt:1071291 out7/cmp/reps.txt:1071293
+SPLIT out7/cmp/reps.txt:1071291 out7/cmp/reps.txt:1071293
+COUNTEREXAMPLE out7/cmp/reps.txt:1071306 out7/cmp/reps.txt:1071309
+SPLIT out7/cmp/reps.txt:1071306 out7/cmp/reps.txt:1071309
+COUNTEREXAMPLE out7/cmp/reps.txt:1071321 out7/cmp/reps.txt:1071324
+SPLIT out7/cmp/reps.txt:1071321 out7/cmp/reps.txt:1071324
+COUNTEREXAMPLE out7/cmp/reps.txt:1071546 out7/cmp/reps.txt:1071549
+SPLIT out7/cmp/reps.txt:1071546 out7/cmp/reps.txt:1071549
+groups 1000 diagram classes 1006 counterexamples 6
+COUNTEREXAMPLE out7/cmp/reps.txt:1071816 out7/cmp/reps.txt:1071817
+SPLIT out7/cmp/reps.txt:1071816 out7/cmp/reps.txt:1071817
+COUNTEREXAMPLE out7/cmp/reps.txt:1073106 out7/cmp/reps.txt:1073108
+SPLIT out7/cmp/reps.txt:1073106 out7/cmp/reps.txt:1073108
+groups 1000 diagram classes 1002 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:1087394 out7/cmp/reps.txt:1087395
+SPLIT out7/cmp/reps.txt:1087394 out7/cmp/reps.txt:1087395
+COUNTEREXAMPLE out7/cmp/reps.txt:1088612 out7/cmp/reps.txt:1088614
+SPLIT out7/cmp/reps.txt:1088612 out7/cmp/reps.txt:1088614
+COUNTEREXAMPLE out7/cmp/reps.txt:1088640 out7/cmp/reps.txt:1088642
+SPLIT out7/cmp/reps.txt:1088640 out7/cmp/reps.txt:1088642
+COUNTEREXAMPLE out7/cmp/reps.txt:1092882 out7/cmp/reps.txt:1092883
+SPLIT out7/cmp/reps.txt:1092882 out7/cmp/reps.txt:1092883
+groups 1069 diagram classes 1073 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:1113532 out7/cmp/reps.txt:1113539
+SPLIT out7/cmp/reps.txt:1113532 out7/cmp/reps.txt:1113539
+COUNTEREXAMPLE out7/cmp/reps.txt:1114148 out7/cmp/reps.txt:1114155
+SPLIT out7/cmp/reps.txt:1114148 out7/cmp/reps.txt:1114155
+groups 1072 diagram classes 1074 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:1117060 out7/cmp/reps.txt:1117064
+SPLIT out7/cmp/reps.txt:1117060 out7/cmp/reps.txt:1117064
+COUNTEREXAMPLE out7/cmp/reps.txt:1125824 out7/cmp/reps.txt:1125834
+SPLIT out7/cmp/reps.txt:1125824 out7/cmp/reps.txt:1125834
+COUNTEREXAMPLE out7/cmp/reps.txt:1130150 out7/cmp/reps.txt:1130151
+SPLIT out7/cmp/reps.txt:1130150 out7/cmp/reps.txt:1130151
+COUNTEREXAMPLE out7/cmp/reps.txt:1130163 out7/cmp/reps.txt:1130165
+SPLIT out7/cmp/reps.txt:1130163 out7/cmp/reps.txt:1130165
+groups 1080 diagram classes 1084 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:1134115 out7/cmp/reps.txt:1134120
+SPLIT out7/cmp/reps.txt:1134115 out7/cmp/reps.txt:1134120
+COUNTEREXAMPLE out7/cmp/reps.txt:1135402 out7/cmp/reps.txt:1135403
+SPLIT out7/cmp/reps.txt:1135402 out7/cmp/reps.txt:1135403
+COUNTEREXAMPLE out7/cmp/reps.txt:1135415 out7/cmp/reps.txt:1135416
+SPLIT out7/cmp/reps.txt:1135415 out7/cmp/reps.txt:1135416
+COUNTEREXAMPLE out7/cmp/reps.txt:1137534 out7/cmp/reps.txt:1137535
+SPLIT out7/cmp/reps.txt:1137534 out7/cmp/reps.txt:1137535
+COUNTEREXAMPLE out7/cmp/reps.txt:1138808 out7/cmp/reps.txt:1138809
+SPLIT out7/cmp/reps.txt:1138808 out7/cmp/reps.txt:1138809
+groups 1154 diagram classes 1159 counterexamples 5
+COUNTEREXAMPLE out7/cmp/reps.txt:1156488 out7/cmp/reps.txt:1156493
+SPLIT out7/cmp/reps.txt:1156488 out7/cmp/reps.txt:1156493
+COUNTEREXAMPLE out7/cmp/reps.txt:1156618 out7/cmp/reps.txt:1156627
+COUNTEREXAMPLE out7/cmp/reps.txt:1156618 out7/cmp/reps.txt:1156629
+COUNTEREXAMPLE out7/cmp/reps.txt:1156627 out7/cmp/reps.txt:1156629
+SPLIT out7/cmp/reps.txt:1156618 out7/cmp/reps.txt:1156627 out7/cmp/reps.txt:1156629
+groups 1154 diagram classes 1157 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:1172725 out7/cmp/reps.txt:1172726
+SPLIT out7/cmp/reps.txt:1172725 out7/cmp/reps.txt:1172726
+COUNTEREXAMPLE out7/cmp/reps.txt:1172737 out7/cmp/reps.txt:1172739
+SPLIT out7/cmp/reps.txt:1172737 out7/cmp/reps.txt:1172739
+COUNTEREXAMPLE out7/cmp/reps.txt:1174297 out7/cmp/reps.txt:1174298
+SPLIT out7/cmp/reps.txt:1174297 out7/cmp/reps.txt:1174298
+COUNTEREXAMPLE out7/cmp/reps.txt:1174345 out7/cmp/reps.txt:1174349
+SPLIT out7/cmp/reps.txt:1174345 out7/cmp/reps.txt:1174349
+COUNTEREXAMPLE out7/cmp/reps.txt:1175557 out7/cmp/reps.txt:1175558
+SPLIT out7/cmp/reps.txt:1175557 out7/cmp/reps.txt:1175558
+COUNTEREXAMPLE out7/cmp/reps.txt:1176001 out7/cmp/reps.txt:1176002
+SPLIT out7/cmp/reps.txt:1176001 out7/cmp/reps.txt:1176002
+groups 1179 diagram classes 1185 counterexamples 6
+COUNTEREXAMPLE out7/cmp/reps.txt:1176721 out7/cmp/reps.txt:1176722
+SPLIT out7/cmp/reps.txt:1176721 out7/cmp/reps.txt:1176722
+COUNTEREXAMPLE out7/cmp/reps.txt:1177981 out7/cmp/reps.txt:1177982
+SPLIT out7/cmp/reps.txt:1177981 out7/cmp/reps.txt:1177982
+groups 1250 diagram classes 1252 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:1204417 out7/cmp/reps.txt:1204419
+SPLIT out7/cmp/reps.txt:1204417 out7/cmp/reps.txt:1204419
+COUNTEREXAMPLE out7/cmp/reps.txt:1204561 out7/cmp/reps.txt:1204562
+SPLIT out7/cmp/reps.txt:1204561 out7/cmp/reps.txt:1204562
+COUNTEREXAMPLE out7/cmp/reps.txt:1204633 out7/cmp/reps.txt:1204637
+SPLIT out7/cmp/reps.txt:1204633 out7/cmp/reps.txt:1204637
+COUNTEREXAMPLE out7/cmp/reps.txt:1205857 out7/cmp/reps.txt:1205859
+SPLIT out7/cmp/reps.txt:1205857 out7/cmp/reps.txt:1205859
+groups 1250 diagram classes 1254 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:1208077 out7/cmp/reps.txt:1208078
+SPLIT out7/cmp/reps.txt:1208077 out7/cmp/reps.txt:1208078
+COUNTEREXAMPLE out7/cmp/reps.txt:1209973 out7/cmp/reps.txt:1209984
+SPLIT out7/cmp/reps.txt:1209973 out7/cmp/reps.txt:1209984
+COUNTEREXAMPLE out7/cmp/reps.txt:1214125 out7/cmp/reps.txt:1214127
+SPLIT out7/cmp/reps.txt:1214125 out7/cmp/reps.txt:1214127
+groups 1250 diagram classes 1253 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:1222381 out7/cmp/reps.txt:1222382
+SPLIT out7/cmp/reps.txt:1222381 out7/cmp/reps.txt:1222382
+COUNTEREXAMPLE out7/cmp/reps.txt:1222392 out7/cmp/reps.txt:1222393
+SPLIT out7/cmp/reps.txt:1222392 out7/cmp/reps.txt:1222393
+COUNTEREXAMPLE out7/cmp/reps.txt:1222590 out7/cmp/reps.txt:1222591
+SPLIT out7/cmp/reps.txt:1222590 out7/cmp/reps.txt:1222591
+COUNTEREXAMPLE out7/cmp/reps.txt:1224867 out7/cmp/reps.txt:1224868
+SPLIT out7/cmp/reps.txt:1224867 out7/cmp/reps.txt:1224868
+COUNTEREXAMPLE out7/cmp/reps.txt:1230631 out7/cmp/reps.txt:1230638
+SPLIT out7/cmp/reps.txt:1230631 out7/cmp/reps.txt:1230638
+groups 1358 diagram classes 1363 counterexamples 5
+groups 1364 diagram classes 1364 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1252917 out7/cmp/reps.txt:1252918
+SPLIT out7/cmp/reps.txt:1252917 out7/cmp/reps.txt:1252918
+COUNTEREXAMPLE out7/cmp/reps.txt:1254677 out7/cmp/reps.txt:1254687
+SPLIT out7/cmp/reps.txt:1254677 out7/cmp/reps.txt:1254687
+COUNTEREXAMPLE out7/cmp/reps.txt:1256921 out7/cmp/reps.txt:1256923
+SPLIT out7/cmp/reps.txt:1256921 out7/cmp/reps.txt:1256923
+COUNTEREXAMPLE out7/cmp/reps.txt:1265127 out7/cmp/reps.txt:1265136
+SPLIT out7/cmp/reps.txt:1265127 out7/cmp/reps.txt:1265136
+groups 1364 diagram classes 1368 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:1268108 out7/cmp/reps.txt:1268109
+SPLIT out7/cmp/reps.txt:1268108 out7/cmp/reps.txt:1268109
+COUNTEREXAMPLE out7/cmp/reps.txt:1268128 out7/cmp/reps.txt:1268129
+SPLIT out7/cmp/reps.txt:1268128 out7/cmp/reps.txt:1268129
+COUNTEREXAMPLE out7/cmp/reps.txt:1270628 out7/cmp/reps.txt:1270629
+SPLIT out7/cmp/reps.txt:1270628 out7/cmp/reps.txt:1270629
+COUNTEREXAMPLE out7/cmp/reps.txt:1270638 out7/cmp/reps.txt:1270640
+SPLIT out7/cmp/reps.txt:1270638 out7/cmp/reps.txt:1270640
+COUNTEREXAMPLE out7/cmp/reps.txt:1274538 out7/cmp/reps.txt:1274541
+SPLIT out7/cmp/reps.txt:1274538 out7/cmp/reps.txt:1274541
+groups 1487 diagram classes 1492 counterexamples 5
+groups 1500 diagram classes 1500 counterexamples 0
+groups 1500 diagram classes 1500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1312518 out7/cmp/reps.txt:1312521
+SPLIT out7/cmp/reps.txt:1312518 out7/cmp/reps.txt:1312521
+COUNTEREXAMPLE out7/cmp/reps.txt:1312528 out7/cmp/reps.txt:1312531
+SPLIT out7/cmp/reps.txt:1312528 out7/cmp/reps.txt:1312531
+groups 1500 diagram classes 1502 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:1336318 out7/cmp/reps.txt:1336320
+SPLIT out7/cmp/reps.txt:1336318 out7/cmp/reps.txt:1336320
+COUNTEREXAMPLE out7/cmp/reps.txt:1338248 out7/cmp/reps.txt:1338249
+SPLIT out7/cmp/reps.txt:1338248 out7/cmp/reps.txt:1338249
+COUNTEREXAMPLE out7/cmp/reps.txt:1340426 out7/cmp/reps.txt:1340434
+SPLIT out7/cmp/reps.txt:1340426 out7/cmp/reps.txt:1340434
+groups 1538 diagram classes 1541 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:1342982 out7/cmp/reps.txt:1342983
+SPLIT out7/cmp/reps.txt:1342982 out7/cmp/reps.txt:1342983
+groups 1667 diagram classes 1668 counterexamples 1
+groups 1667 diagram classes 1667 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1377920 out7/cmp/reps.txt:1377923
+SPLIT out7/cmp/reps.txt:1377920 out7/cmp/reps.txt:1377923
+COUNTEREXAMPLE out7/cmp/reps.txt:1378145 out7/cmp/reps.txt:1378146
+SPLIT out7/cmp/reps.txt:1378145 out7/cmp/reps.txt:1378146
+COUNTEREXAMPLE out7/cmp/reps.txt:1378370 out7/cmp/reps.txt:1378377
+SPLIT out7/cmp/reps.txt:1378370 out7/cmp/reps.txt:1378377
+COUNTEREXAMPLE out7/cmp/reps.txt:1378577 out7/cmp/reps.txt:1378579
+SPLIT out7/cmp/reps.txt:1378577 out7/cmp/reps.txt:1378579
+groups 1667 diagram classes 1671 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:1401482 out7/cmp/reps.txt:1401483
+SPLIT out7/cmp/reps.txt:1401482 out7/cmp/reps.txt:1401483
+groups 1669 diagram classes 1670 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:1404978 out7/cmp/reps.txt:1404980
+SPLIT out7/cmp/reps.txt:1404978 out7/cmp/reps.txt:1404980
+COUNTEREXAMPLE out7/cmp/reps.txt:1405002 out7/cmp/reps.txt:1405003
+SPLIT out7/cmp/reps.txt:1405002 out7/cmp/reps.txt:1405003
+COUNTEREXAMPLE out7/cmp/reps.txt:1405026 out7/cmp/reps.txt:1405030
+SPLIT out7/cmp/reps.txt:1405026 out7/cmp/reps.txt:1405030
+COUNTEREXAMPLE out7/cmp/reps.txt:1406098 out7/cmp/reps.txt:1406099
+SPLIT out7/cmp/reps.txt:1406098 out7/cmp/reps.txt:1406099
+groups 1875 diagram classes 1879 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:1416834 out7/cmp/reps.txt:1416836
+SPLIT out7/cmp/reps.txt:1416834 out7/cmp/reps.txt:1416836
+COUNTEREXAMPLE out7/cmp/reps.txt:1418626 out7/cmp/reps.txt:1418630
+SPLIT out7/cmp/reps.txt:1418626 out7/cmp/reps.txt:1418630
+groups 1875 diagram classes 1877 counterexamples 2
+groups 1875 diagram classes 1875 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1457386 out7/cmp/reps.txt:1457388
+SPLIT out7/cmp/reps.txt:1457386 out7/cmp/reps.txt:1457388
+COUNTEREXAMPLE out7/cmp/reps.txt:1458962 out7/cmp/reps.txt:1458963
+SPLIT out7/cmp/reps.txt:1458962 out7/cmp/reps.txt:1458963
+groups 1875 diagram classes 1877 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:1475922 out7/cmp/reps.txt:1475925
+SPLIT out7/cmp/reps.txt:1475922 out7/cmp/reps.txt:1475925
+groups 1875 diagram classes 1876 counterexamples 1
+groups 2000 diagram classes 2000 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1494904 out7/cmp/reps.txt:1494905
+SPLIT out7/cmp/reps.txt:1494904 out7/cmp/reps.txt:1494905
+groups 2143 diagram classes 2144 counterexamples 1
+groups 2143 diagram classes 2143 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1535007 out7/cmp/reps.txt:1535013
+SPLIT out7/cmp/reps.txt:1535007 out7/cmp/reps.txt:1535013
+groups 2143 diagram classes 2144 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:1550435 out7/cmp/reps.txt:1550438
+SPLIT out7/cmp/reps.txt:1550435 out7/cmp/reps.txt:1550438
+COUNTEREXAMPLE out7/cmp/reps.txt:1550456 out7/cmp/reps.txt:1550458
+SPLIT out7/cmp/reps.txt:1550456 out7/cmp/reps.txt:1550458
+groups 2143 diagram classes 2145 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:1559206 out7/cmp/reps.txt:1559208
+SPLIT out7/cmp/reps.txt:1559206 out7/cmp/reps.txt:1559208
+COUNTEREXAMPLE out7/cmp/reps.txt:1566206 out7/cmp/reps.txt:1566209
+SPLIT out7/cmp/reps.txt:1566206 out7/cmp/reps.txt:1566209
+groups 2143 diagram classes 2145 counterexamples 2
+groups 2143 diagram classes 2143 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1586881 out7/cmp/reps.txt:1586882
+SPLIT out7/cmp/reps.txt:1586881 out7/cmp/reps.txt:1586882
+COUNTEREXAMPLE out7/cmp/reps.txt:1586887 out7/cmp/reps.txt:1586888
+SPLIT out7/cmp/reps.txt:1586887 out7/cmp/reps.txt:1586888
+COUNTEREXAMPLE out7/cmp/reps.txt:1595827 out7/cmp/reps.txt:1595831
+SPLIT out7/cmp/reps.txt:1595827 out7/cmp/reps.txt:1595831
+COUNTEREXAMPLE out7/cmp/reps.txt:1596283 out7/cmp/reps.txt:1596284
+SPLIT out7/cmp/reps.txt:1596283 out7/cmp/reps.txt:1596284
+groups 2377 diagram classes 2381 counterexamples 4
+groups 2500 diagram classes 2500 counterexamples 0
+groups 2500 diagram classes 2500 counterexamples 0
+groups 2500 diagram classes 2500 counterexamples 0
+groups 2500 diagram classes 2500 counterexamples 0
+groups 2500 diagram classes 2500 counterexamples 0
+groups 2500 diagram classes 2500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1692373 out7/cmp/reps.txt:1692375
+SPLIT out7/cmp/reps.txt:1692373 out7/cmp/reps.txt:1692375
+groups 2500 diagram classes 2501 counterexamples 1
+groups 2500 diagram classes 2500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1720639 out7/cmp/reps.txt:1720640
+SPLIT out7/cmp/reps.txt:1720639 out7/cmp/reps.txt:1720640
+groups 2719 diagram classes 2720 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:1738606 out7/cmp/reps.txt:1738609
+SPLIT out7/cmp/reps.txt:1738606 out7/cmp/reps.txt:1738609
+COUNTEREXAMPLE out7/cmp/reps.txt:1742761 out7/cmp/reps.txt:1742763
+SPLIT out7/cmp/reps.txt:1742761 out7/cmp/reps.txt:1742763
+COUNTEREXAMPLE out7/cmp/reps.txt:1742766 out7/cmp/reps.txt:1742767
+SPLIT out7/cmp/reps.txt:1742766 out7/cmp/reps.txt:1742767
+groups 3000 diagram classes 3003 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:1747436 out7/cmp/reps.txt:1747437
+SPLIT out7/cmp/reps.txt:1747436 out7/cmp/reps.txt:1747437
+COUNTEREXAMPLE out7/cmp/reps.txt:1756256 out7/cmp/reps.txt:1756257
+SPLIT out7/cmp/reps.txt:1756256 out7/cmp/reps.txt:1756257
+groups 3000 diagram classes 3002 counterexamples 2
+groups 3000 diagram classes 3000 counterexamples 0
+groups 3000 diagram classes 3000 counterexamples 0
+groups 3000 diagram classes 3000 counterexamples 0
+groups 3000 diagram classes 3000 counterexamples 0
+groups 3000 diagram classes 3000 counterexamples 0
+groups 3000 diagram classes 3000 counterexamples 0
+groups 3000 diagram classes 3000 counterexamples 0
+groups 3000 diagram classes 3000 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:1887636 out7/cmp/reps.txt:1887637
+SPLIT out7/cmp/reps.txt:1887636 out7/cmp/reps.txt:1887637
+COUNTEREXAMPLE out7/cmp/reps.txt:1887772 out7/cmp/reps.txt:1887773
+SPLIT out7/cmp/reps.txt:1887772 out7/cmp/reps.txt:1887773
+SPLIT out7/cmp/reps.txt:1888528 out7/cmp/reps.txt:1888529
+SPLIT out7/cmp/reps.txt:1891172 out7/cmp/reps.txt:1891173
+SPLIT out7/cmp/reps.txt:1891364 out7/cmp/reps.txt:1891365
+groups 3456 diagram classes 3461 counterexamples 2
+SPLIT out7/cmp/reps.txt:1898952 out7/cmp/reps.txt:1898953
+COUNTEREXAMPLE out7/cmp/reps.txt:1907008 out7/cmp/reps.txt:1907009
+SPLIT out7/cmp/reps.txt:1907008 out7/cmp/reps.txt:1907009
+COUNTEREXAMPLE out7/cmp/reps.txt:1907320 out7/cmp/reps.txt:1907321
+SPLIT out7/cmp/reps.txt:1907320 out7/cmp/reps.txt:1907321
+COUNTEREXAMPLE out7/cmp/reps.txt:1908664 out7/cmp/reps.txt:1908665
+SPLIT out7/cmp/reps.txt:1908664 out7/cmp/reps.txt:1908665
+groups 3750 diagram classes 3754 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:1921480 out7/cmp/reps.txt:1921481
+SPLIT out7/cmp/reps.txt:1921480 out7/cmp/reps.txt:1921481
+COUNTEREXAMPLE out7/cmp/reps.txt:1924640 out7/cmp/reps.txt:1924641
+SPLIT out7/cmp/reps.txt:1924640 out7/cmp/reps.txt:1924641
+COUNTEREXAMPLE out7/cmp/reps.txt:1926528 out7/cmp/reps.txt:1926529
+SPLIT out7/cmp/reps.txt:1926528 out7/cmp/reps.txt:1926529
+groups 3750 diagram classes 3753 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:1927924 out7/cmp/reps.txt:1927925
+SPLIT out7/cmp/reps.txt:1927924 out7/cmp/reps.txt:1927925
+COUNTEREXAMPLE out7/cmp/reps.txt:1931716 out7/cmp/reps.txt:1931718
+SPLIT out7/cmp/reps.txt:1931716 out7/cmp/reps.txt:1931718
+groups 3750 diagram classes 3752 counterexamples 2
+groups 3750 diagram classes 3750 counterexamples 0
+groups 3750 diagram classes 3750 counterexamples 0
+groups 3750 diagram classes 3750 counterexamples 0
+groups 3750 diagram classes 3750 counterexamples 0
+groups 3750 diagram classes 3750 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2017452 out7/cmp/reps.txt:2017454
+SPLIT out7/cmp/reps.txt:2017452 out7/cmp/reps.txt:2017454
+groups 3750 diagram classes 3751 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:2039248 out7/cmp/reps.txt:2039250
+SPLIT out7/cmp/reps.txt:2039248 out7/cmp/reps.txt:2039250
+groups 3750 diagram classes 3751 counterexamples 1
+groups 3750 diagram classes 3750 counterexamples 0
+groups 3750 diagram classes 3750 counterexamples 0
+groups 3750 diagram classes 3750 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2092444 out7/cmp/reps.txt:2092446
+SPLIT out7/cmp/reps.txt:2092444 out7/cmp/reps.txt:2092446
+COUNTEREXAMPLE out7/cmp/reps.txt:2097104 out7/cmp/reps.txt:2097107
+SPLIT out7/cmp/reps.txt:2097104 out7/cmp/reps.txt:2097107
+groups 3750 diagram classes 3752 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:2108800 out7/cmp/reps.txt:2108801
+SPLIT out7/cmp/reps.txt:2108800 out7/cmp/reps.txt:2108801
+groups 3750 diagram classes 3751 counterexamples 1
+groups 3750 diagram classes 3750 counterexamples 0
+groups 3750 diagram classes 3750 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2152219 out7/cmp/reps.txt:2152220
+SPLIT out7/cmp/reps.txt:2152219 out7/cmp/reps.txt:2152220
+groups 4957 diagram classes 4958 counterexamples 1
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2250844 out7/cmp/reps.txt:2250846
+SPLIT out7/cmp/reps.txt:2250844 out7/cmp/reps.txt:2250846
+groups 5000 diagram classes 5001 counterexamples 1
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2289943 out7/cmp/reps.txt:2289944
+SPLIT out7/cmp/reps.txt:2289943 out7/cmp/reps.txt:2289944
+COUNTEREXAMPLE out7/cmp/reps.txt:2289949 out7/cmp/reps.txt:2289951
+SPLIT out7/cmp/reps.txt:2289949 out7/cmp/reps.txt:2289951
+groups 5000 diagram classes 5002 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:2305729 out7/cmp/reps.txt:2305730
+SPLIT out7/cmp/reps.txt:2305729 out7/cmp/reps.txt:2305730
+COUNTEREXAMPLE out7/cmp/reps.txt:2305732 out7/cmp/reps.txt:2305733
+SPLIT out7/cmp/reps.txt:2305732 out7/cmp/reps.txt:2305733
+groups 5000 diagram classes 5002 counterexamples 2
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2552992 out7/cmp/reps.txt:2552993
+SPLIT out7/cmp/reps.txt:2552992 out7/cmp/reps.txt:2552993
+COUNTEREXAMPLE out7/cmp/reps.txt:2555764 out7/cmp/reps.txt:2555765
+SPLIT out7/cmp/reps.txt:2555764 out7/cmp/reps.txt:2555765
+COUNTEREXAMPLE out7/cmp/reps.txt:2555944 out7/cmp/reps.txt:2555946
+SPLIT out7/cmp/reps.txt:2555944 out7/cmp/reps.txt:2555946
+groups 5000 diagram classes 5003 counterexamples 3
+COUNTEREXAMPLE out7/cmp/reps.txt:2564878 out7/cmp/reps.txt:2564880
+SPLIT out7/cmp/reps.txt:2564878 out7/cmp/reps.txt:2564880
+COUNTEREXAMPLE out7/cmp/reps.txt:2569723 out7/cmp/reps.txt:2569725
+SPLIT out7/cmp/reps.txt:2569723 out7/cmp/reps.txt:2569725
+groups 5000 diagram classes 5002 counterexamples 2
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2613577 out7/cmp/reps.txt:2613578
+SPLIT out7/cmp/reps.txt:2613577 out7/cmp/reps.txt:2613578
+groups 5000 diagram classes 5001 counterexamples 1
+groups 5000 diagram classes 5000 counterexamples 0
+groups 5000 diagram classes 5000 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2648898 out7/cmp/reps.txt:2648899
+SPLIT out7/cmp/reps.txt:2648898 out7/cmp/reps.txt:2648899
+COUNTEREXAMPLE out7/cmp/reps.txt:2648900 out7/cmp/reps.txt:2648901
+SPLIT out7/cmp/reps.txt:2648900 out7/cmp/reps.txt:2648901
+COUNTEREXAMPLE out7/cmp/reps.txt:2648902 out7/cmp/reps.txt:2648903
+SPLIT out7/cmp/reps.txt:2648902 out7/cmp/reps.txt:2648903
+COUNTEREXAMPLE out7/cmp/reps.txt:2649626 out7/cmp/reps.txt:2649627
+SPLIT out7/cmp/reps.txt:2649626 out7/cmp/reps.txt:2649627
+groups 7383 diagram classes 7387 counterexamples 4
+groups 7500 diagram classes 7500 counterexamples 0
+SPLIT out7/cmp/reps.txt:2679980 out7/cmp/reps.txt:2679981
+groups 7500 diagram classes 7501 counterexamples 0
+SPLIT out7/cmp/reps.txt:2698026 out7/cmp/reps.txt:2698027
+SPLIT out7/cmp/reps.txt:2698716 out7/cmp/reps.txt:2698717
+SPLIT out7/cmp/reps.txt:2698718 out7/cmp/reps.txt:2698719
+SPLIT out7/cmp/reps.txt:2703750 out7/cmp/reps.txt:2703751
+SPLIT out7/cmp/reps.txt:2704320 out7/cmp/reps.txt:2704321
+groups 7500 diagram classes 7505 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+SPLIT out7/cmp/reps.txt:2787134 out7/cmp/reps.txt:2787135
+COUNTEREXAMPLE out7/cmp/reps.txt:2789588 out7/cmp/reps.txt:2789589
+SPLIT out7/cmp/reps.txt:2789588 out7/cmp/reps.txt:2789589
+COUNTEREXAMPLE out7/cmp/reps.txt:2789646 out7/cmp/reps.txt:2789647
+SPLIT out7/cmp/reps.txt:2789646 out7/cmp/reps.txt:2789647
+COUNTEREXAMPLE out7/cmp/reps.txt:2791748 out7/cmp/reps.txt:2791749
+SPLIT out7/cmp/reps.txt:2791748 out7/cmp/reps.txt:2791749
+COUNTEREXAMPLE out7/cmp/reps.txt:2792758 out7/cmp/reps.txt:2792759
+SPLIT out7/cmp/reps.txt:2792758 out7/cmp/reps.txt:2792759
+groups 7500 diagram classes 7505 counterexamples 4
+COUNTEREXAMPLE out7/cmp/reps.txt:2800240 out7/cmp/reps.txt:2800241
+SPLIT out7/cmp/reps.txt:2800240 out7/cmp/reps.txt:2800241
+groups 7500 diagram classes 7501 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:2813302 out7/cmp/reps.txt:2813303
+SPLIT out7/cmp/reps.txt:2813302 out7/cmp/reps.txt:2813303
+groups 7500 diagram classes 7501 counterexamples 1
+groups 7500 diagram classes 7500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2847158 out7/cmp/reps.txt:2847159
+SPLIT out7/cmp/reps.txt:2847158 out7/cmp/reps.txt:2847159
+groups 7500 diagram classes 7501 counterexamples 1
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2886870 out7/cmp/reps.txt:2886871
+SPLIT out7/cmp/reps.txt:2886870 out7/cmp/reps.txt:2886871
+COUNTEREXAMPLE out7/cmp/reps.txt:2886876 out7/cmp/reps.txt:2886877
+SPLIT out7/cmp/reps.txt:2886876 out7/cmp/reps.txt:2886877
+groups 7500 diagram classes 7502 counterexamples 2
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:2983428 out7/cmp/reps.txt:2983429
+SPLIT out7/cmp/reps.txt:2983428 out7/cmp/reps.txt:2983429
+groups 7500 diagram classes 7501 counterexamples 1
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:3316454 out7/cmp/reps.txt:3316455
+SPLIT out7/cmp/reps.txt:3316454 out7/cmp/reps.txt:3316455
+groups 7500 diagram classes 7501 counterexamples 1
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:3391470 out7/cmp/reps.txt:3391471
+SPLIT out7/cmp/reps.txt:3391470 out7/cmp/reps.txt:3391471
+COUNTEREXAMPLE out7/cmp/reps.txt:3392474 out7/cmp/reps.txt:3392475
+SPLIT out7/cmp/reps.txt:3392474 out7/cmp/reps.txt:3392475
+groups 7500 diagram classes 7502 counterexamples 2
+COUNTEREXAMPLE out7/cmp/reps.txt:3401154 out7/cmp/reps.txt:3401155
+SPLIT out7/cmp/reps.txt:3401154 out7/cmp/reps.txt:3401155
+COUNTEREXAMPLE out7/cmp/reps.txt:3401916 out7/cmp/reps.txt:3401917
+SPLIT out7/cmp/reps.txt:3401916 out7/cmp/reps.txt:3401917
+groups 7500 diagram classes 7502 counterexamples 2
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+COUNTEREXAMPLE out7/cmp/reps.txt:3454074 out7/cmp/reps.txt:3454075
+SPLIT out7/cmp/reps.txt:3454074 out7/cmp/reps.txt:3454075
+groups 7500 diagram classes 7501 counterexamples 1
+COUNTEREXAMPLE out7/cmp/reps.txt:3462228 out7/cmp/reps.txt:3462229
+SPLIT out7/cmp/reps.txt:3462228 out7/cmp/reps.txt:3462229
+groups 7500 diagram classes 7501 counterexamples 1
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 7500 diagram classes 7500 counterexamples 0
+groups 4721 diagram classes 4721 counterexamples 0

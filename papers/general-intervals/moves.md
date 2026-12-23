@@ -1,6 +1,6 @@
 # Presentations of isomorphic intervals, and moves between them (supplement to paper 6, version 22)
 
-This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status.
+This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status. Section 32 (version 27: the move (R+)) was added after them, also with its own status.
 
 **Status.** Everything here was produced by AI systems. Statements, proofs and programs are by Anthropic Claude; the referee was a system of a different model family (OpenAI Codex). No human has checked any of it, and nothing in these sections is formalized in Lean. Every item carries one of these labels:
 
@@ -492,11 +492,11 @@ Take $X=\lbrace27{\cdot}33{\cdot}33,\ 30{\cdot}30{\cdot}33,\ 37^4\rbrace$, $X'=\
 1. **Sufficiency in every rank.** Question 9.35 is not answered. We do not know whether the moves (i)–(iv), (B′) and (N\*) connect all presentations with isomorphic diagrams, and we have no counterexample. The same is true with (R) in place of (B′) and (N\*). By Theorem 26.2, only isomorphisms for which $X_0$ or $X_0'$ is not admissible\* remain to be treated. On each branch an isomorphism is known: by [P5, Theorem 1.2] it is, after passing to normal forms, a gluing composed with automorphisms of nine kinds of small components. It is not known how to choose the normal forms consistently in all branches.
 2. **Whether (R) connects more presentations.** We know no two presentations that are joined by a move (R) but by no chain of (i)–(iv), (B′) and (N\*). A move (R) can be divided into a move (N\*) and a move (B′) only if a suitable intermediate pair $(W'',y'')$ exists, and we do not know when it does.
 3. **What (N\*), as defined in Section 25, does not cover.**
-   - Isomorphisms for which (N2) fails, such as 720 of the 1,440 in the case with 117 elements. In the rank-seven comparison of item 5, all but one pair admit a single move (N\*) or (B′) **[not refereed]**; Example 29.6 gives a further failure of connection by either single move, but its presentations are joined by a chain. The exceptional rank-seven pair **[not refereed]** is $W=\lbrace5,18^4,31^6\rbrace$, $y=\lbrace36,54,62,111\rbrace$ and $W'=\lbrace5,18^4,31^5\rbrace$, $y'=\lbrace36,54,142\rbrace$. Here the diagrams have only one isomorphism. The two pairs are joined by a replacement (ii) at the class $18{\cdot}31^4$, which lies in all realizations.
+   - Isomorphisms for which (N2) fails, such as 720 of the 1,440 in the case with 117 elements. In the rank-seven comparison of item 5, all but one pair admit a single move (N\*) or (B′) **[not refereed]**; Example 29.6 gives a further failure of connection by either single move, but its presentations are joined by a chain. The exceptional rank-seven pair **[not refereed]** is $W=\lbrace5,18^4,31^6\rbrace$, $y=\lbrace36,54,62,111\rbrace$ and $W'=\lbrace5,18^4,31^5\rbrace$, $y'=\lbrace36,54,142\rbrace$. Here the diagrams have only one isomorphism. The two pairs are joined by a replacement (ii) at the class $18{\cdot}31^4$, which lies in all realizations. (Version 27: see Example 32.6.)
    - Rule R2 with $k=4$, that is, groups $u^4$ and $u^4v$. If such a class belongs to a unit, (B′) applies. For $u^4$ see also Section 29.
    - The automorphisms of the exceptional components of [P5, Theorem 1.2].
 4. **A possible strategy (ANS-352, Section 5.4; conjectural).** Let $\delta(\alpha)=\lvert X_0\rvert+\lvert X_0'\rvert$. If $\delta(\alpha)=0$, then $\alpha$ is a local gluing (Corollary 26.3). It would be enough to show that, whenever $\delta(\alpha)>0$, finitely many moves change one presentation so that $\delta$ decreases. The groups cannot be corrected one at a time: the smallest value of $\delta$ between the two classes is 4 for the 17 intervals of Table 27.3, and 3 for the interval with 117 elements. If the list of types is complete, there are no other classes of presentations of these intervals.
-5. **Rank seven.** Section 28.2 covers about 2.9% of the list. The whole list was compared afterwards **[not refereed]**: among the types with an unprotected element of type $\Delta$ there are 482 pairs of classes up to local gluing with isomorphic diagrams. Of these, 481 are joined by a single move (N\*) or (B′), and one, the exception in item 3, by a replacement (ii). Types of rank seven without such an element were not compared.
+5. **Rank seven.** Section 28.2 covers about 2.9% of the list. The whole list was compared afterwards **[not refereed]**: among the types with an unprotected element of type $\Delta$ there are 482 pairs of classes up to local gluing with isomorphic diagrams. Of these, 481 are joined by a single move (N\*) or (B′), and one, the exception in item 3, by a replacement (ii). Types of rank seven without such an element were not compared. (Version 27: see Remark 32.8 for what the referee checked.)
 6. **Dependence.** Consequence 27.2 depends on Theorem 9.54 and Section 20.5. The use of these results for Question 9.35 depends on Theorem 9.84.
 
 ## 31. Sources and programs
@@ -521,3 +521,73 @@ Take $X=\lbrace27{\cdot}33{\cdot}33,\ 30{\cdot}30{\cdot}33,\ 37^4\rbrace$, $X'=\
 **A corrected error.** In the first version read by the referee, 13 of the 120 presentations in rank six were not reduced and sum-free. The program that chose the integers did not test this. ANS-352 found the error. All of them were replaced, and the programs now reject such pairs. The numbers in Section 27 refer to the corrected presentations.
 
 **Programs.** `lib.py` (diagrams and their isomorphisms), `moveN.py` (Definitions 25.1–25.3, the sets $X_0,X_0'$), `strict.py`, `fix18.py`, `fix13.py`, `recls.py` (representatives in ranks six and seven, classes in rank six), `runpairs.py` (Results 27.1, 28.1, 28.2), `sixpairs.py` (the form of the change in the 17 intervals), `units.py`, `nob.py` (moves (B′)), `randtest.py`, `pairtest2.py`, `u4.py` (Section 28.3), `combo.py`, `cfull.py` (Section 29).
+
+## A common member $u^4v$: the move (R+) (supplement to paper 6, version 27; Question 9.35)
+
+**Status.** Everything here was produced by AI systems. Statements, proofs and programs are by Anthropic Claude. The referee was a system of a different model family (OpenAI Codex), in report [`ANS-361`](../../reviews/ANS-361-codex-moveG-rplus.md); the text of this section was confirmed in [`ANS-363`](../../reviews/ANS-363-codex-moves32.md). Due to the referee are: the repair of the remark after Definition 32.1, the proof that the examples are not moves (R) (Example 32.6), and the independent recomputation of Examples 32.6 and 32.7. No human has checked any of it, and nothing here is formalized in Lean. The labels are those of moves.md. References such as Definition 29.2 are to Sections 24–31; general-intervals Definition 5.1 and Theorem 5.2 are the replacement (ii).
+
+## 32. A common member $u^4v$
+
+The move (R) of Definition 29.2 does not contain the replacement (ii) with $k=4$, $\varepsilon=1$. Such a replacement exchanges a class $u^4v$ that lies in every realization for the classes $u^2,u^3v$. Other classes may share one $u$ and $v$ with $u^4v$. (U1) forbids this in a unit, and $u^4v$ is not expandable. The following move adds this case.
+
+**Definition 32.1 (common member, common pair) [refereed].** Let $X$ be admissible\* for $(W,y)$. A *common member* of the rewritten system of $X$ is a group $G=u^4v$, $u\ne v$, such that
+
+- (G1) $G$ is a member of $e_X(R)$ for every realization $R$;
+- (G2) every other member of every $e_X(R)$ contains $u$ at most once.
+
+A subgroup of $G$ is *of type $G$* if it contains $u$ at least twice. The other subgroup with at least two elements is $uv$. A *common pair* of the rewritten system of $X'$ for $(W',y')$ is $H'=\lbrace u'^2,u'^3v'\rbrace$, $u'\ne v'$, with both members in every $e_{X'}(R')$, all other members containing $u'$ at most once, and $u'^3v'\notin X'$. Groups of type $H'$ are the subgroups of $u'^2$ or $u'^3v'$ that contain $u'$ at least twice.
+
+By (N2), no subgroup of $G$ lies in $X$, and no subgroup of $u'^3v'$ lies in $X'$. A common member can itself be a unit: an example is $W=\lbrace1,10^4\rbrace$, $y=\lbrace41\rbrace$ (ANS-361). The units in the next definition are chosen so that this does not happen; see the remark after it.
+
+**Definition 32.2 (move (R+)) [refereed].** The data are as in Definition 29.2, together with a common member $G=u^4v$ and a common pair $H'=\lbrace u'^2,u'^3v'\rbrace$. Let $\Phi_0\colon{\downarrow}\lbrace G\rbrace\to{\downarrow}H'$ be the isomorphism of step 4 of general-intervals Theorem 5.2, with $u,v$ renamed $u',v'$. It is the only isomorphism. It maps families with a member $uv$ onto families with a member $u'v'$, and $\Phi_0(a+uv)=\Phi_0(a)+u'v'$. *Kernel groups* are the groups of the rewritten system that are neither of type $G$ nor contained in a member of a unit; on the other side, likewise with $H'$. The conditions are:
+
+- $\psi$ is a bijection of the kernel groups with $\psi(uv)=u'v'$, satisfying (a) of Definition 19.2;
+- (b) $R\mapsto\psi(e_X(R)^K)+H'+\sum_{U_j\subseteq e_X(R)}U'_j$ is a bijection onto the rewritten realizations of the other side, where $e_X(R)^K$ is $e_X(R)$ without $G$ and without the members of units;
+- ($\mathrm c_{\mathrm{full}}$) of Definition 29.2 holds for
+$$\Phi(k)=\Phi_0(k_G)+m\cdot u'v'+\psi(k_K)+\sum_ja_j(k|_{U_j}),$$
+where $k_G$ is the family of the members of $k$ of type $G$, $m$ is the number of members $uv$, and $k_K$ is the family of the other kernel members.
+
+The map is $\alpha=c_{X'}\circ\Phi\circ e_X$.
+
+*Remark on units.* The condition $\psi(uv)=u'v'$ makes $uv$ and $u'v'$ kernel groups, so they lie in no member of a unit. Suppose a member of a unit overlapped $G$. Since $G$ lies in every rewritten realization, (U1) would put $G$ into the unit, and $uv$ would lie in a member of a unit. On the other side, a unit overlapping $u'^2$ or $u'^3v'$ would contain both, and then $u'v'$ would lie in a member of a unit. So no member of a unit overlaps $G$ or a member of $H'$. (This argument is the referee's. The first version derived the statement from (U1) alone, which is false.)
+
+**Lemma 32.3 (decomposition) [refereed].** Let $k\preceq e_X(R)$. In a packing of $k$ into $e_X(R)$:
+
+- members of type $G$ go into $G$;
+- members contained in a member of a unit $U_j$ go into $U_j$, and $U_j\subseteq e_X(R)$;
+- members $uv$ go into $G$ or into members of $e_X(R)^K$;
+- all other members go into members of $e_X(R)^K$.
+
+So $k\preceq e_X(R)$ if and only if $m=m_1+m_2$ with $k_G+m_1\cdot uv\preceq\lbrace G\rbrace$, $m_2\cdot uv+k_K\preceq e_X(R)^K$, $k|_{U_j}\preceq U_j$ for $U_j\subseteq e_X(R)$, and $k|_{U_j}=\varnothing$ otherwise. The same holds on the other side with $H'$.
+
+*Proof.* A group containing $u$ twice lies only in $G$, by (G2). Members in units are handled as in Step 1 of the proof of Theorem 19.3; they cannot go into $G$ by the remark on units. $uv$ is a kernel group, so it lies in no member of a unit. A kernel group other than $uv$ is neither a subgroup of $G$ nor of a member of a unit. On the other side, groups of type $H'$ contain $u'$ twice, and $u'v'\subseteq u'^3v'$. $\square$
+
+**Theorem 32.4 [refereed].** For a move (R+), $\Phi$ is an order isomorphism of the rewritten systems that maps rewritten realizations to rewritten realizations. Hence $\alpha$ is an isomorphism of diagrams, and the intervals are isomorphic by an isomorphism that preserves all marks.
+
+*Proof.* *$\Phi$ is defined.* The members of $e_X(R)^K$ are kernel groups: they contain $u$ at most once, and by (U1) none lies in a member of a unit. Let $k\preceq e_X(R)$, split as in Lemma 32.3. Then $\Phi_0(k_G)+m_1u'v'=\Phi_0(k_G+m_1uv)\preceq H'$. By (a), $\psi(m_2uv+k_K)\preceq\psi(e_X(R)^K)$, and $a_j(k|_{U_j})\preceq U'_j$. By (b), $\Phi(k)\preceq e_{X'}(R')$. The value does not depend on how $m$ is split, because $\Phi_0(a+uv)=\Phi_0(a)+u'v'$.
+
+*Order.* Let $k\preceq l$, and pack $k$ into $l$. Members of type $G$ go into members of type $G$. Members in units stay in the same unit. Other kernel members go into kernel members, because the subgroups of type-$G$ groups are of type $G$ or $uv$. Of the $m$ members $uv$, $\alpha$ go into type-$G$ members and $\beta$ into kernel members. Then $k_G+\alpha\,uv\preceq l_G$ gives $\Phi_0(k_G)+\alpha\,u'v'\preceq\Phi_0(l_G)$. By (a), $\beta\,uv+k_K\preceq m_l\,uv+l_K$ gives the corresponding relation of the images. With the $a_j$, this gives $\Phi(k)\preceq\Phi(l)$.
+
+*Inverse.* $\Phi_0$ maps the families without $uv$ onto the families without $u'v'$, so the decomposition on the other side recovers the parts of $\Phi(k)$. The map built from $\Phi_0^{-1},\psi^{-1},a_j^{-1}$ is inverse to $\Phi$ and preserves the order by the same argument.
+
+*Equivalence and marks.* The rewritten realizations form one class, and no other family is equivalent to one. For all other pairs, ($\mathrm c_{\mathrm{full}}$) applies. $e_X$ and $c_{X'}$ are order isomorphisms that respect the equivalences (Lemmas 25.4, 25.5, Proposition 29.1). Marks: Theorem 9.49. $\square$
+
+**Proposition 32.5 [refereed].** Let $G=u^4v$ be separated in $(W,y)$ (general-intervals Definition 5.1), and let $(W',y')$ be the result of the replacement. With $X=X'=\varnothing$, no units, the common member $G$, the common pair $H'=\lbrace u^2,u^3v\rbrace$ and $\psi=\mathrm{id}$, this is a move (R+). Its map is the isomorphism of Theorem 5.2.
+
+*Proof.* (G1) and (G2) are (C1), and the conditions on $H'$ are (C3). The realizations are $\lbrace G\rbrace+R$ and $H'+R$ with the same $R$. So both kernels consist of the groups in the classes of the $R$, together with $uv$, and $\psi=\mathrm{id}$ satisfies (a) and (b). $\Phi$ is the map of step 5 of Theorem 5.2. That map is well defined on equivalence classes and injective on them, which is ($\mathrm c_{\mathrm{full}}$). $\square$
+
+**Example 32.6 (a move (R+) that is not a move (R)) [refereed; computer-assisted, with a proof of the obstruction].** Let
+$$P=(\lbrace5,18^4,31^5\rbrace,\ \lbrace36,54,142\rbrace),\qquad Q=(\lbrace5,18^4,31^6\rbrace,\ \lbrace36,54,62,111\rbrace).$$
+The realizations of $P$ are $\lbrace5{\cdot}18{\cdot}31,\ 18^2,\ G\rbrace$ and $\lbrace5{\cdot}31,\ 18^3,\ G\rbrace$ with $G=18{\cdot}31^4$; those of $Q$ have $\lbrace31^2,\ 18{\cdot}31^3\rbrace$ in place of $G$. Both diagrams have 138 families, both intervals 126 elements, and there is exactly one isomorphism of the diagrams. It is a replacement (ii) at $G$, so by Proposition 32.5 it is a move (R+). It is not a move (N\*), since $G$ is not expandable.
+
+It is not a move (R), and in particular not (B′). No unit of any admissible\* rewriting of $P$ contains $31^3$ in a member. By (U1), such a unit would contain the common class $G$, hence also $5{\cdot}18{\cdot}31$, which overlaps $G$ but lies in only one realization. Rewritings change none of these groups. So in a move (R), $\langle31^3\rangle$ would go to a simple element, whereas the isomorphism maps it to $\langle31^2,31^2\rangle$.
+
+The pair is one of the 482 pairs of classes found in the comparison of the complete list in rank seven (types with an unprotected element of type $\Delta$). In that comparison every other pair is joined by a single move (N\*) or (B′); see Remark 32.8.
+
+**Example 32.7 [refereed; computer-assisted].** Multiply the two representatives of the interval with 213 elements of Section 27 (Table 27.3), $W=\lbrace13,15,17^2,18^2,32,51,53,54\rbrace$, $y=\lbrace66,67,68,87\rbrace$ and $W'=\lbrace17,60,63^2,65,68^2,75,78,90\rbrace$, $y'=\lbrace143,150,153,201\rbrace$, by 1000. Add $P$ to the first and $Q$ to the second. Both diagrams have 29,946 families, both intervals 26,838 elements, and both pairs 6 realizations. There are 16 isomorphisms. Each is a move (R+), with the expansions of a move (N) on the first part, the common member $G$, and no units. None is a move (N\*), since $G$ is not expandable. None is a move (R), by the argument of Example 32.6. The two pairs are also joined by a chain, (N) on one part and (ii) on the other, because the parts are independent.
+
+**Remark 32.8 (rank seven) [partly refereed].** For the complete list of types of rank seven with an unprotected element of type $\Delta$, all 821,612 sets of types with equal interval invariant were split into classes up to local gluing. 470 sets have more than one class. 11 of them have non-isomorphic diagrams (equal hash of the interval only). In the remaining 482 pairs of classes, 481 are joined by a single move (N\*) or (B′), and the last is Example 32.6. So in this list no chain is needed. The referee audited the saved records and recomputed 27 of the 482 pairs and the 11 excluded pairs with independent programs. The complete comparison and the completeness of the list in rank seven were not repeated by the referee.
+
+**Open.** Several common members, or common members together with units of the same apex, are not written out. Whether the other separated replacements ($k=3$, or $k=4$ with $\varepsilon=0$) are always moves (N\*) is not known. Whether (R+) and (i)–(iv) connect all presentations with isomorphic diagrams is Question 9.35.
+
+**Programs.** [`v27/`](../../scripts/general-intervals/v27/README.md): `rplus/rplus.py` (test of (R+) for a given isomorphism), `rplus/commonG.py`, `rplus/rplus_ex.py` (Example 32.7), `rplus/repl2.py` (replacement (ii) with (C1)–(C3)), `rplus/r7stage2.py`, `rplus/r7sum.py` and the saved records in `census/` (Remark 32.8). The referee's programs are in `referee/`.

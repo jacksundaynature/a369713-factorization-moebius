@@ -1,0 +1,7 @@
+local: {'D': 12, 'I': 12, 'realizations': 1, 'groups': 7} {'D': 12, 'I': 12, 'realizations': 1, 'groups': 5} isomorphisms 1 ordered comparisons 144
+unit counterexample: {'D': 12, 'I': 12, 'realizations': 1, 'groups': 7} U1/U2 PASS
+Example 32.6: {'D': 138, 'I': 126, 'realizations': 2, 'groups': 12} {'D': 138, 'I': 126, 'realizations': 2, 'groups': 10} isomorphisms 1 R+ formula 138 N*/B exclusions PASS
+213-element core: {'D': 217, 'I': 213, 'realizations': 3, 'groups': 21} {'D': 217, 'I': 213, 'realizations': 3, 'groups': 21} isomorphisms 16 all sixteen (N) certificates PASS
+Example 32.7 diagrams regenerated: {'D': 29946, 'I': 26838, 'realizations': 6, 'groups': 33} {'D': 29946, 'I': 26838, 'realizations': 6, 'groups': 31}
+Example 32.7: complete isomorphisms 16 product and R+ formula comparisons 479136 PASS
+ALL CURRENT CHECKS PASS

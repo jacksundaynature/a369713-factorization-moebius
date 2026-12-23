@@ -1,0 +1,41 @@
+raw records {'COUNTEREXAMPLE': 482, 'SPLIT': 470, 'groups': 237} split unique 470 saved match True
+labels {'both': 443, 'N only': 37, 'noniso': 11, 'neither': 1, 'B only': 1} incomplete iso searches {'both': 255, 'N only': 24}
+sample (190220, 190224) both got both D 192 192 I 168 168 isos 1
+sample (398395, 398396) both got both D 132 132 I 120 120 isos 1
+sample (546737, 546738) both got both D 264 264 I 228 228 isos 1
+sample (700424, 700427) both got both D 264 264 I 222 222 isos 1
+sample (700456, 700458) both got both D 264 264 I 222 222 isos 1
+sample (700488, 700494) both got both D 240 240 I 204 204 isos 1
+sample (1172725, 1172726) N only got N only D 160 160 I 146 146 isos 1
+sample (1887772, 1887773) N only got N only D 244 244 I 216 216 isos 1
+sample (2152219, 2152220) N only got N only D 216 216 I 188 188 isos 1
+sample (2648898, 2648899) N only got N only D 127 127 I 113 113 isos 1
+sample (2648900, 2648901) N only got N only D 130 130 I 118 118 isos 1
+sample (2789588, 2789589) N only got N only D 146 146 I 132 132 isos 1
+sample (2789646, 2789647) N only got N only D 216 216 I 188 188 isos 1
+sample (1738606, 1738609) N only got N only D 510 510 I 474 474 isos 2
+sample (2649626, 2649627) N only got N only D 244 244 I 216 216 isos 2
+sample (2847158, 2847159) N only got N only D 494 494 I 458 458 isos 2
+sample (1342982, 1342983) N only got N only D 502 502 I 470 470 isos 4
+sample (2289949, 2289951) N only got N only D 506 506 I 478 478 isos 6
+sample (2289943, 2289944) N only got N only D 474 474 I 446 446 isos 8
+sample (1401482, 1401483) B only got B only D 144 144 I 132 132 isos 2
+sample (2648902, 2648903) neither got neither D 138 138 I 126 126 isos 1
+sample (1888528, 1888529) noniso got noniso D 866 866 I 736 736 isos 0
+sample (1891172, 1891173) noniso got noniso D 1036 1036 I 926 926 isos 0
+sample (1891364, 1891365) noniso got noniso D 1076 1076 I 916 916 isos 0
+sample (1898952, 1898953) noniso got noniso D 1160 1160 I 966 966 isos 0
+sample (2679980, 2679981) noniso got noniso D 1016 1016 I 856 856 isos 0
+sample (2698026, 2698027) noniso got noniso D 1096 1096 I 986 986 isos 0
+sample (2698716, 2698717) noniso got noniso D 836 836 I 781 781 isos 0
+sample (2698718, 2698719) noniso got noniso D 1224 1224 I 1081 1081 isos 0
+sample (2703750, 2703751) noniso got noniso D 988 988 I 930 930 isos 0
+sample (2704320, 2704321) noniso got noniso D 1076 1076 I 916 916 isos 0
+sample (2787134, 2787135) noniso got noniso D 928 928 I 804 804 isos 0
+sample (139281, 139284) both got both D 144 144 I 132 132 isos 4
+sample (139281, 139297) both got both D 144 144 I 132 132 isos 4
+sample (139281, 139306) both got both D 144 144 I 132 132 isos 4
+sample (139284, 139297) both got both D 144 144 I 132 132 isos 4
+sample (139284, 139306) both got both D 144 144 I 132 132 isos 4
+sample (139297, 139306) both got both D 144 144 I 132 132 isos 4
+sample done 38

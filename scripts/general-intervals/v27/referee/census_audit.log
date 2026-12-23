@@ -1,0 +1,7 @@
+batch summaries 237 comparison groups 821612 local-gluing classes 822093 counterexample records 482
+split group sizes {2: 460, 3: 9, 4: 1} all raw/saved groups match
+class pair labels {'both positive': 443, 'N* positive only': 37, 'nonisomorphic diagrams': 11, 'neither positive': 1, "B' positive only": 1}
+excluded diagrams: 11 distinct two-class groups
+incomplete isomorphism enumeration {'both positive': 255, 'N* positive only': 24}
+positive N*/B witnesses recorded for 481 of 482 pairs
+SAVED-RECORD AUDIT PASS; type enumeration and general witness validity not repeated
