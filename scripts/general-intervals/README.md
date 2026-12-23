@@ -13,6 +13,7 @@ Paper: [`../../papers/general-intervals/paper.md`](../../papers/general-interval
 
 In `conjecture/`, "S" is an earlier form of the conjecture without the replacement of separated groups (it fails for Example 6.1), "S'" is Conjecture 7.1, "weak SF" is sum-freeness, and `P3MODE=INJ` (the default) is condition (P2) of Proposition 2.6. The programs also use the rule "replace an isolated group uuv by uu and uv", which is a special case of splitting off a factor and normalizing it.
 
+- `v24/`: Theorems 9.63–9.75 of version 24 (lifting one branch, twists, Observations 9.70 and 9.72; see its README).
 - `rank7/`: Theorem 9.61 (all reduced sum-free pairs of rank seven with an unprotected element of type Delta; completeness proof, programs, checks; uses `rank6/`).
 - `rank6/`: Theorem 9.54 (all reduced sum-free pairs of rank six; completeness proof, programs, regression tests; see its README).
 - `rank5_diagram/`: Theorem 9.45 (all reduced sum-free pairs of rank five; see its README) and the programs of the referees of Theorems 9.45 and 9.46.
