@@ -1,0 +1,138 @@
+[
+  {
+    "pair": 2,
+    "families": [
+      208,
+      208
+    ],
+    "realizations": [
+      3,
+      3
+    ],
+    "shaped_groups": [
+      4,
+      5
+    ],
+    "admissible_sets": [
+      4,
+      8
+    ],
+    "isomorphisms": 8,
+    "non_Nstar": 4,
+    "necessary_unit_obstructions": 128,
+    "automorphisms": [
+      {
+        "automorphisms": 8,
+        "Nstar": 4,
+        "flips": 1
+      },
+      {
+        "automorphisms": 8,
+        "Nstar": 4,
+        "flips": 1
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "families": [
+      208,
+      208
+    ],
+    "realizations": [
+      3,
+      3
+    ],
+    "shaped_groups": [
+      4,
+      5
+    ],
+    "admissible_sets": [
+      4,
+      8
+    ],
+    "isomorphisms": 4,
+    "non_Nstar": 2,
+    "necessary_unit_obstructions": 64,
+    "automorphisms": [
+      {
+        "automorphisms": 4,
+        "Nstar": 2,
+        "flips": 1
+      },
+      {
+        "automorphisms": 4,
+        "Nstar": 2,
+        "flips": 1
+      }
+    ]
+  },
+  {
+    "pair": 4,
+    "families": [
+      156,
+      156
+    ],
+    "realizations": [
+      3,
+      3
+    ],
+    "shaped_groups": [
+      5,
+      4
+    ],
+    "admissible_sets": [
+      8,
+      4
+    ],
+    "isomorphisms": 2,
+    "non_Nstar": 1,
+    "necessary_unit_obstructions": 32,
+    "automorphisms": [
+      {
+        "automorphisms": 2,
+        "Nstar": 1,
+        "flips": 1
+      },
+      {
+        "automorphisms": 2,
+        "Nstar": 1,
+        "flips": 1
+      }
+    ]
+  },
+  {
+    "pair": 5,
+    "families": [
+      156,
+      156
+    ],
+    "realizations": [
+      3,
+      3
+    ],
+    "shaped_groups": [
+      5,
+      4
+    ],
+    "admissible_sets": [
+      8,
+      4
+    ],
+    "isomorphisms": 4,
+    "non_Nstar": 2,
+    "necessary_unit_obstructions": 64,
+    "automorphisms": [
+      {
+        "automorphisms": 4,
+        "Nstar": 2,
+        "flips": 1
+      },
+      {
+        "automorphisms": 4,
+        "Nstar": 2,
+        "flips": 1
+      }
+    ]
+  }
+]

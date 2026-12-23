@@ -1,0 +1,305 @@
+{
+  "direct_search_logs": {
+    "testO_0a.log": {
+      "finished_pairs": 161,
+      "Nstar": 2968,
+      "cap_reached": 84,
+      "complete": 77,
+      "Bprime": 5,
+      "unrecognized": 3
+    },
+    "testO_1a.log": {
+      "finished_pairs": 168,
+      "Nstar": 2913,
+      "cap_reached": 83,
+      "complete": 85,
+      "Bprime": 4,
+      "unrecognized": 3
+    },
+    "testO_0b.log": {
+      "finished_pairs": 75,
+      "Nstar": 1321,
+      "cap_reached": 35,
+      "complete": 40,
+      "Bprime": 6,
+      "unrecognized": 0
+    },
+    "testO_1b.log": {
+      "finished_pairs": 64,
+      "Nstar": 782,
+      "cap_reached": 17,
+      "complete": 47,
+      "Bprime": 3,
+      "unrecognized": 4
+    }
+  },
+  "direct_search_totals": {
+    "finished_pairs": 468,
+    "Nstar": 7984,
+    "cap_reached": 219,
+    "complete": 249,
+    "Bprime": 18,
+    "unrecognized": 10
+  },
+  "census_record_histogram": {
+    "1": 449,
+    "3": 9,
+    "6": 1,
+    "0": 11
+  },
+  "residual_pairs": {
+    "5.2": {
+      "A": {
+        "realizations": 3,
+        "groups": 13,
+        "families": 208
+      },
+      "B": {
+        "realizations": 3,
+        "groups": 14,
+        "families": 208
+      },
+      "isomorphisms": 8,
+      "Nstar": 4,
+      "rejected_canonical_sets": [
+        {
+          "X": [
+            [
+              34,
+              34,
+              51
+            ]
+          ],
+          "Xp": [
+            [
+              6,
+              6,
+              60
+            ],
+            [
+              10,
+              10,
+              15
+            ]
+          ]
+        },
+        {
+          "X": [
+            [
+              34,
+              34,
+              51
+            ]
+          ],
+          "Xp": [
+            [
+              6,
+              6,
+              60
+            ],
+            [
+              10,
+              10,
+              15
+            ]
+          ]
+        },
+        {
+          "X": [
+            [
+              34,
+              34,
+              51
+            ]
+          ],
+          "Xp": [
+            [
+              6,
+              6,
+              60
+            ],
+            [
+              10,
+              10,
+              15
+            ]
+          ]
+        },
+        {
+          "X": [
+            [
+              34,
+              34,
+              51
+            ]
+          ],
+          "Xp": [
+            [
+              6,
+              6,
+              60
+            ],
+            [
+              10,
+              10,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    "5.3": {
+      "A": {
+        "realizations": 3,
+        "groups": 13,
+        "families": 208
+      },
+      "B": {
+        "realizations": 3,
+        "groups": 14,
+        "families": 208
+      },
+      "isomorphisms": 4,
+      "Nstar": 2,
+      "rejected_canonical_sets": [
+        {
+          "X": [
+            [
+              73,
+              73,
+              114
+            ]
+          ],
+          "Xp": [
+            [
+              20,
+              20,
+              72
+            ],
+            [
+              21,
+              72,
+              72
+            ]
+          ]
+        },
+        {
+          "X": [
+            [
+              73,
+              73,
+              114
+            ]
+          ],
+          "Xp": [
+            [
+              20,
+              20,
+              72
+            ],
+            [
+              21,
+              72,
+              72
+            ]
+          ]
+        }
+      ]
+    },
+    "5.4": {
+      "A": {
+        "realizations": 3,
+        "groups": 13,
+        "families": 156
+      },
+      "B": {
+        "realizations": 3,
+        "groups": 12,
+        "families": 156
+      },
+      "isomorphisms": 2,
+      "Nstar": 1,
+      "rejected_canonical_sets": [
+        {
+          "X": [
+            [
+              24,
+              24,
+              57
+            ],
+            [
+              29,
+              29,
+              29
+            ]
+          ],
+          "Xp": [
+            [
+              43,
+              43,
+              114
+            ]
+          ]
+        }
+      ]
+    },
+    "5.5": {
+      "A": {
+        "realizations": 3,
+        "groups": 13,
+        "families": 156
+      },
+      "B": {
+        "realizations": 3,
+        "groups": 12,
+        "families": 156
+      },
+      "isomorphisms": 4,
+      "Nstar": 2,
+      "rejected_canonical_sets": [
+        {
+          "X": [
+            [
+              5,
+              5,
+              5
+            ],
+            [
+              8,
+              8,
+              12
+            ]
+          ],
+          "Xp": [
+            [
+              74,
+              74,
+              111
+            ]
+          ]
+        },
+        {
+          "X": [
+            [
+              5,
+              5,
+              5
+            ],
+            [
+              8,
+              8,
+              12
+            ]
+          ],
+          "Xp": [
+            [
+              74,
+              74,
+              111
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

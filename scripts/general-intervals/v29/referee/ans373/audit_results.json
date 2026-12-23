@@ -1,0 +1,87 @@
+{
+  "testR": {
+    "per_run": [
+      {
+        "N*": 3926,
+        "R": 265,
+        "UNEXPLAINED": 67,
+        "flip * single": 822,
+        "pairs": 2574,
+        "skipped: many X": 4
+      },
+      {
+        "N*": 3650,
+        "R": 253,
+        "UNEXPLAINED": 40,
+        "flip * single": 907,
+        "pairs": 2399,
+        "skipped: many X": 2
+      },
+      {
+        "N*": 3969,
+        "R": 271,
+        "UNEXPLAINED": 92,
+        "flip * single": 869,
+        "pairs": 2599,
+        "skipped: many X": 4,
+        "('unexplained: largest pure power class', 5, 'moved atoms all powers', True)": 92
+      },
+      {
+        "N*": 3882,
+        "R": 283,
+        "UNEXPLAINED": 73,
+        "flip * single": 870,
+        "pairs": 2525,
+        "skipped: many X": 4,
+        "('unexplained: largest pure power class', 4, 'moved atoms all powers', True)": 8,
+        "('unexplained: largest pure power class', 5, 'moved atoms all powers', True)": 65
+      }
+    ],
+    "totals": {
+      "N*": 15427,
+      "R": 1072,
+      "UNEXPLAINED": 272,
+      "flip * single": 3468,
+      "pairs": 10097,
+      "skipped: many X": 14,
+      "('unexplained: largest pure power class', 5, 'moved atoms all powers', True)": 157,
+      "('unexplained: largest pure power class', 4, 'moved atoms all powers', True)": 8
+    }
+  },
+  "testR2": {
+    "per_run": [
+      {
+        "UNEXPLAINED": 71,
+        "pairs": 2666,
+        "('uuu<->uu,uu for some u; u^5 a class; u^4 a class', False, False, False)": 4,
+        "('uuu<->uu,uu for some u; u^5 a class; u^4 a class', True, True, True)": 67
+      },
+      {
+        "UNEXPLAINED": 46,
+        "pairs": 2507,
+        "('uuu<->uu,uu for some u; u^5 a class; u^4 a class', True, True, True)": 46
+      },
+      {
+        "UNEXPLAINED": 100,
+        "pairs": 2756,
+        "('uuu<->uu,uu for some u; u^5 a class; u^4 a class', True, True, True)": 100
+      },
+      {
+        "UNEXPLAINED": 75,
+        "pairs": 2643,
+        "('uuu<->uu,uu for some u; u^5 a class; u^4 a class', False, False, False)": 8,
+        "('uuu<->uu,uu for some u; u^5 a class; u^4 a class', True, True, True)": 67
+      }
+    ],
+    "totals": {
+      "UNEXPLAINED": 292,
+      "pairs": 10572,
+      "('uuu<->uu,uu for some u; u^5 a class; u^4 a class', False, False, False)": 12,
+      "('uuu<->uu,uu for some u; u^5 a class; u^4 a class', True, True, True)": 280
+    }
+  },
+  "F4_equivalence_cases": {
+    "true": 33901,
+    "false": 179
+  }
+}

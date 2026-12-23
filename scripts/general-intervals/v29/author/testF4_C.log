@@ -1,0 +1,4 @@
+951 pairs
+5 ('C', 'order', True, 'real', True, 'equiv', True, '{G} unit', True, 'uu elsewhere', False)
+('C', 'order', True, 'real', True, 'equiv', True, '{G} unit', True, 'uu elsewhere', False) 
+     (95, (16, 16, 16, 16, 36, 37, 37, 37, 37, 37, 38), (64, 74, 74, 111), (16, 16, 16, 16), [((16, 16, 16, 16), (36, 37, 38), (37, 37), (37, 37)), ((16, 16, 16, 16), (36, 38), (37, 37), (37, 37, 37))], '(R) presentations', 4)

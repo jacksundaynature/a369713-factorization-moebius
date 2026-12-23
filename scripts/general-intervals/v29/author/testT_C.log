@@ -1,0 +1,10 @@
+951 pairs
+2 ('C', 'bijection', True, 'order', True, 'real', True, 'equivalence', False, '{G} unit', False, 'G common', False)
+8 ('C', 'bijection', True, 'order', True, 'real', True, 'equivalence', True, '{G} unit', False, 'G common', False)
+5 ('C', 'bijection', True, 'order', True, 'real', True, 'equivalence', True, '{G} unit', True, 'G common', True)
+('C', 'bijection', True, 'order', True, 'real', True, 'equivalence', True, '{G} unit', True, 'G common', True) 
+     (133, (16, 16, 16, 16, 27, 27, 27, 27, 27, 36, 38), (54, 54, 81, 84), (16, 16, 16, 36), [((16, 16, 16, 36), (16, 27, 38), (27, 27), (27, 27)), ((16, 16, 16, 36), (16, 38), (27, 27), (27, 27, 27))])
+('C', 'bijection', True, 'order', True, 'real', True, 'equivalence', True, '{G} unit', False, 'G common', False) 
+     (156, (5, 5, 5, 5, 8, 8, 8, 12, 12, 12, 19), (15, 24, 24, 36), (8, 8, 8, 12), [((5, 5, 5), (5, 12, 19), (8, 8, 8), (12, 12)), ((5, 5, 5), (5, 19), (8, 8, 8), (12, 12, 12)), ((5, 5, 5), (5, 19), (8, 8, 8, 12), (12, 12))])
+('C', 'bijection', True, 'order', True, 'real', True, 'equivalence', False, '{G} unit', False, 'G common', False) 
+     (254, (15, 15, 20, 25, 25, 62, 62, 62, 67, 67, 67, 72), (50, 87, 87, 134, 201), (15, 62, 62, 62), [((15, 15, 20), (25, 62), (25, 62), (62, 67, 72), (67, 67)), ((15, 15, 20), (25, 62), (25, 62), (62, 72), (67, 67, 67)), ((15, 62, 62, 62), (15, 72), (20, 67), (25, 25), (67, 67))])

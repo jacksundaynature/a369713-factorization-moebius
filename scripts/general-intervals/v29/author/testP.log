@@ -1,0 +1,17 @@
+pair 0 shaped 4 5 admissible sets 4 8
+  X0 [(34, 34, 51)] X0' [(6, 6, 60), (10, 10, 15)] presentations 0 [] {'no unit for': 32}
+  X0 [(34, 34, 51)] X0' [(6, 6, 60), (10, 10, 15)] presentations 0 [] {'no unit for': 32}
+  X0 [(34, 34, 51)] X0' [(6, 6, 60), (10, 10, 15)] presentations 0 [] {'no unit for': 32}
+  X0 [(34, 34, 51)] X0' [(6, 6, 60), (10, 10, 15)] presentations 0 [] {'no unit for': 32}
+  time 0.3
+pair 1 shaped 4 5 admissible sets 4 8
+  X0 [(73, 73, 114)] X0' [(20, 20, 72), (21, 72, 72)] presentations 0 [] {'no unit for': 32}
+  X0 [(73, 73, 114)] X0' [(20, 20, 72), (21, 72, 72)] presentations 0 [] {'no unit for': 32}
+  time 0.2
+pair 2 shaped 5 4 admissible sets 8 4
+  X0 [(24, 24, 57), (29, 29, 29)] X0' [(43, 43, 114)] presentations 0 [] {'no unit for': 32}
+  time 0.0
+pair 3 shaped 5 4 admissible sets 8 4
+  X0 [(5, 5, 5), (8, 8, 12)] X0' [(74, 74, 111)] presentations 0 [] {'no unit for': 32}
+  X0 [(5, 5, 5), (8, 8, 12)] X0' [(74, 74, 111)] presentations 0 [] {'no unit for': 32}
+  time 0.1

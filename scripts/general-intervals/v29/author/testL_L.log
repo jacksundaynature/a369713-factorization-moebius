@@ -1,0 +1,5 @@
+not faithful 29663
+pairs 7216
+('L', 'moves', ('T2',)) 1303
+('L', 'same source A', False, 'same source B', False) 2324
+('L', 'same source A', True, 'same source B', True) 495

@@ -1,6 +1,6 @@
 # Presentations of isomorphic intervals, and moves between them (supplement to paper 6, version 22)
 
-This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status. Section 32 (version 27: the move (R+)) was added after them, also with its own status, and so was Section 33 (version 28: moves (R) that expand on one side).
+This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status. Section 32 (version 27: the move (R+)) was added after them, also with its own status, and so was Section 33 (version 28: moves (R) that expand on one side) and Section 34 (version 29: expansions on both sides, and flips).
 
 **Status.** Everything here was produced by AI systems. Statements, proofs and programs are by Anthropic Claude; the referee was a system of a different model family (OpenAI Codex). No human has checked any of it, and nothing in these sections is formalized in Lean. Every item carries one of these labels:
 
@@ -494,7 +494,7 @@ Take $X=\lbrace27{\cdot}33{\cdot}33,\ 30{\cdot}30{\cdot}33,\ 37^4\rbrace$, $X'=\
 3. **What (N\*), as defined in Section 25, does not cover.**
    - Isomorphisms for which (N2) fails, such as 720 of the 1,440 in the case with 117 elements. In the rank-seven comparison of item 5, all but one pair admit a single move (N\*) or (B′) **[not refereed]**; Example 29.6 gives a further failure of connection by either single move, but its presentations are joined by a chain. The exceptional rank-seven pair **[not refereed]** is $W=\lbrace5,18^4,31^6\rbrace$, $y=\lbrace36,54,62,111\rbrace$ and $W'=\lbrace5,18^4,31^5\rbrace$, $y'=\lbrace36,54,142\rbrace$. Here the diagrams have only one isomorphism. The two pairs are joined by a replacement (ii) at the class $18{\cdot}31^4$, which lies in all realizations. (Version 27: see Example 32.6.)
    - Rule R2 with $k=4$, that is, groups $u^4$ and $u^4v$. If such a class belongs to a unit, (B′) applies. For $u^4$ see also Section 29.
-   - The automorphisms of the exceptional components of [P5, Theorem 1.2].
+   - The automorphisms of the exceptional components of [P5, Theorem 1.2]. (Version 29: see 34.17–34.22 for one family of them, the flips below a class $u^3v$.)
 4. **A possible strategy (ANS-352, Section 5.4; conjectural).** Let $\delta(\alpha)=\lvert X_0\rvert+\lvert X_0'\rvert$. If $\delta(\alpha)=0$, then $\alpha$ is a local gluing (Corollary 26.3). It would be enough to show that, whenever $\delta(\alpha)>0$, finitely many moves change one presentation so that $\delta$ decreases. The groups cannot be corrected one at a time: the smallest value of $\delta$ between the two classes is 4 for the 17 intervals of Table 27.3, and 3 for the interval with 117 elements. If the list of types is complete, there are no other classes of presentations of these intervals.
 5. **Rank seven.** Section 28.2 covers about 2.9% of the list. The whole list was compared afterwards **[not refereed]**: among the types with an unprotected element of type $\Delta$ there are 482 pairs of classes up to local gluing with isomorphic diagrams. Of these, 481 are joined by a single move (N\*) or (B′), and one, the exception in item 3, by a replacement (ii). Types of rank seven without such an element were not compared. (Version 27: see Remark 32.8 for what the referee checked.)
 6. **Dependence.** Consequence 27.2 depends on Theorem 9.54 and Section 20.5. The use of these results for Question 9.35 depends on Theorem 9.84.
@@ -843,9 +843,242 @@ A weaker form was refereed in ANS-365 and ANS-367. It assumes (K): each member o
 
 **Open.**
 
-1. *Expansions on both sides.* For $X\ne\varnothing\ne X'$, (\*) and the uniqueness of sources can fail (33.22). By Proposition 33.6, crossings of class type occur only here. Lemma 33.9 carries a crossing to the other side, but we know no quantity that decreases, and crossings of shared type are not analyzed.
+1. *Expansions on both sides.* For $X\ne\varnothing\ne X'$, (\*) and the uniqueness of sources can fail (33.22). By Proposition 33.6, crossings of class type occur only here. Lemma 33.9 carries a crossing to the other side, but we know no quantity that decreases, and crossings of shared type are not analyzed. (Version 29: 34.6.)
 2. *Shape T4a in Theorem 33.20.* Allow shapes T2, T3a and T4a in $X$, with $X'=\varnothing$. (\*) holds (Proposition 33.15). If every expansion $\lbrace uu,uuu\rbrace$ of a group of shape T4a in $X$ has a member in a unit, then both members lie in that unit, and the proof extends (ANS-368, Section 4.2). The gap is the case in which $uu$ and $uuu$ are kernel groups. Their images $tt,ttt$ overlap, so they are not two blocks, and (U2) for $\lbrace tt,ttt\rbrace$ is not proved.
 3. *Shape T3b.* The question whether (\*) holds is settled: it is false (Examples 33.16). So the proof of Theorem 33.20 does not apply. These examples do not show that the conclusion of the theorem fails for T3b.
 4. Items 1 and 2 of Section 30 remain open.
 
 **Programs.** [`v28/`](../../scripts/general-intervals/v28/README.md), in `author/`: `testI.py`, `testI2.py` (33.10, crossings), `testU2.py`, `testU2lib.py` (Lemma 33.17, Theorem 33.20), `testJ2.py` (Lemma 33.12), `testK.py`, `testK3.py`, `testK4.py` (Lemma 33.17, Theorem 33.20), `ex33.py` (the fixed examples 33.4, 33.10, 33.16 and 33.19). They use `lib.py`, `moveN.py` and `combo.py` of Section 31. The programs of the referees are in `referee/` and `review366/`.
+
+## Expansions on both sides, and flips (supplement to paper 6, version 29; Question 9.35)
+
+**Status.** Everything here was produced by AI systems. No human has checked any of it, and nothing here is formalized in Lean. Unless stated otherwise, statements, proofs and programs are by Anthropic Claude, and the referee was a system of a different model family (OpenAI Codex), in reports [`ANS-370`](../../reviews/ANS-370-codex-moveL.md), [`ANS-371`](../../reviews/ANS-371-codex-moveM.md) and [`ANS-372`](../../reviews/ANS-372-codex-moveN.md). Due to Codex are: Example 34.11 (ANS-370, Section 7.2), and the two explanations in the proof of Proposition 34.5 that are marked there (ANS-370, Section 4). The label [refereed, ANS-37x] names the report in which the statement and a proof were checked. The text of this section was confirmed in [`ANS-373`](../../reviews/ANS-373-codex-moves34.md), which also refereed Observation 34.21, reproduced the example in Open, item 1, and corrected the last item of 34.23. The labels are those of moves.md.
+
+## 34. Expansions on both sides, and flips
+
+Section 33 treats moves (R) that expand groups on one side only. Here both sets $X$ and $X'$ may be nonempty. There are three groups of results.
+
+- The sources of members, and with them the crossings of Definition 33.8, correspond on the two sides (34.2–34.7).
+- For moves without units and with shapes T2 and T3a, there are two sufficient conditions for a single move (B′): an intermediate pair (Theorem 34.8), and the absence of partial matches (Theorem 34.12). Without such a condition the conclusion is false for the given map (Example 34.10).
+- There are automorphisms of diagrams that are no moves (R) or (R+). We describe one family, the flips below a class $uuuv$ (34.17–34.22). That such isomorphisms exist is not new: see Section 30, item 3, and 34.21.
+
+Question 9.35 remains open. No pair of presentations is known that needs a move (R).
+
+**34.1 Conventions.** Those of 33.1. $\alpha\colon A\to B$ is a move (R), $A=(W,y)$, $B=(W',y')$, with sets $X,X'$, units $U_j,U'_j$ and kernel bijection $\psi$, and $\Phi$ is the map of Definition 29.2, so $\alpha=c_{X'}\circ\Phi\circ e_X$. For a realization $R$ of $A$, $R'$ is the corresponding realization of $B$. By (b), $\Phi(e_X(R))=e_{X'}(R')$. The *source* of a member $m$ of $e_X(R)$ is the class $s$ of $R$ it comes from: $s=m\notin X$, or $s\in X$ and $\varepsilon(s)=\lbrace m,m^\*\rbrace$. (\*) is the condition of Section 33 that no class $C\ne g$ of any realization overlaps $g$.
+
+### Sources correspond
+
+In 34.2–34.7 all four shapes are allowed, and $X,X'$ and the units are arbitrary.
+
+**Lemma 34.2 [refereed, ANS-370].**
+
+1. All copies of a member $m$ in $e_X(R)$ have the same source, as a group.
+2. Let $m$ be a member of $e_X(R)$ with source $s$ and of $e_X(S)$ with source $s'$. There are families $f_R,f_S\in D$, not realizations, with $e_X(f_R)=e_X(R)-\lbrace m\rbrace$ and $e_X(f_S)=e_X(S)-\lbrace m\rbrace$. Moreover $f_R\approx f_S$ if and only if $s=s'$.
+
+*Proof.* 1. Suppose two classes $s_1\ne s_2$ of $R$ are sources of $m$. They are not both outside $X$, so let $s_1\in X$, with apex $u$. Then $m\in\varepsilon(s_1)$ and $m\subseteq s_2$. Either $m$ contains $u$ twice, or $s_1$ has shape T2 and $s_2$ overlaps it. Both are against (A).
+
+2. If $s=m$ put $f_R=R-\lbrace m\rbrace$, otherwise $f_R=R-\lbrace s\rbrace+\lbrace m^\*\rbrace$; define $f_S$ in the same way. As in the proof of Lemma 33.12, $m^\*\notin X$ and $e_X(f_R)=e_X(R)-\lbrace m\rbrace$. That proof also shows that $f_R\approx f_S$ implies $s=s'$; this part does not use $X'=\varnothing$. Conversely, if $s=s'$, then $f_R$ and $f_S$ have the same content and the same sums, because $R$ and $S$ have. By (E) they are equivalent. $\square$
+
+**Proposition 34.3 [refereed, ANS-370].** Let $k$ be a member of $e_X(R)$ and of $e_X(S)$. Suppose that $k$ is a kernel group, with $K=\psi(k)$, or that $k$ is a pair and $\lbrace k\rbrace$ is a unit, with image $\lbrace K\rbrace$. Then $k$ has the same source in $R$ and $S$ if and only if $K$ has the same source in $R'$ and $S'$.
+
+*Proof.* By (b), $K$ is a member of $e_{X'}(R')$ and of $e_{X'}(S')$, and $\Phi(e_X(R)-\lbrace k\rbrace)=e_{X'}(R')-\lbrace K\rbrace$, similarly for $S$. Take $f_R,f_S$ from Lemma 34.2 for $k$ in $A$, and $f'_{R'},f'_{S'}$ for $K$ in $B$. Then $\alpha(f_R)=f'_{R'}$ and $\alpha(f_S)=f'_{S'}$. By ($\mathrm c_{\mathrm{full}}$), $f_R\approx f_S$ if and only if $f'_{R'}\approx f'_{S'}$. Apply Lemma 34.2 (2) on both sides. $\square$
+
+**Corollary 34.4 [refereed, ANS-370].** Let $g\in X$ be a class of $S$ and not of $T$, and let $k\in\varepsilon(g)$ be a member of $e_X(T)$ (a crossing, of class type or of shared type). Suppose $k$ is as in Proposition 34.3. Then $K$ is the common member of a crossing for $X'$, from $S'$ to $T'$ or from $T'$ to $S'$.
+
+*Proof.* The sources of $k$ in $S$ and $T$ are different: $g$ is the source in $S$ by Lemma 34.2 (1), and $g\notin T$. So $K$ has different sources $t$ in $S'$ and $t'$ in $T'$. They are not both $K$. Say $t\ne K$, so $t\in X'$ and $K\in\varepsilon(t)$. If $t$ were a class of $T'$, it would be a source of $K$ in $T'$, so $t=t'$ by Lemma 34.2 (1). So $t\notin T'$, and $t$ gives a crossing from $S'$ to $T'$ with the member $K$. The other case is the same with $S'$ and $T'$ exchanged. $\square$
+
+**Proposition 34.5 (units) [refereed, ANS-370].** Let $U$ be a unit of $\alpha$ that lies in $e_X(R)$ and in $e_X(S)$, with image $U'$. Then every member of $U$ has the same source in $R$ and $S$ if and only if every member of $U'$ has the same source in $R'$ and $S'$. The map $a_U\colon{\downarrow}U\to{\downarrow}U'$ need not act member by member.
+
+*Proof.* The inverse of $\alpha$ is a move (R), so one direction is enough. Assume that the members of $U'$ have the same sources in $R'$ and $S'$. Let $m\in U$, with sources $s$ in $R$ and $s'$ in $S$, and let $f_R,f_S$ be the families of Lemma 34.2. Put $V=a_U(U-\lbrace m\rbrace)$. Then
+$$\Phi(e_X(f_R))=e_{X'}(R')-U'+V,\qquad\Phi(e_X(f_S))=e_{X'}(S')-U'+V .$$
+Let $T$ be the multiset of the occurrences of classes of $R'$ that are sources of members of $U'$, each occurrence counted once. By (U1), $U'$ contains all copies of its members in $e_{X'}(R')$. So for a source not in $X'$ the number of occurrences is its multiplicity in $U'$, and a source in $X'$ occurs once, by (A), also when it gives two equal members (this count was made explicit in ANS-370). Hence $T$ is determined by $U'$ and the sources of its members, and it is the same for $S'$. So is the family $P=e_{X'}(T)-U'+V$, and
+$$e_{X'}(R')-U'+V=e_{X'}(R'-T)+P .$$
+Since $V\preceq U'$, every member of $V$ is contained in a member of $U'$ and so in a class of $T$ (ANS-370). The same holds for the other members of $P$. Suppose that $\varepsilon(g')$, $g'\in X'$, is a submultiset of this family with one member in $e_{X'}(R'-T)$ and the other in $P$. The first is contained in a class of $R'-T$ and the second in a class of $T$, so $\varepsilon(g')\in D'$, against (B). So decoding acts on the two parts separately, and $\alpha(f_R)=(R'-T)+p$ with $p=c_{X'}(P)$. In the same way $\alpha(f_S)=(S'-T)+p$. Both have the content $W'-C(T)+C(p)$, and both have the sums of $y'$, without those of $T$ and with those of $p$. By (E) they are equivalent. Since $\alpha$ reflects the equivalence of families that are not realizations, $f_R\approx f_S$, and $s=s'$ by Lemma 34.2 (2). $\square$
+
+**Corollary 34.6 [refereed, ANS-370].** Every crossing for $X$ between $S$ and $T$ gives a crossing for $X'$ between $S'$ and $T'$. If its member $k$ is a kernel group, the new crossing has the member $\psi(k)$. If $k$ belongs to a unit $U$, the new crossing has a member in $U'$.
+
+*Proof.* The first case is Corollary 34.4. By Lemma 33.2 (1) only the second case remains. There $U$ lies in $e_X(S)$ and $e_X(T)$ by (U1), and $k$ has different sources. By Proposition 34.5 some $K\in U'$ has different sources in $S'$ and $T'$. Continue as in the proof of Corollary 34.4. $\square$
+
+**34.7 Remarks [refereed, ANS-370].** (1) If $X'=\varnothing$, there is no crossing for $X'$. So Corollary 34.6 contains Lemma 33.12. It also covers crossings of shared type, which Section 33 left open (Open, item 1), and it is sharper than Lemma 33.9, which gives some crossing and starts only from class type.
+(2) Going from $A$ to $B$ and back leads to the same member $k$ if $k$ is a kernel group or if $\lbrace k\rbrace$ is a unit and $k$ a pair. For larger units it stays within $U$ and $U'$, but it may lead to another member of $U$. In neither case does this alternation alone supply a quantity that decreases.
+
+### Intermediate pairs
+
+Can a move (N\*) with $X\ne\varnothing\ne X'$ be divided into two moves that expand on one side only, first $X$ and then, backwards, $X'$? If this is possible with shapes T2 and T3a, the move is already a single move (B′).
+
+A *one-sided expansion* $\beta\colon A\to C$ with the set $X$ is here a move (N\*) with the sets $X$ and $\varnothing$, so without units.
+
+**Theorem 34.8 [refereed, ANS-371].** Let $\beta\colon A\to C$ and $\gamma\colon B\to C$ be one-sided expansions with the sets $X$ and $X'$, all of shape T2 or T3a. Then $\alpha=\gamma^{-1}\beta\colon A\to B$ itself is a single move (B′).
+
+*Proof.* For $g\in X$ put $E_g=\beta(\lbrace g\rbrace)$, and for $g'\in X'$ put $F_{g'}=\gamma(\lbrace g'\rbrace)$. By Theorem 33.20 for $\beta$ and $\gamma$, these are units of $C$, and $\lbrace g\rbrace$, $\lbrace g'\rbrace$ are units of $A$ and $B$. $E_g$ and $F_{g'}$ consist of two pairs (Lemma 33.2).
+
+*Units of $C$.* Join two of these units if they have a common pair. Two units in one connected component $\kappa$ occur in the same realizations of $C$, by (U1). By (U1), a unit that contains a pair $P$ contains all copies of $P$ in each realization in which $P$ is a class. So the multiplicity $n_P$ of $P$ is the same in all these units. Let $V_\kappa$ consist of $n_P$ copies of $P$ for every pair $P$ in a unit of $\kappa$. Two pairs overlap only if they are equal. So $V_\kappa$ satisfies (U1), it is a union of pair blocks, and it is a unit by Lemma 33.17. Classes of different $V_\kappa$ do not overlap.
+
+*Units of $A$.* Put $U_\kappa=\beta^{-1}(V_\kappa)$. It consists of the $g\in X$ with $E_g\in\kappa$, and of the pairs $p=\psi_\beta^{-1}(P)$ for the $P$ in $V_\kappa$ that lie in no $E_g$. If a realization $S''$ of $C$ contains $V_\kappa$, the rest $S''-V_\kappa$ contains no member of an $E_g$ with $E_g\in\kappa$, so the corresponding realization $S$ of $A$ contains $U_\kappa$.
+
+(U1): Let a class $G$ of $S$ overlap a class $E$ of $U_\kappa$. If $E=g\in X$, then $G=g$ by Proposition 33.14. Let $E=p$ be a pair; then $p\subseteq G$. If $G\in X$, then $p\in\varepsilon(G)$, against Corollary 33.7, because $p$ is a class of a realization. So $G\notin X$, and $\psi_\beta(G)\supseteq P$ is a class of $\beta(S)$. By (U1) for $V_\kappa$, $\psi_\beta(G)=P$, so $G=p$. In all cases $V_\kappa\subseteq\beta(S)$ and $U_\kappa\subseteq S$. No class outside $U_\kappa$ overlaps it: by the same argument it would be a further copy of $g$, against (A), or a further copy of $p$, against the multiplicity $n_P$.
+
+(U2): We have $\beta(f)|_{V_\kappa}=\beta(f|_{U_\kappa})$ for $f\in D$. Indeed, let $m$ be a member of $f$, and let its image have a member contained in a pair $P$ of $V_\kappa$, so equal to $P$. Put $p=\psi_\beta^{-1}(P)$. If $m\in X$, then $p\in\varepsilon(m)$, so $P\in E_m$, $E_m\in\kappa$ and $m\in U_\kappa$. If $m\notin X$, then $m=p$, which is contained in a class of $U_\kappa$. Conversely, the members of $f|_{U_\kappa}$ have images in classes of $V_\kappa$. So $\beta$ restricts to an isomorphism ${\downarrow}U_\kappa\to{\downarrow}V_\kappa$, and (U2) for $V_\kappa$ gives (U2) for $U_\kappa$, because $\beta$ preserves the equivalence and the realizations.
+
+In the same way $U'_\kappa=\gamma^{-1}(V_\kappa)$ is a unit of $B$. Classes of $U_\kappa$ and $U_\lambda$, $\kappa\ne\lambda$, do not overlap: a common group would contain a pair $q$ with $\psi_\beta(q)$ in classes of $V_\kappa$ and of $V_\lambda$. (Every pair contained in a $g$ is in $\varepsilon(g)$.)
+
+*The move.* The units are $U_\kappa\leftrightarrow U'_\kappa$, with the restrictions of $\alpha$. A group $q$ of $A$ in no class of a $U_\kappa$ is not in $X$, and $\psi_\beta(q)$ is contained in no class of a $V_\kappa$. Hence $\psi_\beta(q)=\psi_\gamma(q')$ for a group $q'\notin X'$ of $B$ in no class of a $U'_\kappa$, and $\alpha(\lbrace q\rbrace)=\lbrace q'\rbrace$. The map $q\mapsto q'$ is a bijection of the kernel groups and satisfies (a), because $\psi_\beta$ and $\psi_\gamma$ do. $\beta$ and $\gamma$ act member by member, so $\alpha$ is given by the formula of Definition 19.2. This gives (b). (c) holds because $\alpha$ is an isomorphism of diagrams. $\square$
+
+**Corollary 34.9 (when there is no such $C$) [refereed, ANS-371].** Let $\alpha\colon A\to B$ be a move (N\*) with sets $X,X'$ of shapes T2 and T3a. If one of the following holds, there is no $C$ with one-sided expansions $\beta\colon A\to C$ (set $X$) and $\gamma\colon B\to C$ (set $X'$) such that $\alpha=\gamma^{-1}\beta$.
+
+1. There is a crossing for $X$ (equivalently, by Corollary 34.6, for $X'$).
+2. (\*) fails for some $g\in X$ or some $g'\in X'$.
+3. Some $\lbrace g\rbrace$, $g\in X$, is not a unit of $A$, or some $\lbrace g'\rbrace$, $g'\in X'$, is not a unit of $B$.
+4. The rewritten system of $X$ is not cancellative: there are $k+r\approx l+r$ in it, not rewritten realizations, with $k\not\approx l$.
+5. $\alpha$ is not a single move (B′).
+
+*Proof.* 1, 2, 3 and 5 contradict Lemma 33.12, Proposition 33.14, Theorem 33.20 and Theorem 34.8. For 4: in $C$ the families $\psi_\beta(k)+\psi_\beta(r)$ and $\psi_\beta(l)+\psi_\beta(r)$ are equivalent, so by (E) $\psi_\beta(k)\approx\psi_\beta(l)$. They lie below families that are not realizations, so they are not realizations. By ($\mathrm c_{\mathrm{full}}$), $k\approx l$, a contradiction. $\square$
+
+**Example 34.10 (no crossing, (\*) on both sides, and no single (B′)) [refereed, ANS-371].** Let $W=\lbrace2^3,7^2,12\rbrace$ and $y=\lbrace16,16\rbrace$. The only realization is $\lbrace2{\cdot}2{\cdot}12,\ 2{\cdot}7{\cdot}7\rbrace$, and there are 6 groups and 16 families. Exchange $2{\cdot}2$ and $2{\cdot}7$ in the rewritten system of $X=X'=\lbrace2{\cdot}2{\cdot}12,\ 2{\cdot}7{\cdot}7\rbrace$, and fix $2{\cdot}12$ and $7{\cdot}7$. This is a move (N\*) from the pair to itself. There is only one realization, so there is no crossing, and (\*) holds for both classes. But
+$$\lbrace2{\cdot}12,\ 2{\cdot}7{\cdot}7\rbrace\approx\lbrace2{\cdot}2{\cdot}12,\ 7{\cdot}7\rbrace ,$$
+with the sums $14,16$ and the single element $2$. So neither $\lbrace2{\cdot}2{\cdot}12\rbrace$ nor the whole realization satisfies (U2), and $2{\cdot}2{\cdot}12$ lies in no unit. Its image $\lbrace2{\cdot}7,2{\cdot}12\rbrace$ has two members, so the map is not a move (B′). In the rewritten system the equivalence reads $\lbrace2{\cdot}12,7{\cdot}7\rbrace+\lbrace2{\cdot}7\rbrace\approx\lbrace2{\cdot}12,7{\cdot}7\rbrace+\lbrace2{\cdot}2\rbrace$, although $\lbrace2{\cdot}7\rbrace\not\approx\lbrace2{\cdot}2\rbrace$. So 3, 4 and 5 of Corollary 34.9 hold, and 1 and 2 do not.
+
+So for expansions on both sides, uniqueness of sources and (\*) do not give the conclusion of Theorem 33.20. This is a statement about the given map only: the two presentations are equal here.
+
+**Example 34.11 (unique sources do not give an intermediate pair) [proved by Codex, ANS-370].** Let $W=\lbrace1,3,5^2,7,11\rbrace$ and $y=\lbrace13,19\rbrace$, with the realizations $\lbrace3{\cdot}5{\cdot}5,\ 1{\cdot}7{\cdot}11\rbrace$ and $\lbrace1{\cdot}5{\cdot}7,\ 3{\cdot}5{\cdot}11\rbrace$, and $X=\lbrace3{\cdot}5{\cdot}5\rbrace$. Both members of the expansion have the source $3{\cdot}5{\cdot}5$ wherever they occur. But expanding gives three classes in the first realization and two in the second. So the rewritten families are not the realizations of one pair. Also, $3{\cdot}5{\cdot}5$ overlaps the class $3{\cdot}5{\cdot}11$ of the second realization, so (\*) fails.
+
+### Expansions on both sides without partial matches
+
+Let $\alpha$ be a move (N\*) with sets $X,X'$ of shapes T2 and T3a. Consider the condition
+
+- (Q) no member of an expansion $\varepsilon(g)$, $g\in X$, is mapped by $\psi$ to a member of an expansion $\varepsilon(g')$, $g'\in X'$.
+
+(Q) is symmetric in the two sides. Example 34.10 violates it: there $\psi(2{\cdot}2)=2{\cdot}7$, and both are members of expansions.
+
+**Theorem 34.12 [refereed, ANS-372].** Let $\alpha\colon A\to B$ be a move (N\*) (so without units) with $X,X'$ of shapes T2 and T3a that satisfies (Q). Then:
+
+1. every member of every $e_X(R)$ has the same source in all realizations in which it occurs, and likewise for $X'$;
+2. (\*) holds for every $g\in X$ and every $g'\in X'$;
+3. $\alpha$ itself is a single move (B′), with the units $\lbrace g\rbrace\leftrightarrow\psi(\varepsilon(g))$ for $g\in X$ and $\psi^{-1}(\varepsilon(g'))\leftrightarrow\lbrace g'\rbrace$ for $g'\in X'$.
+
+*Proof.* There are no units, so every group of a rewritten system is a kernel group. By (N2) and the shapes, every $g\in X$ is a class of a realization, and likewise for $X'$.
+
+*1.* Let $k$ be a member of $e_X(R)$ and $e_X(S)$ with different sources. They are not both $k$, so $k$ is a member of an expansion for $X$. By Proposition 34.3, $\psi(k)$ has different sources in $R'$ and $S'$, so $\psi(k)$ is a member of an expansion for $X'$. This contradicts (Q). The other side is the same. In particular two different groups in $X$ have no common member of their expansions. Since every pair contained in a group of shape T2 or T3a belongs to its expansion, they do not overlap.
+
+*2.* Let $g\in X$ be a class of $R_2$, and let a class $C\ne g$ of $R_0$ overlap $g$. By (A), $g\notin R_0$. By 1, the members of $\varepsilon(g)$ have the source $g$ wherever they occur, so
+
+(1) no member of $\varepsilon(g)$ is a member of $e_X(R_0)$.
+
+$C\notin X$ by 1, so $C$ is a member of $e_X(R_0)$, and $C$ contains a member $h$ of $\varepsilon(g)=\lbrace h,\bar h\rbrace$. By (1), $h\subsetneq C$. Put $T=\psi(C)$ and $H=\psi(h)$. By (a), $H\subsetneq T$, and $H$ is a pair (Lemma 33.2). $T$ is a member of $e_{X'}(R'_0)$; it is not a member of an expansion, because those are pairs. So $T$ is a class of $R'_0$. $H$ is a member of $e_{X'}(R'_2)$, and by (Q) it is not a member of an expansion, so $H$ is a class of $R'_2$. $H$ is not a member of $e_{X'}(R'_0)$, by (1) and (b). By Lemma 33.5 there are a class $D\ne T$ of $R'_0$ and the realization
+$$S'=R'_0-\lbrace T,D\rbrace+\lbrace H,E\rbrace,\qquad E=D+(T-H)\supsetneq D .$$
+Write $\hat D$ for $\lbrace D\rbrace$ if $D\notin X'$ and for $\varepsilon(D)$ otherwise, and $\hat E$ likewise. Then $e_{X'}(S')=e_{X'}(R'_0)-\lbrace T\rbrace-\hat D+\lbrace H\rbrace+\hat E$, and by (b)
+$$e_X(S)=e_X(R_0)-\lbrace C\rbrace-\psi^{-1}(\hat D)+\lbrace h\rbrace+\psi^{-1}(\hat E).$$
+The source of $h$ in $S$ is $g$, by 1. So $g\in S$, and $e_X(S)$ contains $\varepsilon(g)$; for T3a, two copies of $uu$. By (1), $e_X(R_0)$ contains neither $h$ nor $\bar h$. So $\bar h$ is a member of $\psi^{-1}(\hat E)$. If $E\notin X'$, then $\psi^{-1}(\hat E)=\lbrace\psi^{-1}(E)\rbrace$, and $E$ is not a pair, since $\lvert E\rvert=\lvert D\rvert+\lvert T\rvert-2\ge3$. So $\psi^{-1}(E)$ is not a pair (Lemma 33.2 for $\psi^{-1}$), while $\bar h$ is. If $E\in X'$, then $\psi(\bar h)\in\varepsilon(E)$, against (Q). The other side is the same.
+
+*3.* For $g\in X$ put $V_g=\psi(\varepsilon(g))$; for $g'\in X'$ put $W_{g'}=\psi^{-1}(\varepsilon(g'))$. These are two pairs each.
+
+*$V_g$ is a unit of $B$.* Let $S$ be a realization with $g\in S$. Then $V_g$ consists of members of $e_{X'}(S')$, which by (Q) are classes of $S'$. Let a class $T$ of a realization $S'$ overlap a member $P$ of $V_g$, so $P\subseteq T$. Since $P$ is a class of a realization, $T\in X'$ would contradict 2 for $T$ (a pair is not in $X'$). So $T$ is a member of $e_{X'}(S')$, $T=\psi(C)$ with a member $C\supseteq p=\psi^{-1}(P)$ of $e_X(S)$, and by 2 for $g$ the source of $C$ is $g$. So $C=p$, $T=P$ and $g\in S$. Multiplicities are as in the proof of Theorem 33.20. So $V_g$ satisfies (U1), and it is a unit by Lemma 33.17. Its preimage $\lbrace g\rbrace$ satisfies (U1) by 2 and (A). There is an isomorphism $a_g\colon{\downarrow}\lbrace g\rbrace\to{\downarrow}V_g$ with $\alpha(f)|_{V_g}=a_g(f|_{\lbrace g\rbrace})$: a member of $\alpha(f)$ equal to a pair of $V_g$ comes from a member of $e_X(f)$ equal to a member of $\varepsilon(g)$, which comes from $g$ or is that pair itself; in the second case its source class in a realization is $g$ by 1, so it is contained in $g$. (Decoding by $c_{X'}$ does not touch it, by (Q).) As in Theorem 33.20, Step 6, (U2) for $V_g$ gives (U2) for $\lbrace g\rbrace$.
+
+*$W_{g'}$ and $\lbrace g'\rbrace$.* The same, with the two sides exchanged ($\alpha^{-1}$ is a move (N\*) with (Q)).
+
+*Different units do not overlap.* On the side of $A$: $g$ and $g_1$ in $X$ by 1; $g$ and a pair $w\in W_{g'}$, which is a class of a realization, by 2; pairs of $W_{g'}$ and $W_{g''}$, $g'\ne g''$, because a common pair $w$ would give $\psi(w)\in\varepsilon(g')\cap\varepsilon(g'')$, against 1 for $X'$. On the side of $B$ likewise.
+
+*The move.* The groups of $A$ in no class of a new unit are the groups of the rewritten system of $X$ other than the members of the $\varepsilon(g)$ and the pairs of the $W_{g'}$; on the side of $B$, the groups other than the pairs of the $V_g$ and the members of the $\varepsilon(g')$. So $\psi$ restricts to a bijection of these kernel groups, and (a) is inherited. For a family $f$, $\alpha(f)=c_{X'}(\psi(e_X(f)))$. The members $g\in X$ of $f$ give $V_g$; a member $w$ of $W_{g'}$ gives $\psi(w)\in\varepsilon(g')$, and $c_{X'}$ merges the two images into $g'$ exactly when $f$ contains all of $W_{g'}$ (Lemma 25.4); other members are mapped by $\psi$. This is the formula of Definition 19.2 with the maps $a_g$, the maps ${\downarrow}W_{g'}\to{\downarrow}\lbrace g'\rbrace$, and $\psi$. So (b) holds, and (c) holds because $\alpha$ is an isomorphism of diagrams. $\square$
+
+**34.13 What (Q) excludes [refereed, ANS-372].** If $\psi(\varepsilon(g))=\varepsilon(g')$, then $\alpha\langle g\rangle=\langle g'\rangle$ is simple. So $g$ is not in the canonical set $X_0$ of Theorem 26.2. With canonical sets, a failure of (Q) is therefore a *partial match*: some member of $\varepsilon(g)$, but not all of $\varepsilon(g)$, is mapped into $\varepsilon(g')$. Thus a move (N\*) with shapes T2 and T3a and without partial matches is a single move (B′). (Q) is not necessary for this (34.23).
+
+### Balance when units are not in every realization
+
+**Observation 34.14 [refereed, ANS-371].** For a move (R), put $\delta(R)=\sum_{U_j\subseteq e_X(R)}(\lvert U'_j\rvert-\lvert U_j\rvert)$. By Lemma 33.3,
+$$\delta(R)=\lvert y'\rvert-\lvert y\rvert-\lvert X\cap R\rvert+\lvert X'\cap R'\rvert .$$
+So $\delta$ depends on $R$ exactly when $\lvert X\cap R\rvert-\lvert X'\cap R'\rvert$ does, and Lemma 33.3 does not forbid this. In a move (N\*), $\delta=0$.
+
+This concerns the division of a move (R) into a move (N\*) and a move (B′). Suppose there is an intermediate pair $C$ with entries $y_C$, the correspondence of realizations is kept, and the (B′) part uses exactly the units $U_j$. If (B′) is the first step, then $\delta(R)=\lvert y_C\rvert-\lvert y\rvert$; if it is the second, $\delta(R)=\lvert y'\rvert-\lvert y_C\rvert$. In both cases $\delta$ must be constant.
+
+**Construction 34.15 [refereed, ANS-371].** Let $\alpha$ be a move (N\*) with sets $X,X'$. Let $h\in X$ be such that $\lbrace h\rbrace$ is a unit of the rewritten system of $X\setminus\lbrace h\rbrace$, $\alpha(\lbrace h\rbrace)$ is a unit of the rewritten system of $X'$, and $h$ is not in every realization. Take the same map $\alpha$, the sets $X\setminus\lbrace h\rbrace$ and $X'$, and the unit $\lbrace h\rbrace\mapsto\alpha(\lbrace h\rbrace)$. The image has two members: none of them is expanded, so $\alpha(\lbrace h\rbrace)=\psi(\varepsilon(h))$. *If the other conditions of Definition 29.2 hold*, this is a move (R) with $\delta(R)=1$ for $h\in R$ and $\delta(R)=0$ otherwise. ($\mathrm c_{\mathrm{full}}$) holds in any case, because the map is the isomorphism $\alpha$.
+
+**Example 34.16 [computation; reproduced independently in ANS-371].** $W=\lbrace10,36^2,49^3,75^3,88^3\rbrace$, $y=\lbrace98,124^2,147,225\rbrace$ and $W'=\lbrace51^3,56^2,92^3,97^2,133,138^2\rbrace$, $y'=\lbrace148^2,184,194^2,276\rbrace$, with three realizations and 201 families each. Some isomorphism is a move (N\*) with $X=\lbrace36{\cdot}36{\cdot}75,\ 49{\cdot}88{\cdot}88,\ 75{\cdot}75{\cdot}75\rbrace$ and $X'=\lbrace51{\cdot}51{\cdot}92\rbrace$. The same map is a move (R) with $X=\lbrace36{\cdot}36{\cdot}75,\ 49{\cdot}88{\cdot}88\rbrace$, the same $X'$, and the unit $\lbrace75{\cdot}75{\cdot}75\rbrace\mapsto\lbrace56{\cdot}138,\ 56{\cdot}138\rbrace$, which lies in two of the three realizations. So $\delta$ takes the values $1,0,1$.
+
+So $\delta$ can depend on $R$, but this says nothing about the need for (R): the map is a move (N\*), and $\delta$ depends on the chosen data and not only on the map.
+
+### Flips: automorphisms that are no move
+
+**34.17 The flip below a class $uuuv$ [refereed, ANS-372].** Let $G=uuuv$, $u\ne v$, be a class of some realization of $(W,y)$. Below $G$, the families $\lbrace uuv\rbrace$ and $\lbrace uu,uv\rbrace$ have the same position: both cover $\lbrace uu\rbrace$ and $\lbrace uv\rbrace$ and are covered by $\lbrace G\rbrace$. This local symmetry is not new; it can be read off from the description of ${\downarrow}\langle uuuv\rangle$ in Section 25, and it is the non-trivial automorphism of the single-block poset $V_{(3,1)}$ in [P5]. The question here is when it extends to the whole diagram. Assume
+
+- (T1) every class of a realization that contains $uv$ is equal to $G$;
+- (T2) if $G$ is a class of $R$, every other class of $R$ contains $u$ at most once.
+
+For $f\in D$ let $\tau(f)$ be obtained by replacing the member $uuv$ by $uu,uv$, or the members $uu,uv$ by $uuv$; if $f$ contains neither, $\tau(f)=f$. We call $\tau$ the *flip* at $G$. It is well defined. If $f$ has a member that contains $uv$ and $f\preceq R$, then $G\in R$ by (T1), only once by (T2), and all members of $f$ that contain $uv$ or contain $u$ twice are packed into $G$. They form one of the families $\lbrace uv\rbrace$, $\lbrace uu,uv\rbrace$, $\lbrace uuv\rbrace$, $\lbrace G\rbrace$.
+
+**Proposition 34.18 [refereed, ANS-372].** Assume (T1) and (T2).
+
+1. $\tau$ is an order automorphism of $D$ with $\tau^2=1$. It fixes every realization.
+2. $\tau$ is an automorphism of the diagram if and only if
+ - (T3) for equivalent $f,h\in D$ that are not realizations, $uuv\in f$ if and only if $uuv\in h$, and $\lbrace uu,uv\rbrace\subseteq f$ if and only if $\lbrace uu,uv\rbrace\subseteq h$.
+
+*Proof.* 1. $\tau(f)\preceq R$ if $f\preceq R$, and $\tau^2=1$ is clear. Let $f\preceq h$, with a fixed packing. If no member of $h$ contains $uv$, the same holds for $f$, and both are fixed. Otherwise write $h=h_G+h_0$, where $h_G$ consists of the members contained in $G$. Members of $h_0$ are packed into classes other than $G$, so they do not contain $uu$ by (T2), or $uv$ by (T1). Let $f_1$ be the part of $f$ that is packed into $h_G$. Then $f_1\preceq h_G$, all members of $f$ that contain $uu$ or $uv$ belong to $f_1$, and $\tau$ acts on $f_1$ and $h_G$ only. The families below $\lbrace G\rbrace$ are $\varnothing$, $\lbrace uu\rbrace$, $\lbrace uv\rbrace$, $\lbrace uuu\rbrace$, $\lbrace uuv\rbrace$, $\lbrace uu,uv\rbrace$, $\lbrace G\rbrace$, and exchanging the fifth and the sixth preserves the order. So $\tau(f)\preceq\tau(h)$. By (T1), neither $uv$ nor $uuv$ is a class of a realization, so realizations are fixed.
+
+2. The step $\lbrace uuv\rbrace\mapsto\lbrace uu,uv\rbrace$ adds one $u$ to the content, and in the multiset of sums it replaces $\sigma(uuv)$ by $\sigma(uu),\sigma(uv)$. If (T3) holds, equivalent $f,h$ are changed in the same way, so $\tau(f)\approx\tau(h)$ by (E); since $\tau^2=1$, the equivalence is also reflected. Conversely, let $\tau$ preserve the equivalence, and let $f\approx h$ be not realizations. The contents of $f$ and $h$ agree, and so do those of $\tau(f)$ and $\tau(h)$. The content changes by $+u$, $-u$ or $0$, in the cases $uuv\in f$, $\lbrace uu,uv\rbrace\subseteq f$, and neither. So the same case holds for $f$ and $h$. $\square$
+
+(T3) does not follow from (T1) and (T2) [refereed, ANS-372]. Let $W=\lbrace7^4,15^2,16\rbrace$, $y=\lbrace37^2\rbrace$ and $G=7{\cdot}7{\cdot}7{\cdot}16$, with one realization $\lbrace7{\cdot}7{\cdot}7{\cdot}16,\ 7{\cdot}15{\cdot}15\rbrace$ and 28 families. The families $\lbrace7{\cdot}7{\cdot}16,\ 7{\cdot}15{\cdot}15\rbrace$ and $\lbrace7{\cdot}7{\cdot}7{\cdot}16,\ 15{\cdot}15\rbrace$ are equivalent, and only the first contains $uuv=7{\cdot}7{\cdot}16$.
+
+**Proposition 34.19 (when the flip is no move) [refereed, ANS-372].** Assume (T1)–(T3), and let some realization $R_1$ without the class $G$ have a class that contains $u$ twice. Then $\tau$ is not a move (R), for any sets $X,X'$ and units, and not a move (R+).
+
+*Proof.* Suppose $\tau$ is a move (R). $\tau\langle uuv\rangle=\langle uu,uv\rangle$ is not simple. By (N2) and $uuv\subsetneq G$, $uuv\notin X$. A kernel group outside $X$ has a simple image, since $c_{X'}$ does not change a family with one member. So $uuv$ lies in a member $E$ of a unit $U$ of the rewritten system. The source of $E$ contains $uv$, so it is $G$ by (T1). Hence $E=G$ or, if $G\in X$, $E=uuv\in\varepsilon(G)$. In both cases $uu\subseteq E$. Let $C$ be a class of $R_1$ with $uu\subseteq C$. If $C\notin X$, then $C$ is a member of $e_X(R_1)$ that overlaps $E$. If $C\in X$, its apex is $u$, because $C$ contains $u$ twice, and $uu\in\varepsilon(C)$ overlaps $E$. By (U1), $U\subseteq e_X(R_1)$, so $E\in e_X(R_1)$. The source of $E$ in $R_1$ contains $uv$, so it is $G$, a contradiction.
+
+For (R+) (Section 32), the same argument applies unless $uuv$ is contained in the common member $\bar u^4\bar v$, or, for the inverse move, in a member of the common pair $\lbrace\bar u^2,\bar u^3\bar v\rbrace$. In the first case a class $\bar u^4\bar v$ would contain $uv$, against (T1). In the second case $uuv\subseteq\bar u^3\bar v$, which is $G$ by (T1) and lies in every rewritten realization, against $R_1$. $\square$
+
+If $\lbrace G\rbrace$ is a unit, $\tau$ is a move (B′) with this unit.
+
+**Example 34.20 [computation; reproduced independently in ANS-372].** $W=\lbrace2^3,3^5\rbrace$, $y=\lbrace6^2,9\rbrace$ has the two realizations $\lbrace2{\cdot}2{\cdot}2{\cdot}3,\ 3{\cdot}3,\ 3{\cdot}3\rbrace$ and $\lbrace2{\cdot}2{\cdot}2,\ 3{\cdot}3,\ 3{\cdot}3{\cdot}3\rbrace$ and 27 families. With $G=2{\cdot}2{\cdot}2{\cdot}3$, (T1)–(T3) hold, and the second realization contains $2$ three times in one class. So the flip that exchanges $\lbrace2{\cdot}2{\cdot}3\rbrace$ and $\lbrace2{\cdot}2,\ 2{\cdot}3\rbrace$ is an automorphism of the diagram that is no move (R) or (R+).
+
+**Observation 34.21 (relation to [P5]) [refereed, ANS-373].** Let $G$ be a class of the realization $R$. By [P5, Theorem 2.2], ${\downarrow}R$ is the product of the posets ${\downarrow}K$ over the components $K$ of $R$, where two classes are adjacent if they have at least two elements in common.
+
+1. Let $G=uuuv$ satisfy (T1) and (T2). Then $\lbrace G\rbrace$ is a component of $R$. On ${\downarrow}R$ the flip acts as the non-trivial automorphism of ${\downarrow}\langle G\rangle\cong V_{(3,1)}$ and as the identity on the other factors. After rule R2 of [P5] the component is $\langle u^2v,u^2\rangle$, one of the nine kinds in [P5, Theorem 1.2].
+2. Let $G=uuuu$, and let every other class of $R$ contain $u$ at most once. Then $\lbrace G\rbrace$ is a component of $R$, and the exchange of a member $uuu$ with two members $uu,uu$ is on ${\downarrow}R$ the non-trivial automorphism of ${\downarrow}\langle G\rangle\cong V_{(4)}$ and the identity on the other factors. After rule R2 the component is $\langle u^3,u^2\rangle$, another of the nine kinds.
+
+*Proof.* 1. A class of $R$ other than $G$ contains $u$ at most once by (T2), and does not contain $uv$ by (T1). So it has at most one element in common with $G$. On ${\downarrow}\langle G\rangle$ the flip exchanges $\langle uuv\rangle$ and $\langle uu,uv\rangle$ and fixes the other five elements, and members packed into other classes contain neither $uu$ nor $uv$. $V_{(3,1)}$ has two automorphisms [P5, proof of Proposition 3.7]. No other class contains $u^2$, so rule R2 replaces $G$ by $\lbrace u^2,u^2v\rbrace$. 2. The same, with the elements $\varnothing,\langle u^2\rangle,\langle u^3\rangle,\langle u^2,u^2\rangle,\langle u^4\rangle$ below $G$; $V_{(4)}$ also has two automorphisms. $\square$
+
+So a flip carries out an automorphism of an exceptional component of [P5] in all branches that contain $G$ at once. That such automorphisms, and isomorphisms for which (N2) fails, are not covered by (N\*) is already stated in Section 30, item 3. New here are only the global condition (T3) and Proposition 34.19.
+
+**34.22 Nine maps between presentations of rank seven [computation; reproduced independently in ANS-372].** In the search of 34.23, nine isomorphisms between the presentations of the following four pairs were not recognized as a single move.
+
+| | $W$, $y$ | $W'$, $y'$ | families | isomorphisms | not (N\*) |
+|---|---|---|---|---|---|
+| 1 | $\lbrace30^2,34^5,51^3,72,180\rbrace$, $\lbrace64,102^2,153,214\rbrace$ | $\lbrace6^3,10^3,15^3,24,60\rbrace$, $\lbrace30^2,45,72\rbrace$ | 208 | 8 | 4 |
+| 2 | $\lbrace30,48^2,72,73^3,108,111^3,114\rbrace$, $\lbrace96,102,219,222,333\rbrace$ | $\lbrace16,20^3,21,44^3,72^3\rbrace$, $\lbrace60,88,132,165\rbrace$ | 208 | 4 | 2 |
+| 3 | $\lbrace24^3,29^4,43^3,57\rbrace$, $\lbrace72,86,87,129\rbrace$ | $\lbrace43^5,48^3,81^3,114\rbrace$, $\lbrace91^2,129,162,243\rbrace$ | 156 | 2 | 1 |
+| 4 | $\lbrace5^4,8^3,12^3,19\rbrace$, $\lbrace15,24^2,36\rbrace$ | $\lbrace48^2,74^3,108,111^5,114\rbrace$, $\lbrace159^2,222^2,333\rbrace$ | 156 | 4 | 2 |
+
+None of the nine maps is a move (R): for each of them all 32 pairs $(X,X')$ of admissible\* sets, with all four shapes and not only subsets of $X_0,X_0'$, were tried, and each time some group or family that must lie in one unit lies in none. Each of the eight presentations has exactly one flip that satisfies (T1)–(T3), and each of the nine maps is a move (N\*) composed with a flip. In all four pairs other isomorphisms are single moves (N\*). So these pairs need no further move, and a flip, as an automorphism of one diagram, does not help to join two pairs.
+
+### Computations and open questions
+
+**34.23 Computations [not refereed, except where stated].** They are not used in the proofs. The referee recomputed Examples 34.10, 34.16 and 34.20, the failure of (T3) in 34.18, and 34.22 with independent programs. For the counts below the programs and logs were audited in ANS-370, ANS-371 and ANS-372, unless stated otherwise; the counts were not repeated. "Census" means the 482 comparisons in rank seven of Remark 32.8. All runs had a time limit of about one minute.
+
+- *Proposition 34.3.* Moves (N\*) with $X\ne\varnothing\ne X'$, comparing the sources of every common member in every two realizations. Census, at most 6 isomorphisms per pair, one direction: 411 moves, 3,454 members with the same source on both sides, 46 with different sources on both sides, none on one side only. Automorphisms of 7,216 random small pairs, at most 12 each: 1,303 moves, 495, 2,324, none. The census moves have shapes T2 and T3a, the random ones T2 only. There are no units in these moves, so Proposition 34.5 was not tested here. The referee checked it on one example with 192 families and a unit map that does not act member by member.
+- *Two-sided moves (N\*) in general.* Census, at most 3 isomorphisms per pair, one direction (207 moves), and automorphisms of 32,473 random small pairs, at most 250 families, at most 8 automorphisms each. The table is for shapes T2 and T3a. The first column only says whether the rewritten system passes a cancellation test in which the largest common part of two equivalent families is removed. An answer "no" has a witness; an answer "yes" does not prove condition 4 of Corollary 34.9 to fail.
+
+| passes the test | unique sources | (\*) | single (B′) | census | random |
+|---|---|---|---|---|---|
+| no | no | no | no | 11 | 152 |
+| yes | no | no | no | 0 | 89 |
+| yes | yes | no | no | 71 | 18 |
+| no | yes | yes | no | 0 | 48 |
+| yes | yes | yes | no | 41 | 5 |
+| yes | yes | yes | yes | 84 | 28,296 |
+
+ Almost all random moves in the last row have one realization. A further 227 random moves have shapes T3a and T3b; there (\*) fails and the map is a single (B′). The negative answers for (B′) are conclusive for the given map: all units were enumerated, and some group or family that must lie in one unit lies in none.
+- *Theorem 34.12.* In the 207 census moves, 55 satisfy (Q), and all of these are single moves (B′); 29 violate (Q) and are single moves (B′). In another run on random small pairs (31,873 pairs) there were 28,284 moves, including 223 with shapes T3a and T3b. Exactly 500 satisfy (Q), all of them single moves (B′). Among those with shapes T2 and T3a, 27,270 violate (Q) and are single moves (B′); with the 223 others the number is 27,493.
+- *Construction 34.15.* In filtered attempts on the census (at most 2 isomorphisms per pair, both directions, shapes T2 and T3a, not all pairs reached) it succeeded each time: 654 times for one-sided and 157 times for two-sided moves.
+- *Search for isomorphisms that are no single move.* The logs of four runs contain 468 comparisons of pairs of the census, not all 482; they do not identify the pairs, so repetitions are not excluded. At most 30 isomorphisms per pair were taken, in the order of the search (the limit was reached 219 times), in one direction. Of 8,012 maps, 7,984 are single moves (N\*), 18 are not (N\*) but single moves (B′), and none was recognized as a move (R) without being one of these. The other 10 are the map of Example 32.6, a move (R+), and the nine maps of 34.22. The program tried only the largest admissible\* subsets of $X_0$ and $X_0'$; only for the nine maps were all sets tried.
+- *Condition (T3).* In the 951 presentations of the census, (T1) and (T2) hold for 15 classes $uuuv$. (T3) holds for 13 and fails for 2. For 5 of the 13, $\lbrace G\rbrace$ is a unit; the other 8 are those of 34.22. Among 52,558 random small pairs built with a class $uuuv$ there were 21,532 cases with (T1) and (T2), and (T3) failed in 154 of them.
+- *The exchange below $uuuu$ [counts audited from the logs in ANS-373, not repeated; the exception reproduced independently there].* Let $\tau_4$ exchange a member $uuu$ with two members $uu,uu$. The conditions tested were: every class that contains $u$ at least three times is $G=uuuu$; if $G\in R$, every other class of $R$ contains $u$ at most once; every realization has at most one class that contains $u$ at least twice. In the 951 census presentations and 40,941 random small pairs built with a class $uuuu$ there were 34,080 cases. In all of them $\tau_4$ was an order automorphism of $D$ that fixes the realizations. It preserved the equivalence in 33,901 cases and not in 179. In all but one of the 33,901, $\lbrace G\rbrace$ is a unit, so $\tau_4$ is a move (B′). The exception is $W=\lbrace8,9^4,11,14^3,15^2\rbrace$, $y=\lbrace23,29,36,39\rbrace$, with 204 families; there $\tau_4$ is no move (R) for any admissible\* sets. (R+) was not tested.
+- *Automorphisms of random small pairs with a class $uuuv$ or $uuuu$ [counts audited from the logs in ANS-373, not repeated].* At most 8 automorphisms per pair, at most 120 families, at most 12 admissible\* sets. Presentations with more than 12 admissible\* sets were skipped; all admissible\* sets were tried for each retained presentation. There were four runs, with about 10,000 pairs. Of the 20,239 sampled automorphism instances, the program recognized 15,427 as single moves (N\*), 1,072 as moves (R) after the (N\*) test failed, and 3,468 after composition with the tested products of flips ($\tau$ and $\tau_4$). The remaining 272 were not recognized by this procedure. This does not prove that they belong to none of these kinds. A second program with the same random seeds reached 10,572 pairs and listed 292 automorphisms that were not recognized by the same procedure; the same limitation applies to them. In 280 of them, for some $u$, the map exchanges $\langle uuu\rangle$ and $\langle uu,uu\rangle$, and both $u^5$ and $u^4$ are classes of realizations. The other 12 (three presentations) map $\langle uuv\rangle$ and $\langle uuw\rangle$ to families with two members, where $uuv$ and $uuw$ are classes of one realization, and another realization has the class $u^4$.
+
+**Open.**
+
+1. *Theorem 34.12 with units.* For moves (R) with units, Proposition 34.5 replaces Proposition 34.3. But (Q) must be stated for members of units, and the closures $\tilde U_\kappa$ of Theorem 33.20 must be formed on both sides; this is not done. Units that do not act member by member have to be allowed, as in Example 29.5. A small example [computation; reproduced independently in ANS-373] is $W=\lbrace3^2,4^2,5^5\rbrace$, $y=\lbrace8,11,20\rbrace$, with the realizations $\lbrace3{\cdot}3{\cdot}5,\ 4{\cdot}4,\ 5^4\rbrace$ and $\lbrace3{\cdot}4{\cdot}4,\ 3{\cdot}5,\ 5^4\rbrace$ and 60 families. One automorphism fixes both realizations, exchanges $4{\cdot}4$ and $3{\cdot}5$, and maps $\langle5^3\rangle$ to $\langle5^2,5^2\rangle$. It is a move (R) with $X=X'=\lbrace3{\cdot}3{\cdot}5,\ 3{\cdot}4{\cdot}4\rbrace$ and the unit $\lbrace5^4\rbrace$, on which it acts as the automorphism of $V_{(4)}$ in 34.21. It is neither a move (N\*) nor a single move (B′). The kernel map violates (Q), since $4{\cdot}4$ and $3{\cdot}5$ are both members of expansions. So this is not a counterexample to a version with units.
+2. *Partial matches.* Many moves (N\*) that violate (Q) are single moves (B′), and many are not (34.23). A condition that decides this is not known.
+3. *Flips that cannot be removed.* If $\alpha\colon A\to B$ acts below $G$ like a flip composed with a move, but (T3) fails for the flip, then $\alpha$ cannot be corrected by the flip, and the pair $A,B$ might need a new move. No such pair was found in the search of 34.23.
+4. *The exchange below $uuuu$.* A statement like Propositions 34.18 and 34.19 for $\tau_4$ is not proved.
+5. *Other automorphisms.* The 272 (in the second list 292) automorphisms in the last item of 34.23 are not explained by a proof. Their form suggests that they are again automorphisms of exceptional components of [P5, Theorem 1.2] in several branches: $\langle u^5\rangle$ and, for $u^4$, $\langle u^3,u^2\rangle$ in the 280 cases, and $\langle u^2v,u^2w\rangle$ in the other 12. This has not been proved.
+6. *Shapes T3b and T4a* in Theorems 34.8 and 34.12, and Theorem 34.8 for one-sided moves with units, are not treated.
+7. Items 1 and 2 of Section 30 remain open.
+
+**Programs.** [`v29/`](../../scripts/general-intervals/v29/README.md), in `author/`: `testL.py` (34.3), `testM.py` (34.10, 34.12, table), `testN.py` (34.15, 34.16), `testO.py` (search), `testP.py`, `testP2.py` (34.22), `testT.py` (34.18, 34.20), `testF4.py` ($\tau_4$), `testR.py`, `testR2.py` (automorphisms), `exV.py` (the example in Open, item 1). They use `lib.py`, `moveN.py` and `combo.py` of Section 31. The referee's programs are in `referee/`.

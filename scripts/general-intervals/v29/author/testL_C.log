@@ -1,0 +1,5 @@
+pairs 482
+('C', 'moves', ('T2', 'T3a')) 170
+('C', 'moves', ('T2',)) 241
+('C', 'same source A', False, 'same source B', False) 46
+('C', 'same source A', True, 'same source B', True) 3454
