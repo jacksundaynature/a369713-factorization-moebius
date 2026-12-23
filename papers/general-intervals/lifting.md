@@ -1,6 +1,6 @@
 # Isomorphisms that lift over the proper part lift at the top: a proof of (S) in every rank
 
-2026-12-22. Appendix to `paper.md`, version 21 (Theorem 9.49). Written by Anthropic Claude; refereed by OpenAI Codex (`../../reviews/ANS-326-codex-referee-S.md`: accepted after 14 corrections; `../../reviews/ANS-328-codex-confirm-S.md`: corrections confirmed, two more made). Not checked by a human; not in Lean.
+2026-12-22. Appendix to `paper.md`, version 21 (Theorem 9.49). Written by Anthropic Claude; refereed by OpenAI Codex (`../../reviews/ANS-326-codex-referee-S.md`: accepted after 14 corrections; `../../reviews/ANS-328-codex-confirm-S.md`: corrections confirmed, two more made). Not checked by a human; not in Lean. Version 26 changes only the status: what was computer-assisted here is now proved by hand in [`handrank4.md`](handrank4.md) (refereed by OpenAI Codex, `../../reviews/ANS-357-codex-handrank4.md`, `../../reviews/ANS-359-codex-v26-diffs.md`).
 
 ## 0. Result and status
 
@@ -13,8 +13,9 @@ Notation and numbering are those of the paper on general intervals [P6] and of i
 Hence Conjecture 9.39 is equivalent to (A): if two reduced sum-free intervals are isomorphic, some isomorphism between them preserves the marks.
 
 **Status.**
-- *Proved by hand*, using results of [P5] and [P6] (listed in Section 7, some of which rest on finite computations of those papers) and Lemma N, proved in [R13].
-- *Checked by computation*: four finite statements (C1)–(C4) about explicitly given families. They are verified by the program `../../scripts/general-intervals/lifting/finite_checks.py` (standard library only, about one second), which exhausts all isomorphisms in question with no bound on the colours of the image (Section 6). No catalogue of intervals is used.
+- *Proved by hand*, using results of [P5] and [P6] (listed in Section 7; some results of [P5] rest on finite computations of that paper), Lemma N, proved by hand in [R13], and the appendix [`handrank4.md`](handrank4.md).
+- *The four finite statements (C1)–(C4)* about explicitly given families are proved by hand, using [P5], in [`handrank4.md`](handrank4.md), Theorem 3.4; Theorem 4.1 of [P6] for $n=4,5,6$ is proved by hand in Theorem 3.3 there; and the ranks at most four in Corollary 2 are Proposition 1.1 and Theorem 4.1 there.
+- *Corroboration, not used in the proof*: the program `../../scripts/general-intervals/lifting/finite_checks.py` (standard library only, about one second) checks (C1)–(C4) by exhausting all isomorphisms in question with no bound on the colours of the image (Section 6). No catalogue of intervals is used. Before version 26 the proof relied on this program and on the computer-assisted Proposition 9.43.
 - *Nothing conjectural* is used.
 
 **Outline.** Theorem 1 reduces, by Theorem 9.41(3), to finding for every realization $R$ an element $z\in U$ whose lower covers are the images of those of $R$ (Theorem B, Section 3): such a $z$ must then be a realization, because the families that are not realizations but have all lower covers in $D'$ are classified (Lemma N) and each kind is excluded. The element $z$ is built by additivity over a partition of the members of $R$ (Lemma A, Section 2). Such a partition exists when $R$ is in normal form (Theorem C, Section 4), and the normal form has an isomorphic down-set.
@@ -38,7 +39,7 @@ Hence Conjecture 9.39 is equivalent to (A): if two reduced sum-free intervals ar
 **From [P6].**
 - Lemma 2.5: in a sum-free pair, $z\approx z'$ if and only if $C(z)=C(z')$ and the multisets of sums agree; so the fibres of $q$ are these classes.
 - Theorem 4.1 (with Corollary 4.2): if $U(T)$ with $|T|\ge3$ is isomorphic to the lower interval of a non-simple element of a sum-free interval, then $T$ has one of the shapes $aab,aaa,aaaa,aaab,aaaab$; in particular $|T|\le5$.
-- Proposition 9.40, Theorem 9.41, Proposition 9.43 (used in Section 5).
+- Proposition 9.40, Theorem 9.41, and the lifting criterion in rank at most four (Proposition 9.43; by hand in [`handrank4.md`](handrank4.md), Proposition 1.1 and Theorem 4.1), used in Section 5.
 
 **Lemma N** ([R13, Section 3], the proof of Theorem 9.46 of [P6]). Let $(W',y')$ be reduced and sum-free of rank $r\ge5$, and let $F$ be a family of values of $W'$ of rank $r$ with at least two members, $\partial F\subseteq D'$ and $F\notin D'$. Put $C=C(F)$. Then $(F,W')$ has one of the following forms; displayed multiplicities are positive unless stated otherwise.
 
@@ -232,7 +233,9 @@ So $n_2=2$. $\square$
 
 *Remark.* The hypothesis $g\ne h$ is necessary. For $R=\{aaa,aa,bb,bb\}$ (rank 5, in normal form) there is an isomorphism $\gamma$ of ${\downarrow}R\setminus\{R\}$ onto a down-closed subset of $U$ with $\gamma\{aa,aa\}$ simple, where one $aa$ lies in $aaa$ and the other is the member $aa$; it is the automorphism of the component ${\downarrow}\{aaa,aa\}$ exchanging $\langle aaa\rangle$ and $\{aa,aa\}$, times the identity. This is an E2 situation, treated by Lemmas D and P2. (Checked also by `finite_checks.py`.)
 
-### 4.3 Lemmas using finite computations
+### 4.3 Lemmas using the finite statements (C1)–(C4)
+
+The statements (C1)–(C4) below are proved by hand in [`handrank4.md`](handrank4.md), Theorem 3.4. That proof uses Lemmas S and V of Section 4.2 and nothing from this section.
 
 For a family $y$, say that $x<y$ *can be simple in $y$* if some order isomorphism of ${\downarrow}y$ onto a down-closed subset of $U$ maps $x$ to a simple element, and that $x$ *can be simple in the proper part of $y$* if some order isomorphism of ${\downarrow}y\setminus\{y\}$ onto a down-closed subset does. If $x$ is bad and $x<y\le R$, then $x$ can be simple in the proper part of $y$ (restrict $\gamma$), and if moreover $y<R$, it can be simple in $y$. Being simple in $y$ implies being simple in the proper part. Colours are named $a,b,c,\ldots$; each statement is meant up to renaming colours.
 
@@ -294,9 +297,9 @@ So $\Gamma$ has no edge, and $\{K_1\}\mid\{K_2\}$ is a partition. This completes
 
 *Proof of Theorem 1.* By Theorem B it suffices to give, for every realization $R$ of $y$, an element $z\in U$ with $\mathrm{LC}(z)=\gamma_R(\partial R)$, and likewise for $y'$ and $\alpha^{-1}$. If $|y|=1$, the proof of Theorem B does not use (H′). If $|y|\ge2$, $R$ has at least two members (F1), and so has $N(R)$, which is in normal form and has rank $r$. Let $\theta:{\downarrow}N(R)\to{\downarrow}R$ be an isomorphism (Proposition 5.5 of [P5]); it maps $N(R)$ to $R$ and $\partial N(R)$ onto $\partial R$. Then $\tilde\gamma=\gamma_R\circ\theta$ is an order isomorphism of ${\downarrow}N(R)\setminus\{N(R)\}$ onto $J_R$. Theorem C gives a partition of $N(R)$ satisfying (A) for $\tilde\gamma$, and Lemma A gives $z$ with $\mathrm{LC}(z)=\tilde\gamma(\partial N(R))=\gamma_R(\partial R)$. The same argument applies to $y'$ and $\alpha^{-1}$. $\square$
 
-*Proof of Corollary 2.* Induction on the rank $r$. Rank 0 is trivial, and for $1\le r\le4$ the statement is Proposition 9.43 of [P6]. Let $r\ge5$ and let $\beta:[W,y]\to[W',y']$ preserve the marks. For a coatom $x$ of $[W,y]$, Proposition 9.40 gives reduced sum-free pairs of rank $r-1$ whose intervals are $[W,x]$ and $[W',\beta x]$ and whose diagrams are the parts of $\mathcal Q(W,y)$ and $\mathcal Q(W',y')$ over these intervals. An element $t$ of rank three of $[W,x]$ has the same lower interval and the same diagram over it in both descriptions, so its mark (defined by the smaller branch of that diagram) is the same; hence the restriction of $\beta$ preserves the marks, and by induction it lifts. Lifts are unique (Theorem 9.41(2)), so the lifts for different coatoms agree on overlaps, and by Theorem 9.41(3) $\beta$ has a lift over the proper part. By Theorem 1 it extends to the whole diagrams. $\square$
+*Proof of Corollary 2.* Induction on the rank $r$. Rank 0 is trivial, and for $1\le r\le4$ the statement is Proposition 1.1 ($r\le3$) and Theorem 4.1 ($r=4$) of [`handrank4.md`](handrank4.md). Let $r\ge5$ and let $\beta:[W,y]\to[W',y']$ preserve the marks. For a coatom $x$ of $[W,y]$, Proposition 9.40 gives reduced sum-free pairs of rank $r-1$ whose intervals are $[W,x]$ and $[W',\beta x]$ and whose diagrams are the parts of $\mathcal Q(W,y)$ and $\mathcal Q(W',y')$ over these intervals. An element $t$ of rank three of $[W,x]$ has the same lower interval and the same diagram over it in both descriptions, so its mark (defined by the smaller branch of that diagram) is the same; hence the restriction of $\beta$ preserves the marks, and by induction it lifts. Lifts are unique (Theorem 9.41(2)), so the lifts for different coatoms agree on overlaps, and by Theorem 9.41(3) $\beta$ has a lift over the proper part. By Theorem 1 it extends to the whole diagrams. $\square$
 
-## 6. The finite computations
+## 6. The finite computations (corroboration; not used in the proof)
 
 The program `finite_checks.py` (Python, standard library only, about one second) checks (C1)–(C4) and two controls. For a given family $y$ it enumerates all order isomorphisms of ${\downarrow}y$, or of ${\downarrow}y\setminus\{y\}$, onto down-closed subsets of $U$, up to renaming the colours of the image:
 - The non-empty elements of the source are processed in an order in which every element comes after its lower covers and after all atoms below it.
@@ -317,9 +320,10 @@ This is exactly the set of such isomorphisms: equality of the sets of lower cove
 ## 7. Dependencies
 
 - [P5] (the paper on lower intervals): the packing model $U$; Lemmas 3.1, 3.2, 3.3(iv); the normal form (Definition 1.0′), Theorem 5.2, Lemma 5.3 and Proposition 5.5; gluings (Definition 1.0) and their local description; Theorems 1.1, 1.2 (which uses a finite computation of [P5]) and 2.2.
-- [P6] (the paper on general intervals): Definition 2.4, Lemma 2.5, Theorem 4.1 with Corollary 4.2 (finite computation for $n=4,5,6$), Proposition 9.40, Theorem 9.41, Proposition 9.43 (computer-assisted).
+- [P6] (the paper on general intervals): Definition 2.4, Lemma 2.5, Theorem 4.1 with Corollary 4.2 (for $n=4,5,6$ by hand in [`handrank4.md`](handrank4.md), 3.2), Proposition 9.40, Theorem 9.41.
+- [`handrank4.md`](handrank4.md): Proposition 1.1 and Theorem 4.1 (rank at most four), Theorem 3.3 and Theorem 3.4. It uses Lemmas A, A′, M, T, D, V, S, W of this text, whose proofs do not depend on it.
 - [R13] (the referee report cited in [P6] for Theorem 9.46), Section 3: Lemma N.
-- The finite statements (C1)–(C4) of Section 4.3, checked by `finite_checks.py`.
+- The finite statements (C1)–(C4) of Section 4.3, proved in [`handrank4.md`](handrank4.md), 3.3 (also checked by `finite_checks.py`).
 
 No catalogue of intervals or of their isomorphisms is used.
 

@@ -1,6 +1,6 @@
 # Lifting one branch at a time: which families have a principal lift
 
-2026-12-23. Appendix to [`paper.md`](paper.md), version 24 (Theorems 9.63 and 9.64). The theorem and its proof were found by OpenAI Codex ([`ANS-335`](../../reviews/ANS-335-codex-branch-lifting.md)) and refereed by Anthropic Claude ([report](../../reviews/ANS-335-claude-review.md): no gap; five points to be made explicit, which are written out here and marked †). This text was written by Claude after that report. It was reviewed by OpenAI Codex in the REQ-343 referee report ([ANS-343](../../reviews/ANS-343-codex-referee-v24.md)) and accepted with the listed corrections, which are made here. Not checked by a human; not in Lean.
+2026-12-23. Appendix to [`paper.md`](paper.md), version 24 (Theorems 9.63 and 9.64). The theorem and its proof were found by OpenAI Codex ([`ANS-335`](../../reviews/ANS-335-codex-branch-lifting.md)) and refereed by Anthropic Claude ([report](../../reviews/ANS-335-claude-review.md): no gap; five points to be made explicit, which are written out here and marked †). This text was written by Claude after that report. It was reviewed by OpenAI Codex in the REQ-343 referee report ([ANS-343](../../reviews/ANS-343-codex-referee-v24.md)) and accepted with the listed corrections, which are made here. In version 26 the base in rank at most four (Section 2) and the statement on C₅ (Section 8) are taken from [`handrank4.md`](handrank4.md), where they are proved by hand; before, they were finite computations. Not checked by a human; not in Lean.
 
 ## 0. Setting and results
 
@@ -20,7 +20,7 @@ The mark is m(s) = ⟨xe⟩, and the *outer atoms* of s are ⟨xe⟩, ⟨cx⟩, 
 
 **Theorem 3 (coordinates).** Let t be an unprotected element of type Δ, P₀ = [W₀, y₀] ≅ [t, 1̂] as in Proposition 9.60, and E: [0̂, t] × P₀ → P the map E(q(a), q₀(f)) = q(a ⊎ f). Define E′ in the same way for βt. Let β_Δ be the restriction of β to [0̂, t], and β₀: P₀ → P₀′ the isomorphism given by β on [t, 1̂]. Then βE(d, z) = E′(β_Δ d, β₀z) for all d ≤ t and z ∈ P₀.
 
-*Status.* The proofs are by hand. They use the classification in rank at most four (Theorem 9.30, Proposition 9.43), Theorems 9.49, 9.51 and Proposition 9.60, all of which depend on computations, and one further finite check (Section 2).
+*Status.* The proofs are by hand and use results of [P5], some of which have computer-assisted proofs. They use Theorems 9.49, 9.51 and Proposition 9.60, and in rank at most four [`handrank4.md`](handrank4.md) (cited as [H]). The classification in rank four (Theorem 9.30) and the finite checks used before version 26 are no longer needed; they remain as corroborations (Section 9).
 
 ## 1. Necessity and uniqueness
 
@@ -40,11 +40,13 @@ We prove "admissible ⇒ lift" by induction on the rank of f, for all reduced su
 
 *Reduction to f a realization.* By Proposition 9.40, [0̂, q(f)] is the interval of the reduced sum-free pair (C(f), s), where s is the multiset of sums of f. Its diagram is the part of D over [0̂, q(f)], and its realizations are the representatives of q(f). The elements of type Δ below q(f), their marks and their representatives are the same in both descriptions. The same holds for βq(f). So we may assume that f is a realization of y, and then rk P = rk f and W = C(f).
 
-*Rank at most four (computer-assisted).* If P has no element of type Δ, β lifts to the diagrams by Proposition 9.43, and all families are admissible. Suppose P has an element of type Δ. Then P is not value-injective, and Theorem 9.30 and Proposition 9.32 give a local gluing between (W, y) and (W′, y′). It induces an isomorphism κ: P → P′ that lifts to an isomorphism κ̂ of the diagrams. Put α = κ⁻¹β ∈ Aut P.
+*Rank at most four (by hand, [H]).* If P has no element of type Δ, there are no marks, β lifts to the diagrams by [H], Proposition 1.1 and Theorem 4.1, and all families are admissible. Suppose P has an element of type Δ and is not isomorphic to one of Δ, C₁, …, C₅ (Proposition 9.43). Then P has rank four, because in rank three an interval with an element of type Δ is Δ. By [H], Theorem 3.1, β preserves the marks, and by [H], Theorem 4.1, it lifts. So no mark is moved and every family has a principal lift, the restriction of the lift.
 
-† *α and β have the same admissible families.* Since κ lifts, it preserves all marks (Section 1). So β(m(s)) = m′(βs) if and only if α(m(s)) = m(αs). Composition with κ̂ turns principal lifts for α into principal lifts for β, and conversely. In the same way we may replace P by a fixed representative of its class.
+Let P be one of the six intervals. By [H], Section 2.7.4 (Proposition 2.9; for Δ, Theorem 9.13), the diagrams of both presentations are isomorphic to the standard model of the class, with their actual marks. The isomorphisms onto the model are lifts of isomorphisms κ, κ′ of P and P′ onto the interval of the model. Put α = κ′βκ⁻¹, an automorphism of that interval.
 
-If the class of P is not one of the six classes Δ, C₁, …, C₅ of Proposition 9.43, α lifts, so no mark is moved and every family has a principal lift. For the six classes, all automorphisms and all families were checked. The families with a principal lift are exactly the admissible ones:
+† *α and β correspond to each other in admissible families and principal lifts.* Since κ and κ′ lift, they preserve all marks (Section 1). So β moves the mark of s if and only if α moves the mark of κ(s). Composition with the lifts of κ and κ′ turns principal lifts for α into principal lifts for β, and conversely.
+
+So it is enough to consider the automorphisms of the six standard models. The families with a principal lift are exactly the admissible ones ([H], 2.7.1–2.7.3 and table (2.8)):
 
 | class | families | automorphisms | moving the mark | admissible families for each of these |
 |---|---|---|---|---|
@@ -153,7 +155,7 @@ Let z ∈ P₀ and let F₀, G, K be as above. If z = 0̂, the statement is βE(
 *For K.* The part on the side of ccc is cc or ccc.
 - (E1) By Lemma S of [L], a group of size three on the side of g that contains g must have shape (2,1). But ccc does not.
 - (E2) x = {cc, cc} and u = p. † So γ_K{cc, cc} = ⟨ppp⟩ = γ_K⟨ccc⟩. The last equality holds because ⟨ppp⟩ is the only family with the value β⟨ccc⟩. This contradicts injectivity.
-- (E3) By Lemma 4(b), ccc is not a residual group. So x consists of the core member ccc and a residual pair cc, and γ_K x = ⟨p⁴⟩. By Proposition 9.60, E(t, ⟨cc⟩) covers t and has a lower interval of type C₅. Its image covers βt and has type C₅. By Proposition 9.60 for βt it is E′(βt, ⟨pp⟩). In C₅ only one element of rank three has a single atom below it, and it is the value of {ccc, cc} (finite check). So β q(x) = q′({ppp, pp}), whose sums are 3p and 2p, while ⟨p⁴⟩ has the sum 4p. Contradiction.
+- (E3) By Lemma 4(b), ccc is not a residual group. So x consists of the core member ccc and a residual pair cc, and γ_K x = ⟨p⁴⟩. By Proposition 9.60, E(t, ⟨cc⟩) covers t and has a lower interval of type C₅. Its image covers βt and has type C₅. By Proposition 9.60 for βt it is E′(βt, ⟨pp⟩). In C₅ only one element of rank three has a single atom below it, and it is the value of {ccc, cc} ([H], Lemma 2.10). So β q(x) = q′({ppp, pp}), whose sums are 3p and 2p, while ⟨p⁴⟩ has the sum 4p. Contradiction.
 
 *For G.* Let g be the pair on the side of {cc, cxe}.
 - g = cc: (E1) and (E2) are statements about {cc, h} ⪯ K, where γ_G = γ_K, and were excluded.
@@ -172,9 +174,9 @@ E need not be injective. If cc is a residual group, then E(⟨cc⟩, 0̂) = E(0�
 
 ## 9. Computations
 
-*Used in the proofs:* the table in Section 2, and the statement on C₅ in Section 8 (`base_cases.py` of Codex; recomputed by the referee with its own program [`bl_base.py`](../../scripts/general-intervals/v24/bl_base.py)).
+*Not used in the proofs since version 26:* the table in Section 2 and the statement on C₅ in Section 8 are proved by hand in [H]. They were found by computation (`base_cases.py` of Codex; recomputed by the referee with its own program [`bl_base.py`](../../scripts/general-intervals/v24/bl_base.py)), which remains a corroboration.
 
-*Checks, not used in the proofs* (referee's program [`bl.py`](../../scripts/general-intervals/v24/bl.py), every type with an element of type Δ in the complete lists):
+*Further checks, not used in the proofs* (referee's program [`bl.py`](../../scripts/general-intervals/v24/bl.py), every type with an element of type Δ in the complete lists):
 
 | | rank five | rank six |
 |---|---|---|
@@ -189,7 +191,8 @@ Rank five is complete. In rank six, 83 classes with more than 12 types were test
 ## 10. Dependencies
 
 - [P5]: Lemmas 3.1–3.3, Definition 1.0′, Proposition 5.5, Theorems 1.1, 1.2, 2.2.
-- [P6]: Lemma 2.5; Theorems 9.30, 9.41, 9.49, 9.51; Propositions 9.32, 9.40, 9.43, 9.60.
-- [L]: Lemmas A, A′, S, Theorem C with its finite checks (C1)–(C4), Lemma N, and the shapes (R1), (R2) with Steps 1–3 of the proof of Theorem B.
+- [P6]: Lemma 2.5; Theorems 9.13, 9.41, 9.49, 9.51; Propositions 9.40, 9.60.
+- [H]: [`handrank4.md`](handrank4.md), Proposition 1.1, Proposition 2.9, Lemma 2.10, table (2.8), Theorems 3.1 and 4.1.
+- [L]: Lemmas A, A′, S, Theorem C with the statements (C1)–(C4) (by hand in [H], 3.3), Lemma N, and the shapes (R1), (R2) with Steps 1–3 of the proof of Theorem B.
 
 Statement (A) is not used.

@@ -1,6 +1,6 @@
 # Presentations of isomorphic intervals, and moves between them (supplement to paper 6, version 22)
 
-This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md.
+This file supplements Section 9 of [paper.md](paper.md) (Definition 9.55 to Remark 9.59). Its sections are numbered 18 to 23, as in the working notes that the referee read; references such as Theorem 9.49 are to paper.md. Sections 24 to 31 (version 26: the moves (N\*) and (R), and what is open on Question 9.35) were added at the end; they have their own introduction and status.
 
 **Status.** Everything here was produced by AI systems. Statements, proofs and programs are by Anthropic Claude; the referee was a system of a different model family (OpenAI Codex). No human has checked any of it, and nothing in these sections is formalized in Lean. Every item carries one of these labels:
 
@@ -211,3 +211,313 @@ So, if the lists of types are complete, any two presentations of an interval of 
 - $\beta_R(D_{\preceq R}\cap D_{\preceq S})=D'_{\preceq R'}\cap D'_{\preceq S'}$.
 
 The second condition is needed: the first one alone does not make the glued map injective. Together they say that the maps $\beta_R$ and also the inverse maps $\beta_R^{-1}$ agree on overlaps. So both glue, and they give mutually inverse order-preserving maps between $D$ and $D'$, since every family lies in a branch and a branch contains every family below any of its members. If in addition $f\approx g$ if and only if $\alpha(f)\approx\alpha(g)$ for all families, including families from different branches, then the glued map $\alpha$ is an isomorphism of the diagrams. Conversely, every isomorphism of the diagrams restricts to such maps $\beta_R$. This is the precise form of the equivalence stated in Section 21.
+
+## Expansion moves between presentations (supplement to paper 6, version 26; Question 9.35)
+
+This file continues [moves.md](moves.md); its sections are numbered 24 to 31. References such as Theorem 9.84 are to [paper.md](paper.md), and references such as Definition 19.1 are to moves.md. [P5] is the companion paper on lower and upper intervals, `papers/intervals/paper.md`.
+
+**Status.** Everything here was produced by AI systems. Statements, proofs and programs are by Anthropic Claude, except Lemma 26.4, the invariant in Remark 26.7, and the corrected condition, the proof of Theorem 29.3 and the counterexample in Section 29, which are due to the referee. The referee was a system of a different model family (OpenAI Codex), in three reports: [`ANS-352`](../../reviews/ANS-352-codex-moves25.md), [`ANS-354`](../../reviews/ANS-354-codex-moves25b.md) and, for Section 29, [`ANS-356`](../../reviews/ANS-356-codex-moveG.md). No human has checked any of it, and nothing in this file is formalized in Lean. The labels are those of moves.md:
+
+- **[refereed]**: statement and proof, or the computation, were checked by the referee and found correct. Computations with this label were repeated by the referee with independent programs.
+- **[not refereed]**: checked only by the author.
+
+The referee read a version that proved the results first for the move (N) and then extended them to (N\*). Here they are proved once, for (N\*). The arguments are the same; Section 31 gives the correspondence.
+
+**Notation** is that of the paper: pairs $(W,y)$, always reduced and sum-free, groups (with at least two elements), the set $M$ of groups, realizations, families, $D$, $\preceq$, $\approx$. For a family $f$, ${\downarrow}f$ is the set of the families that pack into $f$. For a realization $R$ this is the *branch* of $R$. If the distinct values of $W$ are regarded as colours, a group is a monomial, and ${\downarrow}f$ is a lower interval of the poset $\mathcal U$ of [P5]. The families with one member are the *simple* elements $\langle g\rangle$. $\mu(u)$ is the multiplicity of $u$ in $W$. Two groups *overlap* if they have at least two elements in common. An *isomorphism of diagrams* is an order isomorphism $\alpha\colon D\to D'$ with $f\approx g\iff\alpha(f)\approx\alpha(g)$. "Local gluing" is move (i), Definition 1.2.
+
+## 24. Results
+
+By Theorem 9.84, two presentations of one interval have isomorphic diagrams. Question 9.35 asks for local moves that connect them. The moves (i)–(iv) and (B′) are not sufficient in rank six: 18 intervals remain (Section 21). This file adds one move.
+
+- **The move (N\*)** (Definition 25.3) rewrites certain groups $uuv$, $uuu$, $uuuv$ as the families $\lbrace uu,uv\rbrace$, $\lbrace uu,uu\rbrace$, $\lbrace uu,uuv\rbrace$, in all branches at the same time, and is a bijection of all other groups. (N) is the special case with a simple condition on multiplicities.
+- **It preserves the diagram** (Theorem 25.7), in every rank.
+- **Converse** (Theorem 26.2, Corollary 26.5). Whether an isomorphism of diagrams is a move (N\*) is decided by the groups that it does not map to groups. An isomorphism that maps groups to groups in both directions is a local gluing.
+- **Rank six** (Section 27, computer-assisted). A single move (N) joins the two classes of presentations of each of the 18 intervals. So, if the list of types in rank six is complete (Theorem 9.54) and the computations of Section 20.5 are correct, the moves (i)–(iv), (B′) and (N) connect all presentations of every interval of rank at most six.
+- **Rank seven** (Section 28, computer-assisted). A single move (N\*) joins each of the 20 pairs found in Section 19 and each of 13 further pairs from a sample. One of the 13 is joined by (N) but by no single move (B′).
+- **A common form of (N\*) and (B′)** (Section 29): the move (R). The first version of its main theorem was wrong; the referee found the error and corrected it.
+- **Open** (Section 30): whether these moves are sufficient in every rank.
+
+## 25. The move (N\*)
+
+**Definition 25.1 (expandable groups).** A group $g$ is *expandable* if it has one of the following shapes. The element $u$ is its *apex*, and $\varepsilon(g)$ is its *expansion*.
+
+| shape | $g$ | $\varepsilon(g)$ | rewriting in [P5, Definition 1.0′] |
+|---|---|---|---|
+| T2 | $uuv$, $v\ne u$ | $\lbrace uu,uv\rbrace$ | step (2) |
+| T3a | $uuu$ | $\lbrace uu,uu\rbrace$ | step (1), $k=3$, $\varepsilon=0$ |
+| T3b | $uuuv$, $v\ne u$ | $\lbrace uu,uuv\rbrace$ | step (1), $k=3$, $\varepsilon=1$ |
+
+For a set $X$ of expandable groups and a family $f$, the family $e_X(f)$ is obtained from $f$ by replacing every member $g\in X$ by the two members of $\varepsilon(g)$. The replacement is not repeated.
+
+**Definition 25.2 (admissible sets).** A set $X\subseteq M$ of expandable groups is *admissible\** if every $g\in X$, with apex $u$, satisfies:
+
+- (A) if $g$ is a class of a realization $R$, then every other member of the multiset $R$ contains $u$ at most once and, if $g$ has shape T2, does not overlap $g$;
+- (B) $\varepsilon(g)\notin D$;
+- (N2) if $g$ is contained in a class $C$ of a realization, then $C\in X$, and either $C=g$, or $g=uuu$ and $C=uuuv$ for some $v$;
+- (N3) if $g=uuuv$, then $uuu\in X$.
+
+It is *admissible* if it satisfies (N2), (N3) and
+
+- (N1) $\mu(u)=2$ for $g$ of shape T2, and $\mu(u)=3$ for $g$ of shape T3a or T3b.
+
+(N1) implies (A) and (B), so admissible sets are admissible\*. Indeed, under (N1) all copies of $u$ lie in $g$. So another class of $R$ does not contain $u$, and it has at most the element $v$ in common with $g=uuv$. The two members of $\varepsilon(g)$ together contain $\mu(u)+1$ copies of $u$, so they are not disjoint parts of $W$.
+
+**Definition 25.3 (moves (N\*) and (N)).** Let $X\subseteq M$ and $X'\subseteq M'$ be admissible\* for $(W,y)$ and $(W',y')$. The pairs are *related by (N\*)* if there is a bijection $\psi\colon M\setminus X\to M'\setminus X'$ such that
+
+- (a) for $T,D_1,\dots,D_r\in M\setminus X$: $\sum D_i\subseteq T$ if and only if $\sum\psi(D_i)\subseteq\psi(T)$;
+- (b) there is a bijection $R\mapsto R'$ between the sets of realizations with $\psi(e_X(R))=e_{X'}(R')$, where $\psi$ is applied to every member;
+- (c) for $f,g\in D$ that are not realizations: $f\approx g$ if and only if $\alpha(f)\approx\alpha(g)$, where $\alpha=c_{X'}\circ\psi\circ e_X$ and $c_{X'}$ is the decoding of Lemma 25.4. (By Proposition 25.6, $\alpha$ is defined on $D$.)
+
+If $X$ and $X'$ are admissible, this is a *move (N)*. For $X=X'=\varnothing$ it is a local gluing. The definition is symmetric, with $\psi^{-1}$ in the other direction.
+
+**Lemma 25.4 (decoding) [refereed].** Let $X$ satisfy (B) and let $f\in D$. If $g\in X$ and $\varepsilon(g)$ is a sub-multiset of $e_X(f)$, then its two members come from one member of $f$, and this member is $g$. Hence the map $c_X$ that replaces every sub-multiset $\varepsilon(g)$, $g\in X$, by $g$ is well defined on $e_X(D)$, and $c_X(e_X(f))=f$. In particular $e_X$ is injective on $D$.
+
+*Proof.* Every member of $e_X(f)$ comes from a member of $f$, its *source*, and is a subgroup of it. Let $\varepsilon(g)=\lbrace p,q\rbrace$ be a sub-multiset of $e_X(f)$. If $p$ and $q$ had different sources $s_1,s_2$ (different members of the multiset $f$), then $\lbrace p,q\rbrace\preceq\lbrace s_1,s_2\rbrace\preceq f$, so $\varepsilon(g)\in D$, against (B). So they have one source $s$. A member outside $X$ contributes only itself, so $s\in X$ and $\varepsilon(s)=\varepsilon(g)$. An expandable group is determined by its expansion, so $s=g$. Therefore the sub-multisets of the form $\varepsilon(g)$, $g\in X$, are exactly the expansions of the members of $f\cap X$. They are disjoint, since otherwise some $\varepsilon(g)$ would have members with different sources. Replacing them gives $f$. $\square$
+
+**Lemma 25.5 (one branch) [refereed].** Let $X$ be admissible\* and $R$ a realization.
+
+1. If $f\preceq R$ and $h\in f\cap X$, then $h$ is a class of $R$, or $h=uuu$ and the class of $R$ that contains it is some $uuuv\in X$. No member of $X$ is contained in a class of $R$ outside $X$.
+2. Every subgroup $h$ of a member of $e_X(R)$ lies in $M\setminus X$, and $\langle h\rangle\preceq R$.
+3. $e_X$ is an order isomorphism from ${\downarrow}R$ onto ${\downarrow}e_X(R)$.
+
+*Proof.* *Part 1* is (N2).
+
+*Part 2.* The members of $e_X(R)$ are subgroups of classes of $R$, so $\langle h\rangle\preceq R$. A subgroup of a class outside $X$ is not in $X$, by part 1. The subgroups of members of $\varepsilon(g)$, $g\in R\cap X$, are pairs, which are not expandable, and for $g=uuuv$ also $uuv$. If $uuv$ were in $X$, then $\varepsilon(uuv)=\lbrace uu,uv\rbrace$, which packs into $uuuv$, would be in $D$, against (B).
+
+*Part 3.* Let $g_1,\dots,g_s$ be the members of $R$ in $X$, with apexes $u_1,\dots,u_s$. By (A), $g_i$ contains $u_j$ at most once for $i\ne j$. Let $R_0=R$, and let $R_j$ be $R_{j-1}$ with $g_j$ replaced by the members of $\varepsilon(g_j)$. So $R_s=e_X(R)$. Every member of $R_{j-1}$ other than $g_j$ is a subgroup of a class of $R$ other than $g_j$, so (A) holds for $g_j$ in $R_{j-1}$ too. Let $E_j$ be the map that replaces, in a family, every member $g_j$ by $\varepsilon(g_j)$ and, if $g_j=u_j^3v_j$, also every member $u_j^3$ by $\lbrace u_ju_j,u_ju_j\rbrace$. We show that $E_j$ is an order isomorphism ${\downarrow}R_{j-1}\to{\downarrow}R_j$.
+
+- *Shape T2.* No other member of $R_{j-1}$ overlaps $g_j$, and the same holds for the two members of $\varepsilon(g_j)$ in $R_j$. By [P5, Theorem 2.2] both branches are products over components, with the same factors apart from that of $g_j$. On this factor the map is ${\downarrow}\langle uuv\rangle\to{\downarrow}\langle uu,uv\rangle$, an isomorphism of Boolean lattices with four elements [P5, Lemma 5.3].
+- *Shapes T3a and T3b.* The other members contain $u_j$ at most once. This is the hypothesis of rule R2 [P5, Theorem 5.2] with $k=3$. The isomorphism constructed there acts as follows. On the members that divide $g_j$ and no other member it is an isomorphism $\Phi_0\colon{\downarrow}\langle g_j\rangle\to{\downarrow}\varepsilon(g_j)$. It fixes all other members, and for T3b also the copies of $u_jv_j$, the only group that can be contained both in $g_j$ and in another member. Here $\Phi_0$ is given by replacing members:
+  - for $uuu$, the chain $\varnothing<\langle uu\rangle<\langle uuu\rangle$ goes to $\varnothing<\langle uu\rangle<\langle uu,uu\rangle$;
+  - for $uuuv$, ${\downarrow}\langle uuuv\rangle$ has the elements $\varnothing$; $\langle uu\rangle,\langle uv\rangle$; $\langle uuu\rangle,\langle uuv\rangle,\langle uu,uv\rangle$; $\langle uuuv\rangle$. The top covers the three elements of rank two, $\langle uuu\rangle$ covers only $\langle uu\rangle$, and the other two cover both atoms. The replacements $\langle uuu\rangle\mapsto\langle uu,uu\rangle$, $\langle uuuv\rangle\mapsto\langle uu,uuv\rangle$ give ${\downarrow}\langle uu,uuv\rangle$ with the same covers.
+
+  The map $\Phi_0$ commutes with adding $\langle uv\rangle$, which concerns only $\varnothing\mapsto\langle uv\rangle$ and $\langle uu\rangle\mapsto\langle uu,uv\rangle$. A member $u_j^3$ or $u_j^3v_j$ is contained in no member of $R_{j-1}$ other than $g_j$. So the isomorphism is $E_j$.
+
+It remains to show $E_s\circ\dots\circ E_1=e_X$ on ${\downarrow}R$. Let $f\preceq R$. By part 1, a member of $f$ in $X$ is some $g_i$, or $u_i^3$ with $g_i=u_i^3v_i$. It is expanded by $E_i$. For $j\ne i$, $E_j$ changes only members that contain $u_j$ at least twice, and all subgroups of $g_i$ contain $u_j$ at most once. So $E_j$ changes neither this member nor its expansion. The members of $f$ outside $X$ are not changed by any $E_j$, because $g_j\in X$ and, by (N3), $u_j^3\in X$ if $g_j=u_j^3v_j$. $\square$
+
+**Proposition 25.6 [refereed].** Let $X,X'$ be admissible\*, and let $\psi$ satisfy (a) and (b). Then $\alpha=c_{X'}\circ\psi\circ e_X$ is defined on $D$, it is an order isomorphism $D\to D'$, and $\alpha(R)=R'$ for every realization $R$.
+
+*Proof.* Let $k,l$ be families with members in $M\setminus X$. By (a), applied to every member of $l$, $k\preceq l$ if and only if $\psi(k)\preceq\psi(l)$. Fix $R$. By Lemma 25.5 (2) on both sides, the elements of ${\downarrow}e_X(R)$ and ${\downarrow}e_{X'}(R')$ have their members in $M\setminus X$ and $M'\setminus X'$. So, by (b), $\psi$ is an order isomorphism ${\downarrow}e_X(R)\to{\downarrow}e_{X'}(R')$. With Lemma 25.5 (3) on both sides, $\alpha_R:=(e_{X'}|_{{\downarrow}R'})^{-1}\circ\psi\circ e_X|_{{\downarrow}R}$ is an order isomorphism ${\downarrow}R\to{\downarrow}R'$ with $\alpha_R(R)=R'$. By Lemma 25.4 the inverse of $e_{X'}$ is $c_{X'}$, for every branch. So $\alpha_R=\alpha$ on ${\downarrow}R$, and these maps agree on intersections of branches.
+
+Every family lies in a branch, so $\alpha$ is defined on $D$, and it is onto $D'$ because every realization of $(W',y')$ is some $R'$. It is injective, because $e_X$, $\psi$ and $c_{X'}$ on $e_{X'}(D')$ are. If $f\preceq g$, choose $R$ with $g\preceq R$; then $\alpha(f)=\alpha_R(f)\preceq\alpha_R(g)=\alpha(g)$. The same argument for the inverse $c_X\circ\psi^{-1}\circ e_{X'}$ shows that $\alpha^{-1}$ preserves the order. $\square$
+
+**Theorem 25.7 (the move preserves the diagram) [refereed].** If $(W,y)$ and $(W',y')$ are related by (N\*), then $\alpha$ is an isomorphism of diagrams. So the intervals are isomorphic, by an isomorphism that preserves all marks.
+
+*Proof.* By Proposition 25.6 it remains to consider $\approx$. A family $f\in D$ with $[f]=y$ is a realization. So if one of two equivalent families is a realization, both are, and $\alpha$ maps realizations to realizations in both directions. For other families use (c). The induced isomorphism of intervals lifts to the diagrams, so it preserves the marks (Theorem 9.49). $\square$
+
+**Remark 25.8 (comparison with (B′) and with Section 22) [not refereed].** On a branch, the move rewrites the classes in $X$ by steps of the normal form of [P5], applies a gluing, and rewrites back. In (B′) no class outside a unit may overlap a class of the unit, unless the whole unit is present (condition (U1)). In (N\*) the pairs $uu$, $uv$ of an expanded class may occur in other branches as subgroups of other classes, because $\psi$ is defined on them everywhere. On the other hand, (B′) allows arbitrary isomorphisms on its units, and (N\*) only expansions. Neither move contains the other. The 18 intervals of Section 27 are joined by (N) and not by (B′). An isomorphism with $\langle u^4\rangle\mapsto\langle u^2,u^3\rangle$ can be a move (B′), but not (N\*), since $u^4$ is not expandable. The expansions are those of the observation in Section 22. There the condition was one on the whole diagram; here it is replaced by conditions on groups and realizations, except for (c).
+
+## 26. The converse, and how to decide the move
+
+**Lemma 26.1 [refereed].** Let $x,y\in\mathcal U$, let $\Theta\colon{\downarrow}x\to{\downarrow}y$ be an isomorphism, and let $\psi$ be a bijection from the groups contained in members of $x$ to those contained in members of $y$, with $\Theta\langle h\rangle=\langle\psi(h)\rangle$ for all $h$. Then $\Theta(z)=\psi(z)$, member by member, for all $z$.
+
+*Proof.* Induction on the rank of $z$; rank zero and simple elements are clear. $\Theta$ and $\Theta^{-1}$ map simple elements to simple elements, so $\Theta$ maps non-simple elements to non-simple ones. By [P5, Lemma 3.1] the lower covers of $w$ are the families $w-E+s$, where $E$ is a member of $w$ and $s$ runs through a set $\mathrm{Spl}(E)$ of families, and $\mathrm{Spl}(E)$ is the set of the lower covers of $\langle E\rangle$. Let $z$ be non-simple. For a member $E$ of $z$, the lower covers of $\langle E\rangle$ have smaller rank than $z$. By induction $\psi$ maps them onto the lower covers of $\langle\psi(E)\rangle$, so $\psi(\mathrm{Spl}(E))=\mathrm{Spl}(\psi(E))$. Hence, by induction, the lower covers of $\Theta(z)$ are the families $\psi(z)-\psi(E)+\psi(s)$, which are the lower covers of $\psi(z)$. Both $\Theta(z)$ and $\psi(z)$ are non-simple, and different non-simple elements have different sets of lower covers [P5, Lemma 3.2]. So they are equal. $\square$
+
+**Theorem 26.2 (characterization) [refereed].** Let $\alpha\colon D\to D'$ be an isomorphism of diagrams. Let $X_0$ be the set of the groups $g\in M$ for which $\alpha\langle g\rangle$ is not simple, and $X_0'$ the same set for $\alpha^{-1}$. If $X_0$ and $X_0'$ are admissible\*, then $\alpha$ is the map of the move (N\*) given by $X_0$, $X_0'$ and $\psi(g)=h$ for $\alpha\langle g\rangle=\langle h\rangle$.
+
+*Proof.* Write $X,X'$ for $X_0,X_0'$. If $\alpha\langle g\rangle=\langle h\rangle$, then $\alpha^{-1}\langle h\rangle$ is simple. So $\psi\colon M\setminus X\to M'\setminus X'$ is a bijection. The realizations are the maximal elements of $D$, so $R':=\alpha(R)$ is a realization. By Lemma 25.5 (3) on both sides, $\Theta:=e_{X'}\circ\alpha\circ(e_X|_{{\downarrow}R})^{-1}$ is an isomorphism ${\downarrow}e_X(R)\to{\downarrow}e_{X'}(R')$. For a simple element $\langle h\rangle$ of ${\downarrow}e_X(R)$, Lemma 25.5 (2) gives $h\in M\setminus X$ and $\langle h\rangle\preceq R$, so $\Theta\langle h\rangle=\langle\psi(h)\rangle$. The same holds for $\Theta^{-1}$. By Lemma 26.1, $\Theta=\psi$ member by member, so $\alpha=c_{X'}\circ\psi\circ e_X$ on ${\downarrow}R$, for every $R$.
+
+(b) follows from $\psi(e_X(R))=\Theta(e_X(R))=e_{X'}(R')$.
+
+(a): Let $T\in M\setminus X$ be contained in the class $C$ of $R$. If $C\notin X$, then $C$ is a member of $e_X(R)$. If $C\in X$, then $T$ is one of $uu,uv$ (for $C=uuv$), $uu$ (for $uuu$), or $uu,uv,uuv$ (for $uuuv$, since $uuu\in X$ by (N3)). Each of these is contained in a member of $\varepsilon(C)$. In both cases $\langle T\rangle\in{\downarrow}e_X(R)$. A family $k$ of groups in $M\setminus X$ satisfies $\sum k\subseteq T$ if and only if $k\preceq\langle T\rangle$. Since $\Theta=\psi$ is an order isomorphism, this implies $\psi(k)\preceq\langle\psi(T)\rangle$. The converse follows from $\Theta^{-1}=\psi^{-1}$.
+
+(c) holds because $\alpha$ preserves $\approx$. $\square$
+
+**Corollary 26.3 [refereed].** An isomorphism of diagrams that maps every group to a group, and whose inverse does the same, is induced by a local gluing.
+
+**Lemma 26.4 (canonical sets) [refereed; due to ANS-352 for (N)].** Let a move (N\*) be given by $(Y,Y',\varphi)$, with map $\alpha$, and let $X_0,X_0'$ be as in Theorem 26.2. Then $X_0\subseteq Y$ and $X_0'\subseteq Y'$, and $X_0,X_0'$ are admissible\*. If $Y,Y'$ are admissible, so are $X_0,X_0'$.
+
+*Proof.* By symmetry we treat $X_0$. If $g\notin Y$, then $\varphi(e_Y\langle g\rangle)=\langle\varphi(g)\rangle$ is simple, and decoding does not increase the number of members, so $\alpha\langle g\rangle$ is simple. Hence $X_0\subseteq Y$. Conditions (A), (B), (N1) concern single groups and do not mention the rest of the set, so $X_0$ inherits them.
+
+*(N2).* Let $g\in X_0$ be contained in a class $C$ of a realization. By (N2) for $Y$, $C\in Y$, and $C=g$, or $g=uuu$ and $C=uuuv$. In the second case we have to show $C\in X_0$. Suppose $\alpha\langle C\rangle=\langle H\rangle$. Then $e_{Y'}\langle H\rangle=\varphi(e_Y\langle C\rangle)$ has two members, so $H\in Y'$. Since $\langle H\rangle$ has rank three, $H=tttw$ has shape T3b. In ${\downarrow}\langle uuuv\rangle$ the element $\langle uuu\rangle$ is the only one of rank two with only one atom below it, and similarly for $\langle ttt\rangle$. So $\alpha\langle uuu\rangle=\langle ttt\rangle$ is simple, against $g\in X_0$.
+
+*(N3)* holds for the set $X_0$ of every isomorphism of diagrams. Let $uuuv\in X_0$ and suppose $\alpha\langle uuu\rangle=\langle H\rangle$. The lower interval of $\langle H\rangle$ is a chain with three elements, so $H=ttt$. The image of $\langle uuuv\rangle$ is not simple and covers $\langle ttt\rangle$, so it is $\langle ttt,p\rangle$ with a pair $p$. Its lower interval has 5 elements if $p=tt$, and 6 otherwise. But the lower interval of $\langle uuuv\rangle$ has 7. $\square$
+
+**Corollary 26.5 (decision) [refereed].** An isomorphism $\alpha$ of diagrams is the map of a move (N\*) if and only if $X_0$ and $X_0'$ are admissible\*, and the map of a move (N) if and only if they are admissible.
+
+So, for two given presentations, a finite computation decides whether a single move joins them: list the isomorphisms of the diagrams, and test $X_0,X_0'$ for each. The data $(X_0,X_0',\psi)$ are determined by $\alpha$, but other data may give the same map. For $W=\lbrace1,1,10\rbrace$, $y=\lbrace12\rbrace$, the identity is given by $X=X'=\varnothing$ and by $X=X'=\lbrace1{\cdot}1{\cdot}10\rbrace$.
+
+**Remark 26.6 (the role of (N2)).** A group that is rewritten in one branch may be a proper subgroup of a class in another branch. Then (N2) fails, and the lemmas above do not apply.
+
+**Remark 26.7 (an invariant) [refereed].** Consider the following property of a list of presentations: some presentation in it has realizations $R,S$ and classes $C\in R$, $E\in S$ with $\lvert C\rvert,\lvert E\rvert\ge5$, $C\notin S$, $E\notin R$ and $\lvert C\cap E\rvert\ge2$. It is invariant under (i)–(iv), (B′) and (N) (ANS-352, Section 5.2), and also under (N\*). For (N\*): groups with at least 5 elements are not in $X$, and $\psi$ maps them to groups of the same size, since ranks are preserved. The maps $e_X$ and $c_{X'}$ neither create nor remove such groups, so by (b) corresponding realizations contain corresponding ones. A pair contained in $C$ and in $E$ is not expandable, and by (a) its image is contained in $\psi(C)$ and in $\psi(E)$. So two presentations with isomorphic diagrams, exactly one of which has the property, would show that these moves are not sufficient. No such example is known.
+
+## 27. Rank six
+
+**Method.** For each of the 18 intervals of Section 21, the classes of presentations up to local gluing were found again from the complete list of types (Theorem 9.54), by a program written from the definitions. It examined the types with the numbers of elements and realizations that occur in the table of Section 21. Exactly 18 intervals had more than one class, each had two, and the class sizes agreed with the table. For one representative of each class, all isomorphisms of the diagrams were listed, and Corollary 26.5 was applied. For every isomorphism that satisfies the condition, (a), (b), (c) and $\alpha=c_{X'}\psi e_X$ were also checked directly on all of $D$.
+
+**Result 27.1 (computer-assisted) [refereed].** For each of the 18 intervals a single move (N) joins the two representatives. In the 17 intervals with three realizations, every isomorphism of the diagrams is a move (N); there are 3,532 of them. In the interval with 117 elements (Proposition 9.58), 144 of the 1,440 isomorphisms are moves (N) and 720 are moves (N\*). The other 720 violate (N2).
+
+The intervals are listed by their numbers of elements.
+
+| elements | isomorphisms | moves (N) | $(\lvert X_0\rvert,\lvert X_0'\rvert)$ |
+|---|---|---|---|
+| 117 | 1,440 | 144 | (0,3) |
+| 213, 214, 230, 230 | 16, 96, 192, 192 | all | (2,2), (3,3) |
+| 214, 219, 219 | 96, 1,152, 1,152 | all | (2,2), (3,3), (4,4) |
+| 219, 227, 229, 232, 236, 239, 250, 252, 255, 272 | 4, 4, 12, 96, 16, 24, 192, 96, 96, 96 | all | (2,2) |
+
+No single move (B′) joins the representatives (Section 21). So (N) is not contained in (B′).
+
+**Consequence 27.2 (computer-assisted, conditional).** If the list of types in rank six is complete (Theorem 9.54) and the computations of Section 20.5 are correct, then the moves (i)–(iv), (B′) and (N) connect any two presentations of an interval of rank at most six.
+
+**The interval with 117 elements.** Representatives are $W=\lbrace2,5^2,8^3,11,14^2,17,19\rbrace$, $y=\lbrace10,21,22,28,30\rbrace$ and $W'=\lbrace16^3,33^2,36,37^2,45,54\rbrace$, $y'=\lbrace70,81,82,90\rbrace$. One move (N) has $X=\varnothing$ and $X'=\lbrace16{\cdot}16{\cdot}16,\ 16{\cdot}16{\cdot}16{\cdot}33,\ 16{\cdot}37{\cdot}37\rbrace$. It rewrites the class $16{\cdot}16{\cdot}16{\cdot}33$ of one realization and the class $16{\cdot}37{\cdot}37$ of the other.
+
+**The other 17 intervals.** For an isomorphism with the smallest $\lvert X_0\rvert+\lvert X_0'\rvert$, both groups of $X_0$ are classes $uuv$ of one realization $R$, and both groups of $X_0'$ are classes of $R'$. The other two classes of $R$ and of $R'$ are pairs. After the expansion, $R$ and $R'$ consist of six different pairs each, and $\psi$ matches them. So the change takes place in one branch, which is a Boolean lattice with $2^6$ elements. In the other two branches no class is expanded.
+
+**Table 27.3 [refereed].** One isomorphism for each of the 17 intervals. The expanded classes are listed first.
+
+| elements | $R$ | $R'$ | $\psi$ on the pairs of the expanded classes of $R$ |
+| --- | --- | --- | --- |
+| 213 | 17·17·53, 18·18·32, 13·54, 15·51 | 17·63·63, 65·68·68, 60·90, 75·78 | 17·17→68·68, 17·53→75·78, 18·18→63·63, 18·32→65·68 |
+| 214 | 5·5·170, 24·71·71, 38·156, 123·123 | 1857·1857·12898, 2313·2313·9217, 945·11986, 8761·15667 | 5·5→1857·1857, 5·170→2313·9217, 71·71→2313·2313, 24·71→945·11986 |
+| 214 | 27·27·29, 35·40·40, 32·35, 48·51 | 7·7·34, 10·25·25, 10·22, 16·38 | 27·27→7·34, 27·29→10·22, 40·40→7·7, 35·40→10·25 |
+| 219 | 20·47·47, 25·25·32, 35·35, 38·54 | 2·99·99, 26·74·74, 51·51, 75·75 | 47·47→99·99, 20·47→26·74, 25·25→74·74, 25·32→2·99 |
+| 219 | 11·11·53, 12·25·25, 9·51, 10·24 | 8·8·22, 13·13·19, 18·23, 19·25 | 11·11→8·8, 11·53→13·19, 25·25→13·13, 12·25→19·25 |
+| 219 | 2·22·22, 10·10·30, 6·21, 7·25 | 19·19·31, 21·21·35, 27·45, 32·34 | 22·22→19·19, 2·22→21·35, 10·10→21·21, 10·30→19·31 |
+| 227 | 46·46·110, 66·104·104, 98·98, 130·130 | 75·75·91, 84·127·127, 114·120, 143·143 | 46·46→75·75, 46·110→84·127, 104·104→114·120, 66·104→127·127 |
+| 229 | 57·66·66, 81·81·96, 84·120, 108·108 | 4·4·48, 6·14·14, 12·46, 30·30 | 66·66→14·14, 57·66→4·48, 81·81→4·4, 81·96→6·14 |
+| 230 | 4·27·27, 37·44·44, 14·78, 21·84 | 1207·1207·1916, 2646·2646·5777, 1684·4338, 3376·4815 | 27·27→3376·4815, 4·27→1207·1916, 44·44→1207·1207, 37·44→2646·5777 |
+| 230 | 6·23·23, 16·16·17, 11·20, 15·25 | 29·29·36, 37·37·41, 33·57, 53·53 | 23·23→53·53, 6·23→29·36, 16·16→29·29, 16·17→37·41 |
+| 232 | 1·22·22, 8·8·11, 6·24, 15·21 | 3350·3791·3791, 4201·4201·8410, 2112·5880, 5052·8820 | 22·22→4201·4201, 1·22→2112·5880, 8·8→3791·3791, 8·11→4201·8410 |
+| 236 | 32·32·200, 108·108·110, 154·156, 170·170 | 43·43·135, 54·54·78, 70·143, 116·116 | 32·32→54·54, 32·200→43·135, 108·108→43·43, 108·110→54·78 |
+| 239 | 3·64·64, 74·74·84, 30·111, 57·57 | 846·846·2399, 1831·1831·3945, 2260·4223, 2538·4084 | 64·64→846·846, 3·64→1831·3945, 74·74→1831·1831, 74·84→2538·4084 |
+| 250 | 5·35·35, 18·24·24, 15·44, 22·46 | 8·47·47, 19·19·22, 12·54, 33·48 | 35·35→47·47, 5·35→19·19, 24·24→33·48, 18·24→12·54 |
+| 252 | 26·55·55, 33·47·47, 42·60, 72·76 | 8089·8089·47004, 11324·11324·24264, 17794·51858, 38823·45388 | 55·55→17794·51858, 26·55→8089·8089, 47·47→11324·11324, 33·47→8089·47004 |
+| 255 | 2010·2010·12812, 5997·5997·11244, 1601·6406, 10426·15231 | 3613·3613·11208, 5201·5201·10426, 3210·5604, 9620·15224 | 2010·2010→3613·11208, 2010·12812→5201·5201, 5997·5997→3613·3613, 5997·11244→5201·10426 |
+| 272 | 2·20·20, 8·8·36, 9·19, 32·33 | 26·26·61, 42·62·62, 34·54, 45·51 | 20·20→45·51, 2·20→26·26, 8·8→34·54, 8·36→26·61 |
+
+## 28. Rank seven
+
+**28.1 The 20 pairs of Section 19.** These are the 20 pairs of classes up to local gluing in rank seven that the moves (i)–(iv) did not join in the search of Section 19. Pair 16 is Example 18.1. The pairs 18–20 come from three classes of presentations of one interval.
+
+**Result 28.1 (computer-assisted) [refereed].** None of the 20 pairs is joined by a local gluing. A single move (N) joins 17 of them, all except 3, 12 and 13. A single move (N\*) joins all 20, and every one of the 22,008 isomorphisms of the diagrams is a move (N\*). In the pairs 3, 12, 13 some expanded group $uuv$ has $\mu(u)=3$, so (N1) fails.
+
+The last column gives $X_0$ ; $X_0'$ for one isomorphism. The two presentations of each pair are in the data file of the programs.
+
+| pair | elements | $\lvert D\rvert$ | realizations | isomorphisms | moves (N) | $X_0$ ; $X_0'$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 213 | 233 | 3 | 12 | all | – ; 7·10·10, 9·9·9 |
+| 2 | 330 | 348 | 3 | 1,152 | all | – ; 4·20·20, 11·11·20 |
+| 3 | 309 | 331 | 3 | 1,152 | 0 | – ; 11·11·16, 11·12·12 |
+| 4 | 301 | 333 | 4 | 192 | all | – ; 8·8·11, 11·11·11 |
+| 5 | 332 | 350 | 3 | 6,912 | all | – ; 8·18·18, 12·12·18 |
+| 6 | 244 | 262 | 3 | 1,440 | all | – ; 3·3·22, 12·22·22 |
+| 7 | 254 | 268 | 3 | 240 | all | – ; 8·8·11, 11·11·11 |
+| 8 | 345 | 381 | 4 | 4,608 | all | – ; 2·22·22, 13·13·20 |
+| 9 | 298 | 318 | 3 | 2,880 | all | – ; 13·22·22, 15·21·21 |
+| 10 | 288 | 302 | 3 | 576 | all | – ; 4·16·16, 12·12·12 |
+| 11 | 284 | 302 | 3 | 1,152 | all | 15·15·18, 15·21·21 ; – |
+| 12 | 300 | 333 | 4 | 12 | 0 | – ; 8·19·19, 13·13·20 |
+| 13 | 356 | 395 | 4 | 12 | 0 | – ; 5·5·6, 6·6·9 |
+| 14 | 233 | 253 | 3 | 144 | all | – ; 8·8·9, 9·9·11 |
+| 15 | 254 | 274 | 3 | 12 | all | – ; 6·6·9, 6·11·11 |
+| 16 (Example 18.1) | 266 | 284 | 3 | 144 | all | – ; 1·9·9, 1·13·13 |
+| 17 | 249 | 269 | 3 | 1,152 | all | – ; 3·3·11, 9·11·11 |
+| 18 | 220 | 238 | 3 | 72 | all | – ; 8·11·11, 10·10·10 |
+| 19 | 220 | 238 | 3 | 72 | all | 1·1·14 ; 3·3·3 |
+| 20 | 220 | 238 | 3 | 72 | all | 6·6·11, 8·11·11 ; – |
+
+A single move (B′) also joins each of these 20 pairs, as stated in Section 19. We confirmed this with a new program **[not refereed]**.
+
+**28.2 A sample.** The list of types of rank seven with an unprotected element of type $\Delta$ (Theorem 9.61) contains 821,612 sets of types with the same value of an invariant of the interval. About 2.9% of the sets, chosen at random, were split into classes up to local gluing. The number is approximate, because one of three runs was stopped by a time limit. In 13 of these sets there were two classes, and in the others one.
+
+**Result 28.2 (computer-assisted) [not refereed, except the set 1].** In each of the 13 sets a single move (N\*) joins the two classes, and every isomorphism of the diagrams between the representatives is a move (N\*). A single move (N) joins 7 of them, and a single move (B′) joins 12.
+
+"Common classes" is the number of classes that lie in all realizations, for the two sides.
+
+| set | $\lvert D\rvert$ | realizations | common classes | isomorphisms | moves (N) | single (B′) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 558 | 4 | 0, 0 | 48 | all | no |
+| 2 | 414 | 4 | 0, 0 | 1,440 | all | yes |
+| 3 | 273 | 4 | 1, 1 | 1 | all | yes |
+| 4 | 384 | 4 | 2, 1 | 4 | all | yes |
+| 5 | 240 | 3 | 1, 2 | 2 | all | yes |
+| 6 | 264 | 4 | 1, 1 | 2 | all | yes |
+| 7 | 416 | 4 | 2, 1 | 48 | 16 | yes |
+| 8 | 460 | 5 | 2, 1 | 2 | 0 | yes |
+| 9 | 240 | 3 | 3, 2 | 4 | 0 | yes |
+| 10 | 412 | 5 | 2, 1 | 4 | 0 | yes |
+| 11 | 432 | 4 | 2, 1 | 8 | 0 | yes |
+| 12 | 240 | 4 | 1, 1 | 1 | 0 | yes |
+| 13 | 174 | 2 | 2, 2 | 2 | 0 | yes |
+
+**The set 1 (528 elements) [refereed].** Representatives are $W=\lbrace32,35^2,73^2,76,152^3,190,266,272\rbrace$, $y=\lbrace108,298,304,342,456\rbrace$ and $W'=\lbrace20,26^2,35^2,40,41^3,42,51,72\rbrace$, $y'=\lbrace61,82,92,112,123\rbrace$. All 48 isomorphisms are moves (N), for example with $X=\lbrace35{\cdot}35{\cdot}272,\ 73{\cdot}73{\cdot}152\rbrace$ and $X'=\lbrace26{\cdot}26{\cdot}40,\ 35{\cdot}35{\cdot}42\rbrace$. No single move (B′) joins the representatives. The following argument is from ANS-354. The group $g=35{\cdot}35{\cdot}272$ is a class of one realization. Another realization contains $35{\cdot}73{\cdot}76{\cdot}272$, which overlaps $g$, but does not contain $g$. If $g$ were contained in a class of a unit $U$, then (U1) for the first realization would give $g\in U$, and (U1) for the second would give $g$ as a class of the second. So $g$ lies in no class of a unit, and a move (B′) would map $\langle g\rangle$ to a simple element. None of the 48 isomorphisms does this. This excludes a single move. Chains of the moves (i)–(iv) and (B′) were not examined.
+
+In all pairs of this section, (N) and (B′) together are sufficient: no pair needs (N\*). Nothing is claimed about the rest of the list, or about types of rank seven outside it.
+
+**28.3 Random tests [not refereed].** Lemmas 25.4 and 25.5 were tested on 3,693 admissible\* sets of random pairs, 1,138 of them not admissible, without a failure. When (A) or (B) was dropped (2,683 sets), and when (N2) was dropped (996 sets), the conclusion failed in every case. Among isomorphisms of random diagrams, 100,051 had admissible\* sets $X_0,X_0'$, not both empty, and all of them were expansions as in Definition 25.3. Of 12,689 isomorphisms with expandable groups for which (A), (B) or (N2) fails, none had the form $c_{X'}\psi e_X$. This suggests that the conditions are also necessary for this form; we have not proved it.
+
+In 130 random pairs of presentations (at most 10 elements in $W$, at least two realizations) with isomorphic diagrams and not joined by a local gluing, 124 are joined by a single move (N\*). In the other 6 a group $uuuu$ is exchanged for two groups, and a single move (B′) joins them.
+
+## 29. A common form of (N\*) and (B′)
+
+The referee read a working note on this section (`moveG.md`, ANS-356). The theorem on the combined move was **wrong in the first version**. The definition below contains the referee's correction; see Remark 29.4.
+
+**A further shape.** Rule R2 of [P5] with $k=4$ rewrites $u^4$ as $\lbrace u^2,u^3\rbrace$. One can add to Definition 25.1
+
+| shape | $g$ | $\varepsilon(g)$ | rewriting in [P5, Definition 1.0′] |
+|---|---|---|---|
+| T4a | $uuuu$ | $\lbrace uu,uuu\rbrace$ | step (1), $k=4$, $\varepsilon=0$ |
+
+with conditions (A), (B), (N2) as in Definition 25.2; for T4a, (A) says that every other member of $R$ contains $u$ at most once.
+
+**Proposition 29.1 [refereed].** The results of Sections 25 and 26 on (N\*) remain true if groups of shape T4a are allowed.
+
+*What changes in the proofs.* The elements below $\langle u^4\rangle$ are $\varnothing,\langle u^2\rangle,\langle u^3\rangle,\langle u^2,u^2\rangle,\langle u^4\rangle$, and those below $\langle u^2,u^3\rangle$ are the same with $\langle u^2,u^3\rangle$ in place of $\langle u^4\rangle$. So replacing the member $u^4$ is an order isomorphism that fixes all other elements. By (A), no other member of $R$ contains $u^2$, so it extends by the identity to ${\downarrow}R$. The family $\lbrace u^2,u^3\rbrace$ determines $u^4$ and is not the expansion of a group of another shape. The groups $u^2$ and $u^3$ are not in $X$: $u^2$ is not expandable, and $u^3\in X$ below the class $u^4$ would contradict (N2). In the converse (Corollary 26.5), the simple image of a class $u^3v$ could now have shape T4a. This is impossible, because there are 7 elements below $\langle u^3v\rangle$ and 5 below $\langle t^4\rangle$. The referee found that this last case was missing and supplied the argument. $\square$
+
+The group $u^4v$ cannot be added in this way **[refereed]**: the only isomorphism ${\downarrow}\langle u^4v\rangle\to{\downarrow}\langle u^2,u^3v\rangle$ maps $\langle u^2,u^2v\rangle$ to $\langle u^3v\rangle$, so it does not only replace the top member [P5, Theorem 5.2].
+
+**Definition 29.2 (move (R)).** Let $X,X'$ be admissible\*, with T4a allowed. The families $e_X(R)$, with the families $e_X(D)$ below them and the equivalence carried over from $D$ (that is, $e_X(f)\approx e_X(g)$ if and only if $f\approx g$), form the *rewritten system* of $X$. Systems of units, core groups and $k^K$ are defined for it as in Definition 19.1, with the members of $e_X(R)$ in place of the classes of $R$. A move (R) consists of $X$, $X'$, systems of units $U_j$, $U'_j$ of the two rewritten systems, order isomorphisms $a_j\colon{\downarrow}U_j\to{\downarrow}U'_j$ and a bijection $\psi$ of the core groups, such that (a) and (b) of Definition 19.2 hold for the rewritten systems and, with $\Phi(k)=\psi(k^K)+\sum_ja_j(k|_{U_j})$,
+
+- ($\mathrm c_{\mathrm{full}}$) $k\approx l\iff\Phi(k)\approx'\Phi(l)$ for **all** $k,l\in e_X(D)$ that are not rewritten realizations.
+
+Its map is $\alpha=c_{X'}\circ\Phi\circ e_X$. Without units it is a move (N\*). With $X=X'=\varnothing$ it is a move (B′): there, (c) of Definition 19.2 implies ($\mathrm c_{\mathrm{full}}$) by the proof of Theorem 19.3.
+
+**Theorem 29.3 (corrected by the referee, ANS-356).** The map of a move (R) is an isomorphism of diagrams. So it induces an isomorphism of the intervals that preserves all marks.
+
+*Proof.* Steps 1–3 of the proof of Theorem 19.3 use only packing, overlap, (U1), (a) and (b). So they hold for the rewritten systems: $\Phi$ is an order isomorphism $e_X(D)\to e_{X'}(D')$ that maps rewritten realizations to rewritten realizations. The realizations form one equivalence class, and no other family is equivalent to a realization; this carries over to the rewritten systems. For all other pairs of families, ($\mathrm c_{\mathrm{full}}$) says that $\Phi$ preserves and reflects the equivalence. The maps $e_X$ and $e_{X'}$ are order isomorphisms by Lemmas 25.4, 25.5 and Proposition 29.1, and they respect the equivalences by definition. The marks are preserved by Theorem 9.49. $\square$
+
+**Remark 29.4 (the error in the first version) [refereed].** The first version required (c) of Definition 19.2 only, that is, the condition in ($\mathrm c_{\mathrm{full}}$) only for families whose restriction to each unit is $\varnothing$ or the whole unit. This is not enough. The proof of Theorem 19.3 removes common subfamilies from equivalent families, and this can fail for the equivalence carried over by $e_X$. The referee's counterexample is $W=\lbrace27,30^2,33^2,37^2\rbrace$, $y=\lbrace60,74,93\rbrace$ on both sides, with
+$$X=X'=\lbrace30{\cdot}30{\cdot}33,\ 27{\cdot}33{\cdot}33\rbrace .$$
+The rewritten realizations are $\lbrace p,q,s,r\rbrace$ and $\lbrace p,q,t,r\rbrace$ with $p=27{\cdot}33$, $q=30^2$, $r=37^2$, $s=30{\cdot}33$, $t=33^2$. The family $\lbrace p,r\rbrace$ is a unit. Exchange $p$ and $r$, and fix $q,s,t$. All conditions of the first version hold. But $\lbrace p,q,s\rbrace\approx\lbrace p,q,t\rbrace$, while the images $\lbrace r,q,s\rbrace$ and $\lbrace r,q,t\rbrace$ are not equivalent.
+
+**Example 29.5 (an isomorphism that is a move (R), but neither (N\*) nor (B′)) [refereed].** Let
+$$W=\lbrace27,30^2,33^2,37^4\rbrace,\ y=\lbrace60,93,148\rbrace,\qquad W'=\lbrace1^5,6,8^2,10^2\rbrace,\ y'=\lbrace2,3,16,26\rbrace .$$
+Take $X=\lbrace27{\cdot}33{\cdot}33,\ 30{\cdot}30{\cdot}33,\ 37^4\rbrace$, $X'=\lbrace6{\cdot}10{\cdot}10,\ 8{\cdot}8{\cdot}10\rbrace$, and the units $\lbrace37^2,37^3\rbrace$ and $\lbrace1^2,1^3\rbrace$. Let $\psi$ map $27{\cdot}33\mapsto6{\cdot}10$, $30^2\mapsto8^2$, $30{\cdot}33\mapsto10^2$, $33^2\mapsto8{\cdot}10$, and let $a$ map $\langle37^2\rangle\mapsto\langle1^2\rangle$, $\langle37^3\rangle\mapsto\langle1^2,1^2\rangle$, $\langle37^2,37^2\rangle\mapsto\langle1^3\rangle$. This is a move (R). It is not a move (N\*): $37^3$ is mapped to a family with two members, so it would have to be expanded, but it lies below the class $37^4$, against (N2). It is not a move (B′): $27{\cdot}33{\cdot}33$ is also mapped to a family with two members, so it would have to lie in a unit, but this class overlaps the class $27{\cdot}33$ of the other realization, against (U1). Another isomorphism between the same two diagrams is a single move (N\*), with T4a allowed (4 of the 8 isomorphisms; none without T4a).
+
+**Example 29.6 (computer-assisted) [not refereed].** Multiply the values of the representatives $W=\lbrace13,15,17^2,18^2,32,51,53,54\rbrace$, $y=\lbrace66,67,68,87\rbrace$ and $W'=\lbrace17,60,63^2,65,68^2,75,78,90\rbrace$, $y'=\lbrace143,150,153,201\rbrace$ of the interval with 213 elements by 1000. Add $1,1,1,1,10$ to $W$ and $14$ to $y$, and add $1,1,1,1,1,10$ to $W'$ and $2,13$ to $y'$. The diagrams of the new pairs have 16 isomorphisms. All of them are moves (R) in the sense of Definition 29.2 (($\mathrm c_{\mathrm{full}}$) was tested directly), and none is a move (N\*) or (B′). The two pairs are still joined by a chain, (N) on one part and (B′) on the other, because the added part is independent of the rest.
+
+## 30. What is open
+
+1. **Sufficiency in every rank.** Question 9.35 is not answered. We do not know whether the moves (i)–(iv), (B′) and (N\*) connect all presentations with isomorphic diagrams, and we have no counterexample. The same is true with (R) in place of (B′) and (N\*). By Theorem 26.2, only isomorphisms for which $X_0$ or $X_0'$ is not admissible\* remain to be treated. On each branch an isomorphism is known: by [P5, Theorem 1.2] it is, after passing to normal forms, a gluing composed with automorphisms of nine kinds of small components. It is not known how to choose the normal forms consistently in all branches.
+2. **Whether (R) connects more presentations.** We know no two presentations that are joined by a move (R) but by no chain of (i)–(iv), (B′) and (N\*). A move (R) can be divided into a move (N\*) and a move (B′) only if a suitable intermediate pair $(W'',y'')$ exists, and we do not know when it does.
+3. **What (N\*), as defined in Section 25, does not cover.**
+   - Isomorphisms for which (N2) fails, such as 720 of the 1,440 in the case with 117 elements. In the rank-seven comparison of item 5, all but one pair admit a single move (N\*) or (B′) **[not refereed]**; Example 29.6 gives a further failure of connection by either single move, but its presentations are joined by a chain. The exceptional rank-seven pair **[not refereed]** is $W=\lbrace5,18^4,31^6\rbrace$, $y=\lbrace36,54,62,111\rbrace$ and $W'=\lbrace5,18^4,31^5\rbrace$, $y'=\lbrace36,54,142\rbrace$. Here the diagrams have only one isomorphism. The two pairs are joined by a replacement (ii) at the class $18{\cdot}31^4$, which lies in all realizations.
+   - Rule R2 with $k=4$, that is, groups $u^4$ and $u^4v$. If such a class belongs to a unit, (B′) applies. For $u^4$ see also Section 29.
+   - The automorphisms of the exceptional components of [P5, Theorem 1.2].
+4. **A possible strategy (ANS-352, Section 5.4; conjectural).** Let $\delta(\alpha)=\lvert X_0\rvert+\lvert X_0'\rvert$. If $\delta(\alpha)=0$, then $\alpha$ is a local gluing (Corollary 26.3). It would be enough to show that, whenever $\delta(\alpha)>0$, finitely many moves change one presentation so that $\delta$ decreases. The groups cannot be corrected one at a time: the smallest value of $\delta$ between the two classes is 4 for the 17 intervals of Table 27.3, and 3 for the interval with 117 elements. If the list of types is complete, there are no other classes of presentations of these intervals.
+5. **Rank seven.** Section 28.2 covers about 2.9% of the list. The whole list was compared afterwards **[not refereed]**: among the types with an unprotected element of type $\Delta$ there are 482 pairs of classes up to local gluing with isomorphic diagrams. Of these, 481 are joined by a single move (N\*) or (B′), and one, the exception in item 3, by a replacement (ii). Types of rank seven without such an element were not compared.
+6. **Dependence.** Consequence 27.2 depends on Theorem 9.54 and Section 20.5. The use of these results for Question 9.35 depends on Theorem 9.84.
+
+## 31. Sources and programs
+
+**Correspondence with the refereed text** (`moves25b.md`, read for ANS-354).
+
+| here | refereed text |
+|---|---|
+| Definitions 25.1–25.3 | Definitions 2.1–2.3, 6.1, Remark 6.2 |
+| Lemma 25.4 | Lemma 6.3 (for (N): Lemma 3.1) |
+| Lemma 25.5 | Lemma 6.4 with Lemma 3.2 |
+| Proposition 25.6, Theorem 25.7 | Proposition 3.3, Theorem 3.4, extended by Theorem 6.5 |
+| Lemma 26.1, Theorem 26.2, Corollary 26.3 | Lemma 4.1, Theorem 4.2, Corollary 4.3, extended by Theorem 6.5 |
+| Lemma 26.4, Corollary 26.5 | Lemma 4.4, Corollary 4.5, Proposition 6.6 |
+| Remark 26.7 | Remark 6.7 |
+| Section 27 | Section 5 |
+| Section 28 | Sections 7 and 6.4 |
+| Section 29 (except Example 29.6) | `moveG.md`, Proposition 1.3, Remark 1.4, Section 2, Example 4.1, as corrected in ANS-356 |
+
+**What the referee repeated.** With independent programs: the 36 representatives of Section 27 and all 120 presentations in their classes; all isomorphisms of Result 27.1; all isomorphisms of Result 28.1; the set 1 of Section 28.2, including its units. Not repeated: the search over the complete list in rank six, the other 12 sets of Section 28.2, the random tests, and the moves (B′) for the 20 pairs.
+
+**A corrected error.** In the first version read by the referee, 13 of the 120 presentations in rank six were not reduced and sum-free. The program that chose the integers did not test this. ANS-352 found the error. All of them were replaced, and the programs now reject such pairs. The numbers in Section 27 refer to the corrected presentations.
+
+**Programs.** `lib.py` (diagrams and their isomorphisms), `moveN.py` (Definitions 25.1–25.3, the sets $X_0,X_0'$), `strict.py`, `fix18.py`, `fix13.py`, `recls.py` (representatives in ranks six and seven, classes in rank six), `runpairs.py` (Results 27.1, 28.1, 28.2), `sixpairs.py` (the form of the change in the 17 intervals), `units.py`, `nob.py` (moves (B′)), `randtest.py`, `pairtest2.py`, `u4.py` (Section 28.3), `combo.py`, `cfull.py` (Section 29).
