@@ -1,0 +1,72 @@
+{
+  "frozen_sha256": "ba6ab74306e3b32f7c61a17c1ea0c7cc9286d2b8e20aecff684de7147ad70203",
+  "local_map_states": 12,
+  "local_map_order_comparisons": 144,
+  "two_index_abstract_system_family_counts": [
+    135,
+    45,
+    48,
+    135
+  ],
+  "example_38_4": {
+    "A": {
+      "content": 23,
+      "rank": 16,
+      "realizations": 2,
+      "groups": 66,
+      "branch_sizes": [
+        187500,
+        328125
+      ],
+      "branch_intersection_families": 2,
+      "families": 515623
+    },
+    "B": {
+      "content": 24,
+      "rank": 16,
+      "realizations": 2,
+      "groups": 62,
+      "branch_sizes": [
+        187500,
+        328125
+      ],
+      "branch_intersection_families": 2,
+      "families": 515623
+    }
+  },
+  "example_38_8": {
+    "A": {
+      "content": 15,
+      "rank": 11,
+      "realizations": 2,
+      "groups": 26,
+      "branch_sizes": [
+        2100,
+        2100
+      ],
+      "families": 3864,
+      "interval_elements": 3612
+    },
+    "B": {
+      "content": 17,
+      "rank": 11,
+      "realizations": 2,
+      "groups": 22,
+      "branch_sizes": [
+        2100,
+        2100
+      ],
+      "families": 3864,
+      "interval_elements": 3612
+    }
+  },
+  "elapsed_seconds": 0.18,
+  "prior_logs_audited_not_rerun": {
+    "ANS386_cover_incidences": 4809374,
+    "ANS386_families": 515623,
+    "ANS387_systems": 666,
+    "ANS387_cover_incidences": 247719,
+    "ANS387_full_example_family_comparison": 515623
+  },
+  "status": "PASS"
+}

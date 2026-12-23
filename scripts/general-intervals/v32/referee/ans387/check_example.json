@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "rewritten_groups": [
+    64,
+    62
+  ],
+  "kernel_groups": [
+    60,
+    60
+  ],
+  "kernel_lower_families_checked": 182,
+  "original_families_compared": 515623,
+  "L1_L2_and_target_conditions": true,
+  "admissibility": true,
+  "agrees_with_ANS386_map_everywhere": true,
+  "reused_equivalence_logs_have_only_top_collision": true,
+  "elapsed_seconds": 1.246
+}

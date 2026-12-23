@@ -1,0 +1,13 @@
+('L1', 'mixed', 'NOT iso') 235
+('L1', 'same', 'NOT iso') 66
+('L2a', 'mixed', 'NOT iso') 153
+('L2a', 'mixed', 'iso') 64
+('L2b', 'mixed', 'NOT iso') 48
+('L2b', 'mixed', 'iso') 9
+('ok', 'mixed', 'iso') 1270
+('ok', 'same', 'iso') 12
+L1 301
+L2a 217
+L2b 57
+ok 1282
+ok with xx outside G 478

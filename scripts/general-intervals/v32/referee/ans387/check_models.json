@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "statistics": {
+    "cover_incidences": 247719,
+    "systems": 666,
+    "families": 72751,
+    "two_slot_systems": 21,
+    "full_target_clause": 613,
+    "one_slot_systems": 645,
+    "over_cap": 97,
+    "target_clause_fails": 53,
+    "source_condition_rejects": 58
+  },
+  "local_table_states": 12,
+  "negative_control_union_isomorphic": true,
+  "negative_control_prescribed_realizations_not_mapped": true,
+  "missing_unit_map_hypothesis_counterexample": true,
+  "elapsed_seconds": 0.725
+}
