@@ -1,0 +1,53 @@
+{
+  "families": 4,
+  "rewritten_source_units": [
+    [
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        3
+      ]
+    ]
+  ],
+  "rewritten_target_units": [
+    [
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        3
+      ]
+    ]
+  ],
+  "rewritten_map": "identity",
+  "smallest_required_system": []
+}

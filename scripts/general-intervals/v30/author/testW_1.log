@@ -1,0 +1,9 @@
+5100 maps
+3187 pairs
+31 skipped
+469 ('units', False, "X,X' both nonempty", True, 'Q_U', False, "single (B')", False)
+5840 ('units', False, "X,X' both nonempty", True, 'Q_U', False, "single (B')", True)
+426 ('units', True, "X,X' both nonempty", False, 'Q_U', True, "single (B')", True)
+104 ('units', True, "X,X' both nonempty", True, 'Q_U', False, "single (B')", False)
+672 ('units', True, "X,X' both nonempty", True, 'Q_U', False, "single (B')", True)
+counterexamples 0

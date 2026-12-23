@@ -1,0 +1,13 @@
+3889 presentations
+525 ('L', 'T2T3aT3b', 'with units', "single (B')", True, 'ok', 'realizations>1', False)
+10349 ('L', 'T2T4a', 'with units', "single (B')", True, 'ok', 'realizations>1', False)
+1714 ('L', 'T2T4a', 'without units', "single (B')", True, 'ok', 'realizations>1', False)
+6866 ('L', 'T3aT3b', 'with units', "single (B')", True, 'ok', 'realizations>1', False)
+14 ('L', 'T3aT3b', 'without units', "single (B')", True, 'ok', 'realizations>1', False)
+1716 ('L', 'T3aT4a', 'with units', "single (B')", True, 'ok', 'realizations>1', False)
+193 ('L', 'T3aT4a', 'without units', "single (B')", True, 'ok', 'realizations>1', False)
+62685 ('L', 'T4a', 'with units', "single (B')", True, 'ok', 'realizations>1', False)
+22 ('L', 'T4a', 'with units', "single (B')", True, 'ok', 'realizations>1', True)
+12752 ('L', 'T4a', 'without units', "single (B')", True, 'ok', 'realizations>1', False)
+11 ('L', 'T4a', 'without units', "single (B')", True, 'ok', 'realizations>1', True)
+not (B') 0

@@ -1,0 +1,67 @@
+[
+  {
+    "rec": 223,
+    "key": "(546187, 546195)",
+    "families": 208,
+    "all_isomorphisms": 8,
+    "Nstar": 4,
+    "non_R": 4,
+    "admissible_sets": [
+      4,
+      8
+    ],
+    "certified_unit_obstructions": 128
+  },
+  {
+    "rec": 370,
+    "key": "(1130150, 1130151)",
+    "families": 156,
+    "all_isomorphisms": 2,
+    "Nstar": 1,
+    "non_R": 1,
+    "admissible_sets": [
+      8,
+      4
+    ],
+    "certified_unit_obstructions": 32
+  },
+  {
+    "rec": 188,
+    "key": "(442314, 442331)",
+    "families": 208,
+    "all_isomorphisms": 4,
+    "Nstar": 2,
+    "non_R": 2,
+    "admissible_sets": [
+      4,
+      8
+    ],
+    "certified_unit_obstructions": 64
+  },
+  {
+    "rec": 315,
+    "key": "(2648902, 2648903)",
+    "families": 138,
+    "all_isomorphisms": 1,
+    "Nstar": 0,
+    "non_R": 1,
+    "admissible_sets": [
+      2,
+      2
+    ],
+    "certified_unit_obstructions": 4
+  },
+  {
+    "rec": 417,
+    "key": "(1338248, 1338249)",
+    "families": 156,
+    "all_isomorphisms": 4,
+    "Nstar": 2,
+    "non_R": 2,
+    "admissible_sets": [
+      8,
+      4
+    ],
+    "certified_unit_obstructions": 64
+  }
+]

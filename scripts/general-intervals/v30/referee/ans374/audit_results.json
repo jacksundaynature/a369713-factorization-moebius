@@ -1,0 +1,106 @@
+{
+  "testW_census": [
+    {
+      "log": "testW_C2b.log",
+      "directed_pairs": 78,
+      "maps": 196,
+      "skipped_directed_pairs": 24,
+      "both_sides_units_Q": 36,
+      "both_sides_units_Q_meeting": 16
+    },
+    {
+      "log": "testW_C3.log",
+      "directed_pairs": 80,
+      "maps": 208,
+      "skipped_directed_pairs": 34,
+      "both_sides_units_Q": 0,
+      "both_sides_units_Q_meeting": 0
+    },
+    {
+      "log": "testW_C4.log",
+      "directed_pairs": 88,
+      "maps": 226,
+      "skipped_directed_pairs": 32,
+      "both_sides_units_Q": 0,
+      "both_sides_units_Q_meeting": 0
+    }
+  ],
+  "testW_random_pairs": 3187,
+  "testV": [
+    {
+      "pairs": 4931,
+      "Nstar": 7548,
+      "Bprime_recognized_after_Nstar_failure": 14,
+      "none_recognized": 308,
+      "skipped_more_than_12_admissible_sets": 49,
+      "R_after_failed_recognition": 8
+    },
+    {
+      "pairs": 4919,
+      "Nstar": 7512,
+      "Bprime_recognized_after_Nstar_failure": 12,
+      "none_recognized": 277,
+      "skipped_more_than_12_admissible_sets": 65,
+      "R_after_failed_recognition": 6
+    },
+    {
+      "pairs": 4810,
+      "Nstar": 7427,
+      "Bprime_recognized_after_Nstar_failure": 10,
+      "none_recognized": 289,
+      "skipped_more_than_12_admissible_sets": 58,
+      "R_after_failed_recognition": 2
+    },
+    {
+      "pairs": 4847,
+      "Nstar": 7399,
+      "Bprime_recognized_after_Nstar_failure": 28,
+      "none_recognized": 266,
+      "skipped_more_than_12_admissible_sets": 49,
+      "R_after_failed_recognition": 12
+    }
+  ],
+  "testU_final_run": {
+    "moves with Q": 110,
+    "(\"alpha' is (N*)\", True)": 117
+  },
+  "F4": {
+    "census_pairs": 951,
+    "random_pairs": 40941,
+    "cases": 34080,
+    "equivalence_preserved": 33901
+  },
+  "testR_totals": {
+    "pairs": 10097,
+    "N*": 15427,
+    "R": 1072,
+    "flip * single": 3468,
+    "UNEXPLAINED": 272
+  },
+  "testR2": [
+    {
+      "pairs": 2666,
+      "unrecognized": 71,
+      "power_form": 67,
+      "other_form": 4
+    },
+    {
+      "pairs": 2507,
+      "unrecognized": 46,
+      "power_form": 46,
+      "other_form": 0
+    },
+    {
+      "pairs": 2756,
+      "unrecognized": 100,
+      "power_form": 100,
+      "other_form": 0
+    },
+    {
+      "pairs": 2643,
+      "unrecognized": 75,
+      "power_form": 67,
+      "other_form": 8
+    }
+  ]
+}

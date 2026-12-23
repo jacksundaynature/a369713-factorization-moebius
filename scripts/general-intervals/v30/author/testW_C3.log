@@ -1,0 +1,12 @@
+208 maps
+80 pairs
+34 skipped
+182 ('units', False, 'a unit meets an expansion', False, "X,X' both nonempty", False, 'Q_U', True, "single (B')", True)
+28 ('units', False, 'a unit meets an expansion', False, "X,X' both nonempty", True, 'Q_U', False, "single (B')", False)
+228 ('units', False, 'a unit meets an expansion', False, "X,X' both nonempty", True, 'Q_U', False, "single (B')", True)
+6 ('units', False, 'a unit meets an expansion', False, "X,X' both nonempty", True, 'Q_U', True, "single (B')", True)
+156 ('units', True, 'a unit meets an expansion', False, "X,X' both nonempty", False, 'Q_U', True, "single (B')", True)
+20 ('units', True, 'a unit meets an expansion', False, "X,X' both nonempty", True, 'Q_U', False, "single (B')", False)
+376 ('units', True, 'a unit meets an expansion', False, "X,X' both nonempty", True, 'Q_U', False, "single (B')", True)
+8 ('units', True, 'a unit meets an expansion', True, "X,X' both nonempty", True, 'Q_U', False, "single (B')", False)
+counterexamples 0

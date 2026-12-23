@@ -1,0 +1,9 @@
+65 pairs
+17 skipped
+2 ('ordinary', 'bprime', False, 'crit', False, 'U2')
+11 ('ordinary', 'bprime', False, 'crit', False, 'occurrence')
+190 ('ordinary', 'bprime', True, 'crit', True, 'ok')
+72 ('rewritten', 'bprime', False, 'crit', False, 'U2')
+2557 ('rewritten', 'bprime', False, 'crit', False, 'occurrence')
+1156 ('rewritten', 'bprime', True, 'crit', True, 'ok')
+disagreements 0

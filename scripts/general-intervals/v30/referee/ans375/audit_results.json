@@ -1,0 +1,87 @@
+{
+  "testX_C1.log": {
+    "pairs": 482,
+    "exceptions": 0,
+    "moves": 207,
+    "rows": [
+      [
+        false,
+        null,
+        false,
+        false,
+        82
+      ],
+      [
+        true,
+        false,
+        true,
+        true,
+        55
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        41
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        29
+      ]
+    ],
+    "edge_unit": 21,
+    "edge_nonunit": 16,
+    "square_unit": 0,
+    "square_nonunit": 2
+  },
+  "testX_1.log": {
+    "pairs": 14562,
+    "exceptions": 0,
+    "moves": 8186,
+    "rows": [
+      [
+        false,
+        null,
+        false,
+        false,
+        146
+      ],
+      [
+        true,
+        false,
+        true,
+        true,
+        485
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        42
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        7513
+      ]
+    ],
+    "edge_unit": 5508,
+    "edge_nonunit": 3,
+    "square_unit": 1837,
+    "square_nonunit": 39
+  },
+  "census_input_comparisons": 482,
+  "combined_component_counts": {
+    "edge_unit": 5529,
+    "edge_nonunit": 19,
+    "square_unit": 1837,
+    "square_nonunit": 41
+  }
+}
