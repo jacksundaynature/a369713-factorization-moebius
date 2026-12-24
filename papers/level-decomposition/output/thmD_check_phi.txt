@@ -1,0 +1,2 @@
+$ python3 thmD_check_phi.py 15
+P checked 174 mismatch 0 max |Kj^-1|/4^(Phi(P)-Phi(X)) 1.0

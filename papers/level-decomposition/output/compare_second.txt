@@ -1,0 +1,10 @@
+$ python3 compare_second.py
+k=3 nu=-3 sum|p_i|=5 A=13  sum|p_i|/A=3.85e-01  |nu|/sum|p_i|=6.00e-01  agree: True
+k=4 nu=-8 sum|p_i|=30 A=198  sum|p_i|/A=1.52e-01  |nu|/sum|p_i|=2.67e-01  agree: True
+k=5 nu=-18 sum|p_i|=284 A=3912  sum|p_i|/A=7.26e-02  |nu|/sum|p_i|=6.34e-02  agree: True
+k=6 nu=-4 sum|p_i|=3524 A=113218  sum|p_i|/A=3.11e-02  |nu|/sum|p_i|=1.14e-03  agree: True
+k=7 nu=344 sum|p_i|=54836 A=4391144  sum|p_i|/A=1.25e-02  |nu|/sum|p_i|=6.27e-03  agree: True
+k=8 nu=3250 sum|p_i|=1036728 A=217491232  sum|p_i|/A=4.77e-03  |nu|/sum|p_i|=3.13e-03  agree: True
+k=9 nu=20880 sum|p_i|=23110050 A=13219291708  sum|p_i|/A=1.75e-03  |nu|/sum|p_i|=9.04e-04  agree: True
+k=10 nu=117708 sum|p_i|=596948774 A=965850672968  sum|p_i|/A=6.18e-04  |nu|/sum|p_i|=1.97e-04  agree: True
+values of k with a disagreement: 0

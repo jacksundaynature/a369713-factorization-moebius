@@ -1,0 +1,8 @@
+$ python3 second.py 6 ctrl1
+k=6 ctrl1 sum p=68 A=110236 sum|p_i|=2212 level states=152 t=0.0s
+  p_i  [0, 0, 29, -461, 1111, -611]
+  A_i  [0, 0, 65, 4043, 36383, 69745]
+$ python3 second.py 6 ctrl2
+k=6 ctrl2 sum p=0 A=28370 sum|p_i|=1006 level states=152 t=0.0s
+  p_i  [0, -7, 99, -333, 404, -163]
+  A_i  [0, 17, 657, 5271, 12990, 9435]

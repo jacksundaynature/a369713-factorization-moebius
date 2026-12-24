@@ -1,0 +1,2 @@
+$ python3 selfcheck_P2.py
+pairs 27236 max |Kinv|/4^dPhi 1.0 A<|w| violations 0

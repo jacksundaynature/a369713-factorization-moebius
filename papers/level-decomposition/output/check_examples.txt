@@ -1,0 +1,9 @@
+$ python3 check_examples.py
+1. down-closed families: 20 value: frequency {-2: 1, -1: 6, 0: 11, 1: 2}
+2. K^-1({(7,6)},{(r,6)}), r=7..1: [1, -1, 1, -1, 1, -1, 1]
+3a. refinement steps, N<=4: 66 violations 0 drops of Theta' {'x-ray': [1, 2, 3], 'y-ray': [1]}
+3b. first split (3N,3N)->{Nx,Ny}, N=1..4: (c, drop) [(1, 2), (1, 1), (1, 1), (1, 1)]
+3c. blue decrements {(a,b)}->{(a,b-1)}, a<=6, 3<=b<=10: 48 with c=1 and drop 2: 48
+4. f(n), n=1..9: [1, 1, 1, 2, 4, 11, 33, 116, 435]  control with multiplicity: [1, 1, 1, 3, 6, 24]
+5. w(x^r y^s) for r,s<=3 all equal to 1: True  w(y^n), n<=6: [1, 1, 1, 1, 1, 1, 1]
+6. c(UV,empty) = 1  w(UV) = 1  w(W) = -1  w(W^2) = 0  w(UW^2) = -1

@@ -1,0 +1,23 @@
+Recorded run of programs/run_all.py, Python 3.9.6, started 2026-12-24 11:15 JST
+check_examples                 exit 0  0.0 s
+thin_trace                     exit 0  0.2 s
+lemma_levelj                   exit 0  0.6 s
+control_levelj_consecutive     exit 0  0.6 s
+control_levelj_no_big_factor   exit 0  0.6 s
+lemma_Estar                    exit 0  25.5 s
+lemma_Estar_small              exit 0  0.2 s
+control_Estar_no_big_factor    exit 0  0.2 s
+thmD_check_phi                 exit 0  1.7 s
+selfcheck_P2                   exit 0  6.0 s
+a2846                          exit 0  1.5 s
+count_nonzero                  exit 0  0.1 s
+abs_chain                      exit 0  3.1 s
+signed_levels                  exit 0  3.2 s
+cancellation                   exit 0  0.0 s
+graded                         exit 0  119.0 s
+second                         exit 0  7.1 s
+compare_second                 exit 0  0.0 s
+control_second                 exit 0  0.1 s
+sqrt_loss                      exit 0  236.7 s
+failed runs: 0
+finished 2026-12-24 11:22 JST

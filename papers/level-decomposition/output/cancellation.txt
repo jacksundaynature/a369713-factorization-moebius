@@ -1,0 +1,14 @@
+$ python3 cancellation.py
+(3, 3) signs alternate: True  sum of |coefficients|: 5
+(4, 4) signs alternate: True  sum of |coefficients|: 30
+(5, 5) signs alternate: True  sum of |coefficients|: 284
+(6, 6) signs alternate: True  sum of |coefficients|: 3524
+(7, 7) signs alternate: True  sum of |coefficients|: 54836
+(8, 8) signs alternate: True  sum of |coefficients|: 1036728
+   z=1/4  p=32.4  |p|/sum|terms|=0.0322
+   z=1/2  p=-140.9  |p|/sum|terms|=0.0053
+   z=3/4  p=-534.4  |p|/sum|terms|=0.0025
+   z=1  p=3250.0  |p|/sum|terms|=0.0031
+   z=5/4  p=-1558.0  |p|/sum|terms|=0.0004
+   z=3/2  p=-140022.0  |p|/sum|terms|=0.0132
+   z=2  p=-3355416.0  |p|/sum|terms|=0.0562

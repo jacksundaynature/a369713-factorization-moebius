@@ -1,0 +1,7 @@
+$ python3 signed_levels.py 3,3 4,4 5,5 6,6 7,7 8,8
+(3, 3) w = -3 sum = -3 coeffs by #level changes: [0, 1, -4]
+(4, 4) w = -8 sum = -8 coeffs by #level changes: [0, 0, 11, -19]
+(5, 5) w = -18 sum = -18 coeffs by #level changes: [0, 0, -22, 133, -129]
+(6, 6) w = -4 sum = -4 coeffs by #level changes: [0, 0, 36, -638, 1724, -1126]
+(7, 7) w = 344 sum = 344 coeffs by #level changes: [0, 0, -49, 2514, -15016, 25076, -12181]
+(8, 8) w = 3250 sum = 3250 coeffs by #level changes: [0, 0, 60, -8633, 105840, -349540, 414089, -158566]

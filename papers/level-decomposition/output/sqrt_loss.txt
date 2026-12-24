@@ -1,0 +1,12 @@
+$ python3 sqrt_loss.py
+staircase L=2 a=5 d=1: #X'=6 #(X',Q)=10 F1=7.00 A/4^Phi=0.1719 |w|=3
+staircase L=3 a=8 d=2: #X'=15 #(X',Q)=30 F1=18.75 A/4^Phi=0.0508 |w|=10
+staircase L=4 a=12 d=3: #X'=42 #(X',Q)=123 F1=58.50 A/4^Phi=0.0089 |w|=58
+staircase L=5 a=17 d=4: #X'=126 #(X',Q)=534 F1=195.94 A/4^Phi=0.0008 |w|=694
+staircase L=6 a=23 d=5: #X'=396 #(X',Q)=2469 F1=688.97 A/4^Phi=0.0000 |w|=18669
+staircase L=7 a=30 d=6: #X'=1287 #(X',Q)=11896 F1=2508.07 A/4^Phi=0.0000 |w|=1193772
+equal parts 3^1 a=6 d=1: #X'=9 #(X',Q)=16 F1=10.75 A/4^Phi=0.0703 |w|=4
+equal parts 3^2 a=9 d=1: #X'=15 #(X',Q)=32 F1=18.88 A/4^Phi=0.0110 |w|=7
+equal parts 3^3 a=12 d=1: #X'=21 #(X',Q)=52 F1=27.16 A/4^Phi=0.0015 |w|=11
+equal parts 3^4 a=15 d=1: #X'=27 #(X',Q)=76 F1=35.48 A/4^Phi=0.0002 |w|=16
+equal parts 3^5 a=18 d=1: #X'=33 #(X',Q)=104 F1=43.81 A/4^Phi=0.0000 |w|=22

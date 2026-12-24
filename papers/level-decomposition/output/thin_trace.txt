@@ -1,0 +1,2 @@
+$ python3 thin_trace.py
+compared 195 thin cores; mismatches 0
