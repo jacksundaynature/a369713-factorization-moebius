@@ -1,0 +1,41 @@
+k=2 nu=-1 K=3 K_t=1 one_step=1 A=1 L=1 states=1 | (B.6) (B.7) (B.11) (B.15): ok ok ok ok ok
+k=3 nu=-3 K=13 K_t=3 one_step=3 A=3 L=2 states=2 | (B.6) (B.7) (B.11) (B.15): ok ok ok ok ok
+k=4 nu=-8 K=210 K_t=8 one_step=8 A=8 L=5 states=5 | (B.6) (B.7) (B.11) (B.15): ok ok ok ok ok
+k=5 nu=-18 K=4482 K_t=26 one_step=26 A=22 L=12 states=11 | (B.6) (B.7) (B.11) (B.15): ok ok ok ok ok
+   controls: one coefficient changed in sign: 46 wrong values; S=A omitted: 40 wrong values; ok
+k=6 nu=-4 K=142088 K_t=130 one_step=88 A=72 L=32 states=25 | (B.6) (B.7) (B.11) (B.15): ok ok ok ok ok
+k=7 nu=344 K=6071882 K_t=1318 one_step=856 A=532 L=92 states=55 | (B.6) (B.7) (B.11) (B.15): ok ok ok ok ok
+k=8 nu=3250 K=335558728 K_t=14268 one_step=8612 A=4166 L=267 states=120 | (B.6) (B.7) (B.11) (B.15): ok ok ok ok ok
+k=2 states=1 L=1 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=3 states=2 L=2 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=4 states=5 L=5 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=5 states=11 L=12 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=6 states=25 L=32 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=7 states=55 L=92 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=8 states=120 L=267 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=9 states=258 L=800 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=10 states=547 L=2431 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=11 states=1144 L=7493 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=12 states=2365 L=23387 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=13 states=4830 L=73643 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+k=14 states=9761 L=234141 | (B.19) (B.20), zeros only at >=3 equal blocks: ok ok ok
+zeros in the 10 x 10 rectangle: ok
+(a,b)=(1,0): L=0 M=1 L(2a+b,a+2b)=1 nu=1 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(2,0): L=0 M=2 L(2a+b,a+2b)=2 nu=-1 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(3,0): L=0 M=2 L(2a+b,a+2b)=5 nu=0 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(4,0): L=0 M=4 L(2a+b,a+2b)=21 nu=0 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(5,0): L=0 M=6 L(2a+b,a+2b)=87 nu=0 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(1,1): L=0 M=2 L(2a+b,a+2b)=2 nu=-1 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(2,1): L=1 M=4 L(2a+b,a+2b)=7 nu=1 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(3,1): L=1 M=8 L(2a+b,a+2b)=29 nu=-1 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(2,2): L=1 M=10 L(2a+b,a+2b)=32 nu=-1 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(4,1): L=1 M=16 L(2a+b,a+2b)=127 nu=1 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(3,2): L=1 M=24 L(2a+b,a+2b)=153 nu=2 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(5,1): L=1 M=32 L(2a+b,a+2b)=584 nu=-1 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(4,2): L=2 M=56 L(2a+b,a+2b)=739 nu=-3 | (B.17), isomorphism, last assertion: ok ok ok
+(a,b)=(3,3): L=2 M=66 L(2a+b,a+2b)=800 nu=-3 | (B.17), isomorphism, last assertion: ok ok ok
+control, G in place of F on V_(2,2): 2 of 9 values differ; ok
+(B.18), pairs S(m), L(2m,m), m=1..6: [(1, 1), (2, 2), (2, 5), (4, 21), (6, 87), (10, 387)] ok
+Step 1, r,s<=6: coefficients, values 1: ok ok
+Step 3, triples N, A_q, S_N: [(2, 1, 1), (6, 2, 11), (12, 24, 39700), (20, 3456, 71158660160)] ok
+ALL OK

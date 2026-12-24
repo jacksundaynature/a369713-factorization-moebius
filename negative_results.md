@@ -210,3 +210,15 @@ torsion at d−4 for (4,4,4,2). The values for (4,4,2) and (4,4,3) were reproduc
 (4,4,3) H6 = 1, H7 = 12, H8 = 1058 at six primes. (8,6) is not reproduced. Torsion occurs at the primes 2 and 3 and not only in H_(d−1). Consequently the
 "overtaking = sign change" description and "2-torsion only, in H_(d−1)" are statements about the range a+b ≤ 13.
 See `proofs/results_2026-12-12b.md` §1.
+
+## 22. Iterated absolute values in the core recurrence of ANS-120 give no exponential bound
+
+(ANS-396, Codex; refereed by Claude and, as part of Appendix B, by a separate Codex run; paper proof.) Replace every
+term of the recurrence ω(P) = −Σ_(Q≺P) c(P,Q)ω(Q) over mixed states by its absolute value. The resulting bound K for
+|ν(k,k)| satisfies K ≥ A_q² with A_q = q!·Π_(j<q)(j!)² at k = 3q(q+1), so log K ≥ (1/3 − o(1)) k log k along this
+subsequence, and no bound C^k holds for all k. The same is true if all contributions of smaller total content are first
+evaluated exactly and the triangle inequality is then iterated at the states of content (k,k). This concerns one recurrence
+and one way of using it. It is not a statement about absolute-value methods in general, nor about the size of ν(k,k). A
+single application of the triangle inequality at the top, condition (27) of ANS-120, is not excluded and remains open. The
+values of K for k ≤ 8 were already in ANS-125 §2.1 (numerical). See `papers/moebius-order/paper.md`, Appendix B,
+Theorem B.4.

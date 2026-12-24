@@ -4,16 +4,18 @@ Rendering note: GitHub-flavoured Markdown with MathJax; displays use `math` fenc
 
 Produced by AI systems (OpenAI Codex as author, Anthropic Claude as referee, reviser and coordinator); see Section 'Provenance and reliability'
 
-> Claim: complete lattice and characteristic-polynomial classifications, complete classifications of intervals of ranks two and three, and Möbius-sign classifications in the explicitly stated domains. An appendix extends the (A) classification to at most five repeated colours or core mass at most fourteen.  
+> Claim: complete lattice and characteristic-polynomial classifications, complete classifications of intervals of ranks two and three, and Möbius-sign classifications in the explicitly stated domains. An appendix extends the (A) classification to at most five repeated colours or core mass at most fourteen. Appendix B, on two colours, proves that one recurrence for the Möbius numbers gives no exponential bound when it is estimated term by term in absolute value, and compares the mass of its inverse coefficients with the mass of the upper Möbius column.  
 > Evidence: general arguments are paper proofs; explicitly numbered finite propositions are computer-assisted and replayable. The Lean coverage is precisely the table in Section 10 (`lean/FactorizationOrder5.lean` and `lean/FactorizationOrder5_p16.lean`, each recompiled once by the coordinator on 2026-12-15; they supersede `lean/FactorizationOrder4.lean`). The appendix rests on large computer audits that were recomputed by an AI referee but are **not** replayed by the bundled verifier (Section A.7).  
 > Replay: after the appendix was added, fast mode (default) ran 19 of 23 checks, all PASS, in 260.38 seconds (Python 3.9.6), peak 152,371,200 bytes; it omits four checks, listed in Section 9. Full mode on the package before the appendix (18 checks): 18 of 18 PASS in 2,150.6 seconds, peak 2,614,722,560 bytes (coordinator's run); full mode has not been rerun since the five appendix checks were added, and those five checks are all in fast mode. Memory stayed below four GB.  
-> Status: AI-produced; no human verification. This is the revision after one AI referee report (Anthropic Claude, a model family different from the author's), which recommended minor revision; Claude also made the revision, and a second-round AI review of the changes (Claude, the same model family as the reviser) recommended acceptance after trivial edits. The appendix (added 2026-12-15) collects results refereed by AI after that review; the appendix itself was refereed once by an AI (Claude, the same model family as its writer), which recommended acceptance after trivial edits; those edits were applied by the coordinator. This is not independent or human review. The unrestricted classification of all-interval sign alternation remains OPEN. Priority for the one-colour results is unresolved: they may be in Ziegler (1986), which we have not read (Section 1.2).
+> Status: AI-produced; no human verification. This is the revision after one AI referee report (Anthropic Claude, a model family different from the author's), which recommended minor revision; Claude also made the revision, and a second-round AI review of the changes (Claude, the same model family as the reviser) recommended acceptance after trivial edits. The appendix (added 2026-12-15) collects results refereed by AI after that review; the appendix itself was refereed once by an AI (Claude, the same model family as its writer), which recommended acceptance after trivial edits; those edits were applied by the coordinator. Here and in Sections 9, 11 and 12, “the appendix” means this first appendix (Sections A.1–A.8). Appendix B (added 2026-12-24) was written by Claude from two reports of OpenAI Codex, each refereed once by Claude; the text was refereed once by a separate run of Codex, which asked for one change of wording, which was made. This is not independent or human review. The unrestricted classification of all-interval sign alternation remains OPEN. Priority for the one-colour results is unresolved: they may be in Ziegler (1986), which we have not read (Section 1.2).
 
 2026-12-15
 
+2026-12-24 (version 2: Appendix B is new. No statement, number or proof of Sections 1–13 or of the first appendix changed.)
+
 ## Abstract
 
-For the refinement poset of partitions of a multiset, we classify latticehood and integral splitting of the characteristic polynomial. We distinguish global diamond conditions from their interval-wise counterparts and classify both. There are six rank-two interval types and exactly 1,421 rank-three types; the only disconnected rank-three proper part is a disjoint union of two hexagons. We distinguish Möbius sign alternation on all intervals, on lower intervals, and on upper intervals. For one colour these hold, respectively, exactly through mass nineteen, at every mass, and exactly through mass twenty-one. With at most four repeated colours, all-interval alternation is characterized by eight minimal forbidden shapes. An appendix extends this characterization to at most five repeated colours or core mass at most fourteen, using large computer audits that were recomputed by an AI referee but are not replayed by our verifier, and narrows, without settling, the four remaining infinite families. The unrestricted classification is open. General reductions are proved, and the finite premises have a standalone exact Python verifier. Ziegler (1986) already studied integer partitions under refinement and showed that interval Möbius functions need not alternate in sign. We have not read his full text. The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably his. The one-colour (A) threshold nineteen/twenty is also at risk of appearing there. No priority beyond “not found in what we could access” is claimed. All work is AI-produced and lacks human verification.
+For the refinement poset of partitions of a multiset, we classify latticehood and integral splitting of the characteristic polynomial. We distinguish global diamond conditions from their interval-wise counterparts and classify both. There are six rank-two interval types and exactly 1,421 rank-three types; the only disconnected rank-three proper part is a disjoint union of two hexagons. We distinguish Möbius sign alternation on all intervals, on lower intervals, and on upper intervals. For one colour these hold, respectively, exactly through mass nineteen, at every mass, and exactly through mass twenty-one. With at most four repeated colours, all-interval alternation is characterized by eight minimal forbidden shapes. An appendix extends this characterization to at most five repeated colours or core mass at most fourteen, using large computer audits that were recomputed by an AI referee but are not replayed by our verifier, and narrows, without settling, the four remaining infinite families. A second appendix concerns the size of the Möbius numbers for two colours, for which no exponential bound is known: it proves that iterating absolute values through one known recurrence cannot give such a bound. The unrestricted classification is open. General reductions are proved, and the finite premises have a standalone exact Python verifier. Ziegler (1986) already studied integer partitions under refinement and showed that interval Möbius functions need not alternate in sign. We have not read his full text. The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably his. The one-colour (A) threshold nineteen/twenty is also at risk of appearing there. No priority beyond “not found in what we could access” is claimed. All work is AI-produced and lacks human verification.
 
 ## 1. Conventions, scope, and prior work
 
@@ -803,7 +805,7 @@ python3 verify/run_all.py --full   # every check
 | `rank3_reduction_full` (wider ranges of the supplementary checks) | **no** | yes |
 | `extension_boundary`, `extension_templates`, `extension_fibre`, `extension_double_detachment`, `extension_burnside` (Appendix) | yes | yes |
 
-Fast mode therefore does **not** verify the three largest positive maxima of Proposition 7.3, $(6,4,2,2)$, $(5,4,3,2)$ and $(4,4,4,2)$. Those three are verified only in full mode. Theorem 7.5 and Corollary 7.6 depend on them, through Proposition 7.3, for cores below these three shapes. Fast mode names the omitted checks as NOT RUN and never counts them as passed. Every other finite premise of Sections 1–13 is in fast mode. The large audits used by the Appendix are in neither mode (Section A.7).
+Fast mode therefore does **not** verify the three largest positive maxima of Proposition 7.3, $(6,4,2,2)$, $(5,4,3,2)$ and $(4,4,4,2)$. Those three are verified only in full mode. Theorem 7.5 and Corollary 7.6 depend on them, through Proposition 7.3, for cores below these three shapes. Fast mode names the omitted checks as NOT RUN and never counts them as passed. Every other finite premise of Sections 1–13 is in fast mode. The large audits used by the Appendix are in neither mode (Section A.7). The checks for Appendix B are a separate program, `verify/verify_absolute.py`, which the runner does not call; see Section B.8.
 
 The runner executes the checks in fresh processes, prints one PASS/FAIL line for each and a final OVERALL line, and records the complete results. Fast mode writes `verification_summary.txt`, and full mode writes `verification_summary_full.txt`. Each line reports elapsed seconds and the child's peak resident memory from the standard-library resource interface. These are measured peaks, not an operating-system-enforced memory limit. A Python interpreter with `int.bit_count` (3.10 or later) gives the intended performance; the core also has a slower population-count fallback for Python 3.9. No Lean, compiled helper, third-party package, network service, or source-report program is needed to run the checks.
 
@@ -912,8 +914,9 @@ The strict (A)/(B) preservation proof and classification are paper arguments, no
 3. **Conceptual proofs for the finite maxima remain desirable.** The seven sign-positive maxima and the rank-three census are exhaustive computations. The general reductions explaining why they suffice are separate paper proofs. Neither is replaced by checking a large but arbitrary mass range.
 4. **Priority remains unresolved.** We have not obtained Ziegler's full text. An author-hosted scan is public, but its contents were not readable through the author's extraction, and the referee and the reviser did not open it. The mass-nineteen two-hexagon example and the one-colour connectivity threshold are very probably in Ziegler's paper. The one-colour (A) threshold nineteen/twenty is at risk of being there as well (Section 1.2). A human should read the scan. The statements of source reports that the full text was unavailable describe their access history, not a claim that no public scan exists.
 5. **Formalization and presentation have limits.** No classification outside the explicit Lean table is machine-proved. Markdown was audited at source level; no hosted visual preview was performed. Numerical replay does not certify the general proofs, literature attribution, or rendering on every client. The bounded tests of Section 5.1 (`rank3_reduction`) are evidence for the reduction, not a proof of it.
+6. **No exponential bound is known for two colours.** It is not known whether $|\mu(\hat0,\hat1)|\le A^{a+b}$ in $V_{(a,b)}$ for a constant $A$. Appendix B excludes one way of using one recurrence, and says nothing about the size of the Möbius numbers themselves; the open points are listed in Section B.7.
 
-The five-repeated-colour extension, which had not been refereed when the main text was written, has since been refereed by AI and is now presented in the Appendix. No statement or proof of Sections 1–13 uses it: removing the Appendix and every reference to it leaves all main-text statements and proofs unchanged.
+The five-repeated-colour extension, which had not been refereed when the main text was written, has since been refereed by AI and is now presented in the Appendix. No statement or proof of Sections 1–13 uses it: removing the Appendix and every reference to it leaves all main-text statements and proofs unchanged. The same is true of Appendix B.
 
 ## 12. Provenance and reliability
 
@@ -926,6 +929,7 @@ The systems had the following roles:
 - *Reviser: Anthropic Claude.* It made this revision. In particular it wrote Lemmas 5.2A and 5.2B and the expanded Lemma 5.2, enlarged the $(3,2)$ comparison list, regenerated `patterns5.json`, and added the checks `rank3_reduction` and `rank3_reduction_full` and the fast/full split of the runner. The reviser is the same model family as the referee. The same referee reviewed the changes once more (a second round, same model family as the reviser) and recommended acceptance after trivial edits; this is not independent or human review.
 - *Coordinator: Anthropic Claude.* It recompiled the Lean files. The fifth-stage files `FactorizationOrder5.lean` and `FactorizationOrder5_p16.lean`, which Section 10 cites, were written by Claude; the coordinator recompiled each once on 2026-12-15 (exit code 0, standard axioms only). They supersede the fourth-stage file `FactorizationOrder4.lean`, also written by Claude and recompiled on 2026-12-15, which needs more than 6 GB of memory to compile as a whole. Section 10 was updated to the fifth stage on 2026-12-15 by Claude; this update has not been refereed.
 - *Appendix.* Added on 2026-12-15. The original extension report is by OpenAI Codex, and its referee report is by a separate Codex run; the reduction results are by Claude and were refereed by Claude; the appendix was written by Claude, together with the five verifier checks `extension_*` and `certificates/extension.json`. The appendix itself was refereed once by an AI (Claude, the same model family as its writer), which recommended acceptance after trivial edits; those edits were applied by the coordinator. This is not independent or human review. Details are in Section A.8.
+- *Appendix B.* Added on 2026-12-24. The results come from two reports by OpenAI Codex, each refereed once by Claude. The appendix and the program `verify/verify_absolute.py` were written by Claude. The text was refereed once by a separate run of Codex, which found the numbered statements and proofs correct, reran the program with identical output, and asked for one change of wording, which was made. The remaining edits made for publication (links, notation, and one sentence of Section B.8 brought into line with that change) were not refereed. This is not independent or human review. The sources are listed in Section B.9.
 
 Separately written code provides useful computational redundancy, but it is not independent human peer review.
 
@@ -1254,3 +1258,349 @@ The appendix was added on 2026-12-15. The extension and its proofs (Theorems A.1
 - **[R217]** `ANS-217-claude-sign-families.md`, Anthropic Claude, 2026-12-15. [Report](../../reviews/ANS-217-claude-sign-families.md).
 - **[R219]** `ANS-219-claude-referee-217.md`, referee report on [R217] by Anthropic Claude, 2026-12-15. [Report](../../reviews/ANS-219-claude-referee-217.md).
 - **[R221]** `ANS-221-claude-sign-families-round2.md`, Anthropic Claude, 2026-12-15, unrefereed. [Report](../../reviews/ANS-221-claude-sign-families-round2.md).
+
+## Appendix B. Two colours: an absolute-value recurrence, and the mass of the inverse coefficients
+
+*Status.* Produced by AI systems; no human has checked it. The results come from two reports by OpenAI Codex (ANS-396, ANS-398), each refereed once by Anthropic Claude, which found the numbered statements correct and asked for changes of wording. This text was written by Claude with those changes, and it contains full proofs. The text was then refereed once by a separate run of Codex (ANS-413), which judged every numbered statement and proof of Sections B.2–B.7 correct and asked for one change of wording in Section B.1, which has been made. Codex is also the author of the two reports, so this is not an independent review. The proofs are paper proofs; nothing in this appendix is formalized in Lean. No result of Sections 1–13 or of the first appendix uses it.
+
+### B.1. The question and the results
+
+Let $\nu(a,b)=\mu(\hat0,\hat1)$ in $V_{(a,b)}$, and let
+
+```math
+\mathcal M(a,b)=\sum_{u\in V_{(a,b)}}|\mu(u,\hat1)|
+\tag{B.1}
+```
+
+be the absolute mass of the upper column, so that $\mathcal M(a,b)$ is the value of OEIS A369713 at $p^aq^b$ for distinct primes $p,q$. It is not known whether $|\nu(a,b)|\le A^{a+b}$ for some constant $A$. We allow all $a,b\ge0$ here, not only decreasing pairs. ANS-120 gives a recurrence for $\nu(a,b)$ that runs only over multisets of blocks that contain both colours and have size at least three (Section B.2). This appendix proves three facts about it.
+
+1. If every term of **this recurrence** is replaced by its absolute value, the resulting bound for $|\nu(k,k)|$ admits no upper bound $C^k$ valid for all $k\ge2$, with a constant $C$. The same conclusion holds if all contributions of smaller total content are first evaluated exactly and the triangle inequality is then iterated at every state of $\mathcal C_{(k,k)}$. The superexponential lower bounds proved in Theorem B.4 hold along $k=3q(q+1)$.
+2. If instead the terms of equal total content are first summed with their signs, one obtains $\nu(a,b)$ as a sum of products (coefficient) × (source). The absolute mass $L(a,b)$ of the coefficients satisfies (B.2) below (Theorems B.6 and B.7).
+3. Consequently, an exponential bound for the coefficients alone would already give $|\nu(a,b)|\le A^{a+b}$. Estimating coefficients and sources separately is therefore not easier than the original problem (Section B.6).
+
+```math
+L(a,b)\le\mathcal M(a,b)\le L(2a+b,a+2b),
+\qquad
+\log\max\{1,L(a,b)\}\le\tfrac49\,n\log n+O(n),\quad n=a+b.
+\tag{B.2}
+```
+
+Fact 1 concerns one recurrence. It is not a statement about absolute-value methods in general, and it says nothing about the size of $\nu(k,k)$ itself. Section B.7 lists what is not covered and what remains open.
+
+### B.2. The recurrence
+
+*States.* All vectors are in $\mathbb N^2$, and $|v|=v_1+v_2$. Let $\mathcal P$ be the set of finite multisets of vectors of size at least two, including $\varnothing$. For $P\in\mathcal P$ let $\sigma(P)$ be the sum of its vectors and $b(P)$ their number. Write $Q\preceq P$ if the blocks of $Q$ can be assigned to the blocks of $P$ so that the sum assigned to each block of $P$ is at most that block in both coordinates.
+
+If $\sigma(P)\le(a,b)$ in both coordinates, adding $(a,b)-\sigma(P)$ colour units to $P$ gives an element $\widehat P$ of $V_{(a,b)}$, and every element of $V_{(a,b)}$ is $\widehat P$ for exactly one such $P$. We have $\widehat Q\le\widehat P$ if and only if $Q\preceq P$: in a grouping of $\widehat Q$ into $\widehat P$ a unit block of $\widehat P$ receives one unit, so the blocks of $Q$ go to blocks of $P$, and conversely the capacity left free by $Q$ is filled by units, whose numbers agree because the totals agree. Hence $\preceq$ is a partial order with finite down-sets. Put
+
+```math
+\omega(P)=\mu_{\mathcal P}(\varnothing,P),\qquad\text{so that}\qquad
+\nu(a,b)=\omega(\{(a,b)\})\quad(a+b\ge2).
+\tag{B.3}
+```
+
+The number $\sum_{v\in P}(|v|-1)$ is the rank of $\widehat P$; we call it the rank of $P$.
+
+Let $\mathcal A=\lbrace(2,0),(1,1),(0,2)\rbrace$. A **mixed state** is an element of $\mathcal P$ all of whose blocks $(i,j)$ satisfy $i,j\ge1$ and $i+j\ge3$. The empty state is included. Let $\mathcal C$ be the set of mixed states. (In the reports they are called cores; here that word is used for shapes.)
+
+**Lemma B.1 (ANS-120, Theorems 1 and 2).** Let $P\in\mathcal P$ and $z\in\mathcal A$.
+
+1. If $z\notin P$, then $\omega(P\sqcup\lbrace z\rbrace)=-\omega(P)$. If $z\in P$, then $\omega(P\sqcup\lbrace z\rbrace)=0$.
+2. If $P$ contains $(s,0)$ or $(0,s)$ with $s\ge3$, then $\omega(P)=0$.
+
+*Proof.* 1. The only block of size at least two that fits into $z$ is $z$ itself. Therefore the states $Q\preceq P\sqcup\lbrace z\rbrace$ are of two disjoint kinds: the $Q\preceq P$ with $z\notin Q$, and the $R\sqcup\lbrace z\rbrace$ with $R\preceq P$. (If $Q$ contains $z$ and the added block receives a copy of $z$, delete this copy. If the added block receives nothing, then $Q\preceq P$; delete any copy of $z$ from $Q$.) We use induction on the rank of $P$. Let $\Sigma$ be the sum of $\omega(Q)$ over $Q\preceq P$ with $z\notin Q$. The values of $\omega$ below the nonempty state $P\sqcup\lbrace z\rbrace$ add up to zero, so
+
+```math
+0=\Sigma+\sum_{R\prec P}\omega(R\sqcup\{z\})+\omega(P\sqcup\{z\}).
+```
+
+By induction $\omega(R\sqcup\lbrace z\rbrace)$ is $-\omega(R)$ if $z\notin R$ and $0$ if $z\in R$. If $z\notin P$, the middle sum is $-(\Sigma-\omega(P))$, which gives $\omega(P\sqcup\lbrace z\rbrace)=-\omega(P)$. If $z\in P$, the middle sum is $-\Sigma$, which gives $\omega(P\sqcup\lbrace z\rbrace)=0$.
+
+2. By symmetry let $P=P_0\sqcup\lbrace(s,0)\rbrace$, and put $P'=P_0\sqcup\lbrace(2,0)\rbrace\prec P$. We use induction on the rank. Let $Q\prec P$ with $\omega(Q)\ne0$. By induction and part 1, $Q$ has no one-coloured block of size at least three, and at most one block $(2,0)$. In an assignment of $Q$ to $P$ the block $(s,0)$ receives only blocks $(i,0)$, hence nothing or one block $(2,0)$. So $Q\preceq P'$. Conversely, every $Q\preceq P'$ satisfies $Q\prec P$. Hence $\omega(P)=-\sum_{Q\prec P}\omega(Q)=-\sum_{Q\preceq P'}\omega(Q)=0$, because $P'\ne\varnothing$. $\square$
+
+So $\omega$ vanishes except at the states $Q\sqcup S$ with $Q\in\mathcal C$ and $S\subseteq\mathcal A$ a set, and there
+
+```math
+\omega(Q\sqcup S)=(-1)^{|S|}\omega(Q).
+\tag{B.4}
+```
+
+**Proposition B.2 (ANS-120, (19)–(20)).** For $P,Q\in\mathcal C$ put
+
+```math
+c(P,Q)=\sum_{S\subseteq\mathcal A}(-1)^{|S|}\,\mathbf 1[Q\sqcup S\preceq P].
+\tag{B.5}
+```
+
+Then $\omega(\varnothing)=1$, and for every nonempty $P\in\mathcal C$
+
+```math
+\omega(P)=-\sum_{Q\in\mathcal C,\ Q\prec P}c(P,Q)\,\omega(Q).
+\tag{B.6}
+```
+
+*Proof.* In $\sum_{R\preceq P}\omega(R)=0$ only the terms $R=Q\sqcup S$ of (B.4) can be nonzero. Group them by $Q$. If $Q\sqcup S\preceq P$ then $Q\preceq P$, and for $Q=P$ only $S=\varnothing$ is possible, because $\sigma(P)+\sigma(S)\le\sigma(P)$ forces $S=\varnothing$. $\square$
+
+We shall also need the sum of $\omega$ over all mixed states of given content.
+
+**Lemma B.3 (ANS-120, (8)).** If $a,b\ge1$, then
+
+```math
+\sum_{Q\in\mathcal C,\ \sigma(Q)=(a,b)}\omega(Q)=\mathbf 1[a=b]-(-1)^{a+b}\min(a,b).
+\tag{B.7}
+```
+
+*Proof.* Let $H(X,Y)=\sum_{Q\in\mathcal C}\omega(Q)X^{\sigma(Q)_1}Y^{\sigma(Q)_2}$. The sum of $\mu(\hat0,u)$ over $V_{(a,b)}$ is $1$ for $a+b\le1$ and $0$ otherwise. By (B.4), with the factor $1/((1-X)(1-Y))$ for the added units,
+
+```math
+H(X,Y)\,\frac{(1-X^2)(1-XY)(1-Y^2)}{(1-X)(1-Y)}=1+X+Y,
+\qquad
+H(X,Y)=\frac1{1-XY}-\frac{XY}{(1+X)(1+Y)(1-XY)}.
+```
+
+For $a,b\ge1$ the coefficient of $X^aY^b$ in the last fraction is $\sum_{i=0}^{\min(a,b)-1}(-1)^{(a-1-i)+(b-1-i)}=(-1)^{a+b}\min(a,b)$. $\square$
+
+### B.3. Taking absolute values in this recurrence
+
+Replacing every term of (B.6) by its absolute value leads to
+
+```math
+K(\varnothing)=1,\qquad K(P)=\sum_{Q\in\mathcal C,\ Q\prec P}|c(P,Q)|\,K(Q)\quad(P\ne\varnothing).
+\tag{B.8}
+```
+
+By induction $|\omega(P)|\le K(P)$. The function $K$ is the least one obtainable in this way: if $B\ge0$ on $\mathcal C$ satisfies $B(\varnothing)\ge1$ and
+
+```math
+B(P)\ge\sum_{Q\in\mathcal C,\ Q\prec P}|c(P,Q)|\,B(Q)\qquad(P\ne\varnothing),
+\tag{B.9}
+```
+
+then $B\ge K$, again by induction. A positive reweighting of the states does not change this, once the weights are removed from the final bound.
+
+We also consider a sharper procedure. Fix $t=(a,b)$ with $a,b\ge1$, $a+b\ge3$, let $\mathcal C_t=\lbrace P\in\mathcal C:\sigma(P)=t\rbrace$, and for $P\in\mathcal C_t$ put
+
+```math
+g_t(P)=-\sum_{Q\in\mathcal C,\ Q\prec P,\ \sigma(Q)\ne t}c(P,Q)\,\omega(Q).
+\tag{B.10}
+```
+
+Every $Q$ in this sum has a smaller total content. If $Q\preceq P$ and $\sigma(Q)=\sigma(P)$, all capacity is used, so $Q\sqcup S\preceq P$ only for $S=\varnothing$, and
+
+```math
+c(P,Q)=1\qquad(Q\preceq P,\ \sigma(Q)=\sigma(P)).
+\tag{B.11}
+```
+
+Thus (B.6) reads $\omega(P)=g_t(P)-\sum\omega(Q)$, the sum being over $Q\prec P$ with $Q\in\mathcal C_t$. Suppose that all $g_t(P)$ are known exactly, and that the triangle inequality is then applied at every state of $\mathcal C_t$. This gives the bound $|\omega(P)|\le K_t(P)$, where
+
+```math
+K_t(P)=|g_t(P)|+\sum_{Q\in\mathcal C_t,\ Q\prec P}K_t(Q)\qquad(P\in\mathcal C_t).
+\tag{B.12}
+```
+
+**Theorem B.4.** For $q\ge1$ let $N=q(q+1)$ and $A_q=q!\prod_{j=1}^{q-1}(j!)^2$. For $t=(3N,3N)$,
+
+```math
+K(\{t\})\ge A_q^2\qquad\text{and}\qquad K_t(\{t\})\ge A_q^2.
+\tag{B.13}
+```
+
+Consequently, along $k=3q(q+1)$, $q\to\infty$, both $\log K(\lbrace(k,k)\rbrace)$ and $\log K_{(k,k)}(\lbrace(k,k)\rbrace)$ are at least $(\frac13-o(1))k\log k$. In particular, no function $B$ as in (B.9) satisfies $B(\lbrace(k,k)\rbrace)\le C^{k}$ for all $k\ge2$ with a constant $C$.
+
+The proof has three steps. Let $x=(2,1)$, $y=(1,2)$, and let $P_{r,s}$ be the state with $r$ copies of $x$ and $s$ copies of $y$.
+
+*Step 1: $\omega(P_{r,s})=1$ for all $r,s\ge0$.* Blocks of mixed states have size at least three, so such a block fits into $x$ or $y$ only if it is equal to it. The mixed states below $P_{r,s}$ are therefore the $P_{i,j}$ with $i\le r$, $j\le s$. When $P_{i,j}$ is placed, $d=r-i$ blocks $x$ and $e=s-j$ blocks $y$ are free. The block $x$ admits $(2,0)$ and $(1,1)$, the block $y$ admits $(0,2)$ and $(1,1)$, and no block admits two elements of $\mathcal A$. Hence $c(P_{r,s},P_{i,j})$ equals
+
+- $1$ for $(d,e)=(0,0)$;
+- $1-2=-1$ for $(d,e)=(1,0)$ or $(0,1)$;
+- $1-3+3=1$ for $(d,e)=(1,1)$: each single element and each pair fits, the triple does not;
+- $1-2+1=0$ if one of $d,e$ is $0$ and the other is at least $2$;
+- $0$ if $d,e\ge1$ and $d+e\ge3$: every subset of $\mathcal A$ fits.
+
+So $\omega(P_{r,s})=\omega(P_{r-1,s})+\omega(P_{r,s-1})-\omega(P_{r-1,s-1})$ for $(r,s)\ne(0,0)$, where terms with a negative index are omitted. The value $1$ follows by induction.
+
+*Step 2: many paths of equal content.* Let $I_N$ be the set of partitions of the integer $N$ ordered by merging parts, and let $S_N$ be the number of saturated chains of $I_N$ from $1^N$ to $(N)$. For $\lambda,\kappa\in I_N$ let $\Phi(\lambda,\kappa)$ be the state with blocks $\lambda_ix$ and $\kappa_jy$. It belongs to $\mathcal C_t$, and $\Phi$ is injective because $x,y$ are linearly independent. Take two saturated chains of $I_N$. Perform the merges of the first on the multiples of $x$, then those of the second on the multiples of $y$, and finally merge $Nx$ and $Ny$. This is a chain in $\mathcal C_t$ from $P_{N,N}$ to $\lbrace t\rbrace$. The two chains of $I_N$ can be read off from it, so there are at least $S_N^2$ such chains.
+
+Expanding (B.8), $K(\lbrace t\rbrace)$ is the sum over all chains $\varnothing=Q_0\prec\dots\prec Q_\ell=\lbrace t\rbrace$ in $\mathcal C$ of the products of the numbers $|c(Q_i,Q_{i-1})|$. By (B.11) the steps constructed above have coefficient $1$. Hence $K(\lbrace t\rbrace)\ge S_N^2K(P_{N,N})\ge S_N^2|\omega(P_{N,N})|=S_N^2$.
+
+For $K_t$, note that $P_{N,N}$ is minimal in $\mathcal C_t$, since a state of the same total fills every block of $P_{N,N}$, and blocks of mixed states fitting into $x$ or $y$ are equal to them. So $g_t(P_{N,N})=\omega(P_{N,N})=1$ and $K_t(P_{N,N})=1$. The same chains give $K_t(\lbrace t\rbrace)\ge S_N^2$.
+
+*Step 3: $S_N\ge A_q$ (the construction of ANS-116, Theorem 4).* Let $\rho$ be a Young diagram with $\ell$ nonempty rows inside the $q\times q$ square. Let $\Lambda(\rho)$ be the partition of $N$ with parts $\rho_1+1,\dots,\rho_\ell+1$ and $N-|\rho|-\ell$ parts equal to $1$. This number is nonnegative because $|\rho|+\ell\le q\ell+\ell\le N$. Adding a cell to an existing row merges a part $1$ with the corresponding part; adding a cell that starts a new row merges two parts $1$. The parts $1$ needed are present, because the larger diagram satisfies the same inequality. The parts greater than $1$ determine $\rho$, so different sequences of diagrams give different chains. The full square gives the partition with $q$ parts $q+1$, from which we continue by a fixed chain to $(N)$. If the cells $(i,j)$ of the square are added in order of increasing $i+j$, with any order inside each antidiagonal, all intermediate sets are Young diagrams. The antidiagonals have lengths $1,2,\dots,q-1,q,q-1,\dots,1$, which gives $A_q$ sequences.
+
+This proves (B.13). Since $\log j!=j\log j+O(j)$, we have $\log A_q=q^2\log q+O(q^2)$. With $k=3q(q+1)$, $k\log k=6q^2\log q+O(q^2)$, and $2\log A_q=(\frac13-o(1))k\log k$. The last assertion follows from $B\ge K$. $\square$
+
+*Remark (what the failure consists of).* The bound (B.12) fails because the triangle inequality is **iterated** through $\mathcal C_t$. A single application at the top is not excluded. By (B.7), applied to $t=(k,k)$, it reads
+
+```math
+|\nu(k,k)|\le(k-1)+\sum_{Q\in\mathcal C,\ \sigma(Q)=(k,k),\ b(Q)\ge2}|\omega(Q)|\qquad(k\ge2).
+\tag{B.14}
+```
+
+ANS-120 (27) asks for a constant $B$ such that, for every $n$, the sum of $|\omega(Q)|$ over all mixed states $Q$ with at least two blocks and $|\sigma(Q)|=n$ is at most $B^n$. This would imply $|\nu(a,b)|\le A^{a+b}$. It is neither proved nor refuted, and Theorem B.4 does not bear on it.
+
+### B.4. Summing the terms of equal content with signs
+
+On $\mathcal C_t$ the relation $Q\preceq P$ means that the blocks of $Q$ can be grouped so that the sums are exactly the blocks of $P$. Every state above a mixed state is mixed. So for $P\in\mathcal C_t$ the interval from $P$ to $T=\lbrace t\rbrace$ is the same in $\mathcal C_t$ and in $V_t$, and $\mu(P,T)$ has only one meaning.
+
+**Proposition B.5 (inversion).** With $g_t$ as in (B.10),
+
+```math
+g_t(P)=\sum_{Q\in\mathcal C_t,\ Q\preceq P}\omega(Q),
+\qquad
+\nu(a,b)=\sum_{P\in\mathcal C_t}\mu(P,T)\,g_t(P).
+\tag{B.15}
+```
+
+*Proof.* The first formula is (B.6) rewritten with (B.11). Möbius inversion on the finite poset $\mathcal C_t$ gives $\omega(P)=\sum_{Q\preceq P}\mu(Q,P)g_t(Q)$, and $P=T$ is the second formula. $\square$
+
+Define the mass of the coefficients
+
+```math
+L(a,b)=\sum_{P\in\mathcal C_{(a,b)}}|\mu(P,\{(a,b)\})|,
+\tag{B.16}
+```
+
+with $L(a,b)=0$ if $\mathcal C_{(a,b)}$ is empty or $(a,b)=(0,0)$.
+
+**Theorem B.6.** For all $a,b\ge0$ with $a+b\ge1$,
+
+```math
+L(a,b)\le\mathcal M(a,b)\le L(2a+b,a+2b).
+\tag{B.17}
+```
+
+*Moreover, $\nu(a,b)$ is a single coefficient:* $\nu(a,b)=\mu(P_{a,b},\lbrace(2a+b,a+2b)\rbrace)$.
+
+*Proof.* The left inequality holds because $L(a,b)$ is a part of the sum (B.1). For the right one let $F(i,j)=(2i+j,i+2j)=ix+jy$. This map is additive. It is injective, since its determinant is $3$. If $(i,j)\ne(0,0)$, both coordinates of $F(i,j)$ are positive and their sum is $3(i+j)\ge3$, so $F(i,j)$ is a block of a mixed state. For $u\in V_{(a,b)}$ let $F(u)$ be the multiset of the images of its blocks.
+
+We show that $F$ is an isomorphism from the interval $[u,\hat1]$ onto $[F(u),\lbrace F(a,b)\rbrace]$. A state above $F(u)$ arises by grouping the blocks of $F(u)$. The sum over a group $G$ of blocks of $u$ is $\sum_{w\in G}F(w)=F(\sum_{w\in G}w)$. Hence the state is $F(v)$, where $v\ge u$ is the result of the same grouping of $u$. As $F$ is injective on vectors, it is injective on multisets of vectors, so $v$ is unique: no two different states above $u$ acquire the same image by a coincidence of sums. The same argument applied to $v$ and $v'$ in place of $u$ and $v$ shows that $v\le v'$ if and only if $F(v)\le F(v')$.
+
+Therefore $\mu(F(u),\lbrace F(a,b)\rbrace)=\mu(u,\hat1)$. Different $u$ have different images, all in $\mathcal C_{F(a,b)}$, so $\mathcal M(a,b)$ is a part of the sum defining $L(2a+b,a+2b)$. For $u=\hat0$ the image is $P_{a,b}$, which is the last assertion. $\square$
+
+The proof uses only that $F$ is additive and injective and maps nonzero vectors to blocks of mixed states. The map $i\mapsto(2i,i)$ from $\mathbb N$ to $\mathbb N^2$ has these properties as well. So, with $S(m)=\sum_{\lambda\vdash m}|\mu_{I_m}(\lambda,(m))|$,
+
+```math
+S(m)\le L(2m,m)\qquad(m\ge1).
+\tag{B.18}
+```
+
+A formula for all the coefficients $\mu(P,T)$ would thus contain formulas for all values $\nu(a,b)$ and for all upper Möbius values of integer partitions.
+
+### B.5. An upper bound for the coefficients
+
+**Theorem B.7.** Let $t=(a,b)$ and $n=a+b$.
+
+1. The number of mixed states satisfies
+
+```math
+|\mathcal C_t|\le\exp\bigl(3(\zeta(3)/4)^{1/3}\,n^{2/3}\bigr)\qquad(n\ge1).
+\tag{B.19}
+```
+
+2. If $P\in\mathcal C_t$ has $r\ge2$ blocks, then
+
+```math
+|\mu(P,T)|\le\min\Bigl\{\tfrac12\,r!\,(r-1)!,\ \ 2^{r-2}(2n)^{4(r-1)/3}\Bigr\}.
+\tag{B.20}
+```
+
+3. $\log\max\lbrace1,L(a,b)\rbrace\le\frac49n\log n+O(n)$, with an absolute implied constant.
+
+*Proof.* 1. There are $m-1$ vectors $(i,j)$ with $i,j\ge1$ and $i+j=m$. So $|\mathcal C_t|$ is at most the coefficient of $z^n$ in $\prod_{m\ge3}(1-z^m)^{-(m-1)}$, and for every $s>0$ at most the value of this product at $z=e^{-s}$ multiplied by $e^{ns}$. The logarithm of the product at $e^{-s}$ is
+
+```math
+\sum_{k\ge1}\frac1k\sum_{m\ge3}(m-1)e^{-skm}
+\le\sum_{k\ge1}\frac1k\cdot\frac{e^{-sk}}{(1-e^{-sk})^2}
+\le\sum_{k\ge1}\frac1{k(sk)^2}=\frac{\zeta(3)}{s^2},
+```
+
+because $e^{-h}/(1-e^{-h})^2=(2\sinh(h/2))^{-2}\le h^{-2}$. For $s=(2\zeta(3)/n)^{1/3}$ the sum $ns+\zeta(3)/s^2$ equals $\frac32ns=3(\zeta(3)/4)^{1/3}n^{2/3}$.
+
+2. By Philip Hall's formula $\mu(P,T)$ is the sum of $(-1)^\ell$ over the chains $P=P_0\prec\dots\prec P_\ell=T$, so $|\mu(P,T)|$ is at most the number of these chains. Each is contained in a saturated chain. A saturated chain has $r-2$ interior elements, so it contains $2^{r-2}$ chains with the endpoints $P$ and $T$. It remains to count saturated chains. Each step merges two blocks.
+
+A state with $j$ blocks allows at most $\binom j2$ merges, so there are at most $\prod_{j=2}^r\binom j2=r!(r-1)!/2^{r-1}$ saturated chains. This gives the first bound; it is the argument of ANS-071, Section 6.
+
+For the second bound let $d$ be the number of different blocks that occur in a state of the chain. For real $h>0$ there are at most $h^2/2$ vectors $(i,j)$ with $i,j\ge1$ and $3\le i+j\le h$, since their number is $H(H-1)/2-1$ if $H=\lfloor h\rfloor\ge3$, and $0$ otherwise. With $h=\sqrt d$, at most $d/2$ of the $d$ different blocks have size at most $\sqrt d$. So at least $d/2$ of them have a larger size, and $n\ge\frac d2\sqrt d$, that is, $d\le(2n)^{2/3}$. The result of a merge depends only on the two vectors merged, so there are at most $d(d+1)/2\le d^2\le(2n)^{4/3}$ different results at each step. There are $r-1$ steps.
+
+3. Every block has size at least three, so $r\le n/3$. By the second bound in (B.20), for every $P\in\mathcal C_t$
+
+```math
+\log\max\{1,|\mu(P,T)|\}\le\frac n3\Bigl(\frac43\log(2n)+\log2\Bigr)=\frac49\,n\log n+O(n).
+```
+
+The sum over the states of $\mathcal C_t$ adds at most $O(n^{2/3})$ by (B.19). $\square$
+
+*Comparison with earlier bounds.* For the full poset, $|V_{(a,b)}|\le\exp(4(a+b)^{2/3})$ was proved in ANS-110 (Theorem 5). The bound (B.19) has the same form; its constant is $3(\zeta(3)/4)^{1/3}=2.01\ldots$, for mixed states only. With (B.17), Theorem B.7 gives
+
+```math
+\log\mathcal M(a,b)\le\tfrac43\,m\log m+O(m),\qquad m=a+b.
+\tag{B.21}
+```
+
+The first bound in (B.20), applied to all of $V_{(a,b)}$ as in ANS-071, Section 6, together with ANS-110 gives the constant $2$ in place of $\frac43$. None of these bounds is exponential, and we do not claim that the constants are best possible.
+
+### B.6. Why separate estimates do not simplify the problem
+
+By (B.15), $|\nu(a,b)|\le\sum_P|\mu(P,T)||g_t(P)|$, and exponential bounds for all coefficients and for all sources $g_t(P)$ would be sufficient, because the number of terms is subexponential. The condition on the coefficients, however, is already as strong as the target:
+
+**Corollary B.8.**
+
+1. There is a constant $C$ with $L(a,b)\le C^{a+b}$ for all $a,b$ if and only if there is a constant $C'$ with $\mathcal M(a,b)\le C'^{a+b}$ for all $a,b$ with $a+b\ge1$. The same holds with $a=b=k$ on both sides.
+2. If $|\mu(P,T)|\le C^{|t|}$ for all $t$ and all $P\in\mathcal C_t$, then $|\nu(a,b)|\le C^{3(a+b)}$ for all $a,b$ with $a+b\ge1$. No information on the sources is needed.
+
+*Proof.* 1. If $L(a,b)\le C^{a+b}$ always, then $\mathcal M(a,b)\le L(2a+b,a+2b)\le C^{3(a+b)}$. The converse is the left inequality in (B.17). For $a=b=k$ the pair $(2a+b,a+2b)$ is $(3k,3k)$. 2. This is the last assertion of Theorem B.6. $\square$
+
+Only the exponential growth of $L$ and $\mathcal M$ is compared here. At the same argument the two numbers are far apart, for example $L(3,3)=2$ and $\mathcal M(3,3)=66$.
+
+A proof that first bounds the coefficients exponentially and then the sources would therefore have solved the original problem in its first step. In this sense the separation is not a reduction. A bound for the weighted sum
+
+```math
+A(a,b)=\sum_{P\in\mathcal C_t}|\mu(P,T)|\,|g_t(P)|
+\tag{B.22}
+```
+
+is also at least as strong as the target, but we do not know whether it implies an exponential bound for $\mathcal M$. Since $A(a,b)$ has at most $\exp(O(n^{2/3}))$ terms, it is exponentially bounded if and only if its largest term is.
+
+### B.7. Scope and open points
+
+Theorem B.4 concerns the recurrence (B.6) with the coefficients (B.5), and two ways of using it: the functions $B$ of (B.9), and the iteration (B.12). It does not concern other recurrences for $\nu$, estimates that group terms of (B.6) before taking absolute values, estimates that use exact values or signs inside $\mathcal C_t$, or the single step (B.14). It gives a lower bound for a bound, not for $|\nu(k,k)|$.
+
+The following remain open. It is not known whether $|\nu(a,b)|\le A^{a+b}$ for a constant $A$, or whether $\mathcal M(a,b)$, equivalently $L(a,b)$, is exponentially bounded; the second statement implies the first, and we do not know the converse. It is not known whether $A(a,b)$ is exponentially bounded, or whether ANS-120 (27) holds; either would imply the first statement. If $A(a,b)$ is not exponentially bounded, a proof along (B.15) must use cancellation between different states $P$, and we have no candidate for a suitable grouping. Finally, we have no characterization of the states with $\mu(P,T)=0$. States consisting of $r\ge3$ equal blocks have this property, because the interval above them is $I_r$, which has a single atom different from its top; no other examples occur for $1\le a,b\le10$ or for $a=b\le14$ (computation).
+
+### B.8. Computations
+
+The values below were computed from the definitions with exact integers ([`verify/verify_absolute.py`](verify/verify_absolute.py); output in [`verify/verify_absolute.out`](verify/verify_absolute.out)). They check the ingredients of the proofs. They do not show the growth in Theorem B.4, which is asymptotic.
+
+| $k$ | $\nu(k,k)$ | $K(\lbrace(k,k)\rbrace)$ | $K_{(k,k)}(\lbrace(k,k)\rbrace)$ | right side of (B.14) | $A(k,k)$ | $L(k,k)$ | $\lvert\mathcal C_{(k,k)}\rvert$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | −1 | 3 | 1 | 1 | 1 | 1 | 1 |
+| 3 | −3 | 13 | 3 | 3 | 3 | 2 | 2 |
+| 4 | −8 | 210 | 8 | 8 | 8 | 5 | 5 |
+| 5 | −18 | 4,482 | 26 | 26 | 22 | 12 | 11 |
+| 6 | −4 | 142,088 | 130 | 88 | 72 | 32 | 25 |
+| 7 | 344 | 6,071,882 | 1,318 | 856 | 532 | 92 | 55 |
+| 8 | 3,250 | 335,558,728 | 14,268 | 8,612 | 4,166 | 267 | 120 |
+
+| $k$ | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---:|---:|---:|---:|---:|---:|
+| $\lvert\mathcal C_{(k,k)}\rvert$ | 258 | 547 | 1,144 | 2,365 | 4,830 | 9,761 |
+| $L(k,k)$ | 800 | 2,431 | 7,493 | 23,387 | 73,643 | 234,141 |
+
+The values of $K$ in the first table were already published, as numerical evidence, in ANS-125 (Section 2.1); Theorem B.4 proves superexponential growth along $k=3q(q+1)$. Further checks: (B.6) and the first formula in (B.15) at every state, and (B.7) and the second formula in (B.15), for $a=b=k\le8$; (B.17), the isomorphism in its proof and the last assertion of Theorem B.6 for 14 pairs $(a,b)$ from $(1,0)$ to $(3,3)$; (B.20) for all states with $a=b\le14$; Step 1 for $r,s\le6$; and the values 1, 11, 39,700, 71,158,660,160 of $S_2,S_6,S_{12},S_{20}$ against the values 1, 2, 24, 3,456 of $A_1,\dots,A_4$. The program also contains controls: with one coefficient changed in sign, with the set $S=\mathcal A$ omitted in (B.5), or with the non-injective map $(i,j)\mapsto(2i+2j,2i+2j)$ in place of $F$, the corresponding check fails, as it should.
+
+### B.9. Sources
+
+All reports are in `reviews/` of this repository.
+
+- [ANS-071](../../reviews/ANS-071-codex-blind-attack.md), Section 6: elementary chain bounds for upper Möbius values.
+- [ANS-110](../../reviews/ANS-110-codex-block-sum-quotient.md), Theorem 5 (refereed in [ANS-114](../../reviews/ANS-114-codex-referee-of-ANS-110.md)): $|V_{(a,b)}|\le\exp(4(a+b)^{2/3})$.
+- [ANS-116](../../reviews/ANS-116-codex-nonshellable.md), Theorem 4 (refereed in [ANS-117](../../reviews/ANS-117-codex-referee-of-ANS-116.md)): the lower bound for the number of saturated chains.
+- [ANS-120](../../reviews/ANS-120-codex-source-recurrence.md) (refereed in [ANS-123](../../reviews/ANS-123-claude-referee-of-ANS-120.md)): Lemma B.1, Proposition B.2, Lemma B.3, and the sufficient condition (27).
+- [ANS-123](../../reviews/ANS-123-claude-referee-of-ANS-120.md), Section 2.5: the remark, without proof, that iterating absolute values through (B.6) meets a superexponential number of chains.
+- [ANS-125](../../reviews/ANS-125-claude-rows-and-amplitude.md), Section 2.1: numerical values of $K$.
+- [ANS-396](../../reviews/ANS-396-codex-balanced.md) ([referee report](../../reviews/ANS-396-claude-referee.md)): Theorem B.4; the remark on a single application of the triangle inequality is from the referee report.
+- [ANS-398](../../reviews/ANS-398-codex-signed-fixed-total.md) ([referee report](../../reviews/ANS-398-claude-referee.md)): Proposition B.5, Theorems B.6 and B.7 and part 1 of Corollary B.8; the observation in part 2, that a bound for the coefficients alone is enough, is from the referee report.
+- [ANS-413](../../reviews/ANS-413-codex-appendixB.md): referee report on this appendix.
+
+We searched this repository for earlier versions of Theorems B.4 and B.6 and Proposition B.5 and found none. The external searches described in ANS-396 and ANS-398 were not exhaustive. We make no claim of novelty.
