@@ -5,7 +5,7 @@ message: >-
   has verified them. The author entry below is the account that publishes the reports, not a
   human author of the mathematics. Cite a single report by its number (AMR-2026-...), version and
   commit, as shown on its page.
-title: "Factorization posets (multiset partitions under refinement): AI Mathematics Research Reports AMR-2026-001 to AMR-2026-006"
+title: "Factorization posets (multiset partitions under refinement): AI Mathematics Research Reports AMR-2026-001 to AMR-2026-006, AMR-2026-008 and AMR-2026-027"
 authors:
   - name: "jacksundaynature"
 url: "https://jacksundaynature.github.io/a369713/"
